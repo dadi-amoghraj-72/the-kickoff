@@ -170,14 +170,19 @@
     "status": "a"
   },
   "418": {
-    "news_added": "2026-11-11T01:00:09.173434Z",
+    "news_added": "2026-11-28T21:00:05.849057Z",
+    "reported": true,
+    "status": "s"
+  },
+  "419": {
+    "news_added": "2026-10-31T14:00:08.592593Z",
     "reported": false,
     "status": "a"
   },
   "426": {
     "news_added": "2026-11-27T13:00:06.141043Z",
     "reported": false,
-    "status": "d"
+    "status": "a"
   },
   "427": {
     "news_added": null,
