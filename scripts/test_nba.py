@@ -467,7 +467,7 @@ down = series_run(3, date(2026, 4, 26), fail_sched=True)[0]
 check("schedule feed down: the series table is left out, the failure counted, the standings and the rest still come, nothing crashes", down["stats"]["failed"] == 1 and "G1 ·" not in down["html"] and down["stats"]["series"] == 0)
 
 # ---- Full names, number colour, in-progress games ----
-check("the games table: city and nickname, a long name's city shortened and the nickname never (D, 2026-11-30): 'Tor Raptors 125–131 LA Lakers'", "Tor Raptors 125–131 LA Lakers" in text(out["html"]) and "Por Trail Blazers 112–90 Utah Jazz" in text(out["html"]) and "Raptors 125–131 Lakers" not in text(out["html"]).replace("Tor Raptors 125–131 LA Lakers", ""))
+check("the games table: full names, never shortened (D, 2026-11-30: 'Phi 76ers' read wrong): 'Toronto Raptors 125–131 Los Angeles Lakers'", "Toronto Raptors 125–131 Los Angeles Lakers" in text(out["html"]) and "Portland Trail Blazers 112–90 Utah Jazz" in text(out["html"]) and "Tor Raptors" not in text(out["html"]))
 names = sorted({g[side]["name"] for g in nba.parse_game and [nba.parse_game(e) for d in (SBS, WINDOW) for sb in d.values() for e in sb["events"]] for side in ("home", "away")} - {"TBD"})   # TBD: a Cup knockout place whose team is not decided yet
 check("team names are standardised: all 30 are City + nickname, ESPN's 'LA Clippers' becomes 'Los Angeles Clippers' (next to 'Los Angeles Lakers')", len(names) == 30 and "Los Angeles Clippers" in names and "Los Angeles Lakers" in names and not any(n.startswith("LA ") for n in names), names)
 check("the same fix applies in a playoff header", "Los Angeles Clippers" in text(nba.series_html({**po, "home": {**po["home"], "name": "LA Clippers"}}, [], {})))
@@ -483,10 +483,10 @@ for c_ in lv["competitions"][0]["competitors"]:
 lsrc = Saved(sbs=live_sbs)
 lr = nba.run(NOW, TUE, {"reported": [g["id"] for g in GAMES if g["id"] != lv["id"]]}, lsrc)
 lt = text(lr["html"])
-check("a game being played when the edition goes out is shown 'In progress' with its score so far (87–93, from the raw feed) and no winner, no notes", lr["stats"]["live"] == 1 and "In progress · 4:12 - 3rd Quarter" in lt and "Tor Raptors 87–93 LA Lakers" in lt and lr["html"].count('class="aw w"') + lr["html"].count('class="hm w"') == 0, lt[:300])
+check("a game being played when the edition goes out is shown 'In progress' with its score so far (87–93, from the raw feed) and no winner, no notes", lr["stats"]["live"] == 1 and "In progress · 4:12 - 3rd Quarter" in lt and "Toronto Raptors 87–93 Los Angeles Lakers" in lt and lr["html"].count('class="aw w"') + lr["html"].count('class="hm w"') == 0, lt[:300])
 check("it is not marked reported, and no box score was fetched for it", lv["id"] not in lr["state"]["reported"] and lsrc.box_calls == 0)
 nxt = nba.run(NOW, TUE, lr["state"], Saved())
-check("the next edition shows it as a final, with notes (Doncic's 45) and no 'In progress'; now with each team's conference place from the saved standings (D, 2026-11-30)", "Tor Raptors (E5) 125–131 LA Lakers (W4)" in text(nxt["html"]) and "In progress" not in text(nxt["html"]) and "Luka Doncic (LAL): 45 pts" in text(nxt["html"]) and lv["id"] in nxt["state"]["reported"])
+check("the next edition shows it as a final, with notes (Doncic's 45) and no 'In progress'; now with each team's conference place from the saved standings (D, 2026-11-30)", "Toronto Raptors (E5) 125–131 Los Angeles Lakers (W4)" in text(nxt["html"]) and "In progress" not in text(nxt["html"]) and "Luka Doncic (LAL): 45 pts" in text(nxt["html"]) and lv["id"] in nxt["state"]["reported"])
 check("an in-progress game is not counted as an underdog win or a standout", "underdog" not in lt and "Luka" not in lt)
 lp_rows = [dict(g) for g in SCHED[:4]]
 lp_rows[3] = {**lp_rows[3], "status": "STATUS_IN_PROGRESS", "home": {**lp_rows[3]["home"], "score": 40}, "away": {**lp_rows[3]["away"], "score": 44}}
@@ -622,7 +622,9 @@ check("the five stats D asked for: points, rebounds, assists, blocks, steals", [
 _seeds = {"Eastern Conference": {"PHI": 1, "IND": 12}, "Western Conference": {"LAL": 2}}
 check("rank tag: 'E1' for the 76ers, 'W2' for the Lakers, nothing for an unknown team or no standings", nba.rank_tag("PHI", _seeds) == "E1" and nba.rank_tag("LAL", _seeds) == "W2" and nba.rank_tag("BOS", _seeds) == "" and nba.rank_tag("PHI", None) == "")
 _g = {"away": {"name": "Los Angeles Lakers", "score": 96, "abbr": "LAL", "rank": "W2"}, "home": {"name": "San Antonio Spurs", "score": 99, "abbr": "SAS", "rank": "W1"}}
-check("the scoreboard cell: 'LA Lakers' (city shortened, nickname kept) with a small grey (W2)", nba._team_cell(_g["away"]) == 'LA Lakers <span class="rk">(W2)</span>' and nba._team_cell(_g["home"]).startswith("SA Spurs"))
+check("the scoreboard cell: the city on one line, the nickname and a small grey (W2) under it", nba._team_cell(_g["away"]) == '<span class="cy">Los Angeles</span> <span class="nk">Lakers <span class="rk">(W2)</span></span>' and '<span class="nk">Spurs' in nba._team_cell(_g["home"]))
+from kickoff import render as _rr
+check("two-word nicknames stay whole: 'Portland' / 'Trail Blazers'; 'Philadelphia' / '76ers'", _rr.split_name("Portland Trail Blazers") == ("Portland", "Trail Blazers") and _rr.split_name("Philadelphia 76ers") == ("Philadelphia", "76ers") and _rr.split_name("Oklahoma City Thunder") == ("Oklahoma City", "Thunder"))
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

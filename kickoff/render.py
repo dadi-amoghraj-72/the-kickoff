@@ -37,22 +37,17 @@ def dash(text):
     return re.sub(r"(?<=\d)-(?=\d)", "\u2013", text)
 
 
-CITY = {"Los Angeles": "LA", "New York": "NY", "Oklahoma City": "OKC", "Golden State": "GS", "San Antonio": "SA", "New Orleans": "NO", "Portland": "Por",
-        "Minnesota": "Minn", "Philadelphia": "Phi", "Washington": "Wash", "Sacramento": "Sac", "Milwaukee": "Mil", "Cleveland": "Clev", "Charlotte": "Cha",
-        "Indiana": "Ind", "Memphis": "Mem", "Houston": "Hou", "Brooklyn": "Bkn", "Toronto": "Tor", "Orlando": "Orl", "Atlanta": "Atl", "Chicago": "Chi",
-        "Detroit": "Det", "Phoenix": "Phx", "Dallas": "Dal", "Denver": "Den", "Boston": "Bos", "Miami": "Mia", "Kansas City": "KC", "New England": "NE",
-        "Jacksonville": "Jax", "San Francisco": "SF", "Las Vegas": "LV", "Tampa Bay": "TB", "Green Bay": "GB", "Indianapolis": "Indy", "Cincinnati": "Cin",
-        "Pittsburgh": "Pitt", "Baltimore": "Bal", "Arizona": "Ariz", "Carolina": "Car", "Seattle": "Sea", "Tennessee": "Ten", "Buffalo": "Buf"}
+TWO_WORD = ("Trail Blazers", "Red Sox", "White Sox", "Blue Jays", "Maple Leafs", "Golden Knights", "Blue Jackets", "Red Wings")
 
 
-def short_city(name, limit):
-    """A team name that fits: over `limit` characters, the CITY is shortened and the nickname never is (D, 2026-11-30: "KC Chiefs", "Jax Jaguars")."""
-    if len(name) <= limit:
-        return name
-    for city in sorted(CITY, key=len, reverse=True):
-        if name.startswith(city + " "):
-            return CITY[city] + name[len(city):]
-    return name
+def split_name(name):
+    """(city, nickname): 'Philadelphia 76ers' -> ('Philadelphia', '76ers'), 'Portland Trail Blazers' -> ('Portland', 'Trail Blazers'). Names are never shortened
+    (D, 2026-11-30: 'Phi 76ers' and 'Jax Jaguars' read unnaturally); a long name goes on two lines instead."""
+    for nick in TWO_WORD:
+        if name.endswith(" " + nick):
+            return name[: -len(nick) - 1], nick
+    city, _, nick = name.rpartition(" ")
+    return city, nick
 
 
 def esc(text):

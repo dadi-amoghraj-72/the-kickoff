@@ -177,7 +177,6 @@ def summary_html(games, played, total):
 DIVISION = {**dict.fromkeys(("BAL", "CIN", "CLE", "PIT"), "AN"), **dict.fromkeys(("BUF", "MIA", "NE", "NYJ"), "AE"), **dict.fromkeys(("HOU", "IND", "JAX", "TEN"), "AS"),
             **dict.fromkeys(("DEN", "KC", "LV", "LAC"), "AW"), **dict.fromkeys(("CHI", "DET", "GB", "MIN"), "NN"), **dict.fromkeys(("DAL", "NYG", "PHI", "WSH"), "NE"),
             **dict.fromkeys(("ATL", "CAR", "NO", "TB"), "NS"), **dict.fromkeys(("ARI", "LAR", "SF", "SEA"), "NW")}
-NAME_FIT = 15                   # longer names shorten their city ("Jax Jaguars"), never the nickname (D, 2026-11-30)
 
 
 def rank_tag(abbr, ranks, playoffs=False):
@@ -219,8 +218,8 @@ def scoreboard_html(games, title, played, total, byes=(), ranks=None, playoffs=F
             cls = " ".join(x for x in (side[0], "w" if w == side else "") if x)
             rk = rank_tag(t.get("abbr", ""), ranks, playoffs)
             rk = f' <span class="rk">({rk})</span>' if rk else ""
-            rows.append(f'<tr class="{cls}"><td class="tm">{r.esc(r.short_city(t["name"], NAME_FIT))}{rk}{star}{mark}{rec}</td>{score}<td class="ot">{tag}</td></tr>')
-    html = summary_html(games, played, total) + (f'<div class="nflsb"><table><colgroup><col style="width:75%"><col style="width:12%"><col style="width:13%"></colgroup>'
+            rows.append(f'<tr class="{cls}"><td class="tm">{r.esc(t["name"])}{rk}{star}{mark}{rec}</td>{score}<td class="ot">{tag}</td></tr>')
+    html = summary_html(games, played, total) + (f'<div class="nflsb"><table><colgroup><col style="width:81%"><col style="width:10%"><col style="width:9%"></colgroup>'
                                                  f'<thead><tr><th class="tt" colspan="3">{r.esc(title)}</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
     if byes:
         html += f'<p class="muted">On bye: {r.esc(", ".join(byes))}.</p>'

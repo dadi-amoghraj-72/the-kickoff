@@ -254,8 +254,8 @@ p.sub { margin: 14px 0 2px; font-size: 15px; font-weight: 600; }
 .nflsb th.tt { white-space: normal; text-align: center; font-size: 18px; letter-spacing: 0; text-transform: none; color: var(--chalk); padding: 12px 8px 10px; }
 .nflsb th.tt .prog { display: block; margin-top: 3px; font-weight: 400; font-size: 14px; color: var(--muted); }
 .nflsb td { padding: 4px 3px; border-bottom: 0; vertical-align: middle; }
-.nflsb td.tm { padding-left: 10px; padding-right: 6px; white-space: normal; font-size: 15px; }
-.nflsb td.sc { text-align: right; color: var(--muted); padding-right: 6px; }
+.nflsb td.tm { padding-left: 10px; padding-right: 4px; white-space: normal; font-size: 14px; }   /* full names, never shortened (D, 2026-11-30) */
+.nflsb td.sc { text-align: right; color: var(--muted); padding-right: 2px; font-size: 15px; }
 .nflsb td.ytp { text-align: center; padding-right: 3px; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; }
 .nflsb td.ot { text-align: left; font-size: 13px; padding-left: 4px; color: var(--muted); }
 .nflsb tr.w td.tm, .nflsb tr.w td.sc { font-weight: 700; color: var(--chalk); }
@@ -417,6 +417,9 @@ tr.p3 td { color: #d08a52; font-weight: 700; }
 .subhead.comp { margin: 6px 0 0; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 500; font-style: italic; }   /* a competition under the Football header (Key Overnight Scores) */
 .pod { color: var(--gold); font-size: 16px; line-height: 1.4; margin: 0 0 14px; }
 .bigstuff a { font-size: 13px; margin-left: 4px; }
+.bigstuff li.lead { font-size: 17px; margin-bottom: 10px; }   /* the day's huge story (D, 2026-11-30): bold, with a line of background */
+.bigstuff li.lead strong { color: var(--chalk); }
+.bigstuff li.lead .ctx { display: block; margin-top: 3px; font-size: 15px; color: var(--muted); }
 
 /* Golf (D's players below the top 25) and badminton scorecards */
 tr.also td { color: var(--muted); font-style: italic; }
@@ -616,5 +619,7 @@ table.ms tr.res td { padding-top: 10px; padding-bottom: 10px; }
 .pts.f1.mj td.mj-note { color: var(--muted); font-size: 13px; text-align: left; padding: 5px 10px; }
 
 /* The team's place going into the game beside its name (D, 2026-11-30): NBA "(E3)", NFL "(AN3)"; small and grey */
-.nbaone:not(.ser) td span.rk { display: block; margin-top: 1px; }
+.nbaone:not(.ser) td.aw, .nbaone:not(.ser) td.hm { text-align: center; }   /* the full name on two centred lines: city above, nickname and rank below (D, 2026-11-30) */
+.nbaone:not(.ser) td .cy, .nbaone:not(.ser) td .nk { display: block; }
+.nbaone:not(.ser) td .nk { overflow-wrap: normal; }   /* "Timberwolves" stays whole; its (W5) drops below when it cannot fit */
 .nbaone td span.rk, .nflsb td span.rk { font-size: 11px; color: var(--muted); font-weight: 400; letter-spacing: 0.02em; white-space: nowrap; }

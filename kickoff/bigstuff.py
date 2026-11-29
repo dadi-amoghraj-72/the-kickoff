@@ -36,7 +36,9 @@ def top_news(news, limit=MAX_NEWS):
     or the other sports' second when football has no more. Football's team news, transfers and managers are in their own sections only (D, 2026-11-21)."""
     items = dedupe_news(list(news))
     ours, other = [i for i in items if not i.get("us")], [i for i in items if i.get("us")]
-    return (ours[:1] + other[:1] + ours[1:2] + other[1:2] + ours[2:])[:limit]
+    lead = [i for i in other if i.get("lead")][:1]                       # the day's huge story first (D, 2026-11-30)
+    other = [i for i in other if i not in lead]
+    return (lead + ours[:1] + other[:1] + ours[1:2] + other[1:2] + ours[2:])[:limit]
 
 
 def select(stories, weekday):
@@ -172,7 +174,11 @@ def _list_html(items):
     rows = ""
     for i in items:
         link = f' <a href="{r.esc(i["link"])}">{r.esc(i.get("source") or "source")}</a>' if i.get("link") else ""
-        rows += f"<li>{r.esc(i['text'])}{link}</li>"
+        if i.get("lead"):
+            ctx = f'<span class="ctx">{r.esc(i["context"])}</span>' if i.get("context") else ""
+            rows += f'<li class="lead"><strong>{r.esc(i["text"])}</strong>{ctx}{link}</li>'
+        else:
+            rows += f"<li>{r.esc(i['text'])}{link}</li>"
     return f'<ul class="standouts bigstuff">{rows}</ul>'
 
 

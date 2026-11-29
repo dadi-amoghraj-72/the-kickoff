@@ -405,7 +405,6 @@ def tag_text(g, many_days):
     return " · ".join(bits)
 
 
-NAME_FIT = 12                   # longer team names shorten their city in the scoreboard ("SA Spurs"), never the nickname (D, 2026-11-30)
 
 
 def rank_tag(abbr, seeds):
@@ -416,9 +415,12 @@ def rank_tag(abbr, seeds):
     return ""
 
 
-def _team_cell(t):
+def _team_cell(t, extra=""):
+    """The full name on two centred lines, the city above and the nickname with its rank below: 'Philadelphia' / '76ers (E1)' (D, 2026-11-30: never
+    'Phi 76ers'). extra: the underdog star or the house, after the nickname."""
+    city, nick = r.split_name(t["name"])
     rk = f' <span class="rk">({t["rank"]})</span>' if t.get("rank") else ""
-    return r.esc(r.short_city(t["name"], NAME_FIT)) + rk
+    return (f'<span class="cy">{r.esc(city)}</span> ' if city else "") + f'<span class="nk">{r.esc(nick)}{rk}{extra}</span>'
 
 
 def game_rows(g, notes, many_days):
@@ -432,8 +434,8 @@ def game_rows(g, notes, many_days):
     tag = tag_text(g, many_days)
     rows = [f'<tr class="tag"><td colspan="3">{r.esc(tag)}</td></tr>'] if tag else []
     cls = "one" + ("" if notes else " end")
-    rows.append(f'<tr class="{cls}"><td class="aw{" w" if w == "away" else ""}">{_team_cell(a)}{star if w == "away" else ""}</td>'
-                f'<td class="mid">{score}</td><td class="hm{" w" if w == "home" else ""}">{_team_cell(h)}{star if w == "home" else ""}{icon}</td></tr>')
+    rows.append(f'<tr class="{cls}"><td class="aw{" w" if w == "away" else ""}">{_team_cell(a, star if w == "away" else "")}</td>'
+                f'<td class="mid">{score}</td><td class="hm{" w" if w == "home" else ""}">{_team_cell(h, (star if w == "home" else "") + icon)}</td></tr>')
     if notes:
         rows.append('<tr class="note end"><td colspan="3">' + "".join(f'<div class="pl{" dnp" if ": DNP" in x else ""}"><span class="t">{note_html(x)}</span></div>' for x in notes) + "</td></tr>")
     return rows

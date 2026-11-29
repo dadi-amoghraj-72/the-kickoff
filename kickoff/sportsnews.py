@@ -6,7 +6,8 @@ F1 seats like Liam Lawson's and Arvid Lindblad's, and the IPL's Hardik Pandya-Ar
      or is a live blog, a podcast, a video or a column.
   2. Claude picks at most two, most important first, that a fan of that sport would call big, and writes one plain sentence for each (checked by code like the
      football news). No Claude: nothing.
-  3. Biggest News shows them after football's best item (bigstuff.top_news).
+  3. Biggest News shows them after football's best item (bigstuff.top_news). A pick Claude marks as the lead (at most one a day, most days none: a story
+     that dominates its sport, like Rodgers released after attacking McCarthy) goes first, in bold, with one checked sentence of background (D, 2026-11-30).
 One small Claude call a day, only when step 1 finds something."""
 import re
 from datetime import datetime, timedelta
@@ -50,9 +51,14 @@ ALREADY TOLD lists the stories the fan was told in the last seven days. Never pi
 (a second article, a reaction, a confirmation, more detail); only a genuinely new event counts (the sacked coach's successor named).
 For each pick give "n" (the item's number) and "summary": ONE sentence of at most 30 words in your own words, from the headline and blurb only.
 Start with the team or the person and their role, and say plainly what happened: "Mumbai Indians and Punjab Kings have swapped Hardik Pandya and
-Arshdeep Singh for IPL 2027." Never copy a run of more than five words. No hype."""
-SCHEMA = {"type": "object", "properties": {"picks": {"type": "array", "items": {"type": "object", "properties": {"n": {"type": "integer"}, "summary": {"type": "string"}},
-                                                                                "required": ["n", "summary"], "additionalProperties": False}}},
+Arshdeep Singh for IPL 2027." Never copy a run of more than five words. No hype.
+LEAD: set "lead" true on at most one pick, and only for a story that dominates its sport this week, the one every fan is talking about (a star
+quarterback benched and then released after attacking his coach in public, a champion coach sacked, a record trade, an all-time great retiring). Most days
+have no lead: false is the normal answer. For the lead, "context" is ONE sentence of at most 30 words of background that makes the story land (what led
+to it), only from the listed items about this same story. Otherwise "context" is ""."""
+SCHEMA = {"type": "object", "properties": {"picks": {"type": "array", "items": {"type": "object", "properties": {"n": {"type": "integer"}, "summary": {"type": "string"},
+                                                                                                                          "lead": {"type": "boolean"}, "context": {"type": "string"}},
+                                                                                "required": ["n", "summary", "lead", "context"], "additionalProperties": False}}},
           "required": ["picks"], "additionalProperties": False}
 
 
@@ -162,7 +168,14 @@ def find(client, now, st, fetched=None):
             continue
         summary = (p.get("summary") or "").strip()
         text = summary if summary and not check(summary, item) else item["title"]     # a summary that fails the checks: the source's own headline
-        out.append({"text": f"{sport}: {text}", "link": item["link"], "source": item["source"], "us": True})
+        got = {"text": f"{sport}: {text}", "link": item["link"], "source": item["source"], "us": True}
+        if p.get("lead") and not any(o.get("lead") for o in out):         # D, 2026-11-30: the Rodgers release was one line among others; the day's huge story leads
+            got["lead"] = True
+            ctx = (p.get("context") or "").strip()
+            same = " ".join(f"{i['title']}. {i['text']}" for sp, i in cands if sp == sport)      # the background may come from another outlet's item on the same story
+            if ctx and not check(ctx, {**item, "text": same}):
+                got["context"] = ctx
+        out.append(got)
         told.append({"sport": sport, "names": sorted(names_of(sport, item)), "text": text, "at": now.isoformat()})
     for _, i in cands:
         seen[i["link"]] = now.isoformat()

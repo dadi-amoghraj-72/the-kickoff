@@ -39,5 +39,41 @@ check("today's pick is remembered with its sentence, for tomorrow's check", new_
 items2, _, _ = sportsnews.find(object(), NOW, {"seen": {}, "told": []}, fetched)
 check("nothing told yet: no ALREADY TOLD block", "ALREADY TOLD" not in asked["listing"])
 
+
+# the lead story (D, 2026-11-30: Rodgers released after attacking McCarthy was one line among others)
+R = {"NFL": [item("Steelers release Aaron Rodgers after QB rips Mike McCarthy on The Pat McAfee Show", "r"),
+             item("Rodgers benched by McCarthy for Mason Rudolph last Sunday", "b", 30)], "NBA": [item("Wizards fire coach Brian Keefe after latest blowout loss", "w")], "F1": [], "Cricket": []}
+reply = {}
+
+
+def fake2(client, system, schema, listing, model=None):
+    asked["listing"] = listing
+    return reply["obj"], {"input": 10, "output": 5}
+
+
+notes.call_json = fake2
+ctx = "Mike McCarthy benched Rodgers for Mason Rudolph last Sunday, and Rodgers hit back on The Pat McAfee Show."
+reply["obj"] = {"picks": [{"n": 2, "summary": "The Wizards have sacked their coach, Brian Keefe, after another heavy defeat.", "lead": True, "context": ""},
+                          {"n": 1, "summary": "The Steelers have released quarterback Aaron Rodgers after he criticised head coach Mike McCarthy.", "lead": True, "context": ctx}]}
+items, _, _ = sportsnews.find(object(), NOW, {"seen": {}, "told": []}, R)
+check("at most one lead a day: Claude's first lead only", [bool(i.get("lead")) for i in items].count(True) == 1, items)
+reply["obj"] = {"picks": [{"n": 1, "summary": "The Steelers have released quarterback Aaron Rodgers after he criticised head coach Mike McCarthy.", "lead": True, "context": ctx}]}
+items, _, _ = sportsnews.find(object(), NOW, {"seen": {}, "told": []}, R)
+check("the lead carries its background, taken from another item on the same story (the benching)", items[0].get("lead") and items[0].get("context") == ctx, items)
+reply["obj"] = {"picks": [{"n": 1, "summary": "The Steelers have released quarterback Aaron Rodgers after he criticised head coach Mike McCarthy.", "lead": True,
+                           "context": "Rodgers, who won the 2011 Super Bowl with Green Bay under McCarthy, was benched for Mason Rudolph."}]}
+items, _, _ = sportsnews.find(object(), NOW, {"seen": {}, "told": []}, R)
+check("background with a fact in no item (the 2011 Super Bowl) is dropped; the story still leads", items[0].get("lead") and not items[0].get("context"), items)
+reply["obj"] = {"picks": [{"n": 3, "summary": "The Wizards have sacked their coach, Brian Keefe, after another heavy defeat.", "lead": False, "context": ""}]}
+items, _, _ = sportsnews.find(object(), NOW, {"seen": {}, "told": []}, R)
+check("a normal day: no lead", not any(i.get("lead") for i in items))
+check("the brief says most days have no lead", "Most days" in sportsnews.SYSTEM and "no lead" in sportsnews.SYSTEM)
+from kickoff import bigstuff  # noqa: E402
+news = [{"text": "Arsenal: Saka signs a new deal.", "link": "a", "source": "BBC"}, {"text": "NBA: Wizards sack Keefe.", "link": "w", "source": "ESPN", "us": True},
+        {"text": "NFL: Steelers release Aaron Rodgers.", "link": "r", "source": "ESPN", "us": True, "lead": True, "context": ctx}]
+h = bigstuff.html([], news=news)
+check("Biggest News: the lead first, in bold, its background under it in grey, then the usual order",
+      h.index("Steelers release") < h.index("Saka") < h.index("Wizards") and '<li class="lead"><strong>NFL: Steelers release Aaron Rodgers.</strong><span class="ctx">' in h, h)
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
