@@ -56,7 +56,7 @@ Older tables (the NBA leaders, for one) are brought in line when they are next t
 - A failing source never breaks the edition: that part is left out and counted; a sport that fails shows "No data this morning" and keeps its old state.
 - **Health check** (`kickoff/health.py`): up to four ⚠ lines in the ping when something should have come through and did not (a sport not built, a skipped part, a cricket score with no scorecard, Claude off or cheaper, the Mac's cricket backup not run for a day, nothing from any sport). A good morning adds nothing.
 - **Ping fallback:** the ping waits up to 15 minutes for the page; if it is not live, it sends the digest as text plus the page as an HTML file. A failed run sends D a Telegram alert.
-- **Mac jobs** (launchd): the **cricket backup** at 6:40am caches ESPN's cricket pages into `data/cricket_cache.json` (a backup only); the **watchdog** at 8:30am builds and sends the edition from the Mac if the page is not live, after waiting up to 45 minutes for a late GitHub run, so it never sends a second edition.
+- **Mac jobs** (launchd): the **cricket backup** at 6:40am caches ESPN's cricket pages into `data/cricket_cache.json` (a backup only); the **watchdog** at 8:30am builds and sends the edition from the Mac if the page is not live, after waiting up to 45 minutes for a late GitHub run, so it never sends a second edition. The **Mac checker** at 9:30am (`scripts/mac_check.py`) messages D on Telegram only when either job did not run or failed this morning.
 - **Probe** (`.github/workflows/probe.yml`, by hand): tries every outside source from GitHub's own servers.
 
 ## 4. The edition, top to bottom
@@ -144,7 +144,7 @@ A section appears only when it has something in it.
 
 **F1** (`kickoff/f1.py`, `f1grid.py`, `sources/jolpica.py`, `sources/openf1.py`)
 - Each session finished since the last edition, newest first, under "Race 20/23 · Brazilian Grand Prix, São Paulo"; standings after a race (checked first); a title note when decided.
-- **Times:** Jolpica first, OpenF1 fills the gaps; with no times, the order and a short note.
+- **Times:** Jolpica first, OpenF1 fills the gaps; with no times, the order and a short note. **Whole sessions:** when Jolpica has no rows yet for a finished session, OpenF1 gives the whole table (drivers matched to Jolpica's records by number, then code; a race's grid from OpenF1's starting grid, else left blank, never "from the pit lane") (Qatar qualifying, 29 Nov 2026). OpenF1 refuses free calls (HTTP 401) while a session is live.
 - **Grid penalties:** from the weekend's BBC, Guardian and ESPN reports; when a headline gives no size, code reads the reports' text and one small checked Claude call lists the sizes (a driver only named, like one inheriting pole, is not penalised). A * on each penalised driver, one line per penalty, and a **provisional grid (our calculation)**.
 - **Standouts:** Biggest Mover, Big Moment, first wins and podiums, a dominant or first pole.
 

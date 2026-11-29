@@ -184,7 +184,9 @@ def race_summary(rows):
     win = rows[0]
     grid = int(win.get("grid") or 0)
     start = "from pole" if grid == 1 else (f"from P{grid} on the grid" if grid > 1 else "from the pit lane")
-    out = f"{_full(win)} ({team(win['Constructor']['name'])}) won {start}"
+    if win.get("grid") == "":                                   # grid not known (rows from the OpenF1 backup): say nothing rather than guess
+        start = ""
+    out = f"{_full(win)} ({team(win['Constructor']['name'])}) won" + (f" {start}" if start else "")
     if len(rows) > 1 and seconds((rows[1].get("Time") or {}).get("time")) is not None and rows[1].get("status") == "Finished":
         out += f", {(rows[1]['Time']['time']).lstrip('+')}s ahead of {_full(rows[1])}"
     out += "."

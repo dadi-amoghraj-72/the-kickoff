@@ -74,5 +74,71 @@ get4, _ = fake_get(RACE, open_rows=ORACE, sessions=[{"session_key": 11408, "sess
 r = jolpica.Api(get_json=get4, pause=0, backup=openf1.Source(get_json=get4, pause=0)).results(2026, 20)["Results"]
 check("a race without times: the winner's time and the gaps from OpenF1; a retirement keeps no time", r[0]["Time"] == {"time": "1:33:20"} and r[1]["Time"] == {"time": "+1.377"} and r[2]["Time"] is None, [x["Time"] for x in r])
 
+# Qatar 2026 qualifying (29 Nov): Jolpica had no rows at all at 7:27am SGT; the whole table now comes from OpenF1
+SCHED = [{"season": "2026", "round": "22", "raceName": "Qatar Grand Prix", "date": "2026-11-29", "Circuit": {"Location": {"locality": "Lusail"}}}]
+KNOWN = [{"driverId": "russell", "permanentNumber": "63", "code": "RUS", "givenName": "George", "familyName": "Russell"},
+         {"driverId": "max_verstappen", "permanentNumber": "33", "code": "VER", "givenName": "Max", "familyName": "Verstappen"}]
+TEAMS = [{"constructorId": "mercedes", "name": "Mercedes"}, {"constructorId": "red_bull", "name": "Red Bull"}]
+OQ = [{"position": 1, "driver_number": 63, "duration": [83.1, 82.5, 81.9]}, {"position": 2, "driver_number": 3, "duration": [83.4, 82.7, 82.05]},
+      {"position": 3, "driver_number": 99, "duration": [84.0, None, None]}, {"position": None, "driver_number": 7, "dns": True}]
+PEOPLE = [{"driver_number": 63, "name_acronym": "RUS", "team_name": "Mercedes"}, {"driver_number": 3, "name_acronym": "VER", "team_name": "Red Bull Racing"},
+          {"driver_number": 99, "name_acronym": "NEW", "first_name": "Sam", "last_name": "NEWMAN", "team_name": "Mystery F1 Team"}]
+
+
+def fake_qatar(what="Qualifying", open_rows=OQ, grid=()):
+    def get(url):
+        if "openf1" in url:
+            if "sessions?" in url:
+                return [{"session_key": 11500, "session_name": what, "date_start": "2026-11-28T18:00:00+00:00"}]
+            if "session_result" in url:
+                return open_rows
+            if "drivers?" in url:
+                return PEOPLE
+            if "starting_grid" in url:
+                return list(grid)
+            return []
+        if url.endswith("2026.json?limit=40"):
+            return {"MRData": {"RaceTable": {"Races": SCHED}}}
+        if "drivers.json" in url:
+            return {"MRData": {"DriverTable": {"Drivers": KNOWN}}}
+        if "constructors.json" in url:
+            return {"MRData": {"ConstructorTable": {"Constructors": TEAMS}}}
+        return {"MRData": {"RaceTable": {"Races": []}}}
+    return get
+
+
+g = fake_qatar()
+apiq = jolpica.Api(get_json=g, pause=0, backup=openf1.Source(get_json=g, pause=0))
+dq = apiq.qualifying("2026", 22)
+rows = (dq or {}).get("QualifyingResults") or []
+check("Jolpica empty: the whole qualifying comes from OpenF1, in order, with times", [x["position"] for x in rows] == ["1", "2", "3"] and rows[0]["Q3"] == "1:21.900", rows)
+check("drivers matched to Jolpica's own records (by number, then code: Verstappen races as 3)", rows[0]["Driver"]["driverId"] == "russell" and rows[1]["Driver"]["driverId"] == "max_verstappen", [x["Driver"] for x in rows])
+check("teams matched to Jolpica's names ('Red Bull Racing' is Red Bull)", rows[1]["Constructor"]["constructorId"] == "red_bull", rows[1]["Constructor"])
+check("an unknown driver still gets a name from OpenF1", f1.short_name(rows[2]["Driver"]) == "S. Newman" and rows[2]["Q2"] == "", rows[2])
+check("the race's details come from the schedule (heading works)", dq["raceName"] == "Qatar Grand Prix" and f1.heading(dq, 24).startswith("Race 22/24"), dq.get("raceName"))
+check("pole line and table", f1.quali_summary(rows).startswith("Pole: George Russell") or "Russell" in f1.quali_summary(rows), f1.quali_summary(rows))
+check("noted for the run log", apiq.filled == ["Qatar Grand Prix qualifying: whole session from OpenF1"], apiq.filled)
+g0 = fake_qatar(open_rows=[])
+d0 = jolpica.Api(get_json=g0, pause=0, backup=openf1.Source(get_json=g0, pause=0)).qualifying("2026", 22)
+check("neither source has it: still 'not published' (no rows), no error", not (d0 or {}).get("QualifyingResults"), d0)
+gb = fake_qatar(open_rows=None)
+def boom(url):
+    if "openf1" in url:
+        raise RuntimeError("HTTP 401")
+    return gb(url)
+db = jolpica.Api(get_json=boom, pause=0, backup=openf1.Source(get_json=boom, pause=0)).qualifying("2026", 22)
+check("OpenF1 refusing (401 during a live session): no error, nothing shown", not (db or {}).get("QualifyingResults"), db)
+OR = [{"position": 1, "driver_number": 63, "duration": 5400.5, "gap_to_leader": 0, "number_of_laps": 57, "points": 25},
+      {"position": 2, "driver_number": 3, "duration": 5402.0, "gap_to_leader": 1.5, "number_of_laps": 57, "points": 18},
+      {"position": 3, "driver_number": 99, "gap_to_leader": "+1 LAP", "number_of_laps": 56, "points": 15}]
+gr = fake_qatar("Race", OR)
+rr = jolpica.Api(get_json=gr, pause=0, backup=openf1.Source(get_json=gr, pause=0)).results("2026", 22)["Results"]
+check("a race from OpenF1: winner's time, gap, a lapped car", rr[0]["Time"] == {"time": "1:30:00"} and rr[1]["Time"] == {"time": "+1.500"} and rr[2]["status"] == "+1 Lap", rr)
+check("no grid known: the summary says who won, never 'from the pit lane'", "pit lane" not in f1.race_summary(rr) and f1.race_summary(rr).startswith("George Russell (Mercedes) won,"), f1.race_summary(rr))
+check("and no made-up places gained", all(f1.places_gained(x) is None for x in rr))
+grg = fake_qatar("Race", OR, grid=[{"driver_number": 63, "position": 2}, {"driver_number": 3, "position": 1}])
+rg = jolpica.Api(get_json=grg, pause=0, backup=openf1.Source(get_json=grg, pause=0)).results("2026", 22)["Results"]
+check("with OpenF1's starting grid: 'from P2', places gained", "from P2 on the grid" in f1.race_summary(rg) and f1.places_gained(rg[0]) == 1, f1.race_summary(rg))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

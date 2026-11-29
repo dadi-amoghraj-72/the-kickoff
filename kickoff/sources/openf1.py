@@ -39,6 +39,15 @@ class Source:
                 return s["session_key"]
         return None
 
+    def drivers(self, session_key):
+        """{car number (str): OpenF1 driver row (full_name, first_name, last_name, name_acronym, team_name)} for a session."""
+        return {str(x["driver_number"]): x for x in self._call(f"drivers?session_key={session_key}") or [] if x.get("driver_number") is not None}
+
+    def grid(self, session_key):
+        """{car number (str): grid slot} from OpenF1's starting grid, or {} when it has none."""
+        return {str(x["driver_number"]): x["position"] for x in self._call(f"starting_grid?session_key={session_key}") or []
+                if x.get("driver_number") is not None and isinstance(x.get("position"), int)}
+
     def results(self, session_key):
         """{car number (str): result row} for a session."""
         return {str(x["driver_number"]): x for x in self._call(f"session_result?session_key={session_key}") or [] if x.get("driver_number") is not None}
@@ -75,3 +84,42 @@ def fill_race(rows, got):
             x["Time"] = {"time": f"+{o['gap_to_leader']:.3f}"}
             n += 1
     return n
+
+
+# ---- Whole sessions when Jolpica has nothing yet (Qatar GP qualifying, 29 Nov 2026: Jolpica had no rows at 7:27am SGT, five hours after it ended) ----
+
+def _status(o):
+    if o.get("dsq"):
+        return "Disqualified"
+    if o.get("dns"):
+        return "Did not start"
+    if o.get("dnf"):
+        return "Retired"
+    gap = o.get("gap_to_leader")
+    if isinstance(gap, str) and "LAP" in gap.upper():
+        n = "".join(c for c in gap if c.isdigit()) or "1"
+        return f"+{n} Lap" + ("s" if n != "1" else "")
+    return "Finished"
+
+
+def build_rows(what, got, people, match, grid=None):
+    """Jolpica-shaped rows (QualifyingResults, or Results / SprintResults) from OpenF1's session_result `got` and drivers `people`.
+    match(number, openf1 driver) -> (Jolpica Driver dict, Constructor dict). Only drivers with a position; in finishing order."""
+    rows = []
+    for num, o in sorted(((n, o) for n, o in got.items() if isinstance(o.get("position"), int)), key=lambda t: t[1]["position"]):
+        drv, con = match(num, people.get(num) or {})
+        row = {"number": num, "position": str(o["position"]), "Driver": drv, "Constructor": con}
+        if what == "qualifying":
+            parts = o.get("duration") if isinstance(o.get("duration"), list) else []
+            for k, v in zip(("Q1", "Q2", "Q3"), list(parts) + [None] * 3):
+                row[k] = clock(v) if isinstance(v, (int, float)) else ""
+        else:
+            row.update({"laps": str(o.get("number_of_laps") or 0), "status": _status(o), "points": str(o.get("points") or 0),
+                        "grid": str((grid or {}).get(num, ""))})              # "" = not known (never read as the pit lane)
+            if row["status"] == "Finished":
+                if o["position"] == 1 and isinstance(o.get("duration"), (int, float)):
+                    row["Time"] = {"time": clock(o["duration"], hours=True)}
+                elif isinstance(o.get("gap_to_leader"), (int, float)):
+                    row["Time"] = {"time": f"+{o['gap_to_leader']:.3f}"}
+        rows.append(row)
+    return rows

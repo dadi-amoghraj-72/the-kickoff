@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The Mac checker: at 9:30am (this Mac's clock, Singapore time) checks that the cricket backup and the watchdog ran this morning; a Telegram message only when one did not.
+     Switch on:   cp ~/Code/the-kickoff/scripts/com.thekickoff.maccheck.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.thekickoff.maccheck.plist
+     Switch off:  launchctl bootout gui/$(id -u)/com.thekickoff.maccheck && rm ~/Library/LaunchAgents/com.thekickoff.maccheck.plist
+     Log: ~/Code/the-kickoff/preview/mac-check.log -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.thekickoff.maccheck</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/dadiamoghraj/Code/the-kickoff/.venv/bin/python</string>
+    <string>/Users/dadiamoghraj/Code/the-kickoff/scripts/mac_check.py</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/dadiamoghraj/Code/the-kickoff</string>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>/Users/dadiamoghraj/Code/the-kickoff/preview/mac-check.launchd.log</string>
+  <key>StandardErrorPath</key><string>/Users/dadiamoghraj/Code/the-kickoff/preview/mac-check.launchd.log</string>
+</dict>
+</plist>

@@ -52,14 +52,60 @@ class Api:
             pass
         return race
 
+    def _whole(self, season, rnd, what):
+        """The whole session from the backup (OpenF1) when Jolpica has no rows for it yet, shaped as Jolpica's; None when the backup has
+        nothing either. Drivers are matched to Jolpica's own records by car number, then three-letter code, so career counts still work."""
+        from kickoff.sources import openf1
+        key = {"qualifying": "QualifyingResults", "sprint": "SprintResults", "results": "Results"}[what]
+        meta = next((x for x in self.schedule(season) if str(x.get("round")) == str(rnd)), None)
+        sk = self.backup.session_key(meta["season"], meta["date"], what) if meta else None
+        got = self.backup.results(sk) if sk else {}
+        if not got:
+            return None
+        people = self.backup.drivers(sk)
+        grid = {}
+        if what != "qualifying":
+            try:
+                grid = self.backup.grid(sk)
+            except Exception:
+                grid = {}
+        known = self._call(f"{meta['season']}/drivers.json?limit=100")["DriverTable"]["Drivers"]
+        teams = self._call(f"{meta['season']}/constructors.json?limit=40")["ConstructorTable"]["Constructors"]
+        squash = lambda t: "".join(c for c in (t or "").lower() if c.isalnum())  # noqa: E731
+
+        def match(num, p):
+            d = next((x for x in known if x.get("permanentNumber") == num), None) or \
+                next((x for x in known if p.get("name_acronym") and x.get("code") == p.get("name_acronym")), None)
+            if not d:
+                d = {"driverId": "", "code": p.get("name_acronym", ""), "givenName": (p.get("first_name") or "").title(),
+                     "familyName": (p.get("last_name") or "").title()}
+            t = squash(p.get("team_name"))
+            c = next((x for x in teams if t and (squash(x["name"]) in t or t in squash(x["name"]))), None) or {"constructorId": "", "name": p.get("team_name") or ""}
+            return d, c
+        rows = openf1.build_rows(what, got, people, match, grid)
+        if not rows:
+            return None
+        self.filled.append(f"{meta.get('raceName', '')} {what}: whole session from OpenF1")
+        return {**meta, key: rows}
+
+    def _session(self, season, rnd, what):
+        race = self._race(season, rnd, what)
+        key = {"qualifying": "QualifyingResults", "sprint": "SprintResults", "results": "Results"}[what]
+        if (race or {}).get(key) or not self.backup:
+            return self._filled(race, season, what)
+        try:
+            return self._whole(season, rnd, what) or race
+        except Exception:
+            return race
+
     def results(self, season, rnd):
-        return self._filled(self._race(season, rnd, "results"), season, "results")
+        return self._session(season, rnd, "results")
 
     def qualifying(self, season, rnd):
-        return self._filled(self._race(season, rnd, "qualifying"), season, "qualifying")
+        return self._session(season, rnd, "qualifying")
 
     def sprint(self, season, rnd):
-        return self._filled(self._race(season, rnd, "sprint"), season, "sprint")
+        return self._session(season, rnd, "sprint")
 
     def driver_standings(self, season, rnd):
         lists = self._call(f"{season}/{rnd}/driverStandings.json")["StandingsTable"]["StandingsLists"]
