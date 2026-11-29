@@ -488,7 +488,7 @@ lt = text(lr["html"])
 check("a game being played when the edition goes out is shown 'In progress' with its score so far (87–93, from the raw feed) and no winner, no notes", lr["stats"]["live"] == 1 and "In progress · 4:12 - 3rd Quarter" in lt and "Toronto Raptors 87–93 Los Angeles Lakers" in lt and lr["html"].count('class="aw w"') + lr["html"].count('class="hm w"') == 0, lt[:300])
 check("it is not marked reported, and no box score was fetched for it", lv["id"] not in lr["state"]["reported"] and lsrc.box_calls == 0)
 nxt = nba.run(NOW, TUE, lr["state"], Saved())
-check("the next edition shows it as a final, with notes (Doncic's 45) and no 'In progress'; now with each team's conference place from the saved standings (D, 2026-11-30)", "Toronto Raptors (E5) 125–131 Los Angeles Lakers (W4)" in text(nxt["html"]) and "In progress" not in text(nxt["html"]) and "Luka Doncic (LAL): 45 pts" in text(nxt["html"]) and lv["id"] in nxt["state"]["reported"])
+check("the next edition shows it as a final, with notes (Doncic's 45) and no 'In progress'; now with each team's conference place from the saved standings (D, 2026-11-30)", "Toronto (E5) Raptors 125–131 Los Angeles Lakers (W4)" in text(nxt["html"]) and "In progress" not in text(nxt["html"]) and "Luka Doncic (LAL): 45 pts" in text(nxt["html"]) and lv["id"] in nxt["state"]["reported"])
 check("an in-progress game is not counted as an underdog win or a standout", "underdog" not in lt and "Luka" not in lt)
 lp_rows = [dict(g) for g in SCHED[:4]]
 lp_rows[3] = {**lp_rows[3], "status": "STATUS_IN_PROGRESS", "home": {**lp_rows[3]["home"], "score": 40}, "away": {**lp_rows[3]["away"], "score": 44}}
@@ -624,15 +624,18 @@ check("the five stats D asked for: points, rebounds, assists, blocks, steals", [
 _seeds = {"Eastern Conference": {"PHI": 1, "IND": 12}, "Western Conference": {"LAL": 2}}
 check("rank tag: 'E1' for the 76ers, 'W2' for the Lakers, nothing for an unknown team or no standings", nba.rank_tag("PHI", _seeds) == "E1" and nba.rank_tag("LAL", _seeds) == "W2" and nba.rank_tag("BOS", _seeds) == "" and nba.rank_tag("PHI", None) == "")
 _g = {"away": {"name": "Los Angeles Lakers", "score": 96, "abbr": "LAL", "rank": "W2"}, "home": {"name": "San Antonio Spurs", "score": 99, "abbr": "SAS", "rank": "W1"}}
-check("the scoreboard cell: the city on one line, the nickname and a small grey (W2) under it", nba._team_cell(_g["away"]) == '<span class="cy">Los Angeles</span> <span class="nk">Lakers <span class="rk">(W2)</span></span>' and '<span class="nk">Spurs' in nba._team_cell(_g["home"]))
+check("the scoreboard cell: the city above, the nickname below, the rank on the outer side: '(W2) Lakers' for the away team, 'Spurs (W1)' for the home team",
+      nba._team_cell(_g["away"], "away") == '<span class="cy">Los Angeles</span> <span class="nk"><span class="rk">(W2)</span> Lakers</span>'
+      and nba._team_cell(_g["home"], "home").endswith('<span class="nk">Spurs <span class="rk">(W1)</span></span>'), (nba._team_cell(_g["away"], "away"), nba._team_cell(_g["home"], "home")))
 from kickoff import render as _rr
-check("the two nicknames too long for a phone cell, as fans say them (D, 2026-11-30): T-Wolves, Blazers", "T-Wolves" in nba._team_cell({"name": "Minnesota Timberwolves"}) and '<span class="nk">Blazers' in nba._team_cell({"name": "Portland Trail Blazers"}))
+check("the two nicknames too long for a phone cell, as fans say them (D, 2026-11-30): T-Wolves, Blazers", "T-Wolves" in nba._team_cell({"name": "Minnesota Timberwolves"}, "home") and '<span class="nk">Blazers' in nba._team_cell({"name": "Portland Trail Blazers"}, "home"))
 check("star and icon together: the icon after the city, the star after the nickname, before the rank",
-      nba._team_cell({"name": "Golden State Warriors", "rank": "W6"}, nba.DOG, nba.HOME_SVG).startswith('<span class="cy">Golden State<svg')
-      and '<span class="nk">Warriors<span class="dog" title="Underdog win">*</span> <span class="rk">' in nba._team_cell({"name": "Golden State Warriors", "rank": "W6"}, nba.DOG, nba.HOME_SVG))
+      nba._team_cell({"name": "Golden State Warriors", "rank": "W6"}, "home", nba.DOG, nba.HOME_SVG).startswith('<span class="cy">Golden State<svg')
+      and '<span class="nk">Warriors<span class="dog" title="Underdog win">*</span> <span class="rk">' in nba._team_cell({"name": "Golden State Warriors", "rank": "W6"}, "home", nba.DOG, nba.HOME_SVG))
 check("the underdog star on the shorter line: after 'Dallas', or straight after 'Warriors' and before the rank",
-      '<span class="cy">Dallas<span class="dog"' in nba._team_cell({"name": "Dallas Mavericks", "rank": "W8"}, nba.DOG)
-      and '<span class="nk">Warriors<span class="dog" title="Underdog win">*</span> <span class="rk">(W6)' in nba._team_cell({"name": "Golden State Warriors", "rank": "W6"}, nba.DOG))
+      '<span class="cy">Dallas<span class="dog"' in nba._team_cell({"name": "Dallas Mavericks", "rank": "W8"}, "away", nba.DOG)
+      and '<span class="nk">Warriors<span class="dog" title="Underdog win">*</span> <span class="rk">(W6)' in nba._team_cell({"name": "Golden State Warriors", "rank": "W6"}, "home", nba.DOG))
+check("both marks after a short city: 'Dallas*' and the icon, the rank alone on the nickname line", nba._team_cell({"name": "Dallas Mavericks", "rank": "W8"}, "home", nba.DOG, nba.HOME_SVG).startswith('<span class="cy">Dallas<span class="dog"'))
 check("two-word nicknames stay whole: 'Portland' / 'Trail Blazers'; 'Philadelphia' / '76ers'", _rr.split_name("Portland Trail Blazers") == ("Portland", "Trail Blazers") and _rr.split_name("Philadelphia 76ers") == ("Philadelphia", "76ers") and _rr.split_name("Oklahoma City Thunder") == ("Oklahoma City", "Thunder"))
 
 print(f"\n{sum(results)} of {len(results)} passed")

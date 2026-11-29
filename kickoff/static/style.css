@@ -619,9 +619,11 @@ table.ms tr.res td { padding-top: 10px; padding-bottom: 10px; }
 .pts.f1.mj td.mj-note { color: var(--muted); font-size: 13px; text-align: left; padding: 5px 10px; }
 
 /* The team's place going into the game beside its name (D, 2026-11-30): NBA "(E3)", NFL "(AN3)"; small and grey */
-.nbaone:not(.ser) td.aw, .nbaone:not(.ser) td.hm { text-align: center; }   /* the full name on two centred lines: city above, nickname and rank below (D, 2026-11-30) */
+.nbaone:not(.ser) td.aw { text-align: right; }   /* edge-aligned towards the score: city above, nickname and rank below, the rank on the outer side (D, 2026-11-30) */
+.nbaone:not(.ser) td.hm { text-align: left; }
 .nbaone:not(.ser) td .cy, .nbaone:not(.ser) td .nk { display: block; }
-.nbaone:not(.ser) td.aw, .nbaone:not(.ser) td.hm { padding-left: 2px; padding-right: 2px; }   /* every team fits two lines at 360px (measured, 30 Nov 2026) */
+.nbaone:not(.ser) td.aw { padding-left: 2px; padding-right: 3px; }   /* every team fits two lines at 360px (measured, 30 Nov 2026) */
+.nbaone:not(.ser) td.hm { padding-left: 3px; padding-right: 2px; }
 .nbaone:not(.ser) td.mid { font-size: 16px; }
 .nbaone td.mid .otl { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; }
 .nbaone:not(.ser) td span.rk { font-size: 10px; letter-spacing: 0; }

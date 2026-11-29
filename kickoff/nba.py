@@ -420,21 +420,23 @@ def house(g):
 NICK = {"Timberwolves": "T-Wolves", "Trail Blazers": "Blazers"}   # the two nicknames too long for the phone cell, as fans say them (D, 2026-11-30)
 
 
-def _team_cell(t, star="", home=""):
-    """The full name on two centred lines, the city above and the nickname with its rank below: 'Philadelphia' / '76ers (E1)' (D, 2026-11-30: never
-    'Phi 76ers'; never a third line). star, home: the underdog star and the home icon (play-in, playoffs, Cup games only), each alone on the shorter
-    line: after the city ('Dallas*'), or straight after the nickname, before the rank ('Warriors* (W6)'); both: the icon after the city, the star after the nickname."""
+def _team_cell(t, side, star="", home=""):
+    """The full name on two lines, edge-aligned towards the score (the away team right-aligned, the home team left-aligned), the city above and the
+    nickname below, the rank at the outer end of the nickname line: '(E1) 76ers' on the left, '76ers (E1)' on the right (D, 2026-11-30: never 'Phi 76ers';
+    never a third line). star, home: the underdog star and the home icon (play-in, playoffs, Cup games only), straight after a word: alone, on the shorter
+    line; both, the icon after the city and the star after the nickname, or both after a short city ('Dallas*'). Measured for all 30 teams at 360px."""
     city, nick = r.split_name(t["name"])
     nick = NICK.get(nick, nick)
-    rk = f' <span class="rk">({t["rank"]})</span>' if t.get("rank") else ""
-    if star and home and city:                                   # both: the icon after the city, the star after the nickname (measured, all 30 teams fit)
+    rk = f'<span class="rk">({t["rank"]})</span>' if t.get("rank") else ""
+    if star and home and city and len(city) > 8:
         up, down = home, star
     else:
         extra = star + home
-        on_city = extra and city and len(city) <= len(nick) + 1  # the rank tag is small: about one letter of width (measured at 360px, 30 Nov 2026)
+        on_city = extra and city and (len(city) <= len(nick) + 1 or (star and home))   # the rank tag is small: about one letter of width
         up, down = (extra, "") if on_city else ("", extra)
-    return ((f'<span class="cy">{r.esc(city)}{up}</span> ' if city else "")
-            + f'<span class="nk">{r.esc(nick)}{down}{rk}</span>')
+    nk = r.esc(nick) + down
+    nk = (f"{rk} {nk}" if side == "away" else f"{nk} {rk}") if rk else nk
+    return (f'<span class="cy">{r.esc(city)}{up}</span> ' if city else "") + f'<span class="nk">{nk}</span>'
 
 
 def game_rows(g, notes, many_days):
@@ -448,8 +450,8 @@ def game_rows(g, notes, many_days):
     tag = tag_text(g, many_days)
     rows = [f'<tr class="tag"><td colspan="3">{r.esc(tag)}</td></tr>'] if tag else []
     cls = "one" + ("" if notes else " end")
-    rows.append(f'<tr class="{cls}"><td class="aw{" w" if w == "away" else ""}">{_team_cell(a, star if w == "away" else "")}</td>'
-                f'<td class="mid">{score}</td><td class="hm{" w" if w == "home" else ""}">{_team_cell(h, star if w == "home" else "", icon)}</td></tr>')
+    rows.append(f'<tr class="{cls}"><td class="aw{" w" if w == "away" else ""}">{_team_cell(a, "away", star if w == "away" else "")}</td>'
+                f'<td class="mid">{score}</td><td class="hm{" w" if w == "home" else ""}">{_team_cell(h, "home", star if w == "home" else "", icon)}</td></tr>')
     if notes:
         rows.append('<tr class="note end"><td colspan="3">' + "".join(f'<div class="pl{" dnp" if ": DNP" in x else ""}"><span class="t">{note_html(x)}</span></div>' for x in notes) + "</td></tr>")
     return rows
