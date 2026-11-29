@@ -236,7 +236,11 @@ css = (ROOT / "kickoff" / "static" / "style.css").read_text()
 check("the asterisk is white (the chalk text colour, shared by the NFL and NBA), not gold", re.search(r"\.nflsb \.dog \{ color: var\(--chalk\);", css) and "--gold" not in re.search(r"\.nflsb \.dog \{[^}]*\}", css).group(0))
 pos = [t.index(x) for x in ("Lakers", "76ers", "Cavaliers", "Spurs", "Celtics", "Portland Blazers")]
 check("the order: Lakers, 76ers, Cavaliers, Spurs, Celtics, then the rest", pos == sorted(pos), pos)
-check("no home icon in the NBA at all (D, 2026-11-30)", html.count('class="home"') == 0)
+check("regular season: no house icon anywhere (D, 2026-11-30: only the play-in, playoffs and Cup)", html.count('class="home"') == 0)
+_mk = lambda **k: {"neutral": False, "phase": "regular", "cup": None, **k}  # noqa: E731
+check("house rule: the play-in, playoffs, Cup group games and quarter-finals; not a plain regular-season game, the Cup's Las Vegas semis and final, or a neutral site",
+      nba.house(_mk(phase="playin")) and nba.house(_mk(phase="playoffs")) and nba.house(_mk(cup="Group Play")) and nba.house(_mk(cup="Quarterfinals"))
+      and not nba.house(_mk()) and not nba.house(_mk(cup="Semifinals")) and not nba.house(_mk(cup="Championship")) and not nba.house(_mk(phase="playoffs", neutral=True)))
 check("both US days get a label because the games span two dates; the Cup tag is not on regular games", "Sat 31 Oct" in t and "Sun 1 Nov" in t and "NBA Cup" not in games_part)
 check("a game's line is not cut off from its notes: every score row that has notes is followed straight by the notes row, and the separator is only after the notes",
       len(re.findall(r'<tr class="one"><td[^>]*>[^<]*(?:<[^>]+>[^<]*)*?</tr><tr class="note end">', games_part)) == 11 and games_part.count(' end"') == 11 and "one end" not in games_part, games_part.count(' end"'))
@@ -376,7 +380,7 @@ check("before a game is played nobody is marked in position", "z-blue" not in nb
 cup_run = nba.run(datetime(2026, 10, 31, 12, 0, tzinfo=timezone.utc), date(2026, 11, 2), {}, Saved())
 cup_txt = text(cup_run["html"])
 check("Cup games of 30 October (new on the Monday edition): each gets the 'NBA Cup · Group Play' tag and the group tables appear", cup_run["stats"]["cup_new"] == 10 and cup_txt.count("NBA Cup · Group Play") == 10 and "Cup Group 1" in cup_txt, cup_run["stats"])
-check("the Cup tag is above the game, no house icon", cup_run["html"].count('class="home"') == 0)
+check("the Cup tag is above the game; a Cup group game is in a home arena: the house icon on the home team (D, 2026-11-30)", cup_run["html"].count('class="home"') >= 1)
 quiet = nba.run(NOW, TUE, {"reported": [g["id"] for g in GAMES]}, Saved())
 check("the Cup tables come only on days Cup group games are in the edition: not on a Tuesday or a Monday with none (the group stage is unfinished, but no Cup game is new)", "Cup Group" not in quiet["html"] and "Cup Group" not in nba.run(NOW, MON, {"reported": [g["id"] for g in GAMES]}, Saved())["html"] and "Cup Group" not in nba.run(NOW, TUE, {}, Saved())["html"])
 cup_live = copy.deepcopy(WINDOW)
@@ -391,7 +395,7 @@ pi_sbs = copy.deepcopy(SBS)
 pi_ev = pi_sbs["2026-11-01"]["events"][0]
 pi_ev["competitions"][0]["notes"] = [{"headline": "East Play-In Tournament"}]
 pi = nba.run(NOW, MON, {}, Saved(sbs=pi_sbs))
-check("a play-in game: its note, and no house icon (D, 2026-11-30: the NBA has none)", pi["html"].count('class="home"') == 0 and "East Play-In Tournament" in text(pi["html"]), pi["html"].count('class="home"'))
+check("a play-in game shows the house icon on the home team (one only) and its note; the other 10 do not", pi["html"].count('class="home"') == 1 and "East Play-In Tournament" in text(pi["html"]), pi["html"].count('class="home"'))
 ot_sbs = copy.deepcopy(SBS)
 ot_sbs["2026-11-01"]["events"][0]["status"]["period"] = 5
 ot_html = nba.run(NOW, MON, {}, Saved(sbs=ot_sbs))["html"]
@@ -623,6 +627,9 @@ _g = {"away": {"name": "Los Angeles Lakers", "score": 96, "abbr": "LAL", "rank":
 check("the scoreboard cell: the city on one line, the nickname and a small grey (W2) under it", nba._team_cell(_g["away"]) == '<span class="cy">Los Angeles</span> <span class="nk">Lakers <span class="rk">(W2)</span></span>' and '<span class="nk">Spurs' in nba._team_cell(_g["home"]))
 from kickoff import render as _rr
 check("the two nicknames too long for a phone cell, as fans say them (D, 2026-11-30): T-Wolves, Blazers", "T-Wolves" in nba._team_cell({"name": "Minnesota Timberwolves"}) and '<span class="nk">Blazers' in nba._team_cell({"name": "Portland Trail Blazers"}))
+check("star and icon together: the icon after the city, the star after the nickname, before the rank",
+      nba._team_cell({"name": "Golden State Warriors", "rank": "W6"}, nba.DOG, nba.HOME_SVG).startswith('<span class="cy">Golden State<svg')
+      and '<span class="nk">Warriors<span class="dog" title="Underdog win">*</span> <span class="rk">' in nba._team_cell({"name": "Golden State Warriors", "rank": "W6"}, nba.DOG, nba.HOME_SVG))
 check("the underdog star on the shorter line: after 'Dallas', or straight after 'Warriors' and before the rank",
       '<span class="cy">Dallas<span class="dog"' in nba._team_cell({"name": "Dallas Mavericks", "rank": "W8"}, nba.DOG)
       and '<span class="nk">Warriors<span class="dog" title="Underdog win">*</span> <span class="rk">(W6)' in nba._team_cell({"name": "Golden State Warriors", "rank": "W6"}, nba.DOG))

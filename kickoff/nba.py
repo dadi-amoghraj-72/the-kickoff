@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 from kickoff import events
 from kickoff import render as r
-from kickoff.nfl import DOG, dog_of, utc
+from kickoff.nfl import DOG, HOME_SVG, dog_of, utc
 
 ET = ZoneInfo("America/New_York")
 SGT = ZoneInfo("Asia/Singapore")
@@ -409,19 +409,32 @@ def rank_tag(abbr, seeds):
     return ""
 
 
+CUP_NEUTRAL = ("Semifinals", "Championship")        # the Cup's last four play in Las Vegas; group games and quarter-finals are in home arenas
+
+
+def house(g):
+    """The home icon (D, 2026-11-30): the play-in, the playoffs and NBA Cup games played in a home arena; never a plain regular-season game or a neutral site."""
+    return not g["neutral"] and (g["phase"] in ("playin", "playoffs") or (bool(g["cup"]) and g["cup"] not in CUP_NEUTRAL))
+
+
 NICK = {"Timberwolves": "T-Wolves", "Trail Blazers": "Blazers"}   # the two nicknames too long for the phone cell, as fans say them (D, 2026-11-30)
 
 
-def _team_cell(t, star=""):
+def _team_cell(t, star="", home=""):
     """The full name on two centred lines, the city above and the nickname with its rank below: 'Philadelphia' / '76ers (E1)' (D, 2026-11-30: never
-    'Phi 76ers'; never a third line). No home icon in the NBA (D, 2026-11-30: only the NFL needs it). star: the underdog star, on the shorter line: after
-    the city ('Dallas*'), or straight after the nickname, before the rank ('Warriors* (W6)')."""
+    'Phi 76ers'; never a third line). star, home: the underdog star and the home icon (play-in, playoffs, Cup games only), each alone on the shorter
+    line: after the city ('Dallas*'), or straight after the nickname, before the rank ('Warriors* (W6)'); both: the icon after the city, the star after the nickname."""
     city, nick = r.split_name(t["name"])
     nick = NICK.get(nick, nick)
     rk = f' <span class="rk">({t["rank"]})</span>' if t.get("rank") else ""
-    on_city = star and city and len(city) <= len(nick) + 1      # the rank tag is small: about one letter of width (measured at 360px, 30 Nov 2026)
-    return ((f'<span class="cy">{r.esc(city)}{star if on_city else ""}</span> ' if city else "")
-            + f'<span class="nk">{r.esc(nick)}{"" if on_city else star}{rk}</span>')
+    if star and home and city:                                   # both: the icon after the city, the star after the nickname (measured, all 30 teams fit)
+        up, down = home, star
+    else:
+        extra = star + home
+        on_city = extra and city and len(city) <= len(nick) + 1  # the rank tag is small: about one letter of width (measured at 360px, 30 Nov 2026)
+        up, down = (extra, "") if on_city else ("", extra)
+    return ((f'<span class="cy">{r.esc(city)}{up}</span> ' if city else "")
+            + f'<span class="nk">{r.esc(nick)}{down}{rk}</span>')
 
 
 def game_rows(g, notes, many_days):
@@ -431,11 +444,12 @@ def game_rows(g, notes, many_days):
     score = f'{a["score"]}–{h["score"]}' + (' <span class="otl">OT</span>' if g["ot"] else "")     # OT on its own small line: "112–110 OT" overflowed at 360px
     if g["status"] == "live":
         w = None
+    icon = HOME_SVG if house(g) else ""            # no space: the icon has its own small margin
     tag = tag_text(g, many_days)
     rows = [f'<tr class="tag"><td colspan="3">{r.esc(tag)}</td></tr>'] if tag else []
     cls = "one" + ("" if notes else " end")
     rows.append(f'<tr class="{cls}"><td class="aw{" w" if w == "away" else ""}">{_team_cell(a, star if w == "away" else "")}</td>'
-                f'<td class="mid">{score}</td><td class="hm{" w" if w == "home" else ""}">{_team_cell(h, star if w == "home" else "")}</td></tr>')
+                f'<td class="mid">{score}</td><td class="hm{" w" if w == "home" else ""}">{_team_cell(h, star if w == "home" else "", icon)}</td></tr>')
     if notes:
         rows.append('<tr class="note end"><td colspan="3">' + "".join(f'<div class="pl{" dnp" if ": DNP" in x else ""}"><span class="t">{note_html(x)}</span></div>' for x in notes) + "</td></tr>")
     return rows
