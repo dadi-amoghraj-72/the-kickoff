@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 from kickoff import events
 from kickoff import render as r
-from kickoff.nfl import DOG, HOME_SVG, dog_of, utc
+from kickoff.nfl import DOG, dog_of, utc
 
 ET = ZoneInfo("America/New_York")
 SGT = ZoneInfo("Asia/Singapore")
@@ -40,7 +40,6 @@ MAX_STANDOUTS = 5
 TAGGED = ("triple-double", "20-20 game")   # kinds worth naming in a standout line; the points, blocks and steals show in the stat line itself
 SERIES_GAMES = 7
 CUP_SCAN = (date(2026, 10, 20), date(2026, 12, 20))   # the Cup's group stage and knockouts fall in this window; scanned once to learn the groups
-CUP_HOME = ("Quarterfinals", "Semifinals")            # Cup rounds that are played in a home arena (group games and the final are not)
 
 
 CODE_FIX = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA"}   # the five ESPN team codes that are not three letters, made three (WSH is already three: left as ESPN has it)
@@ -93,11 +92,6 @@ def day_of(g):
 
 def underdog_win(g):
     return g["status"] == "final" and bool(g.get("dog")) and winner(g) == g["dog"]
-
-
-def house(g):
-    """The home-court icon matters only from the play-in on (and for the home Cup knockout rounds); never at a neutral site."""
-    return not g["neutral"] and (g["phase"] in ("playin", "playoffs") or g["cup"] in CUP_HOME)
 
 
 def order_key(g):
@@ -418,15 +412,16 @@ def rank_tag(abbr, seeds):
 NICK = {"Timberwolves": "T-Wolves", "Trail Blazers": "Blazers"}   # the two nicknames too long for the phone cell, as fans say them (D, 2026-11-30)
 
 
-def _team_cell(t, star="", home=""):
+def _team_cell(t, star=""):
     """The full name on two centred lines, the city above and the nickname with its rank below: 'Philadelphia' / '76ers (E1)' (D, 2026-11-30: never
-    'Phi 76ers'; never a third line). star: the underdog star, after the rank. home: the house (play-in and playoffs only), on the shorter line."""
+    'Phi 76ers'; never a third line). No home icon in the NBA (D, 2026-11-30: only the NFL needs it). star: the underdog star, on the shorter line: after
+    the city ('Dallas*'), or straight after the nickname, before the rank ('Warriors* (W6)')."""
     city, nick = r.split_name(t["name"])
     nick = NICK.get(nick, nick)
     rk = f' <span class="rk">({t["rank"]})</span>' if t.get("rank") else ""
-    on_city = home and city and len(city) <= len(nick) + 1      # the rank tag is small: about one letter of width (measured at 360px, 30 Nov 2026)
-    return ((f'<span class="cy">{r.esc(city)}{home if on_city else ""}</span> ' if city else "")
-            + f'<span class="nk">{r.esc(nick)}{rk}{star}{"" if on_city else home}</span>')
+    on_city = star and city and len(city) <= len(nick) + 1      # the rank tag is small: about one letter of width (measured at 360px, 30 Nov 2026)
+    return ((f'<span class="cy">{r.esc(city)}{star if on_city else ""}</span> ' if city else "")
+            + f'<span class="nk">{r.esc(nick)}{"" if on_city else star}{rk}</span>')
 
 
 def game_rows(g, notes, many_days):
@@ -436,12 +431,11 @@ def game_rows(g, notes, many_days):
     score = f'{a["score"]}–{h["score"]}' + (' <span class="otl">OT</span>' if g["ot"] else "")     # OT on its own small line: "112–110 OT" overflowed at 360px
     if g["status"] == "live":
         w = None
-    icon = HOME_SVG if house(g) else ""            # no space: the icon has its own small margin (every team fits two lines at 360px)
     tag = tag_text(g, many_days)
     rows = [f'<tr class="tag"><td colspan="3">{r.esc(tag)}</td></tr>'] if tag else []
     cls = "one" + ("" if notes else " end")
     rows.append(f'<tr class="{cls}"><td class="aw{" w" if w == "away" else ""}">{_team_cell(a, star if w == "away" else "")}</td>'
-                f'<td class="mid">{score}</td><td class="hm{" w" if w == "home" else ""}">{_team_cell(h, star if w == "home" else "", icon)}</td></tr>')
+                f'<td class="mid">{score}</td><td class="hm{" w" if w == "home" else ""}">{_team_cell(h, star if w == "home" else "")}</td></tr>')
     if notes:
         rows.append('<tr class="note end"><td colspan="3">' + "".join(f'<div class="pl{" dnp" if ": DNP" in x else ""}"><span class="t">{note_html(x)}</span></div>' for x in notes) + "</td></tr>")
     return rows
