@@ -49,6 +49,19 @@
         "Man",
         "Utd"
       ]
+    },
+    {
+      "at": "2026-11-29T23:32:15.364940+00:00",
+      "club": "Arsenal",
+      "kind": "injury",
+      "names": [
+        "City",
+        "David",
+        "Man",
+        "Manchester",
+        "Raya",
+        "Rice"
+      ]
     }
   ]
 }

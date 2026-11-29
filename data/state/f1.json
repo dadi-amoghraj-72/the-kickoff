@@ -3,13 +3,13 @@
     "2026-drivers",
     "2026-constructors"
   ],
-  "pending": {
-    "2026-22-qualifying": "2026-11-28T19:15:00+00:00"
-  },
+  "pending": {},
   "reported": [
     "2026-20-qualifying",
     "2026-20-race",
     "2026-21-qualifying",
-    "2026-21-race"
+    "2026-21-race",
+    "2026-22-qualifying",
+    "2026-22-race"
   ]
 }

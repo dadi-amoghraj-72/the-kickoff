@@ -2,7 +2,7 @@
   "1": {
     "news_added": "2026-11-21T19:00:05.753960Z",
     "reported": false,
-    "status": "d"
+    "status": "a"
   },
   "106": {
     "news_added": "2026-11-08T14:30:09.097484Z",
@@ -20,9 +20,9 @@
     "status": "a"
   },
   "114": {
-    "news_added": "2026-11-25T16:00:05.519144Z",
-    "reported": false,
-    "status": "d"
+    "news_added": "2026-11-29T15:30:05.876023Z",
+    "reported": true,
+    "status": "s"
   },
   "115": {
     "news_added": null,
@@ -30,9 +30,9 @@
     "status": "a"
   },
   "116": {
-    "news_added": "2026-09-22T09:30:09.629652Z",
+    "news_added": "2026-11-29T14:30:05.705898Z",
     "reported": false,
-    "status": "a"
+    "status": "d"
   },
   "124": {
     "news_added": null,
@@ -50,9 +50,9 @@
     "status": "a"
   },
   "13": {
-    "news_added": "2026-10-28T00:00:08.477333Z",
+    "news_added": "2026-11-29T16:30:05.064448Z",
     "reported": false,
-    "status": "a"
+    "status": "d"
   },
   "138": {
     "news_added": null,
@@ -119,6 +119,11 @@
     "reported": false,
     "status": "a"
   },
+  "368": {
+    "news_added": "2026-10-17T15:00:08.293301Z",
+    "reported": false,
+    "status": "a"
+  },
   "372": {
     "news_added": null,
     "reported": false,
@@ -144,6 +149,11 @@
     "reported": false,
     "status": "a"
   },
+  "391": {
+    "news_added": "2026-11-07T21:30:08.752464Z",
+    "reported": false,
+    "status": "a"
+  },
   "4": {
     "news_added": null,
     "reported": false,
@@ -151,6 +161,11 @@
   },
   "40": {
     "news_added": null,
+    "reported": false,
+    "status": "a"
+  },
+  "401": {
+    "news_added": "2026-10-19T22:30:08.721497Z",
     "reported": false,
     "status": "a"
   },
@@ -214,7 +229,22 @@
     "reported": false,
     "status": "a"
   },
+  "502": {
+    "news_added": "2026-10-19T22:30:08.861525Z",
+    "reported": false,
+    "status": "a"
+  },
+  "503": {
+    "news_added": "2026-08-21T15:00:07.610517Z",
+    "reported": false,
+    "status": "a"
+  },
   "504": {
+    "news_added": "2026-11-29T15:30:06.190202Z",
+    "reported": false,
+    "status": "d"
+  },
+  "522": {
     "news_added": null,
     "reported": false,
     "status": "a"
@@ -240,6 +270,11 @@
     "status": "a"
   },
   "61": {
+    "news_added": null,
+    "reported": false,
+    "status": "a"
+  },
+  "627": {
     "news_added": null,
     "reported": false,
     "status": "a"
