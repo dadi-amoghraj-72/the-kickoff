@@ -4,7 +4,7 @@ F1 seats like Liam Lawson's and Arvid Lindblad's, and the IPL's Hardik Pandya-Ar
   1. The sources: ESPN's NFL, NBA and F1 news (its own hard news only, type HeadlineNews), BBC Sport and The Guardian on F1 and cricket, and ESPNcricinfo.
      Items of the last LOOKBACK not judged before (state "seen"), without the plain noise: nothing that cites 'sources', asks a question, says 'could',
      or is a live blog, a podcast, a video or a column.
-  2. Claude picks at most two, most important first, that a fan of that sport would call big, and writes one plain sentence for each (checked by code like the
+  2. Claude picks at most two, most important first (an extraordinary feat in any competition always first; football only for such a feat), that a fan of that sport would call big, and writes one plain sentence for each (checked by code like the
      football news). No Claude: nothing.
   3. Biggest News shows them after football's best item (bigstuff.top_news). A pick Claude marks as the lead (at most one a day, most days none: a story
      that dominates its sport, like Rodgers released after attacking McCarthy) goes first, in bold, with one checked sentence of background (D, 2026-11-30).
@@ -23,7 +23,12 @@ SOURCES = {
            ("The Guardian", "rss", "https://www.theguardian.com/sport/formulaone/rss")],
     "Cricket": [("ESPNcricinfo", "rss", "https://www.espncricinfo.com/rss/content/story/feeds/0.xml"), ("BBC Sport", "rss", "https://feeds.bbci.co.uk/sport/cricket/rss.xml"),
                 ("The Guardian", "rss", "https://www.theguardian.com/sport/cricket/rss")],
+    # football only for an extraordinary feat at a club or level we do not cover (six goals in a game); football's other news is kickoff/news.py's
+    "Football": [("BBC Sport", "rss", "https://feeds.bbci.co.uk/sport/football/rss.xml"), ("The Guardian", "rss", "https://www.theguardian.com/football/rss")],
 }
+# D, 2026-11-30: an extraordinary feat is told whatever the competition (Sooryavanshi's 53-ball 204 for India A was passed over). Code checks a football pick names one.
+FEAT = re.compile(r"\b(world record|record|fastest|first ever|first player|first man|first woman|all-time|history|historic|double hat-trick|"
+                  r"(?:five|six|seven|eight|nine|ten|[5-9]|10) goals|\d{2,3}-ball|\d{2,3} points)\b", re.I)
 LOOKBACK = timedelta(hours=72)    # once a day can miss a story published just after a run; "seen" stops a story being judged twice
 PER_SPORT = 80                    # newest first; Claude reads only headlines and short blurbs, so this stays a small call
 MAX_PICKS = 2
@@ -45,7 +50,12 @@ Pick at most two items, most important first, and only items that report somethi
   coach or captain), a great former international becoming an assistant, batting or bowling coach;
 - a historic record or milestone actually reached (most caps, an all-time record, a first ever), or a great player retiring;
 - a star speaking about his own big moment or future (an interview or quote piece), only when he is a genuine star or a sensation of the sport (a record
-  breaker, an India regular, an All-Star): never an ordinary squad player's feelings.
+  breaker, an India regular, an All-Star): never an ordinary squad player's feelings;
+- an EXTRAORDINARY individual feat, in ANY competition or level, even one this digest does not otherwise follow (an A team, a youth side, a lower league,
+  a domestic cup): a world record, a first ever, or a number fans would call insane (a 53-ball double hundred, six goals in one game, a 70-point game).
+  Not merely a very good game (a hat-trick, a 40-point night, a fifty). Such a feat ALWAYS goes first and may be the lead. Say the feat itself with its
+  figures and where it happened ("Vaibhav Sooryavanshi hit 204 off 53 balls for India A against UAE A, the fastest double hundred in List A cricket").
+[Football] items: pick ONLY such an extraordinary feat; all other football news is handled elsewhere.
 Depth players, match reports, previews, opinion and anything that might happen are not big. Picking nothing is fine.
 ALREADY TOLD lists the stories the fan was told in the last seven days. Never pick an item that is the same story or a follow-up of one of them
 (a second article, a reaction, a confirmation, more detail); only a genuinely new event counts (the sacked coach's successor named).
@@ -164,7 +174,7 @@ def find(client, now, st, fetched=None):
         if not 1 <= n <= len(cands):
             continue
         sport, item = cands[n - 1]
-        if not wanted(sport, item):
+        if not wanted(sport, item) or (sport == "Football" and not FEAT.search(f"{item['title']} {item['text']}")):
             continue
         summary = (p.get("summary") or "").strip()
         text = summary if summary and not check(summary, item) else item["title"]     # a summary that fails the checks: the source's own headline

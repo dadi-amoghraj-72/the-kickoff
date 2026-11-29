@@ -75,5 +75,17 @@ h = bigstuff.html([], news=news)
 check("Biggest News: the lead first, in bold, its background under it in grey, then the usual order",
       h.index("Steelers release") < h.index("Saka") < h.index("Wizards") and '<li class="lead"><strong>NFL: Steelers release Aaron Rodgers.</strong><span class="ctx">' in h, h)
 
+
+# D, 2026-11-30: an extraordinary feat in any competition (Sooryavanshi's 53-ball 204 for India A was passed over on 25 Nov)
+check("the brief: an extraordinary feat in any competition, always first, football only for such a feat",
+      "EXTRAORDINARY" in sportsnews.SYSTEM and "even one this digest does not otherwise follow" in sportsnews.SYSTEM and "[Football] items: pick ONLY" in sportsnews.SYSTEM)
+check("the feeds include football (for feats only)", "Football" in sportsnews.SOURCES)
+F = {"NFL": [], "NBA": [], "F1": [], "Cricket": [], "Football": [item("Arsenal complete signing of new striker", "fa"), item("Striker scores six goals in German cup tie", "fb")]}
+reply["obj"] = {"picks": [{"n": 1, "summary": "Arsenal have signed a new striker from abroad.", "lead": False, "context": ""},
+                          {"n": 2, "summary": "A striker has scored six goals in a German cup tie.", "lead": False, "context": ""}]}
+notes.call_json = fake2
+items, _, _ = sportsnews.find(object(), NOW, {"seen": {}, "told": []}, F)
+check("a football pick that is not a feat (a signing) is dropped by code; six goals in a game is kept", [i["link"] for i in items] == ["fb"], items)
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

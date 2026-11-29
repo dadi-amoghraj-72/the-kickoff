@@ -74,7 +74,7 @@ check("a Kohli innings of 30 clears the Stars Of The Night bar, a duck does not"
       events.kohli_perf(30) >= importance.PERFORMANCE_MIN and events.kohli_perf(0) < importance.PERFORMANCE_MIN)
 _ck = __import__("kickoff.cricket", fromlist=["x"])
 _kcard = {"scorecard": [{"inning": "India Inning 1", "batting": [{"batsman": {"name": "Virat Kohli"}, "r": 7, "b": 7, "4s": 1, "6s": 0, "dismissal-text": "c X b Y"}], "bowling": []}]}
-check("D, 2026-11-08: Kohli's 7 off 7 is not a standout (only a fifty, a century or a fast fifty would be)", not any("Kohli" in o["name"] for o in _ck.standouts(_kcard, {"matchType": "odi", "teams": ["India", "New Zealand"]})))
+check("D, 2026-11-08: Kohli's 7 off 7 is not a standout (only a fifty, a century or a quick innings would be)", not any("Kohli" in o["name"] for o in _ck.standouts(_kcard, {"matchType": "odi", "teams": ["India", "New Zealand"]})))
 check("but his score is always shown under his match, small and muted", _ck.kohli_note({"innings": [{"batting": [{"name": "Virat Kohli", "r": 7, "b": 7, "out": "c X b Y"}]}]}) == '<span class="potm muted">Virat Kohli: 7 (7)</span>')
 _ks = events.cricket([{"id": "k1", "name": "New Zealand vs India, 2nd ODI", "teams": ["New Zealand", "India"], "matchType": "odi", "matchEnded": True, "status": "India won by 4 runs", "class": {"label": "International"}}],
                      {"k1": {"innings": [{"batting": [{"name": "Virat Kohli", "r": 7, "b": 7, "out": "c X b Y"}]}], "standouts": []}}, 1)
@@ -229,9 +229,17 @@ check("205 passes 200: announced once more; a later 210 is silent", len(_p4) == 
 _ten = {"kind": "ten-for", "name": "Taskin Ahmed", "team": "Bangladesh", "against": "West Indies", "wickets": 10, "runs_conceded": 121, "overs": 38, "maidens": 6, "economy": 3.18, "parts": [(5, 60), (5, 61)]}
 _s5, _p5, _k5 = events.cricket([_tm], {"t9": {"innings": [], "standouts": [_ten]}}, 4)
 check("ten wickets in a match: a Star (92), once; a five-for already announced is not repeated as a five-for", _p5 and _p5[0]["score"] >= 92 and events.cricket([_tm], {"t9": {"innings": [], "standouts": [_ten]}}, 4, _k5)[1] == [])
-_ff = {"kind": "fast fifty", "name": "P", "team": "A", "against": "B", "runs": 62, "balls": 24, "fours": 6, "sixes": 4, "not_out": False}
+_ff = {"kind": "quick innings", "name": "P", "team": "A", "against": "B", "runs": 62, "balls": 24, "fours": 6, "sixes": 4, "not_out": False}
 _pf = events.cricket([{**_tm, "matchType": "t20", "matchEnded": True}], {"t9": {"innings": [], "standouts": [_ff, {**_ff, "kind": "fifty", "name": "Q", "balls": 40}]}}, 4)[1]
-check("a T20 fast fifty can be a Star (at least the bar), an ordinary fifty never is", len([p for p in _pf if p["text"].startswith("P ")]) == 1 and [p for p in _pf if p["text"].startswith("P ")][0]["score"] >= importance.PERFORMANCE_MIN and not [p for p in _pf if p["text"].startswith("Q ")])
+check("a T20 quick innings (62 off 24) can be a Star (at least the bar), an ordinary fifty never is", len([p for p in _pf if p["text"].startswith("P ")]) == 1 and [p for p in _pf if p["text"].startswith("P ")][0]["score"] >= importance.PERFORMANCE_MIN and not [p for p in _pf if p["text"].startswith("Q ")])
+
+# D, 2026-11-30: Aneurin Donald's 85 off 32 (Australia v England, 3rd T20I, 25 Nov edition) was never a performance (the old fast fifty needed 25 balls or fewer)
+_don = {"kind": "quick innings", "name": "Aneurin Donald", "team": "England", "against": "Australia", "runs": 85, "balls": 32, "fours": 9, "sixes": 5, "not_out": True}
+_mul = {"kind": "century", "name": "Wiaan Mulder", "team": "South Africa", "against": "Bangladesh", "runs": 100, "balls": 178, "fours": 12, "sixes": 2, "not_out": False}
+_pd = events.cricket([{**_tm, "id": "d1", "matchType": "t20", "matchEnded": True}], {"d1": {"innings": [], "standouts": [_don]}}, 4)[1]
+check("Donald's 85 off 32 is a Star at 95, and always makes the Stars (like a century)", _pd and _pd[0]["score"] >= 95 and _pd[0].get("milestone"), _pd)
+_st = bigstuff.stars(_pd + [{"kind": "perf", "sport": "cricket", "text": "Marques Ackerman", "score": 99}, {"kind": "perf", "sport": "football", "text": "Kylian Mbappe", "score": 80}])
+check("on the 25 Nov night he makes the Stars beside Ackerman's 150", any("Aneurin Donald" in p["text"] for p in _st), [p["text"] for p in _st])
 
 # ---- a dramatic finish clears the bar even on a quiet morning (D, 2026-11-05: the Heat's buzzer-beater)
 _ng = lambda a_, h_, **k: {"status": "final", "phase": "regular", "away": {"abbr": "LAC", "name": "Los Angeles Clippers", "score": a_}, "home": {"abbr": "MIA", "name": "Miami Heat", "score": h_}, "ot": False, "headline": "", "cup": None, "series": None, **k}  # noqa: E731

@@ -207,13 +207,12 @@ check("end to end: the stale card is not shown and not saved (no 'Gill batting')
 real_card_consistent = ck.card_consistent
 ck.card_consistent = lambda card, match: True   # the older tests below hand ONE saved card to every match; the real check would rightly refuse it for the others
 so = ck.standouts(CARD, CARD)
-check("the real NZ v India T20 scorecard: Iyer's fast fifty, Milne's four-for and three ordinary fifties (Kishan, Seifert, Phillips)", sorted((o["name"], o["kind"]) for o in so) ==
-      [("Adam Milne", "four-for"), ("Glenn Phillips", "fifty"), ("Ishan Kishan", "fifty"), ("Shreyas Iyer", "fast fifty"), ("Tim Seifert", "fifty")], [(o["name"], o["kind"]) for o in so])
+check("the real NZ v India T20 scorecard: quick innings (30+ at 180+) by Iyer 50 (23), Kishan 61 (32), Seifert 93 (50); Phillips 65 (38) at 171 an ordinary fifty; Milne's four-for", sorted((o["name"], o["kind"]) for o in so) ==
+      [("Adam Milne", "four-for"), ("Glenn Phillips", "fifty"), ("Ishan Kishan", "quick innings"), ("Shreyas Iyer", "quick innings"), ("Tim Seifert", "quick innings")], [(o["name"], o["kind"]) for o in so])
 iyer = next(o for o in so if o["name"] == "Shreyas Iyer")
 milne = next(o for o in so if o["name"] == "Adam Milne")
 check("Iyer: 50 off 23 balls for India, against New Zealand", (iyer["runs"], iyer["balls"], iyer["team"], iyer["against"]) == (50, 23, "India", "New Zealand"), iyer)
 check("Milne: 4 for 19 for New Zealand (the bowling side is the other team), against India", (milne["wickets"], milne["runs_conceded"], milne["team"], milne["against"]) == (4, 19, "New Zealand", "India"), milne)
-check("Seifert's 93 off 50, Kishan's 61 off 32 and Phillips' 65 off 38 are ordinary T20 fifties: standouts, but not fast fifties", all(o["kind"] == "fifty" for o in so if o["name"] in ("Tim Seifert", "Ishan Kishan", "Glenn Phillips")) and sum(1 for o in so if o["kind"] == "fifty") == 3)
 
 # ---- The thresholds, exactly ----
 def bat(name, r, b, out="b X"):
@@ -233,25 +232,27 @@ def card_of(batting=(), bowling=(), fmt="t20"):
 kinds = lambda batting=(), bowling=(), fmt="t20": [(o["name"], o["kind"]) for o in ck.standouts(*card_of(batting, bowling, fmt))]  # noqa: E731
 check("100 is a century; 99 in a T20 is a fifty (any T20 fifty is a standout, D 2026-11-05)", kinds([bat("P", 100, 60)]) == [("P", "century")] and kinds([bat("P", 99, 60)]) == [("P", "fifty")])
 check("a century that is also fast is a century, not a fast fifty", kinds([bat("P", 104, 22)]) == [("P", "century")])
-check("50 off 25 balls is a fast fifty (the Star Of The Night one), 50 off 26 is an ordinary fifty, 49 off 20 is nothing", kinds([bat("P", 50, 25)]) == [("P", "fast fifty")] and kinds([bat("P", 50, 26)]) == [("P", "fifty")] and kinds([bat("P", 49, 20)]) == [])
-check("a missing ball count (0) never counts as a fast fifty (it is an ordinary fifty)", kinds([bat("P", 60, 0)]) == [("P", "fifty")])
+check("quick-innings scores (D, 2026-11-30): 30 (16) 61, not a Star; 50 (25) 72; 60 (30) 78; Donald's 85 (32) 95; under 30 runs or under 180 nothing",
+      [round(ck.quick_score(r_, b_)) for r_, b_ in ((30, 16), (50, 25), (60, 30), (85, 32))] == [61, 72, 78, 95] and kinds([bat("P", 29, 10)]) == [] and kinds([bat("P", 40, 23)]) == [])
+check("a T20 innings of 30+ at 180+ is a quick innings (36 off 20); 50 off 28 (179) is an ordinary fifty; 29 off 10 is nothing", kinds([bat("P", 36, 20)]) == [("P", "quick innings")] and kinds([bat("P", 50, 28)]) == [("P", "fifty")] and kinds([bat("P", 29, 10)]) == [])
+check("a missing ball count (0) never counts as a quick innings (it is an ordinary fifty)", kinds([bat("P", 60, 0)]) == [("P", "fifty")])
 check("five wickets is a five-wicket haul in any format; four is not in an ODI", kinds(bowling=[bowl("Q", 5)], fmt="odi") == [("Q", "five-for")] and kinds(bowling=[bowl("Q", 4)], fmt="odi") == [])
 check("four wickets is a standout in a T20 only", kinds(bowling=[bowl("Q", 4)], fmt="t20") == [("Q", "four-for")] and kinds(bowling=[bowl("Q", 3)], fmt="t20") == [])
 check("a five-wicket haul in a T20 is a five-for, not a four-for", kinds(bowling=[bowl("Q", 5)], fmt="t20") == [("Q", "five-for")])
 check("a not-out century is marked", ck.standouts(*card_of([bat("P", 120, 70, "not out")]))[0]["not_out"] is True)
 
 # ---- Ranking ----
-pool = [{"kind": "four-for", "wickets": 4, "runs_conceded": 12, "name": "D"}, {"kind": "fast fifty", "balls": 20, "runs": 55, "name": "C"},
+pool = [{"kind": "four-for", "wickets": 4, "runs_conceded": 12, "name": "D"}, {"kind": "quick innings", "balls": 20, "runs": 55, "name": "C"},
         {"kind": "five-for", "wickets": 5, "runs_conceded": 20, "name": "B"}, {"kind": "century", "runs": 101, "balls": 60, "name": "A"},
         {"kind": "century", "runs": 140, "balls": 80, "name": "A2"}, {"kind": "five-for", "wickets": 6, "runs_conceded": 30, "name": "B2"}]
-check("ranked: centuries (biggest first), five-fors (most wickets first), fast fifties, then four-fors", [o["name"] for o in ck.rank(pool, 10)] == ["A2", "A", "B2", "B", "C", "D"], [o["name"] for o in ck.rank(pool, 10)])
+check("ranked: centuries (biggest first), five-fors (most wickets first), quick innings, then four-fors", [o["name"] for o in ck.rank(pool, 10)] == ["A2", "A", "B2", "B", "C", "D"], [o["name"] for o in ck.rank(pool, 10)])
 check("at most five are shown", len(ck.rank(pool * 2)) == 5)
-check("fast fifties: fewer balls first, then more runs", [o["name"] for o in ck.rank([{"kind": "fast fifty", "balls": 24, "runs": 51, "name": "X"}, {"kind": "fast fifty", "balls": 24, "runs": 70, "name": "Y"},
-      {"kind": "fast fifty", "balls": 18, "runs": 50, "name": "Z"}])] == ["Z", "Y", "X"])
+check("quick innings: the best quick_score first (85 off 32 above 50 off 18 above 51 off 24)", [o["name"] for o in ck.rank([{"kind": "quick innings", "balls": 24, "runs": 51, "name": "X"}, {"kind": "quick innings", "balls": 32, "runs": 85, "name": "Y"},
+      {"kind": "quick innings", "balls": 18, "runs": 50, "name": "Z"}])] == ["Y", "Z", "X"])
 
 # ---- How a standout reads ----
 hi, hm = ck.standout_html(iyer), ck.standout_html(milne)
-check("a fast fifty line: name (team): runs (balls), fours, sixes v opponent (D, 2026-11-05)", '<strong>Shreyas Iyer</strong> (India): <span class="n">50 (23)</span>, 3\u00d74, 4\u00d76 v New Zealand' in hi
+check("a quick innings line: name (team): runs (balls), fours, sixes v opponent (D, 2026-11-05)", '<strong>Shreyas Iyer</strong> (India): <span class="n">50 (23)</span>, 3\u00d74, 4\u00d76 v New Zealand' in hi
       and "5th T20I" not in hi and "won by" not in hi, hi)
 check("a bowling line: name (team): wickets/runs (overs ov) v opponent", '<strong>Adam Milne</strong> (New Zealand): <span class="n">4/19</span> (4 ov, 4.8 econ) v India' in hm, hm)
 check("no standouts, no heading", ck.standouts_html([]) == "" and 'class="standouts"' in ck.standouts_html(so))
@@ -347,7 +348,7 @@ state_no_seen = {"cards": first["state"]["cards"]}
 second = block(95, state_no_seen)
 check("a second run of the same matches buys nothing, even with only 5 calls left, and shows the same scorecards", len(cards) == 0 and second["stats"]["checked"] == 5
       and second["html"].count('<table class="sc">') > 0 and second["used"] == 95, (len(cards), second["stats"]))
-check("the cached standouts are used too (the test feeds one card to five matches, so the top five are all Iyer)", second["html"].count("Shreyas Iyer") >= 5 and "<h3>Standouts</h3>" in second["html"])
+check("the cached standouts are used too (the test feeds one card to five matches, so the top five are all Seifert's 93 off 50, the best quick innings)", second["html"].count("Tim Seifert") >= 5 and "<h3>Standouts</h3>" in second["html"])
 mixed = block(80, {"cards": {nz["id"]: first["state"]["cards"][nz["id"]]}})
 check("one cached match plus one new purchase fits the budget: 2 of 5 checked, calls = 80 + 10", mixed["stats"]["checked"] == 2 and mixed["used"] == 90 and len(cards) == 1, mixed["stats"])
 many = {"cards": {f"m{i}": {"innings": [], "standouts": []} for i in range(80)}}
@@ -398,7 +399,7 @@ check("ESPN's 'Day 4  Session 1' reads 'Live, Day 4'", '<strong class="state">Li
 _odi = {"matchType": "odi", "name": "A vs B, 1st ODI", "teams": ["A", "B"]}
 _t20 = {**_odi, "matchType": "t20"}
 _cardb = lambda bat_, w=None: {"scorecard": [{"inning": "A Inning 1", "batting": [{"batsman": {"name": "P"}, "r": bat_[0], "b": bat_[1], "4s": 4, "6s": 2, "dismissal-text": "c x b y"}], "bowling": [{"bowler": {"name": "Q"}, "w": w or 0, "r": 22, "o": 4, "m": 0}]}]}  # noqa: E731
-check("a fast fifty counts in a T20 and not in an ODI; a century counts in both", [o["kind"] for o in ck.standouts(_cardb((50, 24)), _t20)] == ["fast fifty"] and ck.standouts(_cardb((50, 24)), _odi) == [] and [o["kind"] for o in ck.standouts(_cardb((104, 61)), _odi)] == ["century"])
+check("a quick innings counts in a T20 and not in an ODI; a century counts in both", [o["kind"] for o in ck.standouts(_cardb((50, 24)), _t20)] == ["quick innings"] and ck.standouts(_cardb((50, 24)), _odi) == [] and [o["kind"] for o in ck.standouts(_cardb((104, 61)), _odi)] == ["century"])
 check("a four-wicket haul counts in a T20 and not in an ODI; a five-for counts in both", [o["kind"] for o in ck.standouts(_cardb((0, 1), 4), _t20) if o["kind"] != "kohli"] == ["four-for"] and not [o for o in ck.standouts(_cardb((0, 1), 4), _odi) if o["kind"] in ("four-for", "five-for")] and [o["kind"] for o in ck.standouts(_cardb((0, 1), 5), _odi)] == ["five-for"])
 
 # ---- economy, ten in a match (D, 2026-11-05)

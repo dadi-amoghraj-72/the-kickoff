@@ -566,11 +566,20 @@ def full_scorecard_html(innings, from_index=0):
 
 # ---- Standouts, from the scorecard ------------------------------------------------------------
 
-CENTURY, FIVE_FOR, FAST_FIFTY_BALLS, T20_FOUR_FOR = 100, 5, 25, 4
+CENTURY, FIVE_FOR, T20_FOUR_FOR = 100, 5, 4
+QUICK_RUNS, QUICK_SR = 30, 180        # a T20 quick innings (D, 2026-11-30: 30+ at a strike rate of 180+ is a good T20 innings; Aneurin Donald's 85 off 32 was missed)
+
+
+def quick_score(runs, balls):
+    """A T20 quick innings on the 0-100 Stars scale: 40 + half a point a run + 0.15 a strike-rate point over 150, at most 95. 30 (16) is 61 (a standout, not a
+    Star), 50 (25) is 72, 60 (30) is 78, 85 (32) is 95. The Star bar is 70; 85 and over always makes the Stars."""
+    return min(95.0, 40 + 0.5 * runs + 0.15 * (100 * runs / balls - 150)) if balls else 0.0
+
+
 FIFTY, ECON_WICKETS, ECON_MAX, TEN_FOR = 50, 3, 5.0, 10          # D, 2026-11-05: any T20 fifty; 3 or 4 wickets under 5 an over (T20, ODI); ten wickets in a match (both innings added)
 LADDER = (100, 150, 200, 250, 300)                               # a big innings is announced again at each step (a 111* on day 1 and 160* on day 2: the second is news)
 KOHLI = re.compile(r"\bkohli\b", re.I)    # D's favourite player in all of sport: his score is always shown under his match (kohli_note), but he is a standout only on the normal rules (D, 2026-11-08)
-TIER = {"ten-for": 0, "century": 0, "five-for": 1, "fast fifty": 2, "four-for": 3, "fifty": 4, "economy": 5, "three-for": 5, "kohli": 6}  # ranking order: rarer and bigger first
+TIER = {"ten-for": 0, "century": 0, "five-for": 1, "quick innings": 2, "four-for": 3, "fifty": 4, "economy": 5, "three-for": 5, "kohli": 6}  # ranking order: rarer and bigger first
 MAX_STANDOUTS = 5
 
 
@@ -590,8 +599,8 @@ def economy_of(runs, overs):
 
 
 def standouts(card, match, test_day=False):
-    """Performances that meet D's thresholds (2026-11-05), from a scorecard: a hundred (any format); in a T20 any fifty (a 'fast fifty' when it came off 25 balls or fewer: only that
-    one is a Star Of The Night); five wickets (any format); in a T20 four wickets; in a T20 or an ODI three or four wickets at under five an over; and ten wickets in the match, a bowler's
+    """Performances that meet D's thresholds (2026-11-05), from a scorecard: a hundred (any format); in a T20 a quick innings (30+ at a strike rate of 180+: the only T20 innings
+    below a hundred that can be a Star Of The Night) or any other fifty; five wickets (any format); in a T20 four wickets; in a T20 or an ODI three or four wickets at under five an over; and ten wickets in the match, a bowler's
     wickets in every innings added (it can come before the match ends). T20 hat-tricks and career milestones are not in a scorecard and are not claimed."""
     out = []
     mtype = match.get("matchType")
@@ -608,8 +617,8 @@ def standouts(card, match, test_day=False):
                    "fours": b.get("4s") or 0, "sixes": b.get("6s") or 0, "not_out": (b.get("dismissal-text") or "").lower() == "not out"}
             if runs >= CENTURY:
                 out.append({**who, "kind": "century"})
-            elif t20 and runs >= FIFTY and 0 < balls <= FAST_FIFTY_BALLS:
-                out.append({**who, "kind": "fast fifty"})
+            elif t20 and runs >= QUICK_RUNS and balls and 100 * runs / balls >= QUICK_SR:
+                out.append({**who, "kind": "quick innings"})
             elif (t20 or test_day) and runs >= FIFTY:              # test_day: a Test's candidates for the day's standouts (day_standouts decides)
                 out.append({**who, "kind": "fifty"})
         for b in inn.get("bowling") or []:
@@ -659,7 +668,7 @@ def day_standouts(items, innings, prev):
     day_wkts = sum(max((inn.get("wickets") or 0) - old(i)["wkts"], 0) for i, inn in enumerate(innings))
     out = []
     for o in items:
-        if o["kind"] in ("century", "fifty", "fast fifty"):
+        if o["kind"] in ("century", "fifty", "quick innings"):
             spots = [(i, b) for i, inn in enumerate(innings) for b in inn.get("batting") or [] if b["name"] == o["name"] and b["r"] == o["runs"]]
             if not spots:
                 continue
@@ -685,7 +694,7 @@ def day_standouts(items, innings, prev):
 
 
 def rank(items, limit=MAX_STANDOUTS):
-    """Best first: centuries (most runs), five-fors (most wickets, fewest runs), fast fifties (fewest balls), four-fors (fewest runs)."""
+    """Best first: centuries (most runs), five-fors (most wickets, fewest runs), quick innings (best quick_score), four-fors (fewest runs)."""
     def key(o):
         k = TIER[o["kind"]]
         if o["kind"] == "century":
@@ -694,7 +703,7 @@ def rank(items, limit=MAX_STANDOUTS):
             return (k, -o["wickets"], o["runs_conceded"])
         if o["kind"] == "fifty":
             return (k, -o["runs"], o["balls"])
-        return (k, o["balls"], -o["runs"])
+        return (k, -quick_score(o["runs"], o["balls"]), -o["runs"])
     return sorted(items, key=key)[:limit]
 
 
@@ -712,7 +721,7 @@ def standout_html(o, context=True, short=False):
     who = f"<strong>{r.esc(o['name'])}</strong> ({r.esc(team)})"
     against = f" v {r.esc(short_team(o['against']) if short else wname(o['against']))}" if o.get("against") else ""
     gold = lambda t: f'<span class="n">{t}</span>'  # noqa: E731
-    if o["kind"] in ("century", "fast fifty", "fifty", "kohli"):
+    if o["kind"] in ("century", "quick innings", "fifty", "kohli"):
         bits = [gold(f"{o['runs']}{'*' if o['not_out'] else ''} ({o['balls']})")]
         for key, mark in (("fours", "4"), ("sixes", "6")):
             if o[key]:

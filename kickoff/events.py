@@ -292,7 +292,7 @@ def cricket(picked, cards, weekday, reported=(), changed=None, now=None):
     """picked: cricket.pick output (ended matches are results; every match with a scorecard can give milestones). cards: {match id: saved scorecard entry}. A match with Virat Kohli in it gets
     his figures on its line and his own score bonus; a Kohli innings is also a Star Of The Night candidate.
     Milestones (D, 2026-11-05) come from live matches too, so a day-one Test century is news the same morning, once: a hundred and then 150, 200, 250, 300 each get one announcement;
-    five wickets and ten in a match once; a T20 fast fifty once. `reported`: the keys already announced. Key Overnight Scores are team scores (D, 2026-11-06): a finished match's result,
+    five wickets and ten in a match once; a T20 quick innings once. `reported`: the keys already announced. Key Overnight Scores are team scores (D, 2026-11-06): a finished match's result,
     and for a Test in progress its team scores and day, on the mornings its score moved (`changed`: the ids; None means every one); the individual performances are the Stars (short team codes).
     Returns (stories, performances, the new keys)."""
     reported, new_keys = set(reported), set()
@@ -356,12 +356,15 @@ def cricket(picked, cards, weekday, reported=(), changed=None, now=None):
                     continue
                 new_keys.update({key, f"{m['id']}|{who}|5w"})
                 p = {**perf("cricket", cricket_mod.standout_text(o, short=True), 92 + bonus, mine), "milestone": True}
-            elif kind == "fast fifty":
-                key = f"{m['id']}|{who}|ff{o['runs']}"
+            elif kind == "quick innings":                       # D, 2026-11-30: a T20 30+ at 180+; 85 off 32 is near the top of the Stars
+                key = f"{m['id']}|{who}|qi{o['runs']}"
                 if key in reported:
                     continue
                 new_keys.add(key)
-                p = perf("cricket", cricket_mod.standout_text(o, short=True), min(95, 72 + 0.2 * (o["runs"] - 50) + 0.4 * (cricket_mod.FAST_FIFTY_BALLS - o["balls"]) + bonus), mine)
+                sc = cricket_mod.quick_score(o["runs"], o["balls"])
+                p = perf("cricket", cricket_mod.standout_text(o, short=True), min(100, sc + bonus), mine)
+                if sc >= 85:                                    # an innings like that always makes the Stars, like a century
+                    p = {**p, "milestone": True}
             else:
                 continue
             perfs.append({**p, "match": m["id"], "disc": "bowl" if kind in ("five-for", "ten-for") else "bat"})
