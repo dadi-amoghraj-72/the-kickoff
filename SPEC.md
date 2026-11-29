@@ -48,7 +48,8 @@ Older tables (the NBA leaders, for one) are brought in line when they are next t
 - **Pages:** each edition at `/editions/<date>/` plus an archive (GitHub Pages, noindex). The footer counter starts at "Edition #001" for 7 November 2026 and adds one a day.
 - **State:** small JSON files in `data/state/` remember what has been reported, so each edition shows what is new and a missed day catches up.
 - **Keys** live in GitHub's secrets and a local `.env` that git ignores; never printed or committed. Claude Code may run a key-using command (a Claude rehearsal, a ping, a workflow) when it really matters, sparingly, and says so.
-- **Python 3.9** today (Apple's built-in); moving to 3.12 is an open item.
+- **Python 3.15** on the Mac (python.org install, `.venv` built from `/usr/local/bin/python3.15`) and on GitHub (`setup-python` 3.15, ubuntu-24.04 pinned).
+- **The project lives in `~/Code/the-kickoff`, never in `~/Documents`:** Documents syncs to iCloud, which moves unused files off the Mac, and the launchd jobs then fail with "Resource deadlock avoided" (moved 29 Nov).
 - **Cost:** every Claude call is logged by section and day. The monthly budget is **$10** (`settings.MONTHLY_BUDGET_USD`): at 80% the expensive model steps down, at 100% Claude is skipped and code writes plain lines. Sonnet 5.5 for notes and news, Opus 5.5 for matchday overviews (`kickoff/settings.py`). Claude only sees a facts sheet; code checks every name, number and claim it writes, retries once, then falls back to plain lines.
 
 **Nothing fails silently**
@@ -200,7 +201,7 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 ## 13. Working rules (Claude Code)
 
 - **Plan first:** for a batch of comments, answer point by point and wait for "go". Make the small calls myself and say what I chose; only ask what really changes the outcome.
-- **Gate before every commit:** `.venv/bin/python scripts/run_all_tests.py > /tmp/gate.txt && git commit ...` (never piped), plus a scan of the staged diff for keys (sk-ant, api_key=, token=). Clear the pyc cache first: `rm -rf ~/Library/Caches/com.apple.python/Users/dadiamoghraj/Documents/the-kickoff`.
+- **Gate before every commit:** `.venv/bin/python scripts/run_all_tests.py > /tmp/gate.txt && git commit ...` (never piped), plus a scan of the staged diff for keys (sk-ant, api_key=, token=). Clear the pyc cache first: `find . -name __pycache__ -prune -exec rm -rf {} +`.
 - **See it myself:** `swift scripts/tools/shot.swift <page.html> /tmp/x.png 360` screenshots a page at 360px in dark mode with Safari's engine (390 for the iPhone). The PNG is 2x: crop with `sips -c <h> <w> --cropOffset <y> 0` and look. Check against section 2 before D sees anything.
 - **Demos:** a structural build (a new table or section) gets a demo page with **only the new pieces**, real data forced on today whatever the weekday (e.g. `scripts/demo_chess_nhl.py` → docs/demo/chess-nhl.html). Made-up data only where none can exist yet, and labelled.
 - **Test editions:** a rehearsal of a day's edition with newer code is published as `Edition #016-a` (then -b, -c): `.venv/bin/python scripts/preview_today.py --claude --label 016-a --date <day> --state-from <the commit just before that day's real run> --publish` (a few cents; https://dadi-amoghraj-72.github.io/the-kickoff/demo/today-real.html; never the real edition).
@@ -210,10 +211,9 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 
 ## 14. Open items
 
-1. **Python 3.12 upgrade** (Mac and GitHub): 3.9 is past its end of life.
-2. **The Mac cricket job:** review around 8 December; if ESPN's feed on GitHub carried every scorecard, remove it.
-3. **Thresholds review** (early December): NBA standouts, Stars Of The Night (bar 70), the Key Overnight Scores caps, the bowling haul table.
-4. **Story Of The Day** trial review around 6 December.
-5. **First real chess table** in the 25 Nov edition; tiebreak round names on Lichess unknown until 12 December.
-6. **Optional:** rename the site to `the-kickoff.github.io` (D undecided).
-7. **Not built yet:** a fuller weekly NHL section (tables, playoff picture); darts tournament tables (PDC World Championship, mid-December); a CONMEBOL qualifying table; season-closing notes for the Champions League, FA Cup, F1 and tennis; tournament mode for the Rugby World Cup 2027; the WPL's source; the IPL's live caps outside Wikipedia.
+1. **The Mac cricket job:** review around 8 December; if ESPN's feed on GitHub carried every scorecard, remove it.
+2. **Thresholds review** (early December): NBA standouts, Stars Of The Night (bar 70), the Key Overnight Scores caps, the bowling haul table.
+3. **Story Of The Day** trial review around 6 December.
+4. **First real chess table** in the 25 Nov edition; tiebreak round names on Lichess unknown until 12 December.
+5. **Optional:** rename the site to `the-kickoff.github.io` (D undecided).
+6. **Not built yet:** a fuller weekly NHL section (tables, playoff picture); darts tournament tables (PDC World Championship, mid-December); a CONMEBOL qualifying table; season-closing notes for the Champions League, FA Cup, F1 and tennis; tournament mode for the Rugby World Cup 2027; the WPL's source; the IPL's live caps outside Wikipedia.
