@@ -415,27 +415,33 @@ def rank_tag(abbr, seeds):
     return ""
 
 
-def _team_cell(t, extra=""):
+NICK = {"Timberwolves": "T-Wolves", "Trail Blazers": "Blazers"}   # the two nicknames too long for the phone cell, as fans say them (D, 2026-11-30)
+
+
+def _team_cell(t, star="", home=""):
     """The full name on two centred lines, the city above and the nickname with its rank below: 'Philadelphia' / '76ers (E1)' (D, 2026-11-30: never
-    'Phi 76ers'). extra: the underdog star or the house, after the nickname."""
+    'Phi 76ers'; never a third line). star: the underdog star, after the rank. home: the house (play-in and playoffs only), on the shorter line."""
     city, nick = r.split_name(t["name"])
+    nick = NICK.get(nick, nick)
     rk = f' <span class="rk">({t["rank"]})</span>' if t.get("rank") else ""
-    return (f'<span class="cy">{r.esc(city)}</span> ' if city else "") + f'<span class="nk">{r.esc(nick)}{rk}{extra}</span>'
+    on_city = home and city and len(city) <= len(nick) + 1      # the rank tag is small: about one letter of width (measured at 360px, 30 Nov 2026)
+    return ((f'<span class="cy">{r.esc(city)}{home if on_city else ""}</span> ' if city else "")
+            + f'<span class="nk">{r.esc(nick)}{rk}{star}{"" if on_city else home}</span>')
 
 
 def game_rows(g, notes, many_days):
     w = winner(g)
     star = DOG if underdog_win(g) else ""
     a, h = g["away"], g["home"]
-    score = f'{a["score"]}–{h["score"]}' + (" OT" if g["ot"] else "")
+    score = f'{a["score"]}–{h["score"]}' + (' <span class="otl">OT</span>' if g["ot"] else "")     # OT on its own small line: "112–110 OT" overflowed at 360px
     if g["status"] == "live":
         w = None
-    icon = f" {HOME_SVG}" if house(g) else ""
+    icon = HOME_SVG if house(g) else ""            # no space: the icon has its own small margin (every team fits two lines at 360px)
     tag = tag_text(g, many_days)
     rows = [f'<tr class="tag"><td colspan="3">{r.esc(tag)}</td></tr>'] if tag else []
     cls = "one" + ("" if notes else " end")
     rows.append(f'<tr class="{cls}"><td class="aw{" w" if w == "away" else ""}">{_team_cell(a, star if w == "away" else "")}</td>'
-                f'<td class="mid">{score}</td><td class="hm{" w" if w == "home" else ""}">{_team_cell(h, (star if w == "home" else "") + icon)}</td></tr>')
+                f'<td class="mid">{score}</td><td class="hm{" w" if w == "home" else ""}">{_team_cell(h, star if w == "home" else "", icon)}</td></tr>')
     if notes:
         rows.append('<tr class="note end"><td colspan="3">' + "".join(f'<div class="pl{" dnp" if ": DNP" in x else ""}"><span class="t">{note_html(x)}</span></div>' for x in notes) + "</td></tr>")
     return rows
@@ -488,7 +494,7 @@ def games_html(items, many_days):
     """items: [(game, notes)] already in order. A summary box, then one table titled Yesterday's Games (no date: the games span two dates, US and Singapore)."""
     rows = [x for g, notes in items for x in game_rows(g, notes, many_days)]
     games = [g for g, _ in items]
-    return (summary_html(games) + f'<div class="nflsb nbaone"><table><colgroup><col style="width:37%"><col style="width:26%"><col style="width:37%"></colgroup>'
+    return (summary_html(games) + f'<div class="nflsb nbaone"><table><colgroup><col style="width:39%"><col style="width:22%"><col style="width:39%"></colgroup>'
             f'<thead><tr><th class="tt" colspan="3">Yesterday\'s Games</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 

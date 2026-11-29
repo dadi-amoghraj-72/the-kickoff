@@ -237,7 +237,7 @@ raw_dogs = sum(1 for gid, b in BOXES.items() if (("away" if b["odds"]["away_dog"
 check("independent: underdog wins counted straight from the odds flags are 2, with one asterisk per winner and none in the title", raw_dogs == 2 and html.count('class="dog"') == 2, raw_dogs)
 css = (ROOT / "kickoff" / "static" / "style.css").read_text()
 check("the asterisk is white (the chalk text colour, shared by the NFL and NBA), not gold", re.search(r"\.nflsb \.dog \{ color: var\(--chalk\);", css) and "--gold" not in re.search(r"\.nflsb \.dog \{[^}]*\}", css).group(0))
-pos = [t.index(x) for x in ("Lakers", "76ers", "Cavaliers", "Spurs", "Celtics", "Trail Blazers")]
+pos = [t.index(x) for x in ("Lakers", "76ers", "Cavaliers", "Spurs", "Celtics", "Portland Blazers")]
 check("the order: Lakers, 76ers, Cavaliers, Spurs, Celtics, then the rest", pos == sorted(pos), pos)
 check("regular season: no house icon anywhere", html.count('class="home"') == 0)
 check("both US days get a label because the games span two dates; the Cup tag is not on regular games", "Sat 31 Oct" in t and "Sun 1 Nov" in t and "NBA Cup" not in games_part)
@@ -397,8 +397,9 @@ pi = nba.run(NOW, MON, {}, Saved(sbs=pi_sbs))
 check("a play-in game shows the house icon on the home team (one only) and its note; the other 10 do not", pi["html"].count('class="home"') == 1 and "East Play-In Tournament" in text(pi["html"]), pi["html"].count('class="home"'))
 ot_sbs = copy.deepcopy(SBS)
 ot_sbs["2026-11-01"]["events"][0]["status"]["period"] = 5
-ot_t = text(nba.run(NOW, MON, {}, Saved(sbs=ot_sbs))["html"])
-check("an overtime game shows an OT tag on its score (Boston at Orlando, 108-97); the regular-time version does not", "108–97 OT" in ot_t and "108–97" in text(out["html"]) and "108–97 OT" not in text(out["html"]))
+ot_html = nba.run(NOW, MON, {}, Saved(sbs=ot_sbs))["html"]
+ot_t = text(ot_html)
+check("an overtime game shows an OT tag on its score (Boston at Orlando, 108-97), on its own small line; the regular-time version does not", "108–97 OT" in ot_t and "otl" in ot_html and "108–97" in text(out["html"]) and "108–97 OT" not in text(out["html"]))
 
 # ---- Playoff series ----
 def series_run(upto, day, state=None, sched=None, fail_sched=False, fail_std=False):
@@ -467,7 +468,7 @@ down = series_run(3, date(2026, 4, 26), fail_sched=True)[0]
 check("schedule feed down: the series table is left out, the failure counted, the standings and the rest still come, nothing crashes", down["stats"]["failed"] == 1 and "G1 ·" not in down["html"] and down["stats"]["series"] == 0)
 
 # ---- Full names, number colour, in-progress games ----
-check("the games table: full names, never shortened (D, 2026-11-30: 'Phi 76ers' read wrong): 'Toronto Raptors 125–131 Los Angeles Lakers'", "Toronto Raptors 125–131 Los Angeles Lakers" in text(out["html"]) and "Portland Trail Blazers 112–90 Utah Jazz" in text(out["html"]) and "Tor Raptors" not in text(out["html"]))
+check("the games table: full names, never shortened (D, 2026-11-30: 'Phi 76ers' read wrong): 'Toronto Raptors 125–131 Los Angeles Lakers'", "Toronto Raptors 125–131 Los Angeles Lakers" in text(out["html"]) and "Portland Blazers 112–90 Utah Jazz" in text(out["html"]) and "Tor Raptors" not in text(out["html"]))
 names = sorted({g[side]["name"] for g in nba.parse_game and [nba.parse_game(e) for d in (SBS, WINDOW) for sb in d.values() for e in sb["events"]] for side in ("home", "away")} - {"TBD"})   # TBD: a Cup knockout place whose team is not decided yet
 check("team names are standardised: all 30 are City + nickname, ESPN's 'LA Clippers' becomes 'Los Angeles Clippers' (next to 'Los Angeles Lakers')", len(names) == 30 and "Los Angeles Clippers" in names and "Los Angeles Lakers" in names and not any(n.startswith("LA ") for n in names), names)
 check("the same fix applies in a playoff header", "Los Angeles Clippers" in text(nba.series_html({**po, "home": {**po["home"], "name": "LA Clippers"}}, [], {})))
@@ -624,6 +625,10 @@ check("rank tag: 'E1' for the 76ers, 'W2' for the Lakers, nothing for an unknown
 _g = {"away": {"name": "Los Angeles Lakers", "score": 96, "abbr": "LAL", "rank": "W2"}, "home": {"name": "San Antonio Spurs", "score": 99, "abbr": "SAS", "rank": "W1"}}
 check("the scoreboard cell: the city on one line, the nickname and a small grey (W2) under it", nba._team_cell(_g["away"]) == '<span class="cy">Los Angeles</span> <span class="nk">Lakers <span class="rk">(W2)</span></span>' and '<span class="nk">Spurs' in nba._team_cell(_g["home"]))
 from kickoff import render as _rr
+check("the two nicknames too long for a phone cell, as fans say them (D, 2026-11-30): T-Wolves, Blazers", "T-Wolves" in nba._team_cell({"name": "Minnesota Timberwolves"}) and '<span class="nk">Blazers' in nba._team_cell({"name": "Portland Trail Blazers"}))
+check("the home icon on the shorter line: Cleveland's city line, the Warriors' nickname line; the underdog star always after the rank",
+      '<span class="cy">Cleveland<svg' in nba._team_cell({"name": "Cleveland Cavaliers", "rank": "E4"}, nba.DOG, nba.HOME_SVG)
+      and '<span class="cy">Golden State</span>' in nba._team_cell({"name": "Golden State Warriors", "rank": "W6"}, nba.DOG, nba.HOME_SVG))
 check("two-word nicknames stay whole: 'Portland' / 'Trail Blazers'; 'Philadelphia' / '76ers'", _rr.split_name("Portland Trail Blazers") == ("Portland", "Trail Blazers") and _rr.split_name("Philadelphia 76ers") == ("Philadelphia", "76ers") and _rr.split_name("Oklahoma City Thunder") == ("Oklahoma City", "Thunder"))
 
 print(f"\n{sum(results)} of {len(results)} passed")

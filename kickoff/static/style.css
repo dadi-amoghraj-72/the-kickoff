@@ -621,5 +621,9 @@ table.ms tr.res td { padding-top: 10px; padding-bottom: 10px; }
 /* The team's place going into the game beside its name (D, 2026-11-30): NBA "(E3)", NFL "(AN3)"; small and grey */
 .nbaone:not(.ser) td.aw, .nbaone:not(.ser) td.hm { text-align: center; }   /* the full name on two centred lines: city above, nickname and rank below (D, 2026-11-30) */
 .nbaone:not(.ser) td .cy, .nbaone:not(.ser) td .nk { display: block; }
-.nbaone:not(.ser) td .nk { overflow-wrap: normal; }   /* "Timberwolves" stays whole; its (W5) drops below when it cannot fit */
+.nbaone:not(.ser) td.aw, .nbaone:not(.ser) td.hm { padding-left: 2px; padding-right: 2px; }   /* every team fits two lines at 360px (measured, 30 Nov 2026) */
+.nbaone:not(.ser) td.mid { font-size: 16px; }
+.nbaone td.mid .otl { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; }
+.nbaone:not(.ser) td span.rk { font-size: 10px; letter-spacing: 0; }
+.nbaone:not(.ser) svg.home { width: 11px; height: 11px; margin-left: 3px; }
 .nbaone td span.rk, .nflsb td span.rk { font-size: 11px; color: var(--muted); font-weight: 400; letter-spacing: 0.02em; white-space: nowrap; }
