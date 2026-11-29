@@ -405,6 +405,22 @@ def tag_text(g, many_days):
     return " · ".join(bits)
 
 
+NAME_FIT = 12                   # longer team names shorten their city in the scoreboard ("SA Spurs"), never the nickname (D, 2026-11-30)
+
+
+def rank_tag(abbr, seeds):
+    """'E3' / 'W2': the team's place in its conference going into the game (yesterday's standings) (D, 2026-11-30), or ''."""
+    for conf, table in (seeds or {}).items():
+        if table.get(abbr):
+            return f"{conf.strip()[0]}{table[abbr]}"
+    return ""
+
+
+def _team_cell(t):
+    rk = f' <span class="rk">({t["rank"]})</span>' if t.get("rank") else ""
+    return r.esc(r.short_city(t["name"], NAME_FIT)) + rk
+
+
 def game_rows(g, notes, many_days):
     w = winner(g)
     star = DOG if underdog_win(g) else ""
@@ -416,8 +432,8 @@ def game_rows(g, notes, many_days):
     tag = tag_text(g, many_days)
     rows = [f'<tr class="tag"><td colspan="3">{r.esc(tag)}</td></tr>'] if tag else []
     cls = "one" + ("" if notes else " end")
-    rows.append(f'<tr class="{cls}"><td class="aw{" w" if w == "away" else ""}">{r.esc(a["name"])}{star if w == "away" else ""}</td>'
-                f'<td class="mid">{score}</td><td class="hm{" w" if w == "home" else ""}">{r.esc(h["name"])}{star if w == "home" else ""}{icon}</td></tr>')
+    rows.append(f'<tr class="{cls}"><td class="aw{" w" if w == "away" else ""}">{_team_cell(a)}{star if w == "away" else ""}</td>'
+                f'<td class="mid">{score}</td><td class="hm{" w" if w == "home" else ""}">{_team_cell(h)}{star if w == "home" else ""}{icon}</td></tr>')
     if notes:
         rows.append('<tr class="note end"><td colspan="3">' + "".join(f'<div class="pl{" dnp" if ": DNP" in x else ""}"><span class="t">{note_html(x)}</span></div>' for x in notes) + "</td></tr>")
     return rows
@@ -470,7 +486,7 @@ def games_html(items, many_days):
     """items: [(game, notes)] already in order. A summary box, then one table titled Yesterday's Games (no date: the games span two dates, US and Singapore)."""
     rows = [x for g, notes in items for x in game_rows(g, notes, many_days)]
     games = [g for g, _ in items]
-    return (summary_html(games) + f'<div class="nflsb nbaone"><table><colgroup><col style="width:35%"><col style="width:30%"><col style="width:35%"></colgroup>'
+    return (summary_html(games) + f'<div class="nflsb nbaone"><table><colgroup><col style="width:37%"><col style="width:26%"><col style="width:37%"></colgroup>'
             f'<thead><tr><th class="tt" colspan="3">Yesterday\'s Games</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
@@ -764,6 +780,9 @@ def run(now, day, st, source):
     plain_live = [g for g in live if g["phase"] != "playoffs"]
     if plain or plain_live:
         many_days = len({day_of(g) for g in plain + plain_live}) > 1
+        for g in plain + plain_live:                        # each team's conference place going into the game: yesterday's standings (D, 2026-11-30)
+            for side in ("away", "home"):
+                g[side]["rank"] = rank_tag(g[side]["abbr"], st.get("seeds"))
         items = [(g, game_notes(g, boxes[g["id"]], players[g["id"]], tracked, info) if g["id"] in boxes else []) for g in sorted(plain + plain_live, key=order_key)]
         html += games_html(items, many_days)
     if playoff_new:                                         # one table per series that had a game finish (or is on now)

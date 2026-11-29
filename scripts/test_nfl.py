@@ -248,9 +248,9 @@ sbox = text(nfl.summary_html(GAMES, 12, 14))
 check("the summary box: games played 12/14 with 'Rest still to play' under it, underdogs won, and the best game by team codes and score with nothing underneath", re.fullmatch(r"Games played\s+12/14\s+Rest still to play\s+Underdogs won\s+\d+/\d+\s+Best game\s+ARI 33–30 DAL", sbox) and "points" not in sbox and "OT" not in sbox, sbox)
 check("the box sits above the week's table, and the old one-line count under the title is gone", sbd.index('class="roundup"') < sbd.index('class="nflsb"') and 'class="prog"' not in sbd and "games played" not in sbd, sbd[:200])
 check("a week with nothing finished has no best game, and a week with no games has no box", "Best game" not in text(nfl.summary_html([g for g in GAMES if g["status"] != "final"], 0, 14)) and nfl.summary_html([], 0, 0) == "")
-check("scoreboard: no emoji, full team names, a thick line between kickoff groups (2 for the finished games), overtime tags, the bye line", "🏠" not in sb and "Green Bay Packers" in sb and 'class="tm">Packers' not in sb and sb.count('<tr class="gap">') == 2
+check("scoreboard: no emoji, team names with only a long city shortened (D, 2026-11-30: 'GB Packers'), a thick line between kickoff groups (2 for the finished games), overtime tags, the bye line", "🏠" not in sb and "GB Packers" in sb and 'class="tm">Packers' not in sb and sb.count('<tr class="gap">') == 2
       and '<span class="n">12/14</span>' in sb and sb.count(">OT<") == 2 and "On bye: Saints, Giants." in sb, sb[:200])
-check("scoreboard: nobody is highlighted for being D's team (no gold, no mine class)", "mine" not in sb and "Jacksonville Jaguars" in sb and "Pittsburgh Steelers" in sb)
+check("scoreboard: nobody is highlighted for being D's team (no gold, no mine class)", "mine" not in sb and "Jax Jaguars" in sb and "Pitt Steelers" in sb)
 full = nfl.scoreboard_html(GAMES, "Week 8", 12, 14, ["Saints"])
 check("the whole week: all 14 games (28 rows), YTP once in the middle of the Monday-night game with no scores, an 'In progress' tag line (no LIVE) above the Sunday-night game with its score, 4 group lines",
       len(rows_of(full, "a")) == 14 and len(rows_of(full, "h")) == 14 and full.count("YTP") == 1 and 'class="sc ytp" rowspan="2">YTP<' in full and full.count(">LIVE<") == 0 and full.count('<tr class="tag"><td colspan="3">In progress') == 1 and full.count('<tr class="gap">') == 4, (full.count("YTP"), full.count("LIVE")))
@@ -603,6 +603,15 @@ o5 = nfl.run(tue_after, date(2026, 2, 10), {}, SBSource(board))
 check("with the Super Bowl still on the board (week 5, postseason) the note comes with the board", "Super Bowl LX champions" in o5["html"], o5["html"][:150])
 o6 = nfl.run(datetime(2026, 2, 11, 0, 0, tzinfo=timezone.utc), date(2026, 2, 11), o5["state"], SBSource(board))
 check("and the next morning, with the Super Bowl still on the board, it is not said again", "Super Bowl LX champions" not in o6["html"] and o6["state"]["closed"] == 2025, o6["html"][:150])
+
+# ---- D, 2026-11-30: each team's division place going into the game, and the city shortened, never the nickname
+from kickoff import render as _r  # noqa: E402
+_rk = {"div": {"PIT": 3, "JAX": 1}, "seeds": {"PIT": 6, "JAX": 2}}
+check("rank tag: 'AN3' for the Steelers 3rd in the AFC North; 'A6' (the AFC's 6th seed) in the playoffs", nfl.rank_tag("PIT", _rk) == "AN3" and nfl.rank_tag("PIT", _rk, True) == "A6" and nfl.rank_tag("XXX", _rk) == "")
+check("no saved standings: no tag, no error", nfl.rank_tag("PIT", None) == "" and nfl.rank_tag("PIT", {}) == "")
+check("a long name shortens its city only: 'Jax Jaguars', 'KC Chiefs', 'NE Patriots'; 'Detroit Lions' stays", _r.short_city("Jacksonville Jaguars", nfl.NAME_FIT) == "Jax Jaguars" and _r.short_city("Kansas City Chiefs", nfl.NAME_FIT) == "KC Chiefs"
+      and _r.short_city("New England Patriots", nfl.NAME_FIT) == "NE Patriots" and _r.short_city("Detroit Lions", nfl.NAME_FIT) == "Detroit Lions")
+check("the 32 teams each have a division", len(nfl.DIVISION) == 32 and sorted(set(nfl.DIVISION.values())) == ["AE", "AN", "AS", "AW", "NE", "NN", "NS", "NW"])
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

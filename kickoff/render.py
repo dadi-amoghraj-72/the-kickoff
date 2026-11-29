@@ -37,6 +37,24 @@ def dash(text):
     return re.sub(r"(?<=\d)-(?=\d)", "\u2013", text)
 
 
+CITY = {"Los Angeles": "LA", "New York": "NY", "Oklahoma City": "OKC", "Golden State": "GS", "San Antonio": "SA", "New Orleans": "NO", "Portland": "Por",
+        "Minnesota": "Minn", "Philadelphia": "Phi", "Washington": "Wash", "Sacramento": "Sac", "Milwaukee": "Mil", "Cleveland": "Clev", "Charlotte": "Cha",
+        "Indiana": "Ind", "Memphis": "Mem", "Houston": "Hou", "Brooklyn": "Bkn", "Toronto": "Tor", "Orlando": "Orl", "Atlanta": "Atl", "Chicago": "Chi",
+        "Detroit": "Det", "Phoenix": "Phx", "Dallas": "Dal", "Denver": "Den", "Boston": "Bos", "Miami": "Mia", "Kansas City": "KC", "New England": "NE",
+        "Jacksonville": "Jax", "San Francisco": "SF", "Las Vegas": "LV", "Tampa Bay": "TB", "Green Bay": "GB", "Indianapolis": "Indy", "Cincinnati": "Cin",
+        "Pittsburgh": "Pitt", "Baltimore": "Bal", "Arizona": "Ariz", "Carolina": "Car", "Seattle": "Sea", "Tennessee": "Ten", "Buffalo": "Buf"}
+
+
+def short_city(name, limit):
+    """A team name that fits: over `limit` characters, the CITY is shortened and the nickname never is (D, 2026-11-30: "KC Chiefs", "Jax Jaguars")."""
+    if len(name) <= limit:
+        return name
+    for city in sorted(CITY, key=len, reverse=True):
+        if name.startswith(city + " "):
+            return CITY[city] + name[len(city):]
+    return name
+
+
 def esc(text):
     return str(text) if isinstance(text, Raw) else html.escape(str(text), quote=True)
 

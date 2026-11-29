@@ -317,7 +317,7 @@ raw_codes = {x["team"]["abbreviation"] for e in EVENTS for x in e["competitions"
 std_codes = {e["team"]["abbreviation"] for c in STAND["children"] for e in c["standings"]["entries"]}
 check("independent: ESPN's own codes include five that are not three letters (GS, NO, NY, SA, UTAH); the module's fix makes all 30 three letters, leaving WSH as ESPN has it",
       {"GS", "NO", "NY", "SA", "UTAH", "WSH"} <= std_codes and nba.code("WSH") == "WSH" and all(len(c) == 3 for c in OFFICIAL) and {nba.code(c) for c in std_codes} == OFFICIAL and len(OFFICIAL) == 30 and nba.code("GS") == "GSW" and nba.code("BOS") == "BOS")
-check("in the page every team code is official: no GS, NY, SA, NO or UTAH token anywhere, and GSW is there", not re.search(r"\b(GS|NY|SA|NO|UTAH)\b", text(out["html"]).replace("NO ", "")) and "GSW" in text(out["html"]) and {c for c in re.findall(r"\(([A-Z]{2,4})\)", text(out["html"]))} <= OFFICIAL, sorted({c for c in re.findall(r"\(([A-Z]{2,4})\)", text(out["html"]))} - OFFICIAL))
+check("in the page every team code is official: no (GS), (NY), (SA), (NO) or (UTAH) in brackets, and GSW is there (a shortened city like 'NY Knicks' is a name, D 2026-11-30)", not re.search(r"\((GS|NY|SA|NO|UTAH)\)", text(out["html"])) and "GSW" in text(out["html"]) and {c for c in re.findall(r"\(([A-Z]{2,4})\)", text(out["html"]))} <= OFFICIAL, sorted({c for c in re.findall(r"\(([A-Z]{2,4})\)", text(out["html"]))} - OFFICIAL))
 check("every player line carries a team code in brackets, D's own players and the DNP lines included", all(re.match(r".+ \([A-Z]{3}\): ", n) for gid in BOXES for n in notes_for(gid)) and sum(1 for gid in BOXES for n in notes_for(gid)) > 20)
 check("Curry's line shows GSW and the Spurs game uses SAS: 'S. Curry (GSW): DNP' and 'V. Wembanyama (SAS)'", any(n.startswith("S. Curry (GSW): DNP") for n in notes_for("401909905")) and nba.TEAMS["3975"] == "GSW" and nba.TEAMS["5104157"] == "SAS" and nba.FIRST[3] == "SAS")
 check("all of D's players' starting teams and the order list use three-letter codes (Trae Young and Anthony Davis are WSH)", set(nba.TEAMS.values()) <= OFFICIAL and set(nba.FIRST) <= OFFICIAL and nba.TEAMS["4277905"] == nba.TEAMS["6583"] == "WSH")
@@ -467,7 +467,7 @@ down = series_run(3, date(2026, 4, 26), fail_sched=True)[0]
 check("schedule feed down: the series table is left out, the failure counted, the standings and the rest still come, nothing crashes", down["stats"]["failed"] == 1 and "G1 ·" not in down["html"] and down["stats"]["series"] == 0)
 
 # ---- Full names, number colour, in-progress games ----
-check("the games table uses full team names, not nicknames alone: 'Toronto Raptors 125–131 Los Angeles Lakers'", "Toronto Raptors 125–131 Los Angeles Lakers" in text(out["html"]) and "Portland Trail Blazers 112–90 Utah Jazz" in text(out["html"]) and "Raptors 125–131 Lakers" not in text(out["html"]).replace("Toronto Raptors 125–131 Los Angeles Lakers", ""))
+check("the games table: city and nickname, a long name's city shortened and the nickname never (D, 2026-11-30): 'Tor Raptors 125–131 LA Lakers'", "Tor Raptors 125–131 LA Lakers" in text(out["html"]) and "Por Trail Blazers 112–90 Utah Jazz" in text(out["html"]) and "Raptors 125–131 Lakers" not in text(out["html"]).replace("Tor Raptors 125–131 LA Lakers", ""))
 names = sorted({g[side]["name"] for g in nba.parse_game and [nba.parse_game(e) for d in (SBS, WINDOW) for sb in d.values() for e in sb["events"]] for side in ("home", "away")} - {"TBD"})   # TBD: a Cup knockout place whose team is not decided yet
 check("team names are standardised: all 30 are City + nickname, ESPN's 'LA Clippers' becomes 'Los Angeles Clippers' (next to 'Los Angeles Lakers')", len(names) == 30 and "Los Angeles Clippers" in names and "Los Angeles Lakers" in names and not any(n.startswith("LA ") for n in names), names)
 check("the same fix applies in a playoff header", "Los Angeles Clippers" in text(nba.series_html({**po, "home": {**po["home"], "name": "LA Clippers"}}, [], {})))
@@ -483,10 +483,10 @@ for c_ in lv["competitions"][0]["competitors"]:
 lsrc = Saved(sbs=live_sbs)
 lr = nba.run(NOW, TUE, {"reported": [g["id"] for g in GAMES if g["id"] != lv["id"]]}, lsrc)
 lt = text(lr["html"])
-check("a game being played when the edition goes out is shown 'In progress' with its score so far (87–93, from the raw feed) and no winner, no notes", lr["stats"]["live"] == 1 and "In progress · 4:12 - 3rd Quarter" in lt and "Toronto Raptors 87–93 Los Angeles Lakers" in lt and lr["html"].count('class="aw w"') + lr["html"].count('class="hm w"') == 0, lt[:300])
+check("a game being played when the edition goes out is shown 'In progress' with its score so far (87–93, from the raw feed) and no winner, no notes", lr["stats"]["live"] == 1 and "In progress · 4:12 - 3rd Quarter" in lt and "Tor Raptors 87–93 LA Lakers" in lt and lr["html"].count('class="aw w"') + lr["html"].count('class="hm w"') == 0, lt[:300])
 check("it is not marked reported, and no box score was fetched for it", lv["id"] not in lr["state"]["reported"] and lsrc.box_calls == 0)
 nxt = nba.run(NOW, TUE, lr["state"], Saved())
-check("the next edition shows it as a final, with notes (Doncic's 45) and no 'In progress'", "Toronto Raptors 125–131 Los Angeles Lakers" in text(nxt["html"]) and "In progress" not in text(nxt["html"]) and "Luka Doncic (LAL): 45 pts" in text(nxt["html"]) and lv["id"] in nxt["state"]["reported"])
+check("the next edition shows it as a final, with notes (Doncic's 45) and no 'In progress'; now with each team's conference place from the saved standings (D, 2026-11-30)", "Tor Raptors (E5) 125–131 LA Lakers (W4)" in text(nxt["html"]) and "In progress" not in text(nxt["html"]) and "Luka Doncic (LAL): 45 pts" in text(nxt["html"]) and lv["id"] in nxt["state"]["reported"])
 check("an in-progress game is not counted as an underdog win or a standout", "underdog" not in lt and "Luka" not in lt)
 lp_rows = [dict(g) for g in SCHED[:4]]
 lp_rows[3] = {**lp_rows[3], "status": "STATUS_IN_PROGRESS", "home": {**lp_rows[3]["home"], "score": 40}, "away": {**lp_rows[3]["away"], "score": 44}}
@@ -618,5 +618,11 @@ check("each stat's leader in gold (D, 2026-11-10), only the leader", _lh.count('
 check("nothing from ESPN: no table", nba.leaders_html({}) == "")
 _src = nba.__dict__.get("LEADER_STATS")
 check("the five stats D asked for: points, rebounds, assists, blocks, steals", [l for l, _ in _src] == ["Points", "Rebounds", "Assists", "Blocks", "Steals"])
+# ---- D, 2026-11-30: each team's conference place going into the game
+_seeds = {"Eastern Conference": {"PHI": 1, "IND": 12}, "Western Conference": {"LAL": 2}}
+check("rank tag: 'E1' for the 76ers, 'W2' for the Lakers, nothing for an unknown team or no standings", nba.rank_tag("PHI", _seeds) == "E1" and nba.rank_tag("LAL", _seeds) == "W2" and nba.rank_tag("BOS", _seeds) == "" and nba.rank_tag("PHI", None) == "")
+_g = {"away": {"name": "Los Angeles Lakers", "score": 96, "abbr": "LAL", "rank": "W2"}, "home": {"name": "San Antonio Spurs", "score": 99, "abbr": "SAS", "rank": "W1"}}
+check("the scoreboard cell: 'LA Lakers' (city shortened, nickname kept) with a small grey (W2)", nba._team_cell(_g["away"]) == 'LA Lakers <span class="rk">(W2)</span>' and nba._team_cell(_g["home"]).startswith("SA Spurs"))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

@@ -174,7 +174,23 @@ def summary_html(games, played, total):
     return r.summary_box(items)
 
 
-def scoreboard_html(games, title, played, total, byes=()):
+DIVISION = {**dict.fromkeys(("BAL", "CIN", "CLE", "PIT"), "AN"), **dict.fromkeys(("BUF", "MIA", "NE", "NYJ"), "AE"), **dict.fromkeys(("HOU", "IND", "JAX", "TEN"), "AS"),
+            **dict.fromkeys(("DEN", "KC", "LV", "LAC"), "AW"), **dict.fromkeys(("CHI", "DET", "GB", "MIN"), "NN"), **dict.fromkeys(("DAL", "NYG", "PHI", "WSH"), "NE"),
+            **dict.fromkeys(("ATL", "CAR", "NO", "TB"), "NS"), **dict.fromkeys(("ARI", "LAR", "SF", "SEA"), "NW")}
+NAME_FIT = 15                   # longer names shorten their city ("Jax Jaguars"), never the nickname (D, 2026-11-30)
+
+
+def rank_tag(abbr, ranks, playoffs=False):
+    """'AN3': AFC North, 3rd, going into the game (the division places saved with the last standings) (D, 2026-11-30), or ''. In the playoffs the
+    seed instead: 'A1' is the AFC's first seed."""
+    if playoffs:
+        seed = ((ranks or {}).get("seeds") or {}).get(abbr)
+        return f"{DIVISION[abbr][0]}{seed}" if abbr in DIVISION and seed else ""
+    place = ((ranks or {}).get("div") or {}).get(abbr)
+    return f"{DIVISION[abbr]}{place}" if abbr in DIVISION and place else ""
+
+
+def scoreboard_html(games, title, played, total, byes=(), ranks=None, playoffs=False):
     """Every game of the week, two rows per game (away above home): full team names, the home team marked with a house (none at neutral
     sites), the winner in bold, records and an OT tag, an "In progress" tag line above a game being played, YTP (yet to play) in the middle of the score for a game
     still to come, and a thicker line between kickoff groups."""
@@ -201,7 +217,9 @@ def scoreboard_html(games, title, played, total, byes=()):
             if side == "away" and g["status"] == "final" and g["ot"]:
                 tag = "OT"
             cls = " ".join(x for x in (side[0], "w" if w == side else "") if x)
-            rows.append(f'<tr class="{cls}"><td class="tm">{r.esc(t["name"])}{star}{mark}{rec}</td>{score}<td class="ot">{tag}</td></tr>')
+            rk = rank_tag(t.get("abbr", ""), ranks, playoffs)
+            rk = f' <span class="rk">({rk})</span>' if rk else ""
+            rows.append(f'<tr class="{cls}"><td class="tm">{r.esc(r.short_city(t["name"], NAME_FIT))}{rk}{star}{mark}{rec}</td>{score}<td class="ot">{tag}</td></tr>')
     html = summary_html(games, played, total) + (f'<div class="nflsb"><table><colgroup><col style="width:75%"><col style="width:12%"><col style="width:13%"></colgroup>'
                                                  f'<thead><tr><th class="tt" colspan="3">{r.esc(title)}</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
     if byes:
@@ -737,7 +755,7 @@ def run(now, day, st, source):
     all_players = [p for ps in players.values() for p in ps]
     new_players = [p for g in new for p in players.get(g["id"], [])]
     stats["unknown_positions"] = sum(1 for p in all_players if p["pos"] is None)
-    html = scoreboard_html(games, week_name(week, season_type), len(completed), len(games), byes) if show_board else ""
+    html = scoreboard_html(games, week_name(week, season_type), len(completed), len(games), byes, st.get("ranks"), str(season_type) == "3") if show_board else ""
     leaders_shown = None
     if day.weekday() in wrap_days and all_players and (new or wed):
         lead = leaders(all_players)

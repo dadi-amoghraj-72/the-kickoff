@@ -151,9 +151,9 @@ A section appears only when it has something in it.
 
 **Tennis:** the four Grand Slams (seeded players' matches in rounds 1 to 3, every match from the last 16), the ATP and WTA Finals; top-10 withdrawals; Top Seed Out, comebacks from two sets down, provable milestones.
 
-**NFL:** the week's scoreboard (home icon, underdog asterisk, OT), weekly leaders (Lawrence and Rodgers always listed), highlights; on Wednesdays Top Performances, division tables and, from week 14, the playoff picture.
+**NFL:** the week's scoreboard (home icon, underdog asterisk, OT, each team's division place going into the week small and grey: "(AN3)" = AFC North 3rd; in the playoffs its seed, "(A1)"), weekly leaders (Lawrence and Rodgers always listed), highlights; on Wednesdays Top Performances, division tables and, from week 14, the playoff picture.
 
-**NBA:** every game finished since the last edition (Lakers, 76ers, Cavaliers, Spurs and Celtics first). Under each game the tracked and key players together, by points (the winner's top scorer from 20, anyone from 25, at most three key players), then absent tracked players as small grey DNP lines. Best game, standouts, standings with movement (top 8 of each conference until a team has played 60 games, then all 15), Cup tables on Cup days, playoff series. **Fridays: League Leaders**, top five per game in points, rebounds, assists, blocks, steals; one table, a gold sub-row per stat, each leader gold.
+**NBA:** every game finished since the last edition (Lakers, 76ers, Cavaliers, Spurs and Celtics first), each team with its conference place going into the game small and grey under its name ("(E3)", from yesterday's standings). Under each game the tracked and key players together, by points (the winner's top scorer from 20, anyone from 25, at most three key players), then absent tracked players as small grey DNP lines. Best game, standouts, standings with movement (top 8 of each conference until a team has played 60 games, then all 15), Cup tables on Cup days, playoff series. **Fridays: League Leaders**, top five per game in points, rebounds, assists, blocks, steals; one table, a gold sub-row per stat, each leader gold.
 
 **MLB:** a Thursday round-up of the Dodgers, Ohtani and Yamamoto in the regular season; daily from the Dodgers' 155th game; series tables in the postseason; a closing note.
 
@@ -191,6 +191,7 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
   - Foot: "First to 7½ · 11 games to play", "Gukesh wins the match", "Level after 14 games: tiebreaks next" or the tiebreak score; tiebreak games are extra rows "TB". Once decided, unplayed games are dropped and the final table shows once.
   - The generic chess lines skip the match, so it is reported once.
 - **World Cups:** other sports' World Cups and world championships (alpine skiing, cycling, ice hockey), each line starting with its sport. Never rugby or another sport with its own heading.
+- **Team names in tables (30 Nov 2026):** too long for the cell, the CITY is shortened and the nickname never ("KC Chiefs", "Jax Jaguars", "LA Lakers"; `render.short_city`). No legend for the rank tags (D: "I'm the only one reading"). Seeds in square brackets wherever an event has real seeding (tennis, darts, badminton, UFC ranks, NBA playoff series).
 - **Never in Other Sports:** a sport covered in its own section (tennis, cricket, F1, NBA, NFL, MLB, NHL, the Premier League).
 - **India and Singapore:** a semi-final, final or medal in any covered sport gets a line, even below the usual bar.
 - **Multi-sport Games** (`around.GAMES`): while one is on and there is an India or Singapore line, Other Sports opens with it ("Youth Olympic Games · Dakar · Day 9 of 14 · until Fri 13 Nov").
@@ -219,4 +220,5 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 3. **Story Of The Day** trial review around 6 December.
 4. **First real chess table** in the 25 Nov edition; tiebreak round names on Lichess unknown until 12 December.
 5. **Optional:** rename the site to `the-kickoff.github.io` (D undecided).
-6. **Not built yet:** a fuller weekly NHL section (tables, playoff picture); a CONMEBOL qualifying table; season-closing notes for the Champions League, FA Cup, F1 and tennis; tournament mode for the Rugby World Cup 2027; the WPL's source; the IPL's live caps outside Wikipedia.
+6. **IPL (March 2027):** each team's table position beside its name, "(3)", like the NBA's (D, 2026-11-30).
+7. **Not built yet:** a fuller weekly NHL section (tables, playoff picture); a CONMEBOL qualifying table; season-closing notes for the Champions League, FA Cup, F1 and tennis; tournament mode for the Rugby World Cup 2027; the WPL's source; the IPL's live caps outside Wikipedia.
