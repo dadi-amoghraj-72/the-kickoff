@@ -389,7 +389,7 @@
    "status": "England won by 7 wkts (43b rem) (DLS)"
   },
   "espn-1528709": {
-   "built": "2026-11-29T15:53:39Z",
+   "built": "2026-11-29T22:40:04Z",
    "potm": [
     {
      "name": "Mitchell Marsh",
@@ -819,7 +819,10 @@
       }
      ],
      "espn": {
-      "dnb": [],
+      "dnb": [
+       "Meredith",
+       "Johnson"
+      ],
       "extras": {
        "nb": 1,
        "total": 2,
@@ -2592,7 +2595,7 @@
    "status": "Sixers won by 2 runs"
   },
   "espn-1543982": {
-   "built": "2026-11-29T15:53:39Z",
+   "built": "2026-11-29T22:40:04Z",
    "potm": [
     {
      "name": "Lucy Hamilton",
@@ -2996,7 +2999,7 @@
    "status": "Heat won by 8 wkts (8b rem)"
   },
   "espn-1543983": {
-   "built": "2026-11-29T15:53:39Z",
+   "built": "2026-11-29T22:40:04Z",
    "potm": [
     {
      "name": "Lizelle Lee",
@@ -3412,10 +3415,10 @@
    "status": "Hurricanes won by 2 wkts (0b rem)"
   }
  },
- "ran": "2026-11-29T15:53:39Z",
+ "ran": "2026-11-29T22:40:04Z",
  "series": {
   "espn-1539443": {
-   "built": "2026-11-29T15:53:39Z",
+   "built": "2026-11-29T22:40:04Z",
    "rows": [
     {
      "date": "Oct 22 2026",
@@ -3642,26 +3645,26 @@
  },
  "tables": {
   "WBBL": {
-   "built": "2026-11-27T22:40:05Z",
+   "built": "2026-11-29T22:40:04Z",
    "rows": [
     {
      "l": 1,
      "name": "Sydney Sixers Women",
      "nr": 0,
-     "nrr": 0.96,
-     "p": 9,
+     "nrr": 0.893,
+     "p": 10,
      "pos": 1,
-     "pts": 16,
+     "pts": 18,
      "t": 0,
      "team": "SS-W",
-     "w": 8
+     "w": 9
     },
     {
-     "l": 2,
+     "l": 3,
      "name": "Perth Scorchers Women",
      "nr": 0,
-     "nrr": 0.717,
-     "p": 9,
+     "nrr": 0.586,
+     "p": 10,
      "pos": 2,
      "pts": 14,
      "t": 0,
@@ -3670,46 +3673,46 @@
     },
     {
      "l": 4,
+     "name": "Melbourne Renegades Women",
+     "nr": 1,
+     "nrr": -0.283,
+     "p": 10,
+     "pos": 3,
+     "pts": 11,
+     "t": 0,
+     "team": "MR-W",
+     "w": 5
+    },
+    {
+     "l": 5,
+     "name": "Brisbane Heat Women",
+     "nr": 0,
+     "nrr": 0.516,
+     "p": 10,
+     "pos": 4,
+     "pts": 10,
+     "t": 0,
+     "team": "BH-W",
+     "w": 5
+    },
+    {
+     "l": 5,
      "name": "Adelaide Strikers Women",
      "nr": 0,
-     "nrr": 0.07,
-     "p": 9,
-     "pos": 3,
+     "nrr": 0.053,
+     "p": 10,
+     "pos": 5,
      "pts": 10,
      "t": 0,
      "team": "AS-W",
      "w": 5
     },
     {
-     "l": 4,
-     "name": "Melbourne Renegades Women",
-     "nr": 1,
-     "nrr": -0.317,
-     "p": 9,
-     "pos": 4,
-     "pts": 9,
-     "t": 0,
-     "team": "MR-W",
-     "w": 4
-    },
-    {
-     "l": 5,
-     "name": "Brisbane Heat Women",
-     "nr": 0,
-     "nrr": 0.504,
-     "p": 9,
-     "pos": 5,
-     "pts": 8,
-     "t": 0,
-     "team": "BH-W",
-     "w": 4
-    },
-    {
-     "l": 5,
+     "l": 6,
      "name": "Sydney Thunder Women",
      "nr": 0,
-     "nrr": -0.094,
-     "p": 9,
+     "nrr": -0.097,
+     "p": 10,
      "pos": 6,
      "pts": 8,
      "t": 0,
@@ -3717,11 +3720,11 @@
      "w": 4
     },
     {
-     "l": 6,
+     "l": 7,
      "name": "Melbourne Stars Women",
      "nr": 1,
-     "nrr": -0.423,
-     "p": 9,
+     "nrr": -0.445,
+     "p": 10,
      "pos": 7,
      "pts": 5,
      "t": 0,
@@ -3732,13 +3735,13 @@
      "l": 8,
      "name": "Hobart Hurricanes Women",
      "nr": 0,
-     "nrr": -1.425,
-     "p": 9,
+     "nrr": -1.29,
+     "p": 10,
      "pos": 8,
-     "pts": 2,
+     "pts": 4,
      "t": 0,
      "team": "HH-W",
-     "w": 1
+     "w": 2
     }
    ]
   }
