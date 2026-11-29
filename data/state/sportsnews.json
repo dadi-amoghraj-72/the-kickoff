@@ -280,7 +280,8 @@
         "TDs",
         "Travis Kelce"
       ],
-      "sport": "NFL"
+      "sport": "NFL",
+      "text": "Travis Kelce passes Rob Gronkowski on TDs by TE list, alone in third all time"
     },
     {
       "at": "2026-11-22T23:30:06.346887+00:00",
@@ -289,7 +290,8 @@
         "Haas",
         "Rafa Camara"
       ],
-      "sport": "F1"
+      "sport": "F1",
+      "text": "Haas confirm Rafa Camara will finish 2026 season with the team"
     },
     {
       "at": "2026-11-23T23:37:40.371696+00:00",
@@ -299,7 +301,8 @@
         "Nick Rallis",
         "Teryl Austin"
       ],
-      "sport": "NFL"
+      "sport": "NFL",
+      "text": "Cardinals fire DC Nick Rallis; Teryl Austin takes over on interim basis"
     },
     {
       "at": "2026-11-24T23:37:58.726019+00:00",
@@ -307,7 +310,8 @@
         "Ben Stokes",
         "Chennai Super Kings"
       ],
-      "sport": "Cricket"
+      "sport": "Cricket",
+      "text": "Ben Stokes enters IPL 2027 auction at maximum base price"
     },
     {
       "at": "2026-11-25T23:38:20.899924+00:00",
@@ -319,7 +323,8 @@
         "Rodgers",
         "Steelers"
       ],
-      "sport": "NFL"
+      "sport": "NFL",
+      "text": "Steelers cut Rodgers after QB rips McCarthy in scorched-earth interview"
     },
     {
       "at": "2026-11-25T23:38:20.899924+00:00",
@@ -329,7 +334,8 @@
         "Vaibhav Sooryavanshi",
         "Yuvraj"
       ],
-      "sport": "Cricket"
+      "sport": "Cricket",
+      "text": "Sooryavanshi on 53-ball 204: 'I spoke to Yuvraj openly and backed my strengths'"
     },
     {
       "at": "2026-11-26T23:41:47.497966+00:00",
@@ -338,7 +344,8 @@
         "Haas",
         "Ollie Bearman"
       ],
-      "sport": "F1"
+      "sport": "F1",
+      "text": "Haas confirm Ollie Bearman will stay for F1 2027 after 'strange' contract delay"
     },
     {
       "at": "2026-11-26T23:41:47.497966+00:00",
@@ -347,7 +354,8 @@
         "Brendon McCullum",
         "Brook"
       ],
-      "sport": "Cricket"
+      "sport": "Cricket",
+      "text": "Banton 'pretty emotional' about England captaincy call-up"
     },
     {
       "at": "2026-11-27T23:40:32.099431+00:00",
@@ -357,7 +365,8 @@
         "Qualifier",
         "Rohit Sharma"
       ],
-      "sport": "Cricket"
+      "sport": "Cricket",
+      "text": "Rohit Sharma to lead Mumbai Indians again in IPL 2027"
     },
     {
       "at": "2026-11-27T23:40:32.099431+00:00",
@@ -374,7 +383,8 @@
         "Test",
         "Zealand Selectors"
       ],
-      "sport": "Cricket"
+      "sport": "Cricket",
+      "text": "Australia Test squad named as Corey Rocchiccioli ends Nathan Lyon’s reign as first-choice spinner"
     },
     {
       "at": "2026-11-28T23:27:55.534871+00:00",
@@ -383,7 +393,8 @@
         "Falcons",
         "Tua Tagovailoa"
       ],
-      "sport": "NFL"
+      "sport": "NFL",
+      "text": "The Atlanta Falcons have released veteran quarterback Tua Tagovailoa, ending his time with the team after less than nine months."
     },
     {
       "at": "2026-11-28T23:27:55.534871+00:00",
@@ -392,7 +403,8 @@
         "Mushfiqur Rahim",
         "Test"
       ],
-      "sport": "Cricket"
+      "sport": "Cricket",
+      "text": "Mushfiqur Rahim to retire from Test cricket in February 2027"
     }
   ]
 }

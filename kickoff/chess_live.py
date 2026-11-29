@@ -20,6 +20,9 @@ STAR_TIER = 4
 MAX_ROUND_ROBIN = 12
 INDIAN_STARS = re.compile(r"\b(gukesh|praggnanandhaa|pragg|arjun erigaisi|erigaisi|vidit|koneru|humpy|divya deshmukh|vaishali|harikrishna|nihal sarin|aravindh chithambaram|harika)\b", re.I)
 POINTS = {"1-0": (1, 0), "0-1": (0, 1), "1/2-1/2": (0.5, 0.5)}
+# D, 2026-11-30: no light chess (Lichess's Ladder Legends, the Total Chess armageddons, the Asian Nations Cup): only the big events get a line
+MAJOR_EVENTS = re.compile(r"world (chess )?championship|candidates|olympiad|norway chess|tata steel|grand chess tour|world cup|world rapid|world blitz|sinquefield", re.I)
+LIGHT = re.compile(r"lichess|ladder|titled|arena|pilot|armageddon|bullet|nations cup", re.I)
 
 
 def parse_pgn(text):
@@ -261,6 +264,9 @@ def run(source, now):
         tier = tour.get("tier") or 0
         done = rnd.get("finishedAt")
         if tier < STAR_TIER or not rnd.get("finished") or not done or not (timedelta(0) <= now - _utc(done) <= RECENT):
+            continue
+        full = f"{tour.get('name', '')} {rnd.get('name', '')}"
+        if not MAJOR_EVENTS.search(full) or LIGHT.search(full):
             continue
         if tier >= ELITE_TIER and (is_match(tour) or re.search(r"world (chess )?championship", tour.get("name", ""), re.I)):
             continue                       # a world championship match has its own table (match_table): no second line saying the same

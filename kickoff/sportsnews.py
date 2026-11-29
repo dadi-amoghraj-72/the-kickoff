@@ -39,10 +39,15 @@ SYSTEM = """You pick the biggest news of the last few days in the NFL, the NBA, 
 cricket closely and the other sports as a keen fan. Each item is only a headline and a short blurb. You see nothing else, so know nothing else.
 Pick at most two items, most important first, and only items that report something that HAS happened and that a fan of that sport would call big:
 - a trade or signing of a star (a starting quarterback, an All-Star, an IPL trade of an IPL captain or a star India international), a driver's seat or
-  contract for next season, a head coach or team principal appointed or sacked, a national captain or head coach appointed, sacked or resigning (in
-  cricket only India, Australia, England, South Africa and New Zealand: never another country's coach or captain);
-- a historic record or milestone actually reached (most caps, an all-time record, a first ever), or a great player retiring.
-Depth players, assistant coaches, match reports, previews, opinion and anything that might happen are not big. Picking nothing is fine.
+  contract for next season, a head coach or team principal appointed or sacked, an NFL offensive or defensive coordinator hired or fired, a national
+  captain or head coach appointed, sacked or resigning (in cricket only India, Australia, England, South Africa and New Zealand: never another country's
+  coach or captain), a great former international becoming an assistant, batting or bowling coach;
+- a historic record or milestone actually reached (most caps, an all-time record, a first ever), or a great player retiring;
+- a star speaking about his own big moment or future (an interview or quote piece), only when he is a genuine star or a sensation of the sport (a record
+  breaker, an India regular, an All-Star): never an ordinary squad player's feelings.
+Depth players, match reports, previews, opinion and anything that might happen are not big. Picking nothing is fine.
+ALREADY TOLD lists the stories the fan was told in the last seven days. Never pick an item that is the same story or a follow-up of one of them
+(a second article, a reaction, a confirmation, more detail); only a genuinely new event counts (the sacked coach's successor named).
 For each pick give "n" (the item's number) and "summary": ONE sentence of at most 30 words in your own words, from the headline and blurb only.
 Start with the team or the person and their role, and say plainly what happened: "Mumbai Indians and Punjab Kings have swapped Hardik Pandya and
 Arshdeep Singh for IPL 2027." Never copy a run of more than five words. No hype."""
@@ -141,6 +146,9 @@ def find(client, now, st, fetched=None):
     if not client or not cands:
         return [], {"seen": prune(seen, now), "told": told}, none
     listing = "\n".join(f"{n}. [{sport}] {i['title']} | {i['text'][:300]}" for n, (sport, i) in enumerate(cands, 1))
+    said = [f"- [{t['sport']}] {t['text']}" for t in told if t.get("text")]          # D, 2026-11-30: the same story twice (the V8 engines, Haas's seats) is caught by Claude
+    if said:
+        listing += "\n\nALREADY TOLD:\n" + "\n".join(said)
     obj, usage = notes.call_json(client, SYSTEM, SCHEMA, listing, model=settings.NEWS_MODEL)
     if obj is None:                                        # a failed call judges nothing: tomorrow may try again
         return [], {"seen": prune(seen, now), "told": told}, usage or none
@@ -155,7 +163,7 @@ def find(client, now, st, fetched=None):
         summary = (p.get("summary") or "").strip()
         text = summary if summary and not check(summary, item) else item["title"]     # a summary that fails the checks: the source's own headline
         out.append({"text": f"{sport}: {text}", "link": item["link"], "source": item["source"], "us": True})
-        told.append({"sport": sport, "names": sorted(names_of(sport, item)), "at": now.isoformat()})
+        told.append({"sport": sport, "names": sorted(names_of(sport, item)), "text": text, "at": now.isoformat()})
     for _, i in cands:
         seen[i["link"]] = now.isoformat()
     return out, {"seen": prune(seen, now), "told": told}, usage or none

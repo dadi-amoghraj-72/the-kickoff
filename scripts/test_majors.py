@@ -114,7 +114,11 @@ final = chess_live.run(Lichess([item("Tata Steel Chess 2027 | Masters", 5, "R13"
 check("the last round of a round-robin: the winner and the points, summed from every round", any("wins on 2 points" in t and "Gukesh" in t for t, *_ in final), final)
 check("a minor event (tier 3) is ignored, and so is an old round", chess_live.run(Lichess([item("Club open", 3, "R13", 5), item("Tata Steel", 5, "R13", 100)], {"R13": pgn}), NOW) == [])
 star = chess_live.run(Lichess([item("Chola Chess Open | Open", 4, "R13", 5)], {"R13": pgn}), NOW)
-check("the spotlight: a listed Indian player's win in a tier 4 event gets a line (the draw does not)", [t for t, *_ in star] == ["Gukesh beat Firouzja in Chola Chess Open, Round 13"], star)
+check("D, 2026-11-30: no light chess: an Indian player's win at a small open gives nothing now", star == [], star)
+star = chess_live.run(Lichess([item("Norway Chess 2026 | Open", 4, "R13", 5)], {"R13": pgn}), NOW)
+check("the spotlight stays for the big events: an Indian player's win at Norway Chess gets a line (the draw does not)", [t for t, *_ in star] == ["Gukesh beat Firouzja in Norway Chess 2026, Round 13"], star)
+for light in ("Ladder Legends by Lichess", "Total Chess World Championship Tour Pilot 2026", "Asian Nations Chess Cup 2026"):
+    check(f"light chess is dropped: {light}", chess_live.run(Lichess([item(light, 5, "R13", 5)], {"R13": pgn}), NOW) == [])
 check("Lichess down gives nothing, never an error", chess_live.run(Lichess([], {}, boom=True), NOW) == [])
 
 check("no bare 'won' line any more: every report is a final card (D, 2026-11-30)", all(t.startswith('<div class="pts f1 mj">') for _, t, _, _ in majors.run(Wiki(PAGES), date(2025, 11, 17))))
