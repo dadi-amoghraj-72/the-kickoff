@@ -405,6 +405,17 @@ class Source:
         except Exception:
             return None
 
+    def feed_standings(self, match):
+        """ESPN's raw standings from the match summary (every group and stage of a World Cup), or None."""
+        try:
+            return self.json(SUMMARY_URL.format(series=match["series"], event=match["event"])).get("standings") if match.get("series") and match.get("event") else None
+        except Exception:
+            return None
+
+    def series_on(self, series, day):
+        """The events of one series' scoreboard on one day ('20271117'): a World Cup's knockouts."""
+        return self.json(SERIES_FEED.format(series=series) + f"?dates={day}").get("events", [])
+
     def card(self, match):
         """The scorecard of a match in CricketData's shape (+ "status", "potm"), or None. ESPN serves some scorecard pages from an old cache (on 4 November the
         scores page's own link gave India 54/1 after the match had finished 143/5, while the plain /scorecard/<id> address was right), so when the match has a score
@@ -506,6 +517,14 @@ class Feed:
         self.calls += 1
         return self.get_json(url)
 
+    def season_events(self, series, season):
+        """Every match of one league's season ('8048' is the IPL, '21282' the WPL), finished or not: the series scoreboard by season."""
+        return self._call(SERIES_FEED.format(series=series) + f"?season={season}").get("events", [])
+
+    def summary(self, series, event):
+        """One match's summary (its scorecard)."""
+        return self._call(SUMMARY_URL.format(series=series, event=event))
+
     def upcoming(self, wanted=lambda draft: True, under_way=False, dates=()):
         """CricketData-shaped drafts (no scores) of the matches in the header feed that have not started, for 'On Today' and 'Games to Watch'; with under_way=True the matches in
         progress too (a Test that has finished, even on day four, is 'post' and never comes). One request, plus one per day in `dates` ("20261110"): the live header lists a match
@@ -550,16 +569,22 @@ class Feed:
         for sid, evs in order[:limit]:
             try:
                 board = self._call(SERIES_FEED.format(series=sid))
-            except Exception:
-                continue
-            events = {e["id"]: e for e in board.get("events", [])}
+            except Exception:                              # the plain board can fail (a past season's IPL answers 404): the boards by date below still give the matches
+                board = {}
+            events = {e["id"]: e for e in board.get("events", []) if e.get("id")}      # an event without an id (seen on a past World Cup's board) is skipped, not fatal
             for day in dates:                              # a series' scoreboard moves on to its next games (on 8 November the WBBL's showed only that day's): yesterday's by date
                 if set(evs) <= set(events):
                     break
                 try:
-                    events.update({e["id"]: e for e in self._call(SERIES_FEED.format(series=sid) + f"?dates={day}").get("events", [])})
+                    events.update({e["id"]: e for e in self._call(SERIES_FEED.format(series=sid) + f"?dates={day}").get("events", []) if e.get("id")})
                 except Exception:
                     pass
+            if not set(evs) <= set(events):               # a league between seasons serves its board only by season ('?season=2026'): its whole season, ours picked out
+                for year in sorted({d["dateTimeGMT"][:4] for d in evs.values()}):
+                    try:
+                        events.update({e["id"]: e for e in self._call(SERIES_FEED.format(series=sid) + f"?season={year}").get("events", []) if e.get("id")})
+                    except Exception:
+                        pass
             for e in events.values():
                 d = evs.get(e["id"])
                 if not d:

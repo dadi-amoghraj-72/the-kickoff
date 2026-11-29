@@ -95,6 +95,11 @@ def get_table(league, season=None):
     return parse_table(get_json(TABLES.format(league=league), {"season": season} if season else None))
 
 
+def standings_of(league, season=None):
+    """ESPN's raw standings for a competition (the CONMEBOL qualifiers' table reads it itself)."""
+    return get_json(TABLES.format(league=league), {"season": season} if season else None)
+
+
 def parse_table(data):
     groups = data.get("children") or []
     if not groups:

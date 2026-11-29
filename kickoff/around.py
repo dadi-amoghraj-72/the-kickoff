@@ -12,7 +12,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 
-from kickoff import athletics, badminton, chess_live, darts, golf, importance, majors, notes, rugbytables, settings
+from kickoff import athletics, badminton, chess_live, darts, golf, importance, majors, notes, rugbytables, rwc, settings
 from kickoff import ufc as ufc_mod
 from kickoff import ufcrank
 from kickoff import render as r
@@ -152,6 +152,22 @@ def rugby(source, now, fails=None):
             except (KeyError, ValueError, TypeError, IndexError):          # one odd event costs only itself
                 continue
     return out
+
+
+def rwc_block(source, year, rugby_shown, now):
+    """The Rugby World Cup's tables for this morning: the pools of the sides that played (their names are in the result lines), the third-placed race and the
+    knockouts (kickoff/rwc.py decides which). Its scoreboard for the knockout window gives the knockout scores."""
+    t = rwc.TOURNAMENTS[year]
+    standings = source.rugby_table_of(rwc.LEAGUE, year)
+    names = " ".join(x for x in rugby_shown if x.endswith(f"({RUGBY_LEAGUES[rwc.LEAGUE]})"))
+    played = [letter for letter, rows in rwc.pools(standings).items() if any(row["team"] in names for row in rows)]
+    events = []
+    for day in rwc.knockout_days(year, now):              # one call per knockout day already begun (ESPN gives no range for rugby); a day that fails is only that day
+        try:
+            events += source.rugby_on(rwc.LEAGUE, day).get("events", [])
+        except Exception:
+            pass
+    return rwc.block(year, standings, events, now, played)
 
 
 # ---- Feed items -----------------------------------------------------------------------------------
@@ -322,6 +338,12 @@ def run(now, st, source, client=None):
                 blocks["rugby"].append(rugbytables.table_html(league, source.rugby_table(league)))
             except Exception:
                 stats["failed"] += 1
+    year = rwc.season_of(sgt_today)                        # the Rugby World Cup's tournament mode: pool tables, the third-placed race and the knockouts (kickoff/rwc.py)
+    if year:
+        try:
+            blocks["rugby"].append(rwc_block(source, year, rugby_shown, now))
+        except Exception:
+            stats["failed"] += 1
     story_events = []
     boards = {}
     for tour in ("pga", "lpga"):

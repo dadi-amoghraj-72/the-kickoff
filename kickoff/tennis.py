@@ -378,6 +378,20 @@ def finals_closing(event, matches):
     return f"<p>{r.esc(text)}</p>"
 
 
+def slam_closing(event, matches, now=None):
+    """A Slam's closing note once both singles finals are played (D, 2026-11-30): "That's the 2026 US Open. The champions: Jannik Sinner, who beat Carlos Alcaraz
+    6-2 3-6 6-1 6-4, and Aryna Sabalenka, who beat Amanda Anisimova 6-3 7-6." '' until both finals are in; the year is the event's."""
+    finals = {d: next((m for m in matches if m["stage"] == "F" and m["draw"] == d and (now is None or m["date"] <= now)), None) for d in DRAW}
+    if not all(finals.values()):
+        return ""
+    year = (event.get("date") or "")[:4]
+    def one(m):
+        how = f"beat {m['loser']['name']} {score(m, tb=False)}" if m["status"] == "final" else f"beat {m['loser']['name']}, who {'retired' if m['status'] == 'retired' else 'withdrew'}"
+        return f"{m['winner']['name']}, who {how}"
+    text = f"That's the {year} {event['name']}. The champions: {one(finals['mens-singles'])}, and {one(finals['womens-singles'])}."
+    return f'<p class="closing">{r.esc(text)}</p>'
+
+
 def finals_html(event, new, all_matches):
     """The ATP Finals or WTA Finals block for a morning: the new matches by stage (the latest first), with the group tables after any new group-stage match."""
     tour = finals_tour(event)
@@ -406,6 +420,7 @@ def run(now, st, source, fetch_news=None):
     reported, seen_news = list(st.get("reported", [])), list(st.get("seen_news", []))
     stats = {"slams": 0, "matches": 0, "shown": 0, "withdrawals": 0, "failed": 0, "calls": 0}
     html, slams, shown_matches = "", [], []
+    closed = list(st.get("closed", []))
     try:
         events = source.slam_events(now)
     except Exception:
@@ -422,7 +437,10 @@ def run(now, st, source, fetch_news=None):
             reported += [m["id"] for m in new]
             stats["shown"] += len(new)
             shown_matches += [(e["name"], m) for m in new]
-    closed = list(st.get("closed", []))
+        note = slam_closing(e, matches, now) if f"slam-{e['id']}" not in closed else ""
+        if note:                                         # the Slam's closing note, once, under its last matches
+            html += note
+            closed.append(f"slam-{e['id']}")
     try:                                                 # the ATP Finals and the WTA Finals (D, 2026-11-04): a permanent part of the tennis coverage
         finals = source.finals_events(now) if hasattr(source, "finals_events") else []
     except Exception:

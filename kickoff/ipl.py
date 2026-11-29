@@ -11,6 +11,7 @@ from kickoff import render as r
 
 CODES = {"Chennai Super Kings": "CSK", "Delhi Capitals": "DC", "Gujarat Titans": "GT", "Kolkata Knight Riders": "KKR", "Lucknow Super Giants": "LSG", "Mumbai Indians": "MI",
          "Punjab Kings": "PBKS", "Rajasthan Royals": "RR", "Royal Challengers Bengaluru": "RCB", "Royal Challengers Bangalore": "RCB", "Sunrisers Hyderabad": "SRH"}
+WPL_CODES = {"Mumbai Indians": "MI", "Delhi Capitals": "DC", "Royal Challengers Bengaluru": "RCB", "Gujarat Giants": "GG", "UP Warriorz": "UPW"}
 GOLD_TEAMS = {"SRH"}           # D: Sunrisers Hyderabad's row in gold in the official league (points) table, nowhere else
 
 
@@ -118,7 +119,7 @@ def caps_html(st, limit=5):
     return out
 
 
-def closing_html(m):
+def closing_html(m, league="IPL"):
     """The IPL's closing note from ESPN's own final (a finished match whose heading is 'Final'): 'That's IPL 2026. Royal Challengers Bengaluru are champions, winning
     the final by 5 wickets.' '' when the match is not a finished final or has no winner."""
     from kickoff import cricket
@@ -127,27 +128,117 @@ def closing_html(m):
     won = re.match(r"(.+?) won by (.+)$", status)
     if number.lower() != "final" or not m.get("matchEnded") or not won:
         return ""
-    year = re.search(r"\b(20\d\d)\b", m.get("name", ""))
-    text = f"That's IPL {year.group(1) if year else ''}".replace("IPL ", "IPL ").rstrip() + f". {won.group(1)} are champions, winning the final by {cricket.short_result(status).split(' won by ')[-1]}."
+    year = re.search(r"\b(20\d\d)\b", m.get("name", "")) or re.match(r"(20\d\d)", m.get("dateTimeGMT") or "")
+    who = won.group(1)                                   # ESPN's feed says 'RCB won by 5 wkts': the champions by their full name
+    who = next((t for t in m.get("teams") or [] if who in (t, team_code(t), team_code(t).replace("-W", "")) or t.startswith(who)), who)
+    text = f"That's {league} {year.group(1) if year else ''}".rstrip() + f". {cricket.wname(who)} are champions, winning the final by {cricket.short_result(status).split(' won by ')[-1]}."
     return f"<p>{r.esc(text)}</p>"
 
 
-def extras_for(year, wiki):
+# ---- The caps from our own tally (D, 2026-11-30: live caps outside Wikipedia) ---------------------------------------------------------------------
+# Every finished match of the season is read once from ESPN's JSON feed (the same scorecards the section shows; it works from GitHub) and its runs and wickets
+# are added to a running total kept in the cricket state, so a normal morning reads only the new matches. The total counts only when every finished match of
+# the season is in it; one that could not be read leaves the total incomplete and Wikipedia's tables are used instead (no caps are better than wrong ones).
+
+def team_code(name):
+    """'Sunrisers Hyderabad' -> 'SRH'; a WPL side ('Mumbai Indians Women') -> 'MI'."""
+    base = re.sub(r"\s+women$", "", (name or "").strip(), flags=re.I)
+    if base != (name or "").strip():                    # a WPL side: ESPN's own code in the WPL table is 'RCB-W', so the caps say the same
+        return (WPL_CODES.get(base) or CODES.get(base) or base) + "-W"
+    return CODES.get(base) or WPL_CODES.get(base) or base
+
+
+def add_match(tally, summary):
+    """Add one match's runs and wickets (ESPN's match summary) to the tally {"runs": {name: [n, code]}, "wkts": {...}}. False when the summary has no scorecard."""
+    from kickoff.sources import espn_cricket
+    card = espn_cricket.parse_summary(summary)
+    comp = ((summary.get("header") or {}).get("competitions") or [{}])[0]
+    sides = [c["team"].get("displayName") or "" for c in comp.get("competitors") or [] if c.get("team")]
+    if not card or len(sides) != 2:
+        return False
+    for inn in card["scorecard"][:2]:                   # a T20 has two innings; a Super Over after a tie does not count in the season's figures
+        bat = next((t for t in sides if inn["inning"].startswith(t + " ")), None)
+        if not bat:
+            return False
+        bowl = sides[1] if bat == sides[0] else sides[0]
+        for b in inn["batting"]:
+            row = tally["runs"].setdefault(b["batsman"]["name"], [0, team_code(bat)])
+            row[0] += b["r"] or 0
+        for b in inn["bowling"]:
+            row = tally["wkts"].setdefault(b["bowler"]["name"], [0, team_code(bowl)])
+            row[0] += b["w"] or 0
+    return True
+
+
+def update_tally(state, feed, series, season):
+    """(new tally state, complete?) for one league's season: {"season", "done": [event ids], "runs", "wkts"}. Reads the season's list (one call) and the summary of
+    each finished match not counted yet. A match that fails stays out (it is tried again tomorrow) and the tally is incomplete."""
+    t = state if state and state.get("season") == season else {"season": season, "done": [], "runs": {}, "wkts": {}}
+    t = {"season": season, "done": list(t["done"]), "runs": {k: list(v) for k, v in t["runs"].items()}, "wkts": {k: list(v) for k, v in t["wkts"].items()}}
+    complete = True
+    for e in feed.season_events(series, season):
+        comp = (e.get("competitions") or [{}])[0]
+        status = (comp.get("status") or {}).get("summary") or ""
+        finished = ((e.get("status") or {}).get("type", {}).get("completed") or any(str(c.get("winner")).lower() == "true" for c in comp.get("competitors") or [])
+                    or re.search(r"\b(won by|tied|no result|abandoned)\b", status, re.I))    # a tie or a rain-shortened no result has no winner, but its runs count
+        if not finished or e["id"] in t["done"]:
+            continue
+        added = None
+        for _ in range(2):                              # ESPN answers 502 now and then: one more try, then tomorrow
+            try:
+                added = add_match(t, feed.summary(series, e["id"]))
+                break
+            except Exception:
+                continue
+        if added:
+            t["done"].append(e["id"])
+            continue
+        if added is False and re.search(r"\b(no result|abandoned)\b", status, re.I):     # washed out before a ball: no scorecard and nothing to add
+            t["done"].append(e["id"])
+            continue
+        complete = False
+    return t, complete
+
+
+def tally_stats(t, limit=5):
+    """{"runs": [(n, name, code)], "wickets": [...]} in the shape stats() gives, the top `limit` of each (level numbers sorted by name)."""
+    out = {}
+    for key, src in (("runs", "runs"), ("wickets", "wkts")):
+        rows = sorted(((v[0], k, v[1]) for k, v in t.get(src, {}).items() if v[0] > 0), key=lambda x: (-x[0], x[1]))
+        out[key] = rows[:limit]
+    return out if out["runs"] and out["wickets"] else {}
+
+
+def extras_for(year, wiki, feed=None):
     """extras_fn for cricket.run: for the 'IPL' league, the cap leaders and, on the morning the final is reported, the closing note (said once: state['closed'] holds the
     year). Every part is on its own: a page that is down or changed gives no caps and nothing else is lost."""
     def go(label, matches, state):
-        if label != "IPL":
+        if label not in ("IPL", "WPL"):
             return "", state
         html, state = "", dict(state)
-        try:
-            html += caps_html(stats(wiki.wikitext(season_page(year))))
-        except Exception:
-            pass
+        caps = {}
+        series = next((m.get("series") for m in matches if m.get("series")), None)
+        if feed and series:                              # our own tally first (every finished match of the season, from ESPN's feed)
+            key = "tally" if label == "IPL" else "wpl_tally"
+            try:
+                t, complete = update_tally(state.get(key), feed, series, year)
+                state[key] = t
+                if complete:
+                    caps = tally_stats(t)
+            except Exception:
+                pass
+        if not caps and label == "IPL":                  # the backup: the season page on Wikipedia
+            try:
+                caps = stats(wiki.wikitext(season_page(year)))
+            except Exception:
+                caps = {}
+        html += caps_html(caps)
+        key = "closed" if label == "IPL" else "wpl_closed"
         for m in matches:
-            note = closing_html(m)
-            if note and state.get("closed") != year:
+            note = closing_html(m, label)
+            if note and state.get(key) != year:
                 html += note
-                state["closed"] = year
+                state[key] = year
         return html, state
     return go
 

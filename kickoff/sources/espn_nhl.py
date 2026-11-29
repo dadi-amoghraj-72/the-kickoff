@@ -5,6 +5,7 @@ from kickoff import http
 
 STATS = "https://site.web.api.espn.com/apis/common/v3/sports/hockey/nhl/statistics/byathlete"
 PAUSE = 0.25
+STANDINGS = "https://site.api.espn.com/apis/v2/sports/hockey/nhl/standings?level=3"
 
 
 class Source:
@@ -27,3 +28,8 @@ class Source:
                 continue
             out.append({"name": a["athlete"]["displayName"], "team": a["athlete"].get("teamShortName") or "", "value": float(vals[group][i])})
         return out[:limit]
+
+    def standings(self):
+        """The league standings by conference and division (ESPN's level 3): each entry carries 'playoffSeed', its place in the conference after the NHL's tiebreaks."""
+        self.calls += 1
+        return self._get(STANDINGS)

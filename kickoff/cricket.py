@@ -10,11 +10,12 @@ from kickoff import render as r
 TEST_NATIONS = {"australia", "england", "india", "new zealand", "pakistan", "south africa", "sri lanka", "west indies",
                 "bangladesh", "zimbabwe", "afghanistan", "ireland"}
 # Checked in this order, so "women's" is tested before the men's version of the same name.
-LEAGUES = [("WPL", r"women'?s premier league", 50), ("WBBL", r"women'?s big bash", 50), ("Women's Hundred", r"the hundred women|women'?s hundred", 50),
+# The WPL is India's only, not the Hong Kong Women's Premier League ESPN also lists (hence the start or a comma before the name).
+LEAGUES = [("WPL", r"(?:^|,\s*)women'?s premier league", 50), ("WBBL", r"women'?s big bash", 50), ("Women's Hundred", r"the hundred women|women'?s hundred", 50),
            ("IPL", r"indian premier league", 60), ("BBL", r"big bash league", 60), ("The Hundred", r"the hundred", 60)]
 RESULT = re.compile(r"\b(won by|match tied|tied|no result|match drawn|drawn|abandoned)\b", re.I)    # a status line that says the match is over
 FORMAT = re.compile(r"\b(T20I|ODI|Test|Tri-Series|World Cup|Asia Cup|Ashes|Champions Trophy)\b", re.I)
-EXCLUDE = re.compile(r"\b(sixes|unofficial|under[- ]?19|u19|emerging|legends|masters|academy)\b", re.I)
+EXCLUDE = re.compile(r"\b(sixes|unofficial|under[- ]?19|u19|emerging|legends|masters|academy|warm-?up)\b", re.I)     # warm-ups are exhibitions (section 1: none)
 WORLD_CUP = re.compile(r"\bworld cup\b", re.I)
 QUALIFIER = re.compile(r"\b(qualifier|qualifying|pathway|challenge|league\s*(2|two|1|one))\b", re.I)
 HIGHLIGHT = {"india", "sunrisers hyderabad"}
@@ -77,6 +78,9 @@ def classify(m):
     world_cup = bool(WORLD_CUP.search(name)) and not QUALIFIER.search(name)  # the tournament proper, whoever plays
     if m.get("matchType") in ("t20", "odi", "test") and FORMAT.search(name) and (world_cup or any(strip_women(t).lower() in TEST_NATIONS for t in teams)):
         is_test = m.get("matchType") == "test"
+        if world_cup:                                  # the tournament proper has its own header, its tables and knockouts under it (kickoff/cricket_wc.py)
+            label = ("Women's " if women else "") + ("T20 World Cup" if re.search(r"\bt20\b", name, re.I) else "World Cup")
+            return {"kind": "international", "women": women, "label": label, "priority": 75 if women else 85, "tournament": True}
         return {"kind": "international", "women": women, "label": "Women's international" if women else "International",
                 "priority": (95 if women else 100) if is_test else (70 if women else 80)}
     return {"kind": None}
@@ -334,15 +338,24 @@ def series_html(rows, fmt, current=None):
     return r.series_table(f"{wname(left)} v {wname(right)} · {label} series", wname(left), wname(right), wins[left], wins[right], "series", body, "sm tst" if fmt == "test" else "sm")
 
 
-def result_html(m, entry=None, series="", from_innings=0, now=None):
+def place_tags(names, teams, pos):
+    """A league side's table place going into the match, small and grey after its name: 'Sunrisers Hyderabad (3) v Mumbai Indians (7)' (D, 2026-11-30, like
+    the NBA's). pos: {team display name: place} from the last edition's table; a side not in it gets nothing."""
+    for t in teams or []:
+        if pos and t in pos:
+            names = names.replace(r.esc(wname(t)), f'{r.esc(wname(t))}<span class="cpos">({pos[t]})</span>', 1)
+    return names
+
+
+def result_html(m, entry=None, series="", from_innings=0, now=None, pos=None):
     """One match: the teams and its number ('New Zealand v India · 1st ODI'), the result as the big line, the scores under it, the player of the match, then the
     scorecard and the series table. A Test in progress carries its day and 'Day 3: Stumps, Australia lead by 42 runs' as the result line; from_innings: the
     innings of a Test already shown in full before (they come as one line each)."""
     teams, first = heading(m)
-    names = r.esc(teams)
+    names = place_tags(r.esc(teams), m.get("teams"), pos)
     for t in m.get("teams") or []:
         if strip_women(t).lower() in HIGHLIGHT:
-            names = names.replace(r.esc(wname(t)), f"<strong>{r.esc(wname(t))}</strong>")
+            names = names.replace(r.esc(wname(t)), f"<strong>{r.esc(wname(t))}</strong>", 1)
     live = "" if m.get("matchEnded") or m.get("matchType") == "test" else '<span class="tag">In progress</span> '   # a Test in progress has its day flag instead'
     flag, day = "", None
     if m.get("matchType") == "test" and not m.get("matchEnded"):
@@ -376,7 +389,7 @@ def table_html(label, rows):
     return f'<div class="pts">{r.title_row(r.table(f"{label} table", columns, body, row_classes=gold))}</div>'
 
 
-def results_html(picked, cards=None, tables=None, series=None, from_innings=None, now=None):
+def results_html(picked, cards=None, tables=None, series=None, from_innings=None, now=None, positions=None):
     """Matches grouped under International, Women's international, and each league, in priority order. '' if none.
     tables: {league label: points table html}, shown straight after that league's results."""
     from kickoff.events import is_mine_cricket            # here, not at the top: events reads this module too
@@ -390,7 +403,7 @@ def results_html(picked, cards=None, tables=None, series=None, from_innings=None
         groups[label].append(m)
     out = ""
     for label in order:
-        out += f"<h3>{r.esc(label)}</h3><ul class=\"cricket\">{''.join(result_html(m, (cards or {}).get(m['id']), (series or {}).get(m['id'], ''), (from_innings or {}).get(m['id'], 0), now) for m in groups[label])}</ul>{(tables or {}).get(label, '')}"
+        out += f"<h3>{r.esc(label)}</h3><ul class=\"cricket\">{''.join(result_html(m, (cards or {}).get(m['id']), (series or {}).get(m['id'], ''), (from_innings or {}).get(m['id'], 0), now, (positions or {}).get(label)) for m in groups[label])}</ul>{(tables or {}).get(label, '')}"
     return out
 
 
@@ -754,12 +767,13 @@ def standouts_html(items, inline=False):
 
 # ---- The whole cricket block, within the daily call budget -------------------------------------
 
-def run(now, window_start, st, get_matches, get_scorecard, affordable, espn_card=None, espn_table=None, espn_series=None, espn_extra=None, extras_fn=None):
+def run(now, window_start, st, get_matches, get_scorecard, affordable, espn_card=None, espn_table=None, espn_series=None, espn_extra=None, extras_fn=None, tournament_fn=None):
     """Build the cricket section. get_matches() -> (matches, calls used); get_scorecard(id) -> (card, calls used);
     affordable(used) -> how many scorecards fit. espn_card(match) -> a free scorecard or None: tried first, costs no calls.
     espn_table(match) -> the league's points table rows or None.
     espn_series(match) -> every match of the match's bilateral series (espn_cricket.parse_series) or None: a Test or ODI series gets a series table under its first match.
     extras_fn(label, matches, state) -> (html, state): extra html straight after a league's points table (the IPL's caps and closing note, kickoff.ipl); its state is kept under "ipl".
+    tournament_fn(label, matches, now) -> html: a World Cup's group tables and knockouts under its results (kickoff.cricket_wc).
     st: {"seen": [match ids], "status": {id: last status}}.
     Returns {"html", "state", "used", "stats"}; html is '' when there is no cricket to report."""
     try:
@@ -823,16 +837,25 @@ def run(now, window_start, st, get_matches, get_scorecard, affordable, espn_card
         take(m, entry)
     top = rank(found)
     tables, ipl_state = {}, dict(st.get("ipl") or {})
+    prev_pos, positions = dict(st.get("positions") or {}), dict(st.get("positions") or {})
     for m in picked:  # a points table for each league that played, once per league
         label = m["class"]["label"]
         if m["class"]["kind"] == "league" and label not in tables:
-            tables[label] = table_html(label, espn_table(m)) if espn_table else ""
+            rows = espn_table(m) if espn_table else None
+            tables[label] = table_html(label, rows)
+            if tables[label]:                           # tomorrow's place tags: each side's place in the table shown today
+                positions[label] = {x.get("name") or x["team"]: x["pos"] for x in rows}
             if extras_fn:
                 try:
                     extra, ipl_state = extras_fn(label, [x for x in picked if x["class"]["label"] == label], ipl_state)
                     tables[label] += extra
                 except Exception:                      # extras never cost the cricket block its results
                     pass
+        if m["class"].get("tournament") and label not in tables and tournament_fn:
+            try:
+                tables[label] = tournament_fn(label, [x for x in picked if x["class"]["label"] == label], now) or ""
+            except Exception:                          # the tables never cost the World Cup its results
+                tables[label] = ""
     tables = {k: v for k, v in tables.items() if v}
     series, done = {}, set()
     for m in picked:  # one series table per Test or ODI series, under the first of its matches shown
@@ -854,11 +877,11 @@ def run(now, window_start, st, get_matches, get_scorecard, affordable, espn_card
                 from_innings[m["id"]] = n
             test_done[m["id"]] = n if m.get("matchEnded") else max(n - 1, 0)
             test_sig[m["id"]] = sig
-    html = results_html(picked, shown_cards, tables, series, from_innings, now) + standouts_html(top)
+    html = results_html(picked, shown_cards, tables, series, from_innings, now, prev_pos) + standouts_html(top)
     # (until 2026-11-05 a note under the section said how many matches had their standouts checked; it was developer chatter, so it lives in the stats only: picked / checked / skipped)
     new = {"seen": sorted(seen | {m["id"] for m in picked if m.get("matchEnded")})[-400:],
            "status": {**st.get("status", {}), **{m["id"]: m.get("status") for m in picked if not m.get("matchEnded")}},
-           "ipl": ipl_state, "cards": dict(list(cards.items())[-60:]), "test_done": dict(list({**prev_done, **test_done}.items())[-20:]), "test_sig": dict(list({**prev_sig, **test_sig}.items())[-20:]),
+           "ipl": ipl_state, "positions": positions, "cards": dict(list(cards.items())[-60:]), "test_done": dict(list({**prev_done, **test_done}.items())[-20:]), "test_sig": dict(list({**prev_sig, **test_sig}.items())[-20:]),
            "test_figs": dict(list({**prev_figs, **figs}.items())[-20:])}
     try:                                                   # for The Big Stuff (kickoff/events.py): finished matches, with Virat Kohli's figures when he batted
         from kickoff import events                         # here, not at the top: events reads this module too

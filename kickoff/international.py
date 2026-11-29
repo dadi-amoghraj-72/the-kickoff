@@ -77,6 +77,43 @@ def headline_games(nl_window, others, top30):
     return out
 
 
+# D, 2026-11-30: the South American qualifiers are one league of ten sides, so they get their table under their results, like a football league table
+# (# Team P GD Pts), with ESPN's own notes as the zones: blue for the places that qualify, lilac for the inter-confederation play-off.
+TABLE_COMPS = {"fifa.worldq.conmebol": "CONMEBOL qualifying table"}
+QUAL_COLUMNS = [("#", True), ("Team", False), ("P", True), ("W", True), ("D", True), ("L", True), ("GD", True), ("Pts", True)]
+
+
+def _zone(note):
+    d = ((note or {}).get("description") or "").lower()
+    return "blue" if "qualif" in d and "play" not in d else ("lilac" if "play" in d else None)
+
+
+def qualifying_table(name, data):
+    """The group's table from ESPN's standings, '' when it has no single group of readable rows. W, D and L are shown: in a ten-side league with 18 games each
+    they say more than in a club table, and the eight columns fit 360px with country names."""
+    groups = [g for g in (data or {}).get("children") or [] if (g.get("standings") or {}).get("entries")]
+    if len(groups) != 1:
+        return ""
+    rows, zones, legend = [], [], {}
+    for e in groups[0]["standings"]["entries"]:
+        v = {x.get("name"): x.get("displayValue") for x in e.get("stats") or []}
+        try:
+            rows.append([int(v["rank"]), e["team"]["displayName"], int(v["gamesPlayed"]), int(v["wins"]), int(v["ties"]), int(v["losses"]),
+                         f'{int(v["pointDifferential"]):+d}', int(v["points"])])
+        except (KeyError, TypeError, ValueError):
+            return ""
+        z = _zone(e.get("note"))
+        zones.append(z)
+        if z and z not in legend:
+            legend[z] = e["note"]["description"]
+    if [x[0] for x in rows] != list(range(1, len(rows) + 1)):
+        return ""
+    widths = (9, 33, 9, 9, 9, 9, 11, 11)
+    html = r.table(name, QUAL_COLUMNS, rows, zones=zones, legend=list(legend.items()))
+    cols = "<colgroup>" + "".join(f'<col style="width:{w}%">' for w in widths) + "</colgroup>"
+    return '<div class="qualt">' + r.title_row(html).replace("<table>", "<table>" + cols, 1) + "</div>"
+
+
 def active(day, now, nl_window):
     """True if the Nations League has results in this edition's window or a match kicking off within 30 hours."""
     if nl_window:
@@ -109,5 +146,8 @@ def run(day, now, client=None, saved_top30=None):
     others = other_results(day, top30)
     for name, matches in others:
         parts += f"<h3>{r.esc(name)}</h3>" + scoreboard.scores_html(matches)
+        slug = next((k for k, v in COMPETITIONS.items() if v == name), "")
+        if slug in TABLE_COMPS:
+            parts += safe(f"{name} table", lambda: qualifying_table(TABLE_COMPS[slug], espn.standings_of(slug))) or ""
     html = f"<h3>International Football</h3>{parts}" if parts else ""
     return {"html": html, "usage": usage, "top30": new_top30, "problems": problems, "games": headline_games(nl_window, others, top30)}

@@ -52,6 +52,14 @@ class Source:
         """The standings of one ESPN rugby competition (Six Nations, The Rugby Championship, Nations Championship)."""
         return self._json(f"https://site.api.espn.com/apis/v2/sports/rugby/{league}/standings")
 
+    def rugby_on(self, league, day):
+        """One rugby league's games on one day ('20271023'; ESPN refuses a range for rugby): the Rugby World Cup's knockouts (kickoff/rwc.py)."""
+        return self._json(SITE + f"rugby/{league}/scoreboard?dates={day}")
+
+    def rugby_table_of(self, league, season):
+        """The standings of a rugby competition for one season (the Rugby World Cup's pools)."""
+        return self._json(f"https://site.api.espn.com/apis/v2/sports/rugby/{league}/standings?season={season}")
+
     def golf(self, tour):
         """'pga' or 'lpga': the tour's current or latest event."""
         return self._json(SITE + f"golf/{tour}/scoreboard")

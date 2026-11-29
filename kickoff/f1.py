@@ -370,6 +370,23 @@ def title_notes(ds, cs, schedule, rnd, season, closed=()):
     return [f'<p class="f1sum">{r.esc(n)}</p>' for n in notes], new
 
 
+def season_closing(ds, cs, schedule, rnd, season, closed=()):
+    """(html, key) after the season's last round (D, 2026-11-30): "That's the 2026 F1 season. Lando Norris (McLaren) is champion with 423 points, 13 ahead of
+    Max Verstappen. McLaren are the Constructors' champions." Said once (key in closed); ('', None) before the last round or with standings that cannot be read."""
+    key = f"{season}-season"
+    last = max(int(x["round"]) for x in schedule) if schedule else None
+    drivers, teams_ = (ds or {}).get("DriverStandings") or [], (cs or {}).get("ConstructorStandings") or []
+    if key in closed or rnd != last or len(drivers) < 2 or not teams_:
+        return "", None
+    d1, d2 = drivers[0], drivers[1]
+    gap = float(d1["points"]) - float(d2["points"])
+    pts = lambda x: f"{float(x):g}"  # noqa: E731
+    team_ = d1["Constructors"][-1]["name"] if d1.get("Constructors") else ""
+    text = (f"That's the {season} F1 season. {_full(d1)}" + (f" ({team(team_)})" if team_ else "") + f" is champion with {pts(d1['points'])} points, "
+            f"{pts(gap)} ahead of {_full(d2)}. {team(teams_[0]['Constructor']['name'])} are the Constructors' champions.")
+    return f'<p class="f1sum closing">{r.esc(text)}</p>', key
+
+
 # ---- One session, and the whole block ------------------------------------------------------------
 
 def session_html(due, api, story=None, used=None, capture=None, schedule=None, rows_out=None, grid=None):
@@ -481,6 +498,13 @@ def run(now, window_start, st, api, season="current", story=None, grid=None):
         if notes and rnd_ in parts:
             parts[rnd_][1].extend((AFTER_RACE, n_) for n_ in notes)
             closed += new_keys
+        try:                                                   # after the last round: the season's closing note, once
+            note, key = season_closing(got[0], got[1], schedule, rnd_, str(schedule[0]["season"]), closed)
+        except Exception:
+            note, key = "", None
+        if note and rnd_ in parts:
+            parts[rnd_][1].append((AFTER_RACE - 0.1, note))
+            closed.append(key)
     out = "".join(f"<h3>{heading_html(name)}</h3>" + "".join(h_ for _, h_ in sorted(blocks, key=lambda b: -b[0])) for _, (name, blocks) in sorted(parts.items()))   # newest session first
     if waiting:
         out += (f'<p class="muted">Not published by the data source yet, so they will appear in a later edition: {r.esc(", ".join(waiting))}.</p>')

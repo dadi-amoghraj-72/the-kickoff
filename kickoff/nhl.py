@@ -1,6 +1,10 @@
 """NHL, once a week (D, 2026-11-23: stats only): the season's leaders in one table built like the NBA League Leaders table.
 Skaters: goals, assists, points. Goalies: wins, save percentage, shutouts. Top five each, from ESPN's qualified players; each stat's leader in gold.
-Saturday's edition (the quietest day: Sunday and Monday are heavy, Friday has the NBA leaders, Thursday the MLB round-up, Wednesday the NFL tables)."""
+Saturday's edition (the quietest day: Sunday and Monday are heavy, Friday has the NBA leaders, Thursday the MLB round-up, Wednesday the NFL tables).
+
+The weekly standings (D, 2026-11-30) come with the leaders: one table per conference in the NHL's own playoff format, which is the playoff picture as well.
+The top three of each division, then the wild-card race (everyone else in the conference, by the conference order): the first two wild cards are in, a line
+marks the cut. The order is ESPN's conference seed, which already applies the NHL's tiebreaks."""
 from kickoff import render as r
 from kickoff.nba import short_name
 
@@ -34,6 +38,66 @@ def leaders_html(by_stat):
             f'<thead><tr><th class="tt" colspan="4">NHL Leaders</th></tr></thead><tbody>{rows}</tbody></table></div></div>')
 
 
+CODE_FIX = {"NJ": "NJD", "TB": "TBL", "SJ": "SJS", "LA": "LAK"}   # ESPN's two-letter codes made three, the way the NHL writes them
+DIVISIONS = {"Atlantic Division": "Atlantic", "Metropolitan Division": "Metropolitan", "Central Division": "Central", "Pacific Division": "Pacific"}
+WILD_CARDS = 2
+
+
+def _num(e, name):
+    v = next((x for x in e.get("stats") or [] if x.get("name") == name), None)
+    return int(float(v["value"])) if v and v.get("value") is not None else None
+
+
+def picture(data):
+    """[(conference name, [(division short name, [row])], [wild-card row])] in the NHL's playoff format; each row {"team", "gp", "w", "l", "otl", "pts"}.
+    [] when the feed is not the two conferences of two divisions each, or a side cannot be read: no table rather than a wrong one."""
+    out = []
+    confs = (data or {}).get("children") or []
+    if len(confs) != 2:
+        return []
+    for conf in confs:
+        divs = conf.get("children") or []
+        if len(divs) != 2:
+            return []
+        rows = []
+        for d in divs:
+            for e in (d.get("standings") or {}).get("entries") or []:
+                vals = {k: _num(e, k) for k in ("playoffSeed", "gamesPlayed", "wins", "losses", "otLosses", "points")}
+                if None in vals.values():
+                    return []
+                abbr = (e.get("team") or {}).get("abbreviation") or ""
+                rows.append({"div": DIVISIONS.get(d.get("name"), d.get("name", "")), "team": CODE_FIX.get(abbr, abbr), "seed": vals["playoffSeed"], "gp": vals["gamesPlayed"],
+                             "w": vals["wins"], "l": vals["losses"], "otl": vals["otLosses"], "pts": vals["points"]})
+        rows.sort(key=lambda x: x["seed"])
+        tops = [(DIVISIONS.get(d.get("name"), d.get("name", "")), [x for x in rows if x["div"] == DIVISIONS.get(d.get("name"), d.get("name", ""))][:3]) for d in divs]
+        top_teams = {x["team"] for _, t in tops for x in t}
+        out.append((conf.get("name", ""), tops, [x for x in rows if x["team"] not in top_teams]))
+    return out
+
+
+def standings_html(data):
+    """Two tables, Eastern and Western Conference: # · Team · GP · W · L · OTL · PTS, a gold sub-row per division (its top three) and 'Wild Card' (the rest, the cut
+    line after the second). '' when the feed cannot be read."""
+    pic = picture(data)
+    if not pic:
+        return ""
+    cols = "".join(f'<col style="width:{w}%">' for w in (11, 23, 13, 13, 13, 13, 14))
+    out = ""
+    for conf, tops, wild in pic:
+        rows = ""
+        for label, group in tops + [("Wild Card", wild)]:
+            rows += f'<tr class="grp"><td colspan="7">{r.esc(label)}</td></tr>'
+            for i, x in enumerate(group, 1):
+                cut = ' class="nhcut"' if label == "Wild Card" and i == WILD_CARDS and len(group) > WILD_CARDS else ""
+                rows += (f'<tr{cut}><td class="n">{i}</td><td class="n">{r.esc(x["team"])}</td><td class="n">{x["gp"]}</td><td class="n">{x["w"]}</td><td class="n">{x["l"]}</td>'
+                         f'<td class="n">{x["otl"]}</td><td class="n nhpts">{x["pts"]}</td></tr>')
+        out += (f'<div class="pts f1 nba lead nhl nhst"><div class="table-wrap"><table><colgroup>{cols}</colgroup><thead><tr><th class="tt" colspan="7">{r.esc(conf)}</th></tr>'
+                f'<tr><th colspan="7" class="nhsub">Top three in each division and two wild cards reach the playoffs</th></tr>'
+                f'<tr><th class="n">#</th><th class="n">Team</th><th class="n">GP</th><th class="n">W</th><th class="n">L</th><th class="n">OTL</th><th class="n">PTS</th></tr></thead>'
+                f'<tbody>{rows}</tbody></table></div></div>')
+    return out
+
+
 def run(now, day, st, source, force=False):
     """{"html", "state", "stats"}: the table on Saturdays, nothing on other days. A stat that fails is left out; no stat at all counts as a failure."""
     if (day.weekday() != WEEKDAY or not (day.month >= 10 or day.month <= 6)) and not force:        # the season runs October to June
@@ -44,6 +108,11 @@ def run(now, day, st, source, force=False):
             by_stat[label] = source.leaders(category, sort)
         except Exception:
             failed += 1
-    if failed == len(LEADER_STATS):
+    table = ""
+    try:                                                     # the standings are on their own: a feed that fails leaves the leaders
+        table = standings_html(source.standings())
+    except Exception:
+        pass
+    if failed == len(LEADER_STATS) and not table:
         raise RuntimeError("no NHL leaders")
-    return {"html": leaders_html(by_stat), "state": st or {}, "stats": {"failed": failed, "calls": getattr(source, "calls", 0)}}
+    return {"html": leaders_html(by_stat) + (f'<h3>Standings</h3>{table}' if table else ""), "state": st or {}, "stats": {"failed": failed, "calls": getattr(source, "calls", 0), "standings": bool(table)}}

@@ -13,7 +13,7 @@ import os
 from datetime import datetime, timezone
 
 from kickoff import f1blurb, f1grid
-from kickoff import around, awards, bigstuff, budget, nhl, ontoday, young_sports, youngguns, cricket, cricketcache, f1, football, football_season, ipl, mlb, nba, nfl, order, preview, render, tennis
+from kickoff import around, awards, bigstuff, cricket_wc, budget, nhl, ontoday, young_sports, youngguns, cricket, cricketcache, f1, football, football_season, ipl, mlb, nba, nfl, order, preview, render, tennis
 from kickoff import notes, settings, sportsnews
 from kickoff import state as state_files
 from kickoff.sources import espn, espn_cricket, espn_mlb, espn_nba, espn_nfl, espn_nhl, espn_tennis, feeds, jolpica, wikipedia
@@ -96,7 +96,8 @@ def real_adapters(client=None, env=None):
         wiki = wikipedia.Source()
         got = cricket.run(now, espn.window_start(day), old, get_matches, cricket_source.get_scorecard, cricket_source.scorecards_affordable,
                           espn_card=card, espn_table=table, espn_series=series, espn_extra=lambda ms: cricket.espn_matches(espn_cricket.Feed()),
-                          extras_fn=ipl.extras_for(day.year, wiki) if day.month in (3, 4, 5, 6) else None)
+                          extras_fn=ipl.extras_for(day.year, wiki, espn_cricket.Feed()),
+                          tournament_fn=cricket_wc.tournament_fn(espn_src.feed_standings, espn_src.series_on))
         new = dict(got["state"])
         html_awards = ""
         if day.month in (4, 5, 6):                                  # the IPL's end-of-season awards, the first morning the season page has them
