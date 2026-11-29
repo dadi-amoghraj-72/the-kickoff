@@ -8,7 +8,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from kickoff import champions, chess_live, clubs, events, importance
+from kickoff import champions, chess_live, clubs, darts, events, importance
 from kickoff import cricket as cricket_mod
 from kickoff import f1 as f1_mod
 from kickoff import nba as nba_mod
@@ -459,13 +459,39 @@ def chess(src, now, end, weekday, watch=False):
     return out
 
 
+def darts_sessions(src, now, end, weekday, watch=False):
+    """The PDC World Championship's sessions (D, 2026-11-30), at their start in SGT: 'Darts: World Championship · First Round (4 matches)'; from the quarter-finals
+    each match is named and ranks as a knockout (the final as a final). The week ahead keeps only the quarter-finals on."""
+    if not hasattr(src, "wikitext"):
+        return []
+    today = (now + timedelta(hours=8)).date()
+    if not darts.in_window(today) and not darts.in_window(today + timedelta(days=6)):
+        return []
+    year = darts.season_of(today)
+    try:
+        text = src.wikitext(darts.TITLE.format(y=year))
+    except Exception:
+        return []
+    out = []
+    for start, label, ms in darts.sessions(text or "", year, now, end):
+        rounds = {m["round"] for m in ms}
+        stage = "final" if "F" in rounds else ("knockout" if rounds & {"QF", "SF"} else "regular")
+        if watch and stage == "regular":
+            continue
+        named = [f"{darts.short(m['p1'])} v {darts.short(m['p2'])}" for m in ms if m["p1"] and m["p2"]]
+        what = f"{label} \u00b7 " + ", ".join(named) if stage != "regular" and named else f"{label} ({len(ms)} match{'es' if len(ms) != 1 else ''})"
+        out.append(fixture("darts", "Darts", f"Darts: World Championship \u00b7 {what}", start, importance.story_score("darts", stage, weekday=weekday), False, stage))
+    return out
+
+
 def collect(src, now, end, weekday, mine_nba=(), watch=False, tracked_nba=()):
     """Every fixture that matters between now and end (UTC datetimes). Returns (fixtures sorted by time, [sports that failed])."""
     out, failed = [], []
     for sport, fn in (("football", lambda: football(src, now, end, weekday, watch)), ("nba", lambda: nba(src, now, end, weekday, set(mine_nba), set(tracked_nba), watch)), ("nfl", lambda: nfl(src, now, end, weekday)),
                       ("mlb", lambda: mlb(src, now, end, weekday)), ("cricket", lambda: cricket(src, now, end, weekday)), ("f1", lambda: f1(src, now, end, weekday)),
                       ("tennis", lambda: tennis(src, now, end, weekday)), ("golf", lambda: golf(src, now, end, weekday)),
-                      ("ufc", lambda: ufc(src, now, end, weekday)), ("badminton", lambda: badminton(src, now, end, weekday)), ("chess", lambda: chess(src, now, end, weekday, watch))):
+                      ("ufc", lambda: ufc(src, now, end, weekday)), ("badminton", lambda: badminton(src, now, end, weekday)), ("chess", lambda: chess(src, now, end, weekday, watch)),
+                      ("darts", lambda: darts_sessions(src, now, end, weekday, watch))):
         try:
             out += fn()
         except Exception:

@@ -1,0 +1,4026 @@
+{{Short description|2025 edition of the Women's Handball World Championship}}
+{{Infobox international handball competition
+| tourney_name = 2025 Women's Handball World Championship
+| other_titles = Handball-Weltmeisterschaft der Frauen 2025 {{nobold|{{in lang|de}}}}<br>Wereldkampioenschap handbal vrouwen 2025 {{nobold|{{in lang|NL}}}}
+| image = 2025 World Women's Handball Championship logo.svg
+| size = 310px
+| caption = Catch the Dream
+| country = Germany
+| country2 = Netherlands
+| dates = {{nowrap|26 November – 14 December}}
+| num_teams = 32
+| confederations = 5
+| venues = 5
+| cities = 5
+| champion_other = {{hbw|NOR}}
+| count = 5
+| second_other = {{hbw|GER}}
+| third_other = {{hbw|FRA}}
+| fourth_other = {{hbw|NED}}
+| matches = 108
+| goals = 5959
+| attendance = {{#expr: 5527 + 1579 + 1057 + 750 + 2122 + 1523 + 740 + 900 + 2122 + 1847 + 5527 + 1861 + 440 + 750 + 5527 + 2027 + 9000 + 800 + 2035 + 1300 + 5527 + 3153 + 1800 + 1100 + 5527 + 3153 + 5527 + 2801 + 1250 + 5527 + 2879 + 387 + 1100 + 2000 + 480 + 500 + 2908 + 1553 + 1475 + 1000 + 2908 + 1873 + 7122 + 265 + 9000 + 850 + 1000 + 7122 + 7122 + 520 + 1925 + 550 + 1925 + 185 + 1925 + 300 + 400 + 500 + 9049 + 1050 + 9049 + 2825 + 650 + 9049 + 4580 + 485 + 4562 + 630 + 4562 + 700 + 500 + 10522 + 4765 + 700 + 10522 + 8100 + 400 + 10722 + 9000 + 165 + 6254 + 820 + 6254 + 2840 + 6254 + 500 + 400 + 450 + 2050 + 600 + 5125 + 9000 + 10522 + 10522 + 400 + 500 + 500 + 9000 + 600 + 2845 + 5555 + 9000 + 9000 + 9000}}
+| top_scorer = {{hbwicon|NOR}} [[Henny Reistad]]<br>(55 goals)
+| player = {{hbwicon|NOR}} Henny Reistad
+| previous = 2023 World Women's Handball Championship
+| next = 2027 World Women's Handball Championship
+}}
+The '''2025 IHF Women's Handball World Championship''' was the 27th edition of the [[IHF World Women's Handball Championship]], the biennial international [[handball]] championship organised under the aegis of [[International Handball Federation|IHF]] for the women's national teams across the world. The tournament was held from 26 November to 14 December 2025.
+
+The championship was jointly hosted by Germany and the Netherlands. It was the fourth time in history that the championship was jointly hosted.<ref>{{cite web|title=IHF Council awards events up to 2027 |url=https://www.ihf.info/media-center/news/ihf-council-awards-events-2027 |date=28 February 2020 |publisher=IHF |access-date=26 August 2020}}</ref> The final was held in [[Rotterdam Ahoy|Ahoy Arena]].
+
+For the third time, 32 teams took part, following the expansion in 2021. Continental championships acted as qualification, with the exception of Europe, who also use their own qualification process alongside the European Championship. Qualifiers took place between October 2024 and April 2025. [[Egypt women's national handball team|Egypt]], [[Faroe Islands women's national handball team|Faroe Islands]] and [[Switzerland women's national handball team|Switzerland]] made their debut at the championship, with the Faroes becoming the smallest nation to ever qualify.
+
+[[France women's national handball team|France]] were the defending world champions, having won the [[2023 World Women's Handball Championship|2023]] edition after beating [[Norway women's national handball team|Norway]] 31–28 in the final in [[Herning]], but were eliminated in the semifinals by Germany. Norway defeated [[Germany women's national handball team|Germany]] 23–20 in the final to claim their third title.<ref>{{cite web|title=Norway deny Germany fairytale finish to claim world title and complete golden treble|url=https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/news/258585|date=14 December 2025|publisher=IHF |access-date=14 December 2025}}</ref>
+
+This tournament was considered a success and broke the single tournament attendance record, with 353,151 spectators.<ref>{{Cite web | title=IHF {{!}} "Hands up for more": 2025 IHF Women's World Championship sets new benchmark | url=https://www.ihf.info/media-center/news/hands-more-2025-ihf-womens-world-championship-sets-new-benchmark | access-date=2026-01-25 | website=www.ihf.info}}</ref>
+
+==Bidding process==
+On 11 October 2018, the IHF announced the bidders for the championship.<ref>{{cite news |title=Bidders for upcoming IHF events |url=https://www.ihf.info/media-center/news/bidders-upcoming-ihf-events |publisher=IHF |date=11 October 2018 |archive-url=https://web.archive.org/web/20191010072444/http://www.ihf.info/media-center/news/bidders-upcoming-ihf-events |archive-date=10 October 2019 |url-status=live}}</ref>
+*{{KOR}}
+*{{SRB}}
+However, both bids withdrew. On 25 September 2019, the next bids were as follows:<ref>{{cite news |title=2025 and 2027 Men's and Women's World Championships |url=https://www.ihf.info/node/10057 |publisher=IHF |date=25 September 2019}}</ref><ref>{{cite news |title=Germany, Netherlands propose joint bid for World Women's Handball Championship |url=https://www.sportbusiness.com/news/germany-netherlands-propose-joint-bid-for-world-womens-handball-championship/ |work=SportBusiness |date=27 September 2019}}</ref>
+*'''{{GER}} and {{NED}}'''
+On 28 February 2020, the tournament was awarded to Germany and Netherlands unopposed at its meeting held in [[Cairo]], Egypt.<ref>{{cite news |title=IHF Council awards events up to 2027 |url=https://www.ihf.info/media-center/news/ihf-council-awards-events-2027 |publisher=IHF |date=28 February 2025}}</ref><ref name="auto1">{{Cite web| title=Council Meeting Minutes | url=https://www.handball.no/globalassets/nhf-sentralt/om-oss/organisasjon/protokoller/ehf-og-ihf/ihf-council/20200330ihf-minutes-council-27-2802.pdf | archive-url=https://web.archive.org/web/20200427155235/https://www.handball.no/globalassets/nhf-sentralt/om-oss/organisasjon/protokoller/ehf-og-ihf/ihf-council/20200330ihf-minutes-council-27-2802.pdf | archive-date=2020-04-27}}</ref> It will be fourth time in history that the championship is jointly hosted after [[1995 World Women's Handball Championship|1995]], [[1999 World Women's Handball Championship|1999]] and [[2023 World Women's Handball Championship|2023]]. Overall, this is Germany's fourth time hosting after [[1965 World Women's Handball Championship|1965]],{{efn|As [[West Germany]].}} [[1997 World Women's Handball Championship|1997]] and [[2017 World Women's Handball Championship|2017]]. This will be Netherlands's third time hosting the world championship after [[1971 World Women's Handball Championship|1971]] and [[1986 World Women's Handball Championship|1986]].
+{{notelist}}
+
+==Preparations==
+*On 27 November 2024, [[Tess Lieder]], a member of the [[2019 World Women's Handball Championship|2019]] winning squad with the Netherlands, was announced as an ambassador.<ref>{{Cite web|url=https://rotterdamtopsport.nl/tess-lieder-ambassadeur-wk-vrouwen-handbal-2025/|title=Tess Lieder ambassadeur WK Vrouwen Handbal 2025 - Rotterdam Topsport|date=November 26, 2024}}</ref>
+{{external media
+| float = right
+| width = 22em
+| topic = '''2025 World Women's Handball Championship – Official Music Video'''
+| caption =  <!-- text placed left or right of headerimage --->
+| headerimage = [[File:YouTube 2024.svg|alt=YouTube logo|x20px]]
+| title = 
+| image1 =
+| image2 =
+| image3 =
+| audio1 =
+| audio2 =
+| audio3 =
+| video1 = [https://www.youtube.com/watch?v=6T8cIHRHbgc Official Music Video]
+| video2 =
+| video3 =
+| model1 =
+| model2 =
+| model3 =
+}}
+*On 18 September 2025, the official song "'''Hands Up for More'''", sung by [[Lucille & Bria X]], was released.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/offical-anthem-hands-more-sets-tone-2025-ihf-womens-world-championship|title=IHF {{pipe}} Offical [sic] anthem "Hands Up For More" sets the tone for the 2025 IHF Women's World Championship|website=www.ihf.info}}</ref>
+*On 22 October 2025, a 54-square-metre artwork in [[Stuttgart]] was unveiled in preparation for the tournament.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/54-square-metre-artwork-unveiled-stuttgart-ahead-2025-ihf-womens-world|title=IHF {{pipe}} 54-Square-Metre artwork unveiled in Stuttgart ahead of the 2025 IHF Women's World Championship|website=www.ihf.info}}</ref>
+*On 28 November 2025, more tickets for the main round were released.<ref>{{Cite web|url=https://www.handball.net/news/neue-tickets-fur-den-6-dezember-verfugbar|title=Neue Tickets für den 6. Dezember verfügbar|website=www.handball.net}}</ref>
+*"'''Catch the Dream'''" will be the official motto of the competition.<ref name="Motto and Dutch venues">{{cite web|url=https://www.ihf.info/media-center/news/catch-dream-2025-ihf-womens-world-championship-final-venue-announced |title="Catch the Dream" at the 2025 IHF Women's World Championship, as final venue is announced |publisher=[[International Handball Federation]]|date=5 April 2023|access-date=8 April 2023}}</ref>
+
+===Tickets===
+On 21 November 2024, the first tickets were released.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/match-schedule-released-and-tickets-sale-2025-ihf-womens-world-championship|title=IHF {{pipe}} Match schedule released and tickets on sale for 2025 IHF Women's World Championship|website=www.ihf.info}}</ref> By 24 January 2025, [[Dortmund]] stated that there is high demand for the tournament and 30% of tickets have been sold, with Germany's games in [[Stuttgart]] being sold out.<ref>{{Cite web|url=https://www.westfalenhallen-gruppe.de/pressebereich/pressemitteilungen/detail/frauen-wm-2025-wird-zum-bestseller-grosse-ticketnachfrage-fuer-hauptrunde-in-dortmund/|title=Frauen-WM 2025 wird zum Bestseller: Große Ticketnachfrage für Hauptrunde in Dortmund|date=January 24, 2025|website=www.westfalenhallen-gruppe.de}}</ref>
+
+==Summary==
+===Preliminary round===
+'''Group A'''
+
+In [[#Group A|Group A]], the start of the group of death saw Romania triumph over wildcards Croatia 33–24.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/rapturing-romania-roar-past-croatia-clinch-big-win|title=IHF {{pipe}} Rapturing Romania roar past Croatia to clinch big win|website=www.ihf.info}}</ref> The Croats led at the start of proceedings before a 6–0 run gave the Romanians a 12–8 advantage that before the Croatian reduced the deficit to at half time to 13–12. Close at the half, a solid display by the Romanians in the second half meant they led the whole time for the final 30 minutes and secured an opening win. The later game saw European runners-up Denmark beat a poor Japanese team, who were going into the worlds as Asian champions, 36–19.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/denmark-dominate-japan-open-germanynetherlands-2025-style|title=IHF {{pipe}} Denmark dominate Japan to open Germany/Netherlands 2025 in style|website=www.ihf.info}}</ref> The Danes completely dominated, with the Japanese only scoring a measly 6 goals at half time. 
+
+Two days later, Romania secured their passage to the main round after narrowly beating Japan, 31–27.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/romania-sail-main-round-hard-fought-win-against-japan|title=IHF {{pipe}} Romania sail to main round with hard-fought win against Japan|website=www.ihf.info}}</ref> A much improved Japanese team fought tooth and nail with the Romanians and were level for approximately the whole game, but slightly fell behind in the last ten minutes to concede defeat. Denmark earned a spot in the main round by beating Croatia 35–24.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/denmark-progress-main-round-second-consecutive-double-digit-win|title=IHF {{pipe}} Denmark progress to main round with second consecutive double-digit win|website=www.ihf.info}}</ref> 
+
+'''Group B'''
+
+In [[#Group B|Group B]], debutants Switzerland thrashed Iran 34–9.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/switzerland-shine-debut-win|title=IHF {{pipe}} Switzerland shine in debut win|website=www.ihf.info}}</ref> After a slow start, with the Iranians even scoring the first goal, The Swiss scored many fast break goals and tore apart the Iranian defense, while Iran only scored two goals in the second half. In the second encounter, Hungary defeated Africans, Senegal, 26–17.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/hungary-pull-away-senegal-late-claim-confident-win|title=IHF {{pipe}} Hungary pull away from Senegal late to claim confident win|website=www.ihf.info}}</ref> The Hungarians found it very difficult to pull away from the Senegalese, who were only down by one goal (10–9) early in the second half, but an 8–2 run by Hungary made the difference as the European bronze medalists managed to break away. Senegal were also helped by their goalkeeper and player of the match, [[Justicia Toubissa Elbeco]].
+
+The Swiss were able to avoid an upset by triumphing over a tough Senegalese team 25–24.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/switzerland-take-hard-fought-win-reach-their-first-ever-world-championship-main|title=IHF {{pipe}} Switzerland take hard-fought win to reach their first-ever World Championship main round|website=www.ihf.info}}</ref> The African side held an early 4–2 lead but a 5–0 run helped Switzerland get a more comfortable lead, forcing Senegal to use time a time out. 14–13 to Switzerland at the half, Senegal started better and regained the advantage at 17–15, but another run of Swiss goals put the game back in Switzerland's favour. From 24–20 down, Senegal managed to cut the deficit, but the comeback was too late and the last play of th game saw Senegal score to achieve a 25–24 final score for the Swiss. Group favourites, Hungary, score a tournament high 47 goals to destroy Iran 47–13 and qualify for the main round.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/hungary-hit-47-dominant-win-over-iran|title=IHF {{pipe}} Hungary hit 47 in a dominant win over Iran|website=www.ihf.info}}</ref>
+
+'''Group C'''
+
+Co-hosts Germany started [[#Group C|Group C]] in winning ways after securing a 32–25 win over Iceland, led by the seven goals from player of the match [[Alina Grijseels]].<ref>{{Cite web|url=https://www.ihf.info/media-center/news/co-hosts-germany-start-strong-against-iceland|title=IHF {{pipe}} Co-hosts Germany start strong against Iceland|website=www.ihf.info}}</ref> The score was 25–22 in the 49th minute, but a 5–0 run by the Germans sealed the win. The later game saw Serbia come out victors against returnees Uruguay by a 31–19 scoreline after leading most of the game.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/serbia-prove-too-strong-resilient-uruguay|title=IHF {{pipe}} Serbia prove too strong for resilient Uruguay|website=www.ihf.info}}</ref>
+
+In matchday 2, Germany secured their passage to the main round with a 38–12 win over group underdogs Uruguay.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/germany-through-main-round-after-clear-win-over-uruguay|title=IHF {{pipe}} Germany through to main round after clear win over Uruguay|website=www.ihf.info}}</ref> For the first half, even though they didn't score many, the Uruguayans did a good job making Germany work for their early goals. The Germans were also very sloppy in the first half. But the second half was more comfortable for the co-hosts asthey won it 23–5 to make sure they move on to Dortmund in the next round. Later on, an all-European fight saw Serbia scrape to a 27–26 victory over Iceland.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/dramatic-win-over-iceland-sees-serbia-through-main-round|title=IHF {{pipe}} Dramatic win over Iceland sees Serbia through to main round|website=www.ihf.info}}</ref> The encounter started tight and level at 8–8 but the Serbs had a 3–0 run to make it 11–8. The Serbian team frustrated Iceland and had a six goal lead going into the final 13 minutes, before the drama ensued. A near 10 minute goal drought, plus some five Icelandic goals made a 25–19 Serbia lead turn into 25–24 in the closing minutes. Iceland missed a fast break goal that could've leveled it at 25-all and Serbia finally broke the 10 minute drought and would later make it 27–25, before Iceland scored an empty goal and had the last possession to equalise, but the attempt was saved and Serbia held on.
+
+In a game to decide who advanced,<ref>{{Cite web | title=IHF {{!}} Iceland secure main round berth with win over Uruguay | url=https://www.ihf.info/media-center/news/iceland-secure-main-round-berth-win-over-uruguay | access-date=2026-01-25 | website=www.ihf.info}}</ref> They led the game completely and didn't let Uruguay score for 13 minutes between the 24th and 37th minutes. In the final game of the group, Germany dominated Serbia seal first place by a score of 31–20 to make it three wins out of three heading into Dortmund.<ref>{{Cite web | title=IHF {{!}} Co-hosts Germany make it three out of three and win group in Stuttgart | url=https://www.ihf.info/media-center/news/co-hosts-germany-make-it-three-out-three-and-win-group-stuttgart | access-date=2026-01-25 | website=www.ihf.info}}</ref>
+
+'''Group D'''
+
+The opening match of [[#Group D|Group D]], saw Spain labour to a 26–17 win over Paraguay.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/new-look-spain-open-win-paraguay-battle-all-way|title=IHF {{pipe}} New-look Spain open with win as Paraguay battle all the way|website=www.ihf.info}}</ref> The Spaniards led the whole game but couldn't run riot over the spirited Paraguayans. Montenegro secured at winning start after beating debutants Faroe Islands 32–27.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/montenegro-take-honours-historic-day-faroe-islands|title=IHF {{pipe}} Montenegro take the honours on historic day for Faroe Islands|website=www.ihf.info}}</ref> After a tight start, the Montenegrins would take a two goal lead by the 14th minute and they never threw the advantage away, helped by goalkeeper, [[Armelle Attingré]] achieving a 45% saving rate.
+
+On the next gameday, Montenegro became one of the first teams to reach the main round after defeating a, once again, spirited Paraguay team 33–24, where they led the whole game, with Paraguay reducing the difference to single digits late on.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/two-games-two-wins-four-points-and-main-round-montenegro-first-through-trier|title=IHF {{pipe}} Two games, two wins, four points and the main round – Montenegro first through from Trier|website=www.ihf.info}}</ref> The next game in [[Trier]] saw the first upset of the tournament with the Faroe Islands shocking Spain 27–25.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/strong-second-half-showing-makes-history-faroes-first-ever-world-championship-win|title=IHF {{pipe}} Strong second half showing makes history for Faroes with first-ever World Championship win|website=www.ihf.info}}</ref> With Spain being up 14–11 at the break, the Faroes came back flying to tie the game. The entire second half was neck and neck, but with a minute left, the Spaniards failed to equalise and by the end, [[Jana Mittún]] scored a last gasp goal to cement the upset for the islanders.
+
+Faroe Islands secured their second win and sent themselves to the main round after beating Paraguay 36–25.<ref>{{Cite web | title=IHF {{!}} Faroes through to main round on World Championship debut | url=https://www.ihf.info/media-center/news/faroes-through-main-round-world-championship-debut | access-date=2026-01-25 | website=www.ihf.info}}</ref> The Faroes led by three to five goals during the first half, while the second half went the same way as Faroe Islands earned an eleven goal win, condemning the South Americans to the President's Cup. The final game of the group saw Spain overcome their previous upset to the Faroe Islands and defeated Montenegro 31–26 to win the group on a three-way tie.<ref>{{Cite web | title=IHF {{!}} Spain turn it on against Montenegro as both move to next phase | url=https://www.ihf.info/media-center/news/spain-turn-it-against-montenegro-both-move-next-phase | access-date=2026-01-25 | website=www.ihf.info}}</ref> In a game they predominantly led the whole time, Spain cemented first place in the group heading into the main round.
+
+'''Group E'''
+
+The opening match of [[#Group E|Group E]] was Austria vs African debutants Egypt. The match resulted with a 29–20 win for the Austrians.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/austria-survive-challenge-debutants-egypt-clinch-maiden-win|title=IHF {{pipe}} Austria survive challenge from debutants Egypt to clinch maiden win|website=www.ihf.info}}</ref> The Egyptians started brilliantly, being ahead for the first 17 minutes and taking advantage of Austrian mistakes. But the Europeans managed to  come back after a 3–0 run, alongside reducing Egypt goals, gave Austria a lead at the interval. Austria started the second half better and broke away, helped by Egypt having 20 turnovers in the game. Co-hosts Netherlands got their campaign up and running with a 32–25 win over perennial participants, Argentina.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/sold-out-ahoy-arena-inspires-netherlands-winning-start|title=IHF {{pipe}} Sold-out Ahoy Arena inspires Netherlands to winning start|website=www.ihf.info}}</ref> Despite a nervous start, the Dutch, while not by much, were ahead the entire game and never looked like relinquishing it.
+
+In one of the tightest games on paper, Austria confirmed their main round spot with a 27–23 close clash win over Argentina.<ref>{{Cite web | title=IHF {{!}} Close encounter sees Austria progress at Argentina's expense | url=https://www.ihf.info/media-center/news/close-encounter-sees-austria-progress-argentinas-expense | access-date=2026-01-25 | website=www.ihf.info}}</ref> The Argentinians took an early 7–3 advantage after ten minutes. But a 5–0 run, coupled with a Argentina not scoring for 10 minutes changed the game in Austria's way. The score was level at 12–12 going into half time. An early 4–1 run for the Austrians gave them a lead they never gave up. Argentina chances of winning were reduced after a red card for [[Elke Karsten]] with 10 minutes left was issued. After a stunning start by Egypt, holding back the co-hosts Netherlands incredibly well, the Dutch scored many goals just before half time and held back the Egyptian offense in the second half to win the game 37–15 and make the next round.<ref>{{Cite web | title=IHF {{!}} Fast break flurry provides Netherlands pathway to main round | url=https://www.ihf.info/media-center/news/fast-break-flurry-provides-netherlands-pathway-main-round | access-date=2026-01-25 | website=www.ihf.info}}</ref>
+
+'''Group F'''
+
+In [['s-Hertogenbosch]], [[#Group F|Group F]] commenced with a 36–20 win for the Poles against Asian wildcards China.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/poland-control-china-clash-mark-winning-start|title=IHF {{pipe}} Poland control China clash to mark winning start|website=www.ihf.info}}</ref> The Chinese underdogs gave Poland a very good fight in the opening 30 minutes, even leading for the opening minutes and refused to back away when behind, leaving the score at 15–12 at the half time. But once the second half started, it was completely different story. Poland annihilated China 21–8 in the last thirty minutes to 100% make sure the Poles wouldn't be shocked. Defending champions France easily cruised to a 43–18 win over Tunisia to commence their title defense in style.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/reigning-champions-france-launch-their-title-defence-commanding-victory-against|title=IHF {{pipe}} Reigning champions France launch their title defence with a commanding victory against Tunisia|website=www.ihf.info}}</ref> France won both halves with ease, player of the match, [[Suzanne Wajoka]], leading the scoring with 10.
+
+Tunisia almost managed a historic result, but fell away in the last minutes to lose to Poland 29–26.<ref>{{Cite web | title=IHF {{!}} Poland edge out Tunisia in final minutes to book main round spot | url=https://www.ihf.info/media-center/news/poland-edge-out-tunisia-final-minutes-book-main-round-spot | access-date=2026-01-25 | website=www.ihf.info}}</ref> Both teams had three goals lead in the first half but the score was level at 12–12. Both side traded leads in the second half but Poland snuck themselves ahead late on to qualify for the main round. 68 goals were shared between France and China, but the French scored 47 of them to win 47–21.<ref>{{Cite web | title=IHF {{!}} France secure main round with another high-scoring game | url=https://www.ihf.info/media-center/news/france-secure-main-round-another-high-scoring-game | access-date=2026-01-25 | website=www.ihf.info}}</ref> Wajoka again led the scoring with seven.
+
+'''Group G'''
+
+In [[#Group G|Group G]], Brazil came out 41–20 winners over returnees Cuba.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/brazil-earn-commanding-win-over-cuba|title=IHF {{pipe}} Brazil earn commanding win over Cuba|website=www.ihf.info}}</ref> After an impressive Cuban first half where they were very competitive, The Brazilian broke through to record an easy win. Sweden played Czech Republic later on in the day, where the Swedes won an all-European clash 31–23.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/sweden-claim-opening-win-despite-novotnas-heroics|title=IHF {{pipe}} Sweden claim opening win despite Novotná's heroics|website=www.ihf.info}}</ref> The Swedes held a narrow lead the whole game before making it more comfortable at the end, despite Czech goalkeeper, [[Sabrina Novotná]], saving 17 times.
+
+On gameday two, a brilliant second half for Brazil ensured a 28–22 over Czech Republic, becoming the first team outside of Europe to beat a European team.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/strong-second-half-comeback-helps-brazil-reach-main-round|title=IHF {{pipe}} Strong second-half comeback helps Brazil reach main round|website=www.ihf.info}}</ref> The Czechs were dominant in the first half, having a 15–12 half time advantage. they increased their lead at the restart to 17–12, but the Brazilians turned a gear and came storming back, making it 18–18 after Czech Republic didn't score for 12 minutes. The rest of the game, Brazil took their first lead in the 49th minute and never looked back. The second game was held between Cuba and Sweden, where no mishaps took place and Sweden cruised to a 46–17 win and advancd to the main round, with the Swedes boasting a 81% shooting efficiency in the first half.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/sweden-book-main-round-berth-after-beating-cuba|title=IHF {{pipe}} Sweden book main round berth after beating Cuba|website=www.ihf.info}}</ref>
+
+'''Group H'''
+
+In [[#Group H|Group H]], the first game of the group was Angola vs Kazakhstan, where the Angolans sealed a convincing 38–20 win over the Kazakhs.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/angola-ease-opening-day-win|title=IHF {{pipe}} Angola ease to opening day win|website=www.ihf.info}}</ref> The later game of matchday 1 saw the Olympic and European defending champions, Norway, with their first game at a major tournament under new coach [[Ole Gustav Gjekstad|Ole Gjekstad]], beat South Korea 34–19.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/day-one-win-one-gjekstad-era-gets-underway-norway-dispatch-korea|title=IHF {{pipe}} Day one, win one: Gjekstad era gets underway as Norway dispatch Korea|website=www.ihf.info}}</ref> Tight at the start, a dominant second half confirmed a comprehensive win.
+
+Despite an early lead for South Korea, African champions Angola emphatically fought back to earn a easy win over the Asians 34–23 buoyed by a 45% save rate by Angolan goalkeeper and player of the match [[Marta Samuel Alberton]]. The Angolans became the first Africans to progress.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/african-champions-through-main-round-clear-win-over-korea|title=IHF {{pipe}} African champions through to main round with clear win over Korea|website=www.ihf.info}}</ref> Matchday two's next game saw Norway obliterate Kazakhstan 41–16.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/another-main-round-spot-norway-kazakhstan-have-one-last-chance|title=IHF {{pipe}} Another main round spot for Norway as Kazakhstan have one last chance|website=www.ihf.info}}</ref> Resting a few of their more important players, the Norwegians led the whole match to seal an comfortable win and advanced to the main round.
+
+==Venues==
+Five venues were used in the tournament. While every venue bar [[Dortmund]] hosted the preliminary round, only Dortmund and [[Rotterdam]] hosted a main round and quarterfinals with the latter hosting the semifinals and final.
+
+{| class="wikitable sortable" style="text-align:center;margin:auto;"
+|-
+|+Tournament venues information
+|-
+! Venue
+! {{abbr|Rounds|Rounds that the venue hosted}}
+! {{Abbr|Games|Total number of games at the venue.}}
+|-
+| {{flagicon|NED}} [[Rotterdam Ahoy|Ahoy Arena]] || Group [[#Group A|A]] and [[#Group E|E]], Main round [[#Group I 2|Group I]] and [[#Group III|Group III]], [[#Quarterfinals|Quarterfinals]], [[#Semifinals|Semifinals]] and [[#Final|Final]] || 48
+|-
+| {{flagicon|GER}} [[Westfalenhalle]] || Main round [[#Group II 2|Group II]], [[#Group IV|Group IV]] and [[#Quarterfinals|Quarterfinals]] || 20
+|-
+| {{flagicon|GER}} [[Porsche-Arena]] || Group [[#Group C|C]] and [[#Group G|G]] || 12
+|-
+| {{flagicon|GER}} [[Trier Arena|SWT Arena]] || Group [[#Group D|D]] and [[#Group H|H]] || 12
+|-
+| {{flagicon|NED}} [[Maaspoort]] || Group [[#Group B|B]] and [[#Group F|F]] and [[#Presidents Cup|Presidents Cup]] || 28
+|}
+
+===Germany===
+On 16 May 2022, the [[German Handball Association|German Handball Association (DHB)]] presented the German venues:<ref>{{cite web|url=https://www.dhb.de/de/redaktionsbaum/verband/grosse-buehnen-fuer-die-frauen-wm-2025-/ |title=Grosse Bühnen für die Frauen-WM 2025 |publisher=German Handball Federation|language=de|date=16 May 2022|access-date=23 May 2022}}</ref> All venues have previous experience with hosting a World Handball Championship.
+
+====Overview of venues====
+*The [[Westfalenhallen|Westfalenhalle]] in [[Dortmund]] was the biggest German venue, at a capacity of 12,000. Over its 73-year history, it has organised several championships in [[Darts]], [[Figure Skating]], [[Gymnastics]], [[Ice Hockey]] and [[Table Tennis]]. Handball related, the hall has hosted the men's world championship in [[1961 World Men's Handball Championship|1961]], [[1982 World Men's Handball Championship|1982]] and [[2007 World Men's Handball Championship|2007]], plus a women's championship in [[1965 World Women's Handball Championship|1965]].<ref>{{Cite web|url=https://worldhandball25.com/nl/dortmund/|title=Dortmund}}</ref>
+*The [[Porsche-Arena]] in [[Stuttgart]] was built in 2006. The venue has hosted the [[2007 World Men's Handball Championship]] and [[2015 Rhythmic Gymnastics World Championships]].<ref>{{Cite web|url=https://worldhandball25.com/stuttgart/|title=Stuttgart}}</ref>
+*The [[Trier Arena|SWT Arena]] in [[Trier]] hosts 5,400 spectators. The venue has numerous activities, but the only previous major tournament it has hosted was the [[2017 World Women's Handball Championship]].<ref>{{Cite web|url=https://worldhandball25.com/trier/|title=Trier}}</ref>
+
+{| class="wikitable" style="text-align:center"
+|-
+!rowspan="4" colspan="2"|
+{{location map+ |Germany |caption= |position=center |width=250px |places=
+{{Location map~|Germany|lat=51.492569|long= 7.451667|label=[[Dortmund]]|position=right}}
+{{Location map~|Germany|lat=48.792222|long= 9.231944|label=[[Stuttgart]]|position=right}}
+{{location map~|Germany|lat=49.7468826|long=6.6347507|label=[[Trier]]|position=top}}
+}}
+!{{flagdeco|GER}} [[Dortmund]]
+!{{flagdeco|GER}} [[Stuttgart]]
+!{{flagdeco|GER}} [[Trier]]
+|-
+|[[Westfalenhallen|Westfalenhalle]]
+|[[Porsche-Arena]]
+|[[Trier Arena|SWT Arena]]
+|-
+|Capacity: '''12,000'''
+|Capacity: '''6,200'''
+|Capacity: '''5,400'''
+|-
+|[[File:Westfallenhalle I 0038.JPG|220px]]
+|[[File:2021-05-16 Handball Frauen, OLYMP Final4 2021, HL Buchholz 08-Rosengarten vs. SG BBM Bietigheim 1DX 3621 by Stepro.jpg|220px]]
+|[[File:Arena Trier 1.jpg|250px]]
+
+|}
+
+===Netherlands===
+On 5 April 2023 the [[Netherlands Handball Association]] presented the Dutch venues:<ref name="Motto and Dutch venues"/><ref>{{cite web |url=https://www.handbal.nl/blog/2023/04/05/de-organisatie-wk-handbal-2025-kiest-voor-speelsteden-rotterdam-en-s-hertogenbosch/ |title=De organisatie WK Handbal 2025 kiest voor speelsteden Rotterdam en 's-Hertogenbosch |publisher=HandbalNL |language=nl |date=5 April 2023 |access-date=8 April 2023 |archive-url=https://web.archive.org/web/20230408184942/https://www.handbal.nl/blog/2023/04/05/de-organisatie-wk-handbal-2025-kiest-voor-speelsteden-rotterdam-en-s-hertogenbosch/ |archive-date=8 April 2023 |url-status=dead}}</ref>
+
+====Overview of venues====
+*The [[Rotterdam Ahoy|Ahoy Arena]] was the main venue for the tournament, hosting every round of the tournament. The famous arena has organised many [[Rotterdam Ahoy#Sports|high-profile events]], with the [[2011 World Table Tennis Championships]], [[2017 World Short Track Speed Skating Championships]] and [[2022 FIVB Volleyball Women's World Championship]] being just a few. Outside of sport, the venue also hosted the [[1997 MTV Europe Music Awards|1997]] and [[2016 MTV Europe Music Awards]], plus the [[Eurovision Song Contest 2021]].<ref>{{Cite web|url=https://worldhandball25.com/rotterdam/|title=Rotterdam}}</ref>
+*The [[Maaspoort]] facility in [['s-Hertogenbosch]] is the smallest arena in the tournament. The venue is home to basketball team [[Heroes Den Bosch]] and organised the [[1982 FIBA Intercontinental Cup]].<ref>{{Cite web|url=https://worldhandball25.com/s-hertogenbosch/|title='s-Hertogenbosch}}</ref>
+
+{| class="wikitable" style="text-align:center"
+|-
+!rowspan="4" colspan="2"|{{location map+|float=middle|Netherlands|width=250|caption=|places=
+{{location map~ |Netherlands |lat=51.6978|long=5.3037 |label={{nowrap|[['s-Hertogenbosch]]}} |position=bottom}}
+{{location map~ |Netherlands |lat=51.9244|long=4.4777 |label=[[Rotterdam]] |position=top}}
+}}
+!{{flagdeco|NED}} [[Rotterdam]]
+!{{flagdeco|NED}} [['s-Hertogenbosch]]
+|-
+|[[Rotterdam Ahoy|Ahoy Arena]]
+|[[Maaspoort]]
+|-
+|Capacity: '''16,000'''
+|Capacity: '''3,500'''
+|-
+|[[File:Rotterdam Ahoy 2016.jpg|225px]]
+|[[File:Heroes Den Bosch vs Donar 2022 4.jpg|220px]]
+|-
+|}
+
+{| class="wikitable collapsible collapsed" style="text-align: center;"
+! colspan="2" | Rejected venues<ref name="auto1"/>
+|-
+! {{flagicon|GER}} [[Bietigheim-Bissingen]]
+! {{flagicon|GER}} [[Düsseldorf]]
+|-
+| [[EgeTrans Arena]]
+| [[PSD Bank Dome]]
+|-
+| Capacity: 4,494
+| Capacity: 15,151
+|-
+| [[File:EgeTrans Arena Haupttribuene 2012-12-26.jpg|230px]]
+| [[File:ISS Dome Düsseldorf Straßensicht.jpg|230px]]
+|-
+! {{flagicon|GER}} [[Heidelberg]]
+! {{flagicon|GER}} [[Krefeld]]
+|-
+| [[:de:SNP Dome|SNP Dome]]
+| [[Yayla Arena]]
+|-
+| Capacity: 4,134
+| Capacity: 7,714
+|-
+| [[File:SNP Dome 20210302 (02).jpg|235px]]
+| [[File:Innenraum des Königpalasts.jpg|215px]]
+|-
+! {{flagicon|GER}} [[Oberhausen]]
+! {{flagicon|NED}} [[Amsterdam]]
+|-
+| [[Rudolf Weber-Arena]]
+| [[:nl:Sporthallen Zuid|Sporthallen Zuid]]
+|-
+| Capacity: 10,300
+| Capacity: 3,000
+|-
+| [[File:Neue Mitte Oberhausen - König-Pilsener-Arena.jpg|235px]]
+| [[File:Sporthallen Zuid.jpg|220px]]
+|-
+! {{flagicon|NED}} [[Eindhoven]]
+! {{flagicon|NED}} [[Maastricht]]
+|-
+| [[:nl:Indoor-Sportcentrum Eindhoven|Indoor-Sportcentrum Eindhoven]]
+| [[MECC Maastricht]]
+|-
+| Capacity: 6,500
+| Capacity: 12,000
+|-
+| [[File:Indoor Sportcentrum Eindhoven.jpg|220px]]
+| [[File:Maastricht, MECC5.jpg|250px]]
+|}
+
+==Qualification==
+{{main|2025 World Women's Handball Championship qualification}}
+
+[[File:2025 World Women's Handball Championship qualified teams map.svg|thumb|350x350px|right|upright=1.5|{{legend|#0000ffff|Team qualified}} {{legend|#ffcc00ff|Team failed to qualify}} {{legend|#000000|Team withdrew or suspended}} {{legend|#cccccc|Did not enter}}]]
+
+The World Championship hosts were directly qualified, along with the reigning world champions.
+Since there were two organisers, all from Europe, the number of compulsory places for Europe was reduced by one: three instead of default four. The number of compulsory places awarded to other continental confederation remained unchanged. In regards to the 12 performance spots, and based on the results of the [[2023 World Women's Handball Championship|2023 Women's World Championship]], [[European Handball Federation|Europe]] received 11 more spots, while [[South and Central America Handball Confederation|South and Central America]] took one.
+
+The slot allocation was as follows:
+*[[Asian Handball Federation|AHF]] (Asia): 4 slots 
+*[[African Handball Confederation|CAHB]] (Africa): 4 slots
+*[[European Handball Federation|EHF]] (Europe): 17 slots (including the two co-hosts and defending champion)
+*[[North America and Caribbean Handball Confederation|NACHC]] (North America and the Caribbean): 1 slot
+*[[Oceania Continent Handball Federation|OCHF]] (Oceania): 0 slots
+*[[South and Central America Handball Confederation|SCAHC]] (South and Central America): 4 slots
+*Wildcards: 2 slots
+
+{| class="wikitable collapsible collapsed"
+!colspan=8|Detailed summary of qualification process
+|-
+!width=100|Confederation
+!width=80|Direct slots
+!width=80|Teams started
+!width=80|Teams eliminated
+!width=80|Teams qualified
+!width=150|Percentage of entered teams with spots in finals
+!width=130|Qualifying start date
+!width=130|Qualifying end date
+|-
+|[[Asian Handball Federation|AHF]] || 4 || 8 || 4 || 4+1 || 50% || 3 December 2024 || 10 December 2024
+|-
+|[[African Handball Confederation|CAHB]] || 4 || 12 || 8 || 4 || 33% || 27 November 2024 || 7 December 2024
+|-
+|[[European Handball Federation|EHF]]{{efn-ua|There are ways of qualifying from Europe, via the [[2024 European Men's Handball Championship|European Championship]] or [[2025 World Men's Handball Championship – European qualification|European qualification]]}} || 15+2 || 34+2 || 19 || 15+2+1 || 44.11% || 24 October 2024 || 13 April 2025
+|-
+|[[North America and Caribbean Handball Confederation|NACHC]] || 1 || 5 || 4 || 1 || 20% || 7 April 2025 || 12 April 2025
+|-
+|[[Oceania Continent Handball Federation|OCHF]]{{efn-ua|The [[2024 Asian Women's Handball Championship|Asian Championship]] acts as qualification for the Oceanian teams.}} || 0 or 1 || 0{{efn-ua|Oceanian teams who enter, participate in the [[2024 Asian Women's Handball Championship|Asian Championship]] to decides their qualification. However, [[Australia women's national handball team|Australia]] withdrew before the tournament, meaning no Oceanian team qualified.}} || 0 || 0 || 0% ||  || 
+|-
+|[[South and Central America Handball Confederation|SCAHC]] || 4 || 8 || 4 || 4 || 50% || 26 November 2024 || 26 April 2025
+|-
+!Total||28+2+2||14+2||24||28+2+2|| || 24 October 2024 || 13 April 2025
+|}
+
+Qualifying occurred between October 2024 and April 2025. Each region's continental championships acted as world championship qualification, although Europe also has its own qualification process. With the exception of [[Belarus women's national handball team|Belarus]] and [[Russia women's national handball team|Russia]], who are banned of the IHF due to the [[Russian invasion of Ukraine]], all remaining [[International Handball Federation|IHF]] member associations were eligible to enter qualification.
+
+[[Egypt women's national handball team|Egypt]], [[Faroe Islands women's national handball team|Faroe Islands]] and [[Switzerland women's national handball team|Switzerland]] will make their debut at the championship, with the Faroe Islands becoming the smallest nation to ever qualify, overtaking [[Greenland women's national handball team|Greenland]]. Of the returnees, [[Uruguay women's national handball team|Uruguay]] return for the first time since [[2011 World Women's Handball Championship|2011]]. [[Cuba women's national handball team|Cuba]] came back after their last appearance was in [[2019 World Women's Handball Championship|2019]]. [[Tunisia women's national handball team|Tunisia]], return after missing out on [[2023 World Women's Handball Championship|2023]]. [[Paraguay women's national handball team|Paraguay]] advanced to three consecutive finals for the first time. [[Iceland women's national handball team|Iceland]] and [[Senegal women's national handball team|Senegal]] qualified for two consecutive finals for the first time. Originally, [[China women's national handball team|China]] failed to qualify after finishing outside the top four at the Asian Championship, however, they were belatedly given a wildcard, continuing run of making every world championship since [[1986 World Women's Handball Championship|1986]].<ref name="auto">{{Cite web|url=https://www.ihf.info/media-center/news/peoples-republic-china-granted-wild-card-2025-ihf-womens-world-championship|title=IHF {{pipe}} People's Republic of China granted wild card for the 2025 IHF Women's World Championship|website=www.ihf.info}}</ref>
+
+Notable absentees include [[Handball at the 2024 Summer Olympics|2024 Olympic]] participants [[Slovenia women's national handball team|Slovenia]], whose last failure to qualify was [[2015 World Women's Handball Championship|2015]]. Slovenia became the first team since [[Croatia women's national handball team|Croatia]] in [[2013 World Women's Handball Championship|2013]] to not qualify for the next world championship after taking part in the previous Olympics. [[Cameroon women's national handball team|Cameroon]] and [[Congo women's national handball team|Congo]] both failed to qualify having participated at the previous two championships. 2023 participants, [[Greenland women's national handball team|Greenland]], couldn't qualify after failing to enter the [[2025 Nor.Ca. Women's Handball Championship]] for financial reasons.<ref>{{Cite web|url=https://www.dr.dk/sporten/haandbold/tom-pengekasse-koster-groenlands-landshold-vm-mulighed|title=Tom pengekasse koster Grønlands landshold VM-mulighed|date=February 22, 2025|website=DR}}</ref><ref>{{Cite web|url=https://www.ihf.info/media-center/news/five-teams-battle-coveted-title-2025-nachc-womens-handball-championship|title=IHF {{pipe}} Five teams to battle for coveted title at the 2025 NACHC Women's Handball Championship|website=www.ihf.info}}</ref> [[Chile women's national handball team|Chile]] and [[Ukraine women's national handball team|Ukraine]] failed to qualify after taking part in [[2023 World Women's Handball Championship|2023]].
+
+{{col-begin}}
+{{col-3}}
+'''[[2024 Asian Women's Handball Championship|AHF]]''' (4+1)
+* {{hbw|CHN}} <sup>WC</sup>
+* {{hbw|IRN}}
+* {{hbw|JPN}}
+* {{hbw|KAZ}}
+* {{hbw|KOR}}
+
+'''[[2024 African Women's Handball Championship|CAHB]]''' (4)
+* {{hbw|ANG}}
+* {{hbw|EGY}}
+* {{hbw|SEN}}
+* {{hbw|TUN}}
+{{col-3}}
+'''[[2025 World Women's Handball Championship qualification#Europe|EHF]]'''{{efn-ua|There are two ways of qualifying from Europe, via the [[2024 European Women's Handball Championship|European Championship]] or [[2025 World Women's Handball Championship – European qualification|European qualification]]}} (17)
+* {{hbw|AUT}}
+* {{hbw|CRO}} <sup>WC</sup>
+* {{hbw|CZE}}
+* {{hbw|DEN}}
+* {{hbw|FAR}}
+* {{hbw|FRA}}
+* {{hbw|GER}} (co-host)
+* {{hbw|HUN}}
+* {{hbw|ISL}}
+* {{hbw|MNE}}
+* {{hbw|NED}} (co-host)
+* {{hbw|NOR}}
+* {{hbw|POL}}
+* {{hbw|ROU}}
+{{col-3}}
+* {{hbw|SRB}}
+* {{hbw|ESP}}
+* {{hbw|SUI}}
+* {{hbw|SWE}}
+'''[[2025 Nor.Ca. Women's Handball Championship|NACHC]]''' (1)
+* {{hbw|CUB}}
+
+'''[[Oceania Continent Handball Federation|OCHF]]''' (0)
+* ''None qualified''
+
+'''[[2024 South and Central American Women's Handball Championship|SCAHC]]''' (4){{efn-ua|There are two ways of qualifying from South and Central America, via the [[2024 South and Central American Women's Handball Championship|South and Central American Championship]] or  [[2025 South and Central American Handball Last Chance Qualification Tournament|Last Chance Qualification Tournament]]}}
+* {{hbw|ARG}}
+* {{hbw|BRA}}
+* {{hbw|PAR}}
+* {{hbw|URU}}
+{{col-end}}
+{{clear}}
+
+===Wildcards===
+After no Oceanian team achieved a top 5 finish in the [[2024 Asian Women's Handball Championship|Asian Championship]], two wildcards were given out by the [[International Handball Federation|IHF]].
+
+* '''{{hbw|CHN}}'''
+* '''{{hbw|CRO}}'''
+
+On 31 March 2025, China was given the first wildcard due to good performances and country's position, making it a big market for the sport.<ref name="auto"/>
+
+The [[United States women's national handball team|United States]] were provisionally given a wildcard, so the team could use this opportunity to prepare for the [[2028 Summer Olympics]] which they will be hosting.<ref>{{cite web|url=https://www.ihf.info/sites/default/files/2019-09/New%20Markets_Strategic%20plan%20USA.pdf|publisher=IHF|title=Strategic plan {{!}} USA}}</ref><ref>{{cite web|url=https://www.handball.no/globalassets/nhf-sentralt/om-oss/organisasjon/protokoller/ehf-og-ihf/ihf-council/20181119ihf-minutes-council-1810.pdf|title=Council Meeting No. 3|publisher=IHF|location=Doha, Qatar|date=18 October 2018|pages=8–9}}</ref> However, their lack of progress led the IHF to choose a different wildcard. Later on, four countries applied.
+
+After their play off loss to [[Serbia women's national handball team|Serbia]], Slovenia's coach, [[Dragan Adžić]], stated that his team deserved the last wildcard.<ref>{{Cite web|url=https://www.rokometna-zveza.si/si/novice/2025/0/11620-Kljub-novi-herojski-borbi-Slovenke-brez-vozovnice-na-SP|title=RZS - Rokometna zveza Slovenije|website=www.rokometna-zveza.si}}</ref>
+
+On 12 May 2025, Croatia was given the second wildcard.<ref>{{cite web|url=https://www.ihf.info/media-center/news/croatia-granted-wild-card-2025-ihf-womens-world-championship|title=Croatia Granted Wild Card For The 2025 IHF Women's World Championship|publisher=IHF|date=12 May 2025}}</ref>
+
+==Qualified teams==
+{| class="wikitable sortable"
+|-
+!rowspan=2|Team
+!rowspan=2|Qualification method
+!rowspan=2|Date of qualification
+!colspan=4 data-sort-type="number"|Appearance(s)
+!rowspan=2|Previous best performance{{efn|'''Bold''' text indicates they hosted that edition.}}
+|-
+!{{Tooltip|Total|Including this edition}}
+!{{abbr|First|First appearance}}
+!{{abbr|Last|Last appearance}}
+!{{abbr|Streak|Current consecutive appearances streak}} 
+|-
+|{{hbw|GER}} 
+| rowspan=2 align="center"|Co-hosts 
+| rowspan=2 align="center"|{{dts|28 February 2020}} 
+| align="center"|27th 
+| align="center"|[[1957 World Women's Handball Championship|1957]] 
+| rowspan=5 align="center"|[[2023 World Women's Handball Championship|2023]] 
+| align="center"|19 
+| {{sort|01|'''Champions'''}} ('''[[1971 World Women's Handball Championship|1971]], [[1975 World Women's Handball Championship|1975]], [[1978 World Women's Handball Championship|1978 ]], [[1993 World Women's Handball Championship|1993]]''')<ref>{{Cite web | title=IHF {{!}} Team Details Page | url=https://www.ihf.info/competitions/women/307/25th-ihf-womens-world-championship-2021-spain/66403/teams/115 | access-date=2026-01-25 | website=www.ihf.info}}</ref>
+|-
+| {{hbw|NED}} 
+| align="center"|15th 
+| align="center"|[[1971 World Women's Handball Championship|1971]] 
+| align="center"|8 
+| {{sort|01|'''Champions'''}} ([[2019 World Women's Handball Championship|2019]])
+|-
+| {{hbw|FRA}} 
+| align="center"|[[2023 World Women's Handball Championship|Defending champion]] 
+| align="center"|{{dts|17 December 2023}} 
+| align="center"|17th 
+| align="center"|[[1986 World Women's Handball Championship|1986]] 
+| align="center"|15 
+| {{sort|01|'''Champions'''}} ([[2003 World Women's Handball Championship|2003]], [[2017 World Women's Handball Championship|2017]], [[2023 World Women's Handball Championship|2023]])
+|-
+| {{hbw|ARG}} 
+| rowspan="3" align="center"|[[2024 South and Central American Women's Handball Championship|2024 Central and South American Championship]] 
+| rowspan="2" align="center"|{{dts|29 November 2024}} 
+| align="center"|13th 
+| align="center"|[[1999 World Women's Handball Championship|1999]] 
+| align="center"|12 
+| {{sort|16|Sixteenth place}} ([[2019 World Women's Handball Championship|2019]])
+|-
+| {{hbw|BRA}} 
+| align="center"|16th 
+| align="center"|[[1995 World Women's Handball Championship|1995]] 
+| align="center"|16 
+| {{sort|01|'''Champions'''}} ([[2013 World Women's Handball Championship|2013]])
+|-
+| {{hbw|URU}} 
+| align="center"|{{dts|30 November 2024}} 
+| align="center"|6th 
+| align="center"|[[1997 World Women's Handball Championship|1997]] 
+| align="center"|[[2011 World Women's Handball Championship|2011]] 
+| align="center"|1 
+| {{sort|20|Twentieth place}} ([[2011 World Women's Handball Championship|2011]])
+|-
+| {{hbw|TUN}} 
+| rowspan=4 align="center"|[[2024 African Women's Handball Championship|2024 African Championship]] 
+| rowspan=4 align="center"|{{dts|4 December 2024}} 
+| align="center"|11th 
+| align="center"|[[1975 World Women's Handball Championship|1975]] 
+| align="center"|[[2021 World Women's Handball Championship|2021]] 
+| align="center"|1 
+| {{sort|12|Twelfth place}} ([[1975 World Women's Handball Championship|1975]])
+|-
+| {{hbw|ANG}} 
+| align="center"|18th 
+| align="center"|[[1990 World Women's Handball Championship|1990]] 
+| rowspan=2 align="center"|[[2023 World Women's Handball Championship|2023]] 
+| align="center"|18 
+| {{sort|07|Seventh place}} ([[2007 World Women's Handball Championship|2007]])
+|-
+| {{hbw|SEN}} 
+| align="center"|3rd 
+| align="center"|[[2019 World Women's Handball Championship|2019]] 
+| align="center"|2 
+| {{sort|18|Eighteenth place}} ([[2019 World Women's Handball Championship|2019]], [[2023 World Women's Handball Championship|2023]])
+|-
+| {{hbw|EGY}} 
+| align="center"|1st 
+| align="center" colspan=4|{{sort|99|Debut}}
+|-
+| {{hbw|KOR}} 
+| rowspan=4 align="center"|[[2024 Asian Women's Handball Championship|2024 Asian Championship]] 
+| rowspan=4 align="center"|{{dts|6 December 2024}} 
+| align="center"|21st 
+| align="center"|[[1978 World Women's Handball Championship|1978]] 
+| rowspan=11 align="center"|[[2023 World Women's Handball Championship|2023]] 
+| align="center"|21 
+| {{sort|01|'''Champions'''}} ([[1995 World Women's Handball Championship|1995]])
+|-
+| {{hbw|KAZ}} 
+| align="center"|8th 
+| align="center"|[[2007 World Women's Handball Championship|2007]] 
+| align="center"|4 
+| {{sort|18|Eighteenth place}} ([[2007 World Women's Handball Championship|2007]])
+|-
+| {{hbw|JPN}} 
+| align="center"|22nd 
+| align="center"|[[1962 World Women's Handball Championship|1962]] 
+| align="center"|16 
+| {{sort|07|Seventh place}} ([[1965 World Women's Handball Championship|1965]])
+|-
+| {{hbw|IRI}} 
+| align="center"|3rd 
+| align="center"|[[2021 World Women's Handball Championship|2021]] 
+| align="center"|3 
+| {{sort|31|31st place}} ([[2021 World Women's Handball Championship|2021]], [[2023 World Women's Handball Championship|2023]])
+|-
+| {{hbw|HUN}} 
+| rowspan=3 align="center"|[[2024 European Women's Handball Championship|2024 European Championship]] 
+| align="center"|{{dts|8 December 2024}} 
+| align="center"|25th 
+| align="center"|[[1957 World Women's Handball Championship|1957]] 
+| align="center"|7 
+| {{sort|01|'''Champions'''}} ([[1965 World Women's Handball Championship|1965]])
+|-
+| {{hbw|NOR}} 
+| align="center"|{{dts|9 December 2024}} 
+| rowspan=2 align="center"|23rd 
+| align="center"|[[1971 World Women's Handball Championship|1971]] 
+| align="center"|20 
+| {{nowrap|{{sort|01|'''Champions'''}} ('''[[1999 World Women's Handball Championship|1999]]''', [[2011 World Women's Handball Championship|2011]], [[2015 World Women's Handball Championship|2015]], [[2021 World Women's Handball Championship|2021]])}}
+|-
+| {{hbw|DEN}} 
+| align="center"|{{dts|11 December 2024}} 
+| align="center"|[[1957 World Women's Handball Championship|1957]] 
+| align="center"|9 
+| {{sort|01|'''Champions'''}} ([[1997 World Women's Handball Championship|1997]])
+|-
+| {{hbw|CHN}} 
+| align="center"|Wildcard 
+| align="center"|{{dts|31 March 2025}} 
+| align="center"|19th 
+| align="center"|[[1986 World Women's Handball Championship|1986]] 
+| align="center"|19 
+| {{sort|08|Eighth place}} ([[1990 World Women's Handball Championship|1990]])
+|-
+| {{hbw|ISL}} 
+| align="center" rowspan=3|[[2025 World Women's Handball Championship – European qualification|European qualification]] 
+| align="center"|{{dts|10 April 2025}} 
+| align="center"|3rd 
+| align="center" rowspan=2|[[2011 World Women's Handball Championship|2011]] 
+| align="center"|2 
+| {{sort|12|Twelfth place}} ([[2011 World Women's Handball Championship|2011]])
+|-
+| {{hbw|MNE}} 
+| rowspan="3" align="center" |{{dts|12 April 2025}} 
+| align="center"|8th 
+| align="center"|8 
+| {{sort|05|Fifth place}} ([[2019 World Women's Handball Championship|2019]])
+|-
+| {{hbw|POL}} 
+| align="center"|18th 
+| align="center"|[[1957 World Women's Handball Championship|1957]] 
+| align="center"|3 
+| {{sort|04|Fourth place}} ([[2013 World Women's Handball Championship|2013]], [[2015 World Women's Handball Championship|2015]])
+|-
+| {{hbw|CUB}} 
+| align="center"|[[2025 Nor.Ca. Women's Handball Championship|2025 Nor.Ca. Handball Championship]] 
+| align="center"|5th 
+| align="center"|[[1999 World Women's Handball Championship|1999]] 
+| align="center"|[[2019 World Women's Handball Championship|2019]] 
+| align="center"|1 || {{sort|21|21st place}} ([[1999 World Women's Handball Championship|1999]], [[2019 World Women's Handball Championship|2019]])
+|-
+| {{hbw|ESP}} 
+| rowspan="8" align="center"|European qualification 
+| rowspan="8" align="center" |{{dts|13 April 2025}} 
+| align="center"|13th 
+| align="center"|[[1993 World Women's Handball Championship|1993]] || align="center"|[[2023 World Women's Handball Championship|2023]] || align="center"|10 || {{sort|02|Runners-up}} ([[2019 World Women's Handball Championship|2019]])
+|-
+| {{hbw|FAR}} 
+| align="center"|1st 
+| align="center" colspan=6|{{sort|99|Debut}}
+|-
+| {{hbw|SUI}} 
+| align="center"|1st 
+| align="center" colspan=6|{{sort|99|Debut}}
+|-
+| {{hbw|SWE}} 
+| align="center"|13th 
+| rowspan=2 align="center"|[[1957 World Women's Handball Championship|1957]] 
+| align="center" rowspan=7|[[2023 World Women's Handball Championship|2023]] 
+| align="center"|6 
+| {{sort|04|Fourth place}} ([[2017 World Women's Handball Championship|2017]], '''[[2023 World Women's Handball Championship|2023]]''')
+|-
+| {{hbw|ROU}} 
+| align="center"|27th 
+| align="center"|27 
+| {{sort|01|'''Champions'''}} ('''[[1962 World Women's Handball Championship|1962]]''')
+|-
+| {{hbw|SRB}}{{efn|Previously participated as [[Yugoslavia women's national handball team|Yugoslavia]].}}
+| align="center"|17th 
+| align="center"|[[1957 World Women's Handball Championship|1957]] 
+| align="center"|7 
+| {{sort|01|'''Champions'''}} ('''[[1973 World Women's Handball Championship|1973]]''')
+|-
+| {{nowrap|{{hbw|CZE}}{{efn|Previously participated as [[Czechoslovakia women's national handball team|Czechoslovakia]].<ref>{{Cite web|url=https://www.ihf.info/competitions/women/307/25th-ihf-womens-world-championship-2021-spain/66403/teams/4881|title=IHF {{pipe}} Team Details Page|website=www.ihf.info}}</ref>}}}}
+| align="center"|19th 
+| align="center"|[[1957 World Women's Handball Championship|1957]] 
+| align="center"|3 
+| {{sort|01|'''Champions'''}} ('''[[1957 World Women's Handball Championship|1957]]''')
+|-
+| {{hbw|AUT}} 
+| align="center"|15th 
+| align="center"|[[1957 World Women's Handball Championship|1957]] 
+| align="center"|3 
+| {{sort|03|Third place}} ([[1999 World Women's Handball Championship|1999]])
+|-
+| {{hbw|PAR}} 
+| {{nowrap|[[2025 South and Central American Handball Last Chance Qualification Tournament|South and Central American Last Chance Qualifier]]}}
+| align="center"|{{dts|26 April 2025}} 
+| align="center"|6th 
+| align="center"|[[2007 World Women's Handball Championship|2007]] 
+| align="center"|3 
+| {{sort|21|21st place}} ([[2013 World Women's Handball Championship|2013]], [[2017 World Women's Handball Championship|2017]])
+|-
+| {{hbw|CRO}} 
+| align="center"|Wildcard 
+| align="center"|{{dts|12 May 2025}} 
+| align="center"|9th 
+| align="center"|[[1995 World Women's Handball Championship|1995]] 
+| align="center"|3 
+| {{sort|06|Sixth place}} ([[1997 World Women's Handball Championship|1997]])
+|}
+{{notelist}}
+
+==Draw==
+[[File:Voorgevel Noordbrabants Museum.jpg|thumb|The [[Noordbrabants Museum]] in [['s-Hertogenbosch]] hosted the draw.|upright=1.0]]
+The draw took place at 18:00 [[Central European Time|CET]] in [['s-Hertogenbosch]], Netherlands on 22 May 2025 at the [[Noordbrabants Museum]].<ref name=Seed>{{Cite web |title=Handball-WM 2025 Frauen: Spielplan|url=https://handball.nationalmannschaft.net/handball-wm-2025-frauen-spielplan/|access-date=1 April 2025|website=handball.nationalmannschaft.net}}</ref><ref>{{Cite web |title=Draw yields mouthwatering clashes for the 2025 IHF Women's World Championship|url=https://www.ihf.info/media-center/news/draw-yields-mouthwatering-clashes-2025-ihf-womens-world-championship|access-date=22 May 2025|website=ihf.info}}</ref><ref>{{Cite web|url=https://www.ihf.info/media-center/news/star-studded-draw-provide-path-towards-trophy-2025-ihf-womens-world-championship|title=IHF {{pipe}} Star-studded draw to provide path towards the trophy at the 2025 IHF Women's World Championship|website=www.ihf.info}}</ref> The guests for the draw were former German goalkeeper, [[Clara Woltering]], and Dutch internationals, [[Debbie Bont]], and former captain, [[Danick Snelder]]. The draw started with, in order, pots 1, 2, 3 and 4 being drawn, with each team selected then allocated into the first available group alphabetically.
+
+{{external media
+| float = right
+| width = 22em
+| topic = '''2025 World Women's Handball Championship – Draw'''
+| caption =  <!-- text placed left or right of headerimage --->
+| headerimage = [[File:YouTube 2024.svg|alt=YouTube logo|x20px]]
+| title = 
+| image1 =
+| image2 =
+| image3 =
+| audio1 =
+| audio2 =
+| audio3 =
+| video1 = [https://www.youtube.com/watch?v=hf2OL6fj3y8 Draw Live Stream]
+| video2 =
+| video3 =
+| model1 =
+| model2 =
+| model3 =
+}}
+
+=== Team allocation ===
+In addition, six teams were pre-assigned by the two host nations into each of the available vacant groups:<ref>{{Cite web|url=https://www.ihf.info/media-center/news/seedings-announced-2025-ihf-womens-world-championship|title=IHF {{pipe}} Seedings announced for the 2025 IHF Women's World Championship|website=www.ihf.info}}</ref> [[Slovenia women's national handball team|Slovenia]] were originally seeded into group D in [[Trier]].<ref>{{Cite web|url=https://www.ihf.info/media-center/news/buy-your-tickets-2025-ihf-womens-world-championship-now|title=IHF {{pipe}} Buy your tickets for the 2025 IHF Women's World Championship now|website=www.ihf.info}}</ref> But after their non-qualification, [[Faroe Islands women's national handball team|Faroe Islands]] replaced them.<ref>{{Cite web|url=https://www.ihf.info/media-center/news/pots-revealed-2025-ihf-womens-world-championship|title=IHF {{pipe}} Pots revealed for the 2025 IHF Women's World Championship|website=www.ihf.info}}</ref>
+
+{| class="wikitable collapsible collapsed"
+|-
+! Team
+! Group
+|-
+|{{hbw|DEN}} || align=center|'''[[#Group A|A]]'''
+|-
+|{{hbw|HUN}} || align=center|'''[[#Group B|B]]'''
+|-
+|{{hbw|GER}} || align=center|'''[[#Group C|C]]'''
+|-
+|{{hbw|FRO}} || align=center|'''[[#Group D|D]]'''
+|-
+|{{hbw|NED}} || align=center|'''[[#Group E|E]]'''
+|-
+|{{hbw|FRA}} || align=center|'''[[#Group F|F]]'''
+|-
+|{{hbw|SWE}} || align=center|'''[[#Group G|G]]'''
+|-
+|{{hbw|NOR}} || align=center|'''[[#Group H|H]]'''
+|}
+
+
+=== Seeding ===
+The seeding was announced on 14 May 2025. The two wildcards were placed in pot 4.<ref>{{Cite web |title=Pots revealed for the 2025 IHF Women's World Championship|url=https://www.ihf.info/media-center/news/pots-revealed-2025-ihf-womens-world-championship|access-date=14 May 2025|website=ihf.info}}</ref>
+{| class="wikitable"
+|-
+!width=150|Pot 1
+!width=150|Pot 2
+!width=150|Pot 3
+!width=150|Pot 4
+|-
+| style="vertical-align: top;" | {{hbw|FRA}}<br />{{hbw|NOR}}<br />{{hbw|DEN}}<br />{{hbw|HUN}}<br />{{hbw|SWE}}<br />{{hbw|NED}} '''(H)'''<br />{{hbw|GER}} '''(H)'''<br />{{hbw|MNE}}
+| style="vertical-align: top;" | {{hbw|POL}}<br />{{hbw|BRA}}<br />{{hbw|SRB}}<br />{{hbw|ROU}}<br />{{hbw|SUI}}<br />{{hbw|ESP}}<br />{{hbw|AUT}}<br />{{hbw|ANG}}
+| style="vertical-align: top;" | {{hbw|CZE}}<br />{{hbw|JPN}}<br />{{hbw|SEN}}<br />{{hbw|ISL}}<br />{{hbw|ARG}}<br />{{hbw|FRO}}<br />{{hbw|KOR}}<br />{{hbw|TUN}}
+| style="vertical-align: top;" | {{hbw|EGY}}<br />{{hbw|URU}}<br />{{hbw|KAZ}}<br />{{hbw|PAR}}<br />{{hbw|IRI}}<br />{{hbw|CUB}}<br />{{hbw|CHN}} <sup>WC</sup><br />{{hbw|CRO}} <sup>WC</sup>
+|}
+
+===Draw results===
+{|class="wikitable" style="display:inline-table;"
+|+ [[#Group A|Group A]] in [[Rotterdam]]
+!{{Tooltip|Pos|Position}} || width=150|Team
+|-
+|align=center|A1 || {{hbw|DEN}}
+|-
+|align=center|A2 || {{hbw|ROU}}
+|-
+|align=center|A3 || {{hbw|JPN}}
+|-
+|align=center|A4 || {{hbw|CRO}}
+|}
+{|class="wikitable" style="display:inline-table;"
+|+ [[#Group B|Group B]] in [['s-Hertogenbosch]]
+|-
+!{{Tooltip|Pos|Position}} || width=150|Team
+|-
+|align=center|B1 || {{hbw|HUN}}
+|-
+|align=center|B2 || {{hbw|SUI}}
+|-
+|align=center|B3 || {{hbw|SEN}}
+|-
+|align=center|B4 || {{hbw|IRN}}
+|}
+{|class="wikitable" style="display:inline-table;"
+|+ [[#Group C|Group C]] in [[Stuttgart]]
+|-
+!{{Tooltip|Pos|Position}} || width=150|Team
+|-
+|align=center|C1 || {{hbw|GER}} '''(H)'''
+|-
+|align=center|C2 || {{hbw|SRB}}
+|-
+|align=center|C3 || {{hbw|ISL}}
+|-
+|align=center|C4 || {{hbw|URU}}
+|}
+{|class="wikitable" style="display:inline-table;"
+|+ [[#Group D|Group D]] in [[Trier]]
+!{{Tooltip|Pos|Position}} || width=150|Team
+|-
+|align=center|D1 || {{hbw|MNE}}
+|-
+|align=center|D2 || {{hbw|ESP}}
+|-
+|align=center|D3 || {{hbw|FRO}}
+|-
+|align=center|D4 || {{hbw|PAR}}
+|}
+{{clear}}
+{|class="wikitable" style="display:inline-table;"
+|+ [[#Group E|Group E]] in [[Rotterdam]]
+!{{Tooltip|Pos|Position}} || width=150|Team
+|-
+|align=center|E1 || {{hbw|NED}} '''(H)'''
+|-
+|align=center|E2 || {{hbw|AUT}}
+|-
+|align=center|E3 || {{hbw|ARG}}
+|-
+|align=center|E4 || {{hbw|EGY}}
+|}
+{|class="wikitable" style="display:inline-table;"
+|+ [[#Group F|Group F]] in [['s-Hertogenbosch]]
+|-
+!{{Tooltip|Pos|Position}} || width=150|Team
+|-
+|align=center|F1 || {{hbw|FRA}} 
+|-
+|align=center|F2 || {{hbw|POL}}
+|-
+|align=center|F3 || {{hbw|TUN}}
+|-
+|align=center|F4 || {{hbw|CHN}}
+|}
+{|class="wikitable" style="display:inline-table;"
+|+ [[#Group G|Group G]] in [[Stuttgart]]
+|-
+!{{Tooltip|Pos|Position}} || width=150|Team
+|-
+|align=center|G1 || {{hbw|SWE}}
+|-
+|align=center|G2 || {{hbw|BRA}}
+|-
+|align=center|G3 || {{hbw|CZE}}
+|-
+|align=center|G4 || {{hbw|CUB}}
+|}
+{|class="wikitable" style="display:inline-table;"
+|+ [[#Group H|Group H]] in [[Trier]]
+|-
+!{{Tooltip|Pos|Position}} || width=150|Team
+|-
+|align=center|H1 || {{hbw|NOR}}
+|-
+|align=center|H2 || {{hbw|ANG}}
+|-
+|align=center|H3 || {{hbw|KOR}}
+|-
+|align=center|H4 || {{hbw|KAZ}}
+|}
+
+=== Schedule ===
+
+{| class="wikitable" style="text-align:center;"
+!colspan=3 |Schedule
+|-
+!Round
+!Matchday
+!Date
+|-
+|rowspan=3|Preliminary round
+|Matchday 1
+| 26–28 November 2025
+|-
+|Matchday 2
+| 28–30 November 2025
+|-
+|Matchday 3
+| 30 November – 2 December 2025
+|- style="border-top:3px solid black"
+|rowspan=3|Main round and President's Cup
+|Matchday 4
+| 2–4 December 2025
+|-
+|Matchday 5
+| 4–6 December 2025
+|-
+|Matchday 6
+| 6–8 December 2025
+|- style="border-top:3px solid black"
+|President's Cup ranking rounds
+|All games
+| 10 December 2025
+|- style="border-top:3px solid black"
+|rowspan=3|Knockout stage
+|Quarter-finals
+| 9–10 December 2025
+|-
+|Semi-finals
+| 12 December 2025
+|-
+|Final
+| 14 December 2025
+|}
+
+== Referees ==
+22 referee pairs were selected on 10 October 2025.<ref>{{cite web|url=https://www.ihf.info/node/249233|title=Referees appointed for the 2025 IHF Women's World Championship|date=10 October 2025|website=ihf.info}}</ref>
+
+{{col-begin}}
+{{col-2}}
+{| class="wikitable" style="width: 350px;"
+|-
+! colspan="2" | Referees
+|-
+| {{ALG}} || Yousef Belkhiri<br />Sid Ali Hamidi
+|-
+| rowspan=2|{{ARG}} || Mariana García<br />María Paolantoni
+|-
+| Agustín Conberse<br />Santiago Correa
+|-
+| {{BIH}} || Amar Konjičanin<br />Dino Konjičanin
+|-
+| {{BRA}} || Bruna Correa<br />Renata Correa
+|-
+| {{DEN}} || Mads Hansen<br />Jesper Madsen
+|-
+| {{EGY}} || Heidy El-Saied<br />Yasmina El-Saied
+|-
+| {{FRA}} || Karim Gasmi<br />Raouf Gasmi
+|-
+| {{GER}} || Ramesh Thiyagarajah<br />Suresh Thiyagarajah
+|-
+| {{HUN}} || Kristóf Altmár<br />Márton Horváth
+|-
+| {{IRI}} || Ahmad Gheisarian<br />Amir Gheisarian
+|}
+{{col-2}}
+{| class="wikitable" style="width: 350px;"
+|-
+! colspan="2" | Referees
+|-
+| {{KUW}} || Maali Al-Enezi<br />Dalal Al-Naseem
+|-
+| {{MDA}} || Alexei Covalciuc<br />Igor Covalciuc
+|-
+| {{MNE}} || Anđelina Kažanegra<br />Jelena Vujačić
+|-
+| {{NED}} || William Weijmans<br />Rick Wolbertus
+|-
+| {{NOR}} || Mads Fremstad<br />Jørgen Jørstad
+|-
+| {{POL}} || Michał Fabryczny<br />Jakub Rawicki
+|-
+| {{SRB}} || Vladimir Jovandić<br />Marko Sekulić
+|-
+| {{SVK}} || Andrej Budzák<br />Michal Záhradník
+|-
+| {{ESP}} || Javier Álvarez<br />Yon Bustamante
+|-
+| {{URU}} || Cristian Lemes<br />Mathias Sosa
+|-
+| {{UZB}} || Khasan Ismoilov<br />Khusan Ismoilov
+|}
+{{col-end}}
+
+== Squads ==
+{{main|2025 World Women's Handball Championship squads}}
+
+Each team had a provisional list of 35 players. Each roster consists of 18 players, of whom 16 may be fielded for each match.
+
+==Preliminary round==
+The schedule was announced on 21 November 2024.<ref>{{cite web|title=Match schedule released and tickets on sale for 2025 IHF Women's World Championship|url=https://www.ihf.info/media-center/news/match-schedule-released-and-tickets-sale-2025-ihf-womens-world-championship|publisher=IHF|date=21 November 2024}}</ref>
+
+''All times are local ([[Central European Time|UTC+1]]).''<ref>{{cite web|title=2025 IHF Women's World Championship: Preliminary round schedule released|url=https://www.ihf.info/media-center/news/2025-ihf-womens-world-championship-preliminary-round-schedule-released|publisher=IHF|date=6 June 2025}}</ref>
+
+===Opening ceremony===
+The opening ceremony took place before Germany's first match against Iceland. The first part saw numerous dancers on the court before the official song hands up for more was performed live by Lucille and Bria X. As usual, the flags of the participating nations were brought on to the court one by one.<ref>{{Cite web|url=https://www.youtube.com/watch?v=lXqlw3LRr34|title=Opening Ceremony {{pipe}} 2025 IHF Women's World Championship|date=November 13, 2025|via=YouTube}}</ref>
+
+===Tiebreakers===
+In the group stage, teams are ranked according to points (2 points for a win, 1 point for a draw, 0 points for a loss). After completion of the group stage, if two or more teams have the same number of points, the ranking will be determined as follows:
+
+#Highest number of points in matches between the teams directly involved;
+#Superior goal difference in matches between the teams directly involved;
+#Highest number of goals scored in matches between the teams directly involved;
+#Superior goal difference in all matches of the group;
+#Highest number of plus goals in all matches of the group;
+If the ranking of one of these teams is determined, the above criteria are consecutively followed until the ranking of all teams is determined. If no ranking can be determined, a decision shall be obtained by IHF through drawing of lots.
+
+===Group A===
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order=DEN, ROU, JPN, CRO
+
+|win_DEN=3 |draw_DEN=0 |loss_DEN=0 |gf_DEN=110|ga_DEN=74
+|win_ROU=2 |draw_ROU=0 |loss_ROU=1 |gf_ROU=95 |ga_ROU=90
+|win_JPN=1 |draw_JPN=0 |loss_JPN=2 |gf_JPN=71 |ga_JPN=86
+|win_CRO=0 |draw_CRO=0 |loss_CRO=3 |gf_CRO=67 |ga_CRO=93
+
+|name_DEN={{hbw|DEN}}
+|name_ROU={{hbw|ROU}}
+|name_JPN={{hbw|JPN}}
+|name_CRO={{hbw|CRO}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=Q |result3=Q |result4=P
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#Group I 2|Main round Group I]]
+|col_P=red1   |text_P=[[#Presidents Cup|Presidents Cup]]
+}}
+
+{{handballbox
+|date=27 November 2025
+|time=18:12<ref>The match was 12 minutes delayed because of the late arrival of the Romanian team due to heavy traffic in Rotterdam.</ref>
+|team1={{hbw-rt|ROU}}
+|score=33–24
+|team2={{hbw|CRO}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/02OMR.PDF
+|goals1=[[Sorina Grozav|Grozav]] 7
+|goals2=[[Tina Barišić|Barišić]] 7
+|HT=13–12
+|twomin1=4
+|yellow1=1
+|red1=
+|twomin2=5
+|yellow2=1
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=1,057
+|referee=Budzák, Záhradník
+|refnat=SVK
+}}
+{{handballbox
+|date=27 November 2025
+|time=20:30
+|team1={{hbw-rt|DEN}}
+|score=36–19
+|team2={{hbw|JPN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/01OMR.PDF
+|goals1=[[Andrea Aagot|Aagot]] 6
+|goals2=[[Kaho Nakayama (handballer)|Nakayama]] 5
+|HT=19–6
+|twomin1=4
+|yellow1=1
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=740
+|referee=Jovandić, Sekulić
+|refnat=SRB
+}}
+----
+{{handballbox
+|date=29 November 2025
+|time=18:00
+|team1={{hbw-rt|ROU}}
+|score=31–27
+|team2={{hbw|JPN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/04OMR.PDF
+|goals1=[[Sorina Grozav|Grozav]], [[Lorena Ostase|Ostase]] 8
+|goals2=[[Clare Gray|Gray]] 7
+|HT=16–14
+|twomin1=4
+|yellow1=1
+|red1=
+|twomin2=5
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=2,035
+|referee=R. Thiyagarajah, S. Thiyagarajah
+|refnat=GER
+}}
+{{handballbox
+|date=29 November 2025
+|time=20:30
+|team1={{hbw-rt|CRO}}
+|score=24–35
+|team2={{hbw|DEN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/03OMR.PDF
+|goals1=[[Dejana Milosavljević|Milosavljević]] 5
+|goals2=''three players'' 6
+|HT=10–16
+|twomin1=5
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=1,800
+|referee=Belkhiri, Hamidi
+|refnat=ALG
+}}
+----
+{{handballbox
+|date=1 December 2025
+|time=18:00
+|team1={{hbw-rt|JPN}}
+|score=25–19
+|team2={{hbw|CRO}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/06OMR.PDF
+|goals1=[[Natsuki Aizawa|Aizawa]] 8
+|goals2=[[Tina Barišić|Barišić]], [[Andrea Šimara|Šimara]] 3
+|HT=10–10
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=480
+|referee=Lemes, Sosa
+|refnat=URU
+}}
+{{handballbox
+|date=1 December 2025
+|time=20:30
+|team1={{hbw-rt|DEN}}
+|score=39–31
+|team2={{hbw|ROU}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/05OMR.PDF
+|goals1=[[Michala Møller|Møller]] 7
+|goals2=[[Sorina Grozav|Grozav]] 9
+|HT=21–18
+|twomin1=5
+|yellow1=
+|red1=
+|twomin2=5
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=1,475
+|referee=A. Konjičanin, D. Konjičanin
+|refnat=BIH
+}}
+
+===Group B===
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order=HUN, SUI, SEN, IRI
+
+|win_HUN=3 |draw_HUN=0 |loss_HUN=0 |gf_HUN=105|ga_HUN=55
+|win_SUI=2 |draw_SUI=0 |loss_SUI=1 |gf_SUI=84 |ga_SUI=65
+|win_SEN=1 |draw_SEN=0 |loss_SEN=2 |gf_SEN=71 |ga_SEN=72 
+|win_IRI=0 |draw_IRI=0 |loss_IRI=3 |gf_IRI=43 |ga_IRI=111
+
+|name_HUN={{hbw|HUN}}
+|name_SUI={{hbw|SUI}}
+|name_SEN={{hbw|SEN}}
+|name_IRI={{hbw|IRI}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=Q |result3=Q |result4=P
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#Group I 2|Main round Group I]]
+|col_P=red1   |text_P=[[#Presidents Cup|Presidents Cup]]
+}}
+
+{{handballbox
+|date=27 November 2025
+|time=18:00
+|team1={{hbw-rt|SUI}}
+|score=34–9
+|team2={{hbw|IRI}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/08OMR.PDF
+|goals1=[[Melanie Felber|Felber]] 7
+|goals2=[[Fatemeh Merikh|Merikh]] 3
+|HT=19–7
+|twomin1=3
+|yellow1=1
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=750
+|referee=Converse, Correa
+|refnat=ARG
+}}
+{{handballbox
+|date=27 November 2025
+|time=20:30
+|team1={{hbw-rt|HUN}}
+|score=26–17
+|team2={{hbw|SEN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/07OMR.PDF
+|goals1=[[Gréta Márton|Márton]] 7
+|goals2=[[Dounia Abdourahim|Abdourahim]], [[Mathita Diawara|Diawara]] 4
+|HT=10–7
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=1
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=900
+|referee=Kažanegra, Vujačić
+|refnat=MNE
+}}
+----
+{{handballbox
+|date=29 November 2025
+|time=18:00
+|team1={{hbw-rt|SUI}}
+|score=25–24
+|team2={{hbw|SEN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/10OMR.PDF
+|goals1=[[Era Baumann|Baumann]], [[Mia Emmenegger|Emmenegger]] 6
+|goals2=[[Raïssa Dapina|Dapina]] 5
+|HT=14–13
+|twomin1=5
+|yellow1=2
+|red1=
+|twomin2=2
+|yellow2=1
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=1,300
+|referee=Álvarez, Bustamante
+|refnat=ESP
+}}
+{{handballbox
+|date=29 November 2025
+|time=20:30
+|team1={{hbw-rt|IRI}}
+|score=13–47
+|team2={{hbw|HUN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/09OMR.PDF
+|goals1=[[Aseman Badvi|Badvi]], [[Haniyeh Karimi|Karimi]] 3
+|goals2=[[Gréta Márton|Márton]] 9
+|HT=7–27
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=1,100
+|referee=Budzák, Záhradník
+|refnat=SVK
+}}
+----
+{{handballbox
+|date=1 December 2025
+|time=18:00
+|team1={{hbw-rt|SEN}}
+|score=30–21
+|team2={{hbw|IRI}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/12OMR.PDF
+|goals1=[[Raïssa Dapina|Dapina]] 6
+|goals2=[[Haniyeh Karimi|Karimi]] 6
+|HT=17–15
+|twomin1=1
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=500
+|referee=Fremstad, Jørstad
+|refnat=NOR
+}}
+{{handballbox
+|date=1 December 2025
+|time=20:30
+|team1={{hbw-rt|HUN}}
+|score=32–25
+|team2={{hbw|SUI}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/11OMR.PDF
+|goals1=[[Katrin Klujber|Klujber]] 6
+|goals2=[[Tabea Schmid|Schmid]] 12
+|HT=13–14
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=2
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=1,000
+|referee=B. Correa, R, Correa
+|refnat=BRA
+}}
+
+===Group C===
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order=GER, SRB, ISL, URU
+
+|win_GER=3 |draw_GER=0 |loss_GER=0 |gf_GER=101|ga_GER=57 |status_GER=H
+|win_SRB=2 |draw_SRB=0 |loss_SRB=1 |gf_SRB=78 |ga_SRB=76
+|win_ISL=1 |draw_ISL=0 |loss_ISL=2 |gf_ISL=84 |ga_ISL=78
+|win_URU=0 |draw_URU=0 |loss_URU=3 |gf_URU=50 |ga_URU=102
+
+|name_GER={{hbw|GER}}
+|name_SRB={{hbw|SRB}}
+|name_ISL={{hbw|ISL}}
+|name_URU={{hbw|URU}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=Q |result3=Q |result4=P
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#Group II 2|Main round Group II]]
+|col_P=red1   |text_P=[[#Presidents Cup|Presidents Cup]]
+}}
+
+{{handballbox
+|date=26 November 2025
+|time=18:00
+|team1={{hbw-rt|GER}}
+|score=32–25
+|team2={{hbw|ISL}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/13OMR.PDF
+|goals1=[[Alina Grijseels|Grijseels]] 7
+|goals2=[[Elín Klara Þorkelsdóttir|Þorkelsdóttir]] 5
+|HT=18–14
+|twomin1=2
+|yellow1=1
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Porsche-Arena]], [[Stuttgart]]
+|attendance=5,527
+|referee=Mikelić, Parađina
+|refnat=CRO
+}}
+{{handballbox
+|date=26 November 2025
+|time=20:30
+|team1={{hbw-rt|SRB}}
+|score=31–19
+|team2={{hbw|URU}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/14OMR.PDF
+|goals1=[[Sara Garović|Garović]] 6
+|goals2=[[Sabrina Grieco|Grieco]] 4
+|HT=15–10
+|twomin1=4
+|yellow1=
+|red1=
+|twomin2=
+|yellow2=
+|red2=
+|stadium=[[Porsche-Arena]], [[Stuttgart]]
+|attendance=5,527
+|referee=Fabryczny, Rawicki
+|refnat=POL
+}}
+----
+{{handballbox
+|date=28 November 2025
+|time=18:00
+|team1={{hbw-rt|URU}}
+|score=12–38
+|team2={{hbw|GER}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/15OMR.PDF
+|goals1=''five players'' 2
+|goals2=[[Nina Engel|Engel]], [[Nieke Kühne|Kühne]] 7
+|HT=7–15
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=2
+|yellow2=2
+|red2=
+|stadium=[[Porsche-Arena]], [[Stuttgart]]
+|attendance=5,527
+|referee=Al-Enezi, Al-Naseem
+|refnat=KUW
+}}
+{{handballbox
+|date=28 November 2025
+|time=20:30
+|team1={{hbw-rt|SRB}}
+|score=27–26
+|team2={{hbw|ISL}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/16OMR.PDF
+|goals1=[[Katarina Krpež Šlezak|Krpež Šlezak]], [[Jovana Skrobić|Skrobić]] 7
+|goals2=[[Sandra Erlingsdóttir|Erlingsdóttir]], [[Elín Klara Þorkelsdóttir|Þorkelsdóttir]] 5
+|HT=19–13
+|twomin1=4
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=1
+|red2=1
+|stadium=[[Porsche-Arena]], [[Stuttgart]]
+|attendance=5,527
+|referee=A. Covalciuc, I. Covalciuc
+|refnat=MDA
+}}
+----
+{{handballbox
+|date=30 November 2025
+|time=15:30
+|team1={{hbw-rt|ISL}}
+|score=33–19
+|team2={{hbw|URU}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/18OMR.PDF
+|goals1=[[Sandra Erlingsdóttir|Erlingsdóttir]] 6
+|goals2=[[Camila Bianco|Bianco]] 5
+|HT=17–7
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Porsche-Arena]], [[Stuttgart]]
+|attendance=5,527
+|referee=Weijmans, Wolbertus
+|refnat=NED
+}}
+{{handballbox
+|date=30 November 2025
+|time=18:00
+|team1={{hbw-rt|GER}}
+|score=31–20
+|team2={{hbw|SRB}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/17OMR.PDF
+|goals1=[[Antje Döll|Döll]] 8
+|goals2=[[Dragana Cvijić|Cvijić]] 5
+|HT=17–10
+|twomin1=4
+|yellow1=
+|red1=
+|twomin2=5
+|yellow2=
+|red2=1
+|stadium=[[Porsche-Arena]], [[Stuttgart]]
+|attendance=5,527
+|referee=Hansen, Madsen
+|refnat=DEN
+}}
+
+===Group D===
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order=ESP, MNE, FRO, PAR
+
+|win_MNE=2 |draw_MNE=0 |loss_MNE=1 |gf_MNE=92 |ga_MNE=83
+|win_ESP=2 |draw_ESP=0 |loss_ESP=1 |gf_ESP=82 |ga_ESP=70
+|win_FRO=2 |draw_FRO=0 |loss_FRO=1 |gf_FRO=90 |ga_FRO=82
+|win_PAR=0 |draw_PAR=0 |loss_PAR=3 |gf_PAR=67 |ga_PAR=96
+
+|hth_ESP=Spain 2 Pts, +3 GD; Montenegro 2 Pts, 0 GD; Faroe Islands 2 Pts, −3 GD.
+|hth_MNE=ESP
+|hth_FRO=ESP
+
+|name_MNE={{hbw|MNE}}
+|name_ESP={{hbw|ESP}}
+|name_FRO={{hbw|FRO}}
+|name_PAR={{hbw|PAR}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=Q |result3=Q |result4=P
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#Group II 2|Main round Group II]]
+|col_P=red1   |text_P=[[#Presidents Cup|Presidents Cup]]
+}}
+
+{{handballbox
+|date=26 November 2025
+|time=18:00
+|team1={{hbw-rt|ESP}}
+|score=26–17
+|team2={{hbw|PAR}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/20OMR.PDF
+|goals1=[[Danila So Delgado|So Delgado]] 6
+|goals2=[[Fernanda Insfrán|Insfrán]], [[Jazmín Mendoza|Mendoza]] 4
+|HT=15–9
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Trier Arena|SWT Arena]], [[Trier]]
+|attendance=1,579
+|referee=Ah. Gheisarian, Am. Gheisarian
+|refnat=IRI
+}}
+{{handballbox
+|date=26 November 2025
+|time=20:30
+|team1={{hbw-rt|MNE}}
+|score=32–27
+|team2={{hbw|FRO}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/19OMR.PDF
+|goals1=[[Jelena Vukčević|Vukčević]] 5
+|goals2=[[Pernille Brandenborg|Brandenborg]] 8
+|HT=15–13
+|twomin1=7
+|yellow1=1
+|red1=1
+|twomin2=3
+|yellow2=1
+|red2=
+|stadium=[[Trier Arena|SWT Arena]], [[Trier]]
+|attendance=1,579
+|referee=H. El-Saied, Y. El-Saied
+|refnat=EGY
+}}
+----
+{{handballbox
+|date=28 November 2025
+|time=18:00
+|team1={{hbw-rt|PAR}}
+|score=25–34
+|team2={{hbw|MNE}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/21OMR.PDF
+|goals1=[[Fernanda Insfrán|Insfrán]] 8
+|goals2=[[Anastasija Marsenić|Marsenić]] 6
+|HT=13–19
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Trier Arena|SWT Arena]], [[Trier]]
+|attendance=1,861
+|referee=Weijmans, Wolbertus
+|refnat=NED
+}}
+{{handballbox
+|date=28 November 2025
+|time=20:30
+|team1={{hbw-rt|ESP}}
+|score=25–27
+|team2={{hbw|FRO}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/22OMR.PDF
+|goals1=[[Danila So Delgado|So Delgado]] 7
+|goals2=[[Pernille Brandenborg|Brandenborg]] 7
+|HT=14–11
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=
+|yellow2=
+|red2=
+|stadium=[[Trier Arena|SWT Arena]], [[Trier]]
+|attendance=2,027
+|referee=Altmár, Horváth
+|refnat=HUN
+}}
+----
+{{handballbox
+|date=30 November 2025
+|time=15:30
+|team1={{hbw-rt|FRO}}
+|score=36–25
+|team2={{hbw|PAR}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/23OMR.PDF
+|goals1=[[Maria Nólsoy|Nólsoy]] 6
+|goals2=[[Fernanda Insfrán|Insfrán]] 9
+|HT=16–13
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Trier Arena|SWT Arena]], [[Trier]]
+|attendance=2,801
+|referee=Al-Enezi, Al-Naseem
+|refnat=KUW
+}}
+{{handballbox
+|date=30 November 2025
+|time=18:00
+|team1={{hbw-rt|MNE}}
+|score=26–31
+|team2={{hbw|ESP}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/24OMR.PDF
+|goals1=[[Tatjana Brnović|Brnović]], [[Jelena Vukčević|Vukčević]] 7
+|goals2=[[Alicia Fernández|Fernández]] 8
+|HT=11–16
+|twomin1=1
+|yellow1=1
+|red1=
+|twomin2=2
+|yellow2=
+|red2=
+|stadium=[[Trier Arena|SWT Arena]], [[Trier]]
+|attendance=2,879
+|referee=K. Gasmi, R. Gasmi
+|refnat=FRA
+}}
+
+===Group E===
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order= NED, AUT, ARG, EGY
+
+|win_NED=3 |draw_NED=0 |loss_NED=0 |gf_NED=103|ga_NED=62 |status_NED=H
+|win_AUT=2 |draw_AUT=0 |loss_AUT=1 |gf_AUT=78 |ga_AUT=77
+|win_ARG=1 |draw_ARG=0 |loss_ARG=2 |gf_ARG=75 |ga_ARG=73
+|win_EGY=0 |draw_EGY=0 |loss_EGY=3 |gf_EGY=49 |ga_EGY=93
+
+|name_NED={{hbw|NED}}
+|name_AUT={{hbw|AUT}}
+|name_ARG={{hbw|ARG}}
+|name_EGY={{hbw|EGY}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=Q |result3=Q |result4=P
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#Group III|Main round Group III]]
+|col_P=red1   |text_P=[[#Presidents Cup|Presidents Cup]]
+}}
+
+{{handballbox
+|date=28 November 2025
+|time=18:00
+|team1={{hbw-rt|AUT}}
+|score=29–20
+|team2={{hbw|EGY}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/26OMR.PDF
+|goals1=[[Klara Schlegel|Schlegel]], [[Eleonora Stankovic|Stankovic]] 6
+|goals2=[[Touka Gadallah|Gadalaah]] 6
+|HT=14–12
+|twomin1=5
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=440
+|referee=Lemes, Sosa
+|refnat=URU
+}}
+{{handballbox
+|date=28 November 2025
+|time=20:30
+|team1={{hbw-rt|NED}}
+|score=32–25
+|team2={{hbw|ARG}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/25OMR.PDF
+|goals1=[[Kelly Dulfer|Dulfer]] 5
+|goals2=[[Elke Karsten|Karsten]] 8
+|HT=16–11
+|twomin1=6
+|yellow1=1
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=9,000
+|referee=A. Konjičanin, D. Konjičanin
+|refnat=BIH
+}}
+----
+{{handballbox
+|date=30 November 2025
+|time=18:00
+|team1={{hbw-rt|AUT}}
+|score=27–23
+|team2={{hbw|ARG}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/28OMR.PDF
+|goals1=[[Ines Ivančok|Ivančok-Šoltić]] 8
+|goals2=[[Micaela Casasola|Casasola]] 6
+|HT=12–12
+|twomin1=4
+|yellow1=
+|red1=
+|twomin2=1
+|yellow2=
+|red2=1
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=387
+|referee=Belkhiri, Hamidi
+|refnat=ALG
+}}
+{{handballbox
+|date=30 November 2025
+|time=20:30
+|team1={{hbw-rt|EGY}}
+|score=15–37
+|team2={{hbw|NED}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/27OMR.PDF
+|goals1=[[Ehsan Abdelnaeim|Abdelnaeim]] 4
+|goals2=[[Bo van Wetering|Van Wetering]] 8
+|HT=10–18
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=1
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=9,000
+|referee=Jovandić, Sekulić
+|refnat=SRB
+}}
+----
+{{handballbox
+|date=2 December 2025
+|time=18:00
+|team1={{hbw-rt|ARG}}
+|score=27–14
+|team2={{hbw|EGY}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/30OMR.PDF
+|goals1=[[Malena Cavo|Cavo]] 6
+|goals2=[[Ehsan Abdelmalek|Abdelmalek]] 5
+|HT=10–11
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=265
+|referee=R. Thiyagarajah, S. Thiyagarajah
+|refnat=GER
+}}
+{{handballbox
+|date=2 December 2025
+|time=20:30
+|team1={{hbw-rt|NED}}
+|score=34–22
+|team2={{hbw|AUT}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/29OMR.PDF
+|goals1=[[Angela Malestein|Malestein]] 7
+|goals2=[[Ines Ivančok|Ivančok-Šoltić]], [[Eleonora Stankovic|Stankovic]] 5
+|HT=14–12
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=2
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=9,000
+|referee=Budzák, Záhradník
+|refnat=SVK
+}}
+
+===Group F===
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order=FRA, POL, TUN, CHN
+
+|win_FRA=3 |draw_FRA=0 |loss_FRA=0 |gf_FRA=132|ga_FRA=67
+|win_POL=2 |draw_POL=0 |loss_POL=1 |gf_POL=93 |ga_POL=88
+|win_TUN=1 |draw_TUN=0 |loss_TUN=2 |gf_TUN=78 |ga_TUN=100
+|win_CHN=0 |draw_CHN=0 |loss_CHN=3 |gf_CHN=69 |ga_CHN=117
+
+|name_FRA={{hbw|FRA}}
+|name_POL={{hbw|POL}}
+|name_TUN={{hbw|TUN}}
+|name_CHN={{hbw|CHN}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=Q |result3=Q |result4=P
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#Group III|Main round Group III]]
+|col_P=red1   |text_P=[[#Presidents Cup|Presidents Cup]]
+}}
+
+{{handballbox
+|date=28 November 2025
+|time=18:30
+|team1={{hbw-rt|POL}}
+|score=36–20
+|team2={{hbw|CHN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/32OMR.PDF
+|goals1=[[Magda Balsam|Balsam]] 9
+|goals2=[[Liu Chan (handballer)|Liu C.]] 7
+|HT=15–12
+|twomin1=1
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=750
+|referee=B. Correa, R, Correa
+|refnat=BRA
+}}
+{{handballbox
+|date=28 November 2025
+|time=21:00
+|team1={{hbw-rt|FRA}}
+|score=43–18
+|team2={{hbw|TUN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/31OMR.PDF
+|goals1=[[Suzanne Wajoka|Wajoka]] 10
+|goals2=[[Fadwa Aouij|Aouij]] 5
+|HT=21–12
+|twomin1=5
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=800
+|referee=Fremstad, Jørstad
+|refnat=NOR
+}}
+----
+{{handballbox
+|date=30 November 2025
+|time=15:30
+|team1={{hbw-rt|POL}}
+|score=29–26
+|team2={{hbw|TUN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/34OMR.PDF
+|goals1=[[Magda Balsam|Balsam]] 7
+|goals2=[[Sondes Hachana|Hachana]] 8
+|HT=13–13
+|twomin1=4
+|yellow1=1
+|red1=1
+|twomin2=3
+|yellow2=1
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=1,250
+|referee=Kažanegra, Vujačić
+|refnat=MNE
+}}
+{{handballbox
+|date=30 November 2025
+|time=18:00
+|team1={{hbw-rt|CHN}}
+|score=21–47
+|team2={{hbw|FRA}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/33OMR.PDF
+|goals1=[[Liu Xuedan|Liu X.]] 6
+|goals2=[[Suzanne Wajoka|Wajoka]] 7
+|HT=12–26
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=1,100
+|referee=Ah. Gheisarian, Am. Gheisarian
+|refnat=IRI
+}}
+----
+{{handballbox
+|date=2 December 2025
+|time=18:30
+|team1={{hbw-rt|TUN}}
+|score=34–28
+|team2={{hbw|CHN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/36OMR.PDF
+|goals1=[[Amal Hamrouni|Hamoruni]] 7
+|goals2=[[Liu Yuting|Liu Y.]] 7
+|HT=18–17
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=1
+|red2=1
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=850
+|referee=Conberse, Correa
+|refnat=ARG
+}}
+{{handballbox
+|date=2 December 2025
+|time=21:00
+|team1={{hbw-rt|FRA}}
+|score=42–28
+|team2={{hbw|POL}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/35OMR.PDF
+|goals1=[[Pauletta Foppa|Foppa]], [[Léna Grandveau|Grandveau]] 7
+|goals2=[[Magda Balsam|Balsam]] 8
+|HT=18–17
+|twomin1=4
+|yellow1=1
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=1,000
+|referee=Álvarez, Bustamante
+|refnat=ESP
+}}
+
+===Group G===
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order=BRA, SWE, CZE, CUB
+
+|win_SWE=2 |draw_SWE=0 |loss_SWE=1 |gf_SWE=104|ga_SWE=71
+|win_BRA=3 |draw_BRA=0 |loss_BRA=0 |gf_BRA=100|ga_BRA=69
+|win_CZE=1 |draw_CZE=0 |loss_CZE=2 |gf_CZE=89 |ga_CZE=80
+|win_CUB=0 |draw_CUB=0 |loss_CUB=3 |gf_CUB=58 |ga_CUB=131
+
+|name_SWE={{hbw|SWE}}
+|name_BRA={{hbw|BRA}}
+|name_CZE={{hbw|CZE}}
+|name_CUB={{hbw|CUB}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=Q |result3=Q |result4=P
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#Group IV|Main round Group IV]]
+|col_P=red1   |text_P=[[#Presidents Cup|Presidents Cup]]
+}}
+
+{{handballbox
+|date=27 November 2025
+|time=18:00
+|team1={{hbw-rt|BRA}}
+|score=41–20
+|team2={{hbw|CUB}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/38OMR.PDF
+|goals1=[[Alexandra do Nascimento|A. do Nascimento]] 7
+|goals2=[[Abreu Toledo|Toledo]] 8
+|HT=18–13
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=1
+|yellow2=
+|red2=
+|stadium=[[Porsche-Arena]], [[Stuttgart]]
+|attendance=2,122
+|referee=Al-Enezi, Al-Naseem
+|refnat=KUW
+}}
+{{handballbox
+|date=27 November 2025
+|time=20:30
+|team1={{hbw-rt|SWE}}
+|score=31–23
+|team2={{hbw|CZE}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/37OMR.PDF
+|goals1=[[Clara Lerby|Lerby]], [[Emma Lindqvist|Lindqvist]] 6
+|goals2=[[Valerie Smetková|Smetková]] 6
+|HT=17–13
+|twomin1=4
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=1
+|red2=
+|stadium=[[Porsche-Arena]], [[Stuttgart]]
+|attendance=2,122
+|referee=García, Paolantoni
+|refnat=ARG
+}}
+----
+{{handballbox
+|date=29 November 2025
+|time=18:00
+|team1={{hbw-rt|BRA}}
+|score=28–22
+|team2={{hbw|CZE}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/40OMR.PDF
+|goals1=[[Bruna de Paula|De Paula]], [[Mariane Fernándes|Fernándes]] 7
+|goals2=[[Kamila Kordovská|Kordovská]] 5
+|HT=12–15
+|twomin1=3
+|yellow1=1
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Porsche-Arena]], [[Stuttgart]]
+|attendance=5,527
+|referee=Hansen, Madsen
+|refnat=DEN
+}}
+{{handballbox
+|date=29 November 2025
+|time=20:30
+|team1={{hbw-rt|CUB}}
+|score=17–46
+|team2={{hbw|SWE}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/39OMR.PDF
+|goals1=[[Lorena Téllez|Téllez]] 5
+|goals2=[[Clara Lerby|Lerby]] 11
+|HT=9–25
+|twomin1=2
+|yellow1=1
+|red1=
+|twomin2=6
+|yellow2=
+|red2=
+|stadium=[[Porsche-Arena]], [[Stuttgart]]
+|attendance=5,527
+|referee=Fabryczny, Rawicki 
+|refnat=POL
+}}
+----
+{{handballbox
+|date=1 December 2025
+|time=18:00
+|team1={{hbw-rt|CZE}}
+|score=44–21
+|team2={{hbw|CUB}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/41OMR.PDF
+|goals1=[[Charlotte Cholevová|Cholevová]] 11
+|goals2=[[Lorena Téllez|Téllez]], [[Jennifer Toledo|Toledo]] 6
+|HT=21–10
+|twomin1=4
+|yellow1=
+|red1=
+|twomin2=5
+|yellow2=
+|red2=
+|stadium=[[Porsche-Arena]], [[Stuttgart]]
+|attendance=2,908
+|referee=Mikelić, Parađina
+|refnat=CRO
+}}
+{{handballbox
+|date=1 December 2025
+|time=20:30
+|team1={{hbw-rt|SWE}}
+|score=27–31
+|team2={{hbw|BRA}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/42OMR.PDF
+|goals1=[[Clara Lerby|Lerby]] 7
+|goals2=[[Mariane Fernándes| Fernándes]] 6
+|HT=16–15
+|twomin1=
+|yellow1=
+|red1=
+|twomin2=
+|yellow2=
+|red2=
+|stadium=[[Porsche-Arena]], [[Stuttgart]]
+|attendance=2,908
+|referee=A. Covalciuc, I. Covalciuc
+|refnat=MDA
+}}
+
+===Group H===
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order=NOR, ANG, KOR, KAZ
+
+|win_NOR=3 |draw_NOR=0 |loss_NOR=0 |gf_NOR=106|ga_NOR=54
+|win_ANG=2 |draw_ANG=0 |loss_ANG=1 |gf_ANG=91 |ga_ANG=74
+|win_KOR=1 |draw_KOR=0 |loss_KOR=2 |gf_KOR=77 |ga_KOR=85
+|win_KAZ=0 |draw_KAZ=0 |loss_KAZ=3 |gf_KAZ=53 |ga_KAZ=114
+
+|name_NOR={{hbw|NOR}}
+|name_ANG={{hbw|ANG}}
+|name_KOR={{hbw|KOR}}
+|name_KAZ={{hbw|KAZ}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=Q |result3=Q |result4=P
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#Group IV|Main round Group IV]]
+|col_P=red1   |text_P=[[#Presidents Cup|Presidents Cup]]
+}}
+
+{{handballbox
+|date=27 November 2025
+|time=18:00
+|team1={{hbw-rt|ANG}}
+|score=38–20
+|team2={{hbw|KAZ}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/44OMR.PDF
+|goals1=[[Bernadeth Belo|Belo]] 5
+|goals2=[[Zhanerke Kuandykova|Kuandykova]] 8
+|HT=21–9
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=2
+|yellow2=
+|red2=
+|stadium=[[Trier Arena|SWT Arena]], [[Trier]]
+|attendance=1,523
+|referee=Altmár, Horváth
+|refnat=HUN
+}}
+{{handballbox
+|date=27 November 2025
+|time=20:30
+|team1={{hbw-rt|NOR}}
+|score=34–19
+|team2={{hbw|KOR}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/43OMR.PDF
+|goals1=[[Henny Reistad|Reistad]] 10
+|goals2=[[Song Ji-eun (handballer)|Song J.]] 4
+|HT=14–9
+|twomin1=
+|yellow1=1
+|red1=
+|twomin2=3
+|yellow2=1
+|red2=
+|stadium=[[Trier Arena|SWT Arena]], [[Trier]]
+|attendance=1,847
+|referee=Weijmans, Wolbertus
+|refnat=NED
+}}
+----
+{{handballbox
+|date=29 November 2025
+|time=18:00
+|team1={{hbw-rt|ANG}}
+|score=34–23
+|team2={{hbw|KOR}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/46OMR.PDF
+|goals1=[[Albertina Kassoma|Kassoma]] 9
+|goals2=[[Lee Yeong-yeong|Lee Y.]] 6
+|HT=19–13
+|twomin1=3
+|yellow1=1
+|red1=1
+|twomin2=1
+|yellow2=1
+|red2=
+|stadium=[[Trier Arena|SWT Arena]], [[Trier]]
+|attendance=3,153
+|referee=K. Gasmi, R. Gasmi
+|refnat=FRA
+}}
+{{handballbox
+|date=29 November 2025
+|time=20:30
+|team1={{hbw-rt|KAZ}}
+|score=16–41
+|team2={{hbw|NOR}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/45OMR.PDF
+|goals1=[[Irina Khassakhanova|Khassakhanova]] 4
+|goals2=[[Emilie Hovden|Hovden]] 8
+|HT=7–21
+|twomin1=1
+|yellow1=1
+|red1=
+|twomin2=
+|yellow2=
+|red2=
+|stadium=[[Trier Arena|SWT Arena]], [[Trier]]
+|attendance=3,153
+|referee=H. El-Saied, Y. El-Saied
+|refnat=EGY
+}}
+----
+{{handballbox
+|date=1 December 2025
+|time=18:00
+|team1={{hbw-rt|KOR}}
+|score=35–17
+|team2={{hbw|KAZ}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/48OMR.PDF
+|goals1=[[Song Ji-eun (handballer)|Song J.]] 6
+|goals2=[[Kristina Radayeva|Radayeva]] 4
+|HT=15–7
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=5
+|yellow2=
+|red2=
+|stadium=[[Trier Arena|SWT Arena]], [[Trier]]
+|attendance=1,553
+|referee=Fabryczny, Rawicki
+|refnat=POL
+}}
+{{handballbox
+|date=1 December 2025
+|time=20:30
+|team1={{hbw-rt|NOR}}
+|score=31–19
+|team2={{hbw|ANG}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/47OMR.PDF
+|goals1=[[Nora Mørk|Mørk]] 6
+|goals2=[[Helena Paulo|Paulo]] 6
+|HT=19–10
+|twomin1=2
+|yellow1=1
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Trier Arena|SWT Arena]], [[Trier]]
+|attendance=1,873
+|referee=García, Paolantoni
+|refnat=ARG
+}}
+
+==Presidents Cup==
+===Group I===
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order=CRO, PAR, URU, IRI
+
+|win_CRO=3 |draw_CRO=0 |loss_CRO=0 |gf_CRO=102|ga_CRO=51
+|win_IRI=0 |draw_IRI=0 |loss_IRI=3 |gf_IRI=45 |ga_IRI=98
+|win_URU=1 |draw_URU=0 |loss_URU=2 |gf_URU=72 |ga_URU=73
+|win_PAR=2 |draw_PAR=0 |loss_PAR=1 |gf_PAR=73 |ga_PAR=70
+
+|name_CRO={{hbw|CRO}}
+|name_IRI={{hbw|IRI}}
+|name_URU={{hbw|URU}}
+|name_PAR={{hbw|PAR}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=A |result3=S |result4=P
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#25th place game|25th place game]]
+|col_A=blue1  |text_A=[[#27th place game|27th place game]]
+|col_S=yellow1|text_S=[[#29st place game|29th place game]]
+|col_P=red1   |text_P=[[#31st place game|31st place game]]
+}}
+
+{{handballbox
+|date=4 December 2025
+|time=11:00
+|team1={{hbw-rt|CRO}}
+|score=38–9
+|team2={{hbw|IRI}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/61OMR.PDF
+|goals1=[[Katja Vuković|Vuković]] 9
+|goals2=[[Mozhgan Ghahramani|Ghahramani]] 4
+|HT=21–3
+|twomin1=
+|yellow1=
+|red1=
+|twomin2=2
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=300
+|referee=H. El-Saied, Y. El-Saied 
+|refnat=EGY
+}}
+{{handballbox
+|date=4 December 2025
+|time=13:30
+|team1={{hbw-rt|URU}}
+|score=20–23
+|team2={{hbw|PAR}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/62OMR.PDF
+|goals1=[[Camila Bianco|Bianco]] 6
+|goals2=[[Fernanda Insfrán|Insfrán]] 7
+|HT=8–13
+|twomin1=
+|yellow1=
+|red1=
+|twomin2=2
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=400
+|referee=Kažanegra, Vujačić
+|refnat=MNE
+}}
+----
+{{handballbox
+|date=6 December 2025
+|time=11:00
+|team1={{hbw-rt|CRO}}
+|score=34–25
+|team2={{hbw|URU}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/77OMR.PDF
+|goals1=[[Dejana Milosavljević|Milosavljević]] 8
+|goals2=[[Paula Eastman|Eastman]] 5
+|HT=19–10
+|twomin1=7
+|yellow1=
+|red1=
+|twomin2=5
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=700
+|referee=Al-Enezi, Al-Naseem
+|refnat=KUW
+}}
+{{handballbox
+|date=6 December 2025
+|time=13:30
+|team1={{hbw-rt|IRI}}
+|score=20–33
+|team2={{hbw|PAR}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/78OMR.PDF
+|goals1=[[Fatemeh Merikh|Merikh]] 11
+|goals2=[[Fiorella Enríquez|Enríquez]], [[Valheria Valdovinos|Valdovinos]] 6
+|HT=11–17
+|twomin1=4
+|yellow1=1
+|red1=
+|twomin2=2
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=500
+|referee=B. Correa, R, Correa
+|refnat=BRA
+}}
+----
+{{handballbox
+|date=8 December 2025
+|time=11:00
+|team1={{hbw-rt|PAR}}
+|score=17–30
+|team2={{hbw|CRO}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/93OMR.PDF
+|goals1=[[María Paula Fernández|Fernández]] 6
+|goals2=[[Katarina Pavlović|Pavlović]] 6
+|HT=11–14
+|twomin1=2
+|yellow1=2
+|red1=
+|twomin2=1
+|yellow2=1
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=500
+|referee=H. El-Saied, Y. El-Saied
+|refnat=EGY
+}}
+{{handballbox
+|date=8 December 2025
+|time=13:30
+|team1={{hbw-rt|IRI}}
+|score=16–27
+|team2={{hbw|URU}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/94OMR.PDF
+|goals1=''three players'' 3
+|goals2=[[Camila Bianco|Bianco]] 5
+|HT=8–16
+|twomin1=1
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=400
+|referee=R. Thiyagarajah, S. Thiyagarajah 
+|refnat=GER
+}}
+
+===Group II===
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order=CHN, EGY, CUB, KAZ
+
+|win_EGY=1 |draw_EGY=1 |loss_EGY=1 |gf_EGY=88 |ga_EGY=79
+|win_CHN=3 |draw_CHN=0 |loss_CHN=0 |gf_CHN=101 |ga_CHN=92
+|win_CUB=1 |draw_CUB=1 |loss_CUB=1 |gf_CUB=85 |ga_CUB=88
+|win_KAZ=0 |draw_KAZ=0 |loss_KAZ=3 |gf_KAZ=76 |ga_KAZ=91
+
+|name_EGY={{hbw|EGY}}
+|name_CHN={{hbw|CHN}}
+|name_CUB={{hbw|CUB}}
+|name_KAZ={{hbw|KAZ}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=A |result3=S |result4=P
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#25th place game|25th place game]]
+|col_A=blue1  |text_A=[[#27th place game|27th place game]]
+|col_S=yellow1|text_S=[[#29st place game|29th place game]]
+|col_P=red1   |text_P=[[#31st place game|31st place game]]
+}}
+
+{{handballbox
+|date=4 December 2025
+|time=16:00
+|team1={{hbw-rt|EGY}}
+|score=32–35
+|team2={{hbw|CHN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/63OMR.PDF
+|goals1=[[Lojin Osama|Osama]] 10
+|goals2=[[Liu Chan (handballer)|Liu C.]] 10
+|HT=17–21
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=2
+|yellow2=1
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=500
+|referee=Converse, Correa 
+|refnat=ARG
+}}
+{{handballbox
+|date=4 December 2025
+|time=18:30
+|team1={{hbw-rt|CUB}}
+|score=29–28
+|team2={{hbw|KAZ}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/64OMR.PDF
+|goals1=[[Lorena Téllez|Téllez]] 10
+|goals2=[[Irina Khassakhanova|Khassakhanova]] 9
+|HT=12–14
+|twomin1=3
+|yellow1=1
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=650
+|referee=Weijmans, Wolbertus
+|refnat=NED
+}}
+----
+{{handballbox
+|date=6 December 2025
+|time=16:00
+|team1={{hbw-rt|EGY}}
+|score=26–26
+|team2={{hbw|CUB}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/79OMR.PDF
+|goals1=[[Amina Hagag|Hagag]] 6
+|goals2=[[Lorena Téllez|Téllez]] 11
+|HT=14–12
+|twomin1=2
+|yellow1=1
+|red1=
+|twomin2=5
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=700
+|referee=Kažanegra, Vujačić
+|refnat=MNE
+}}
+{{handballbox
+|date=6 December 2025
+|time=18:30
+|team1={{hbw-rt|CHN}}
+|score=32–30
+|team2={{hbw|KAZ}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/80OMR.PDF
+|goals1=''three players'' 5
+|goals2=[[Aida Zhaparova|A. Zharapova]] 8
+|HT=16–15
+|twomin1=6
+|yellow1=
+|red1=1
+|twomin2=6
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=400
+|referee=Ah. Gheisarian, Am. Gheisarian
+|refnat=IRI
+}}
+----
+{{handballbox
+|date=8 December 2025
+|time=16:00
+|team1={{hbw-rt|KAZ}}
+|score=18–30
+|team2={{hbw|EGY}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/95OMR.PDF
+|goals1=[[Irina Khassakhanova|Khassakhanova]] 6
+|goals2=[[Lojin Osama|Osama]] 5
+|HT=8–13
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=450
+|referee=B. Correa, R, Correa
+|refnat=BRA
+}}
+{{handballbox
+|date=8 December 2025
+|time=18:30
+|team1={{hbw-rt|CHN}}
+|score=34–30
+|team2={{hbw|CUB}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/96OMR.PDF
+|goals1=[[Liu Yuting|Liu Y.]] 9
+|goals2=[[Lorena Téllez|Téllez]] 14
+|HT=17–15
+|twomin1=7
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=2
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=600
+|referee=Al-Enezi, Al-Naseem
+|refnat=KUW
+}}
+
+===31st place game===
+{{handballbox
+|date=10 December 2025
+|time=11:00
+|team1={{hbw-rt|IRN}}
+|score=19–24
+|team2={{hbw|KAZ}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/101OMR.PDF
+|goals1=[[Fatemeh Merikh|Merikh]] 5
+|goals2=[[Zhanerke Kuandykova|Kuandykova]] 6
+|HT=9–13
+|twomin1=3
+|yellow1=1
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=400
+|referee=Al-Enezi, Al-Naseem 
+|refnat=KUW
+}}
+
+===29th place game===
+{{handballbox
+|date=10 December 2025
+|time=13:30
+|team1={{hbw-rt|URU}}
+|score=33–27
+|team2={{hbw|CUB}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/102OMR.PDF
+|goals1=[[Paula Eastman|Eastman]] 7
+|goals2=[[Yarumy Céspedes|Céspedes]], [[Lorena Téllez|Téllez]] 7
+|HT=17–16
+|twomin1=5
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=500
+|referee=Ah. Gheisarian, Am. Gheisarian 
+|refnat=IRI
+}}
+
+===27th place game===
+{{handballbox
+|date=10 December 2025
+|time=16:00
+|team1={{hbw-rt|PAR}}
+|score=30–28
+|team2={{hbw|EGY}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/103OMR.PDF
+|goals1=[[María Paula Fernández|Fernández]] 10
+|goals2=[[Lojin Osama|Osama]] 8
+|HT=14–12
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=2
+|yellow2=1
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=500
+|referee=Weijmans, Wolbertus 
+|refnat=NED
+}}
+
+===25th place game===
+{{handballbox
+|date=10 December 2025
+|time=18:30
+|team1={{hbw-rt|CRO}}
+|score=41–22
+|team2={{hbw|CHN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/104OMR.PDF
+|goals1=[[Tina Barišić|Barišić]] 8
+|goals2=[[Pan Fengying|Pan F.]] 12
+|HT=23–13
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Maaspoort]], [['s-Hertogenbosch]]
+|attendance=600
+|referee=H. El-Saied, Y. El-Saied
+|refnat=EGY
+}}
+
+==Main round==
+All points obtained in the preliminary round against teams that advance as well are carried over.
+
+===Group I===
+Results between advancing teams from [[#Group A|Group A]] and [[#Group B|Group B]] were carried over.
+
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order=DEN, HUN, ROU, JPN, SUI, SEN
+
+|win_DEN=5 |draw_DEN=0 |loss_DEN=0 |gf_DEN=179|ga_DEN=126
+|win_HUN=3 |draw_HUN=1 |loss_HUN=1 |gf_HUN=145|ga_HUN=125
+|win_ROU=3 |draw_ROU=0 |loss_ROU=2 |gf_ROU=164|ga_ROU=141
+|win_SUI=1 |draw_SUI=0 |loss_SUI=4 |gf_SUI=118|ga_SUI=155
+|win_JPN=2 |draw_JPN=1 |loss_JPN=2 |gf_JPN=126|ga_JPN=137
+|win_SEN=0 |draw_SEN=0 |loss_SEN=5 |gf_SEN=107|ga_SEN=155
+
+|name_DEN={{hbw|DEN}}
+|name_HUN={{hbw|HUN}}
+|name_ROU={{hbw|ROU}}
+|name_SUI={{hbw|SUI}}
+|name_JPN={{hbw|JPN}}
+|name_SEN={{hbw|SEN}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=Q
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#Quarterfinals|Quarterfinals]]
+}}
+
+{{handballbox
+|date=3 December 2025
+|time=15:30
+|team1={{hbw-rt|JPN}}
+|score=27–21
+|team2={{hbw|SUI}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/54OMR.PDF
+|goals1=[[Natsuki Aizawa|Aizawa]] 8
+|goals2=[[Norma Goldmann|Goldmann]], [[Tabea Schmid|Schmid]] 5
+|HT=13–10
+|twomin1=5
+|yellow1=
+|red1=
+|twomin2=1
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=520
+|referee=Fremstad, Jørstad
+|refnat=NOR
+}}
+{{handballbox
+|date=3 December 2025
+|time=18:00
+|team1={{hbw-rt|HUN}}
+|score=34–29
+|team2={{hbw|ROU}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/53OMR.PDF
+|goals1=[[Katrin Klujber|Klujber]] 7
+|goals2=[[Sorina Grozav|Grozav]] 7
+|HT=18–16
+|twomin1=4
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=550
+|referee=Jovandić, Sekulić
+|refnat=SRB
+}}
+{{handballbox
+|date=3 December 2025
+|time=20:30
+|team1={{hbw-rt|DEN}}
+|score=40–26
+|team2={{hbw|SEN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/52OMR.PDF
+|goals1=[[Julie Scaglione|Scaglione]] 11
+|goals2=[[Gnonsiane Niombla|Niombla]] 7
+|HT=20–11
+|twomin1=2
+|yellow1=2
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=185
+|referee=B. Correa, R, Correa
+|refnat=BRA
+}}
+----
+{{handballbox
+|date=5 December 2025
+|time=15:30
+|team1={{hbw-rt|ROU}}
+|score=37–17
+|team2={{hbw|SEN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/68OMR.PDF
+|goals1=[[Sorina Grozav|Grozav]] 9
+|goals2=[[Mathita Diawara|Diawara]] 5
+|HT=21–7
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=1
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=210
+|referee=Álvarez, Bustamante
+|refnat=ESP
+}}
+{{handballbox
+|date=5 December 2025
+|time=18:00
+|team1={{hbw-rt|JPN}}
+|score=26–26
+|team2={{hbw|HUN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/70OMR.PDF
+|goals1=[[Natsuki Aizawa|Aizawa]], [[Yuki Yoshidome|Yoshidome]] 6
+|goals2=[[Petra Simon|Simon]], [[Petra Vámos|Vámos]] 5
+|HT=7–8
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=485
+|referee=Lemes, Sosa
+|refnat=URU
+}}
+{{handballbox
+|date=5 December 2025
+|time=20:30
+|team1={{hbw-rt|SUI}}
+|score=23–36
+|team2={{hbw|DEN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/69OMR.PDF
+|goals1=[[Tabea Schmid|Schmid]] 8
+|goals2=''three players'' 6
+|HT=13–17
+|twomin1=4
+|yellow1=1
+|red1=
+|twomin2=
+|yellow2=1
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=630
+|referee=Conberse, Correa
+|refnat=ARG
+}}
+----
+{{handballbox
+|date=7 December 2025
+|time=15:30
+|team1={{hbw-rt|SEN}}
+|score=23–27
+|team2={{hbw|JPN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/86OMR.PDF
+|goals1=[[Hawa N'Diaye|N'Diaye]] 6
+|goals2=[[Kaho Nakayama (handballer)|Nakayama]] 8
+|HT=13–11
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=165
+|referee=Belkhiri, Hamidi
+|refnat=ALG
+}}
+{{handballbox
+|date=7 December 2025
+|time=18:00
+|team1={{hbw-rt|SUI}}
+|score=24–36
+|team2={{hbw|ROU}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/85OMR.PDF
+|goals1=[[Daphne Gautschi|Gautschi]] 6
+|goals2=[[Lorena Ostase|Ostase]] 8
+|HT=9–18
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=1
+|red2=1
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=820
+|referee=Kažanegra, Vujačić
+|refnat=MNE
+}}
+{{handballbox
+|date=7 December 2025
+|time=20:30
+|team1={{hbw-rt|HUN}}
+|score=27–28
+|team2={{hbw|DEN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/84OMR.PDF
+|goals1=[[Petra Simon|Simon]] 8
+|goals2=[[Andrea Aagot|Aagot]] 6
+|HT=15–13
+|twomin1=3
+|yellow1=1
+|red1=
+|twomin2=2
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=2,840
+|referee=Álvarez, Bustamante
+|refnat=ESP
+}}
+
+===Group II===
+Results between advancing teams from [[#Group C|Group C]] and [[#Group D|Group D]] were carried over.
+
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order=GER, MNE, SRB, ESP, FRO, ISL
+
+|win_GER=5 |draw_GER=0 |loss_GER=0 |gf_GER=164|ga_GER=114|status_GER=H
+|win_ESP=2 |draw_ESP=0 |loss_ESP=3 |gf_ESP=140|ga_ESP=136
+|win_SRB=2 |draw_SRB=1 |loss_SRB=2 |gf_SRB=126|ga_SRB=150
+|win_MNE=3 |draw_MNE=0 |loss_MNE=2 |gf_MNE=145|ga_MNE=138
+|win_ISL=1 |draw_ISL=0 |loss_ISL=4 |gf_ISL=134|ga_ISL=155
+|win_FRO=1 |draw_FRO=1 |loss_FRO=3 |gf_FRO=141|ga_FRO=157
+
+|name_GER={{hbw|GER}}
+|name_ESP={{hbw|ESP}}
+|name_SRB={{hbw|SRB}}
+|name_MNE={{hbw|MNE}}
+|name_ISL={{hbw|ISL}}
+|name_FRO={{hbw|FRO}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=Q
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#Quarterfinals|Quarterfinals]]
+}}
+
+{{handballbox
+|date=2 December 2025
+|time=15:30
+|team1={{hbw-rt|ESP}}
+|score=29–31
+|team2={{hbw|SRB}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/50OMR.PDF
+|goals1=[[Danila So Delgado|So Delgado]] 11
+|goals2=[[Jovana Jovović|Jovović]] 7
+|HT=19–17
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=5
+|yellow2=2
+|red2=1
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=7,122
+|referee=Altmár, Horváth
+|refnat=HUN
+}}
+{{handballbox
+|date=2 December 2025
+|time=18:00
+|team1={{hbw-rt|ISL}}
+|score=27–36
+|team2={{hbw|MNE}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/51OMR.PDF
+|goals1=''three players'' 6
+|goals2=[[Dijana Mugoša|Trivić]] 7
+|HT=11–14
+|twomin1=
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=7,122
+|referee=Hansen, Madsen
+|refnat=DEN
+}}
+{{handballbox
+|date=2 December 2025
+|time=20:30
+|team1={{hbw-rt|GER}}
+|score=36–26
+|team2={{hbw|FRO}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/49OMR.PDF
+|goals1=[[Antje Döll|Döll]] 6
+|goals2=[[Pernille Brandenborg|Brandenborg]] 5
+|HT=20–14
+|twomin1=3
+|yellow1=1
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=7,122
+|referee=K. Gasmi, R. Gasmi
+|refnat=FRA
+}}
+----
+{{handballbox
+|date=4 December 2025
+|time=15:30
+|team1={{hbw-rt|SRB}}
+|score=31–31
+|team2={{hbw|FRO}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/65OMR.PDF
+|goals1=[[Katarina Krpež Šlezak|Krpež Šlezak]], [[Jovana Skrobić|Skrobić]] 8
+|goals2=[[Jana Mittún|Mittún]] 10
+|HT=16–14
+|twomin1=5
+|yellow1=1
+|red1=2
+|twomin2=3
+|yellow2=1
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=9,049
+|referee=García, Paolantoni 
+|refnat=ARG
+}}
+{{handballbox
+|date=4 December 2025
+|time=18:00
+|team1={{hbw-rt|MNE}}
+|score=18–36
+|team2={{hbw|GER}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/66OMR.PDF
+|goals1=''four players'' 3
+|goals2=[[Nina Engel|Engel]] 6
+|HT=6–16
+|twomin1=6
+|yellow1=1
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=9,049
+|referee=Altmár, Horváth
+|refnat=HUN
+}}
+{{handballbox
+|date=4 December 2025
+|time=20:30
+|team1={{hbw-rt|ISL}}
+|score=23–30
+|team2={{hbw|ESP}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/67OMR.PDF
+|goals1=[[Thea Imani Sturludóttir|Sturludóttir]] 7
+|goals2=[[Lyndie Tchaptchet|Lyn. Tchaptchet]] 6
+|HT=13–14
+|twomin1=4
+|yellow1=1
+|red1=1
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=9,049
+|referee=Budzák, Záhradník
+|refnat=SVK
+}}
+----
+{{handballbox
+|date=6 December 2025
+|time=15:30
+|team1={{hbw-rt|MNE}}
+|score=33–17
+|team2={{hbw|SRB}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/82OMR.PDF
+|goals1=[[Dijana Mugoša|Trivić]] 9
+|goals2=[[Dragana Cvijić|Cvijić]] 5
+|HT=13–9
+|twomin1=5
+|yellow1=1
+|red1=
+|twomin2=5
+|yellow2=
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=10,522
+|referee=A. Konjičanin, D. Konjičanin
+|refnat=BIH
+}}
+{{handballbox
+|date=6 December 2025
+|time=18:00
+|team1={{hbw-rt|ESP}}
+|score=25–29
+|team2={{hbw|GER}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/81OMR.PDF
+|goals1=[[Danila So Delgado|So Delgado]] 10
+|goals2=[[Emily Bölk|Vogel]] 6
+|HT=10–13
+|twomin1=2
+|yellow1=1
+|red1=
+|twomin2=3
+|yellow2=1
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=10,522
+|referee=Hansen, Madsen
+|refnat=DEN
+}}
+{{handballbox
+|date=6 December 2025
+|time=20:30
+|team1={{hbw-rt|FRO}}
+|score=30–33
+|team2={{hbw|ISL}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/83OMR.PDF
+|goals1=[[Súna Hansen|Hansen]], [[Jana Mittún|Mittún]] 6
+|goals2=[[Elín Klara Þorkelsdóttir|Þorkelsdóttir]] 8
+|HT=14–16
+|twomin1=4
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=10,722
+|referee=Fabryczny, Rawicki
+|refnat=POL
+}}
+
+===Group III===
+Results between advancing teams from [[#Group E|Group E]] and [[#Group F|Group F]] were carried over.
+
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order=NED, FRA, POL, AUT, TUN, ARG
+
+|win_NED=5 |draw_NED=0 |loss_NED=0 |gf_NED=164 |ga_NED=113 |status_NED=H
+|win_FRA=4 |draw_FRA=0 |loss_FRA=1 |gf_FRA=166 |ga_FRA=106
+|win_AUT=1 |draw_AUT=0 |loss_AUT=4 |gf_AUT=121 |ga_AUT=148
+|win_POL=3 |draw_POL=0 |loss_POL=2 |gf_POL=142 |ga_POL=156
+|win_ARG=1 |draw_ARG=0 |loss_ARG=4 |gf_ARG=120 |ga_ARG=145
+|win_TUN=1 |draw_TUN=0 |loss_TUN=4 |gf_TUN=121 |ga_TUN=166
+
+|hth_AUT=Austria 2 Pts, +2 GD; Tunisia 2 Pts, +1 GD; Argentina 2 Pts, −3 GD.
+|hth_TUN=AUT
+|hth_ARG=AUT
+
+|name_NED={{hbw|NED}}
+|name_FRA={{hbw|FRA}}
+|name_AUT={{hbw|AUT}}
+|name_POL={{hbw|POL}}
+|name_ARG={{hbw|ARG}}
+|name_TUN={{hbw|TUN}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=Q
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#Quarterfinals|Quarterfinals]]
+}}
+
+{{handballbox
+|date=4 December 2025
+|time=15:30
+|team1={{hbw-rt|ARG}}
+|score=25–28
+|team2={{hbw|POL}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/60OMR.PDF
+|goals1= [[Elke Karsten|Karsten]] 9
+|goals2= [[Magda Balsam|Balsam]] 6
+|HT=15–14
+|twomin1=5
+|yellow1=
+|red1=
+|twomin2=7
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=1,050
+|referee=Belkhiri, Hamidi 
+|refnat=ALG
+}}
+{{handballbox
+|date=4 December 2025
+|time=18:00
+|team1={{hbw-rt|FRA}}
+|score=29–17
+|team2={{hbw|AUT}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/59OMR.PDF
+|goals1=''eight players'' 3
+|goals2=[[Ines Ivančok|Ivančok-Šoltić]] 5
+|HT=14–12
+|twomin1=5
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=2,825
+|referee=Lemes, Sosa
+|refnat=URU
+}}
+{{handballbox
+|date=4 December 2025
+|time=20:30
+|team1={{hbw-rt|NED}}
+|score=39–21
+|team2={{hbw|TUN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/58OMR.PDF
+|goals1=[[Bo van Wetering|Van Wetering]] 9
+|goals2=[[Fadwa Aouij|Aouij]], [[Soumaya Belhadj|Belhadj]] 4
+|HT=22–9
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=2
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=4,580
+|referee=R. Thiyagarajah, S. Thiyagarajah
+|refnat=GER
+}}
+----
+{{handballbox
+|date=6 December 2025
+|time=15:30
+|team1={{hbw-rt|AUT}}
+|score=25–27
+|team2={{hbw|TUN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/74OMR.PDF
+|goals1=[[Ines Ivančok|Ivančok-Šoltić]] 7
+|goals2=[[Amal Hamrouni|Hamoruni]] 8
+|HT=12–14
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=4,765
+|referee=Fremstad, Jørstad
+|refnat=NOR
+}}
+{{handballbox
+|date=6 December 2025
+|time=18:00
+|team1={{hbw-rt|ARG}}
+|score=17–29
+|team2={{hbw|FRA}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/76OMR.PDF
+|goals1=[[Carolina Bono|Bono]] 4
+|goals2=[[Sarah Bouktit|Bouktit]] 5
+|HT=8–14
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=8,100
+|referee=R. Thiyagarajah, S. Thiyagarajah
+|refnat=GER
+}}
+{{handballbox
+|date=6 December 2025
+|time=20:30
+|team1={{hbw-rt|POL}}
+|score=22–33
+|team2={{hbw|NED}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/75OMR.PDF
+|goals1=[[Karolina Kochaniak|Kochaniak]] 6
+|goals2=[[Bo van Wetering|Van Wetering]] 5
+|HT=11–18
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=2
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=9,000
+|referee=Jovandić, Sekulić
+|refnat=SRB
+}}
+----
+{{handballbox
+|date=8 December 2025
+|time=15:30
+|team1={{hbw-rt|TUN}}
+|score=29–30
+|team2={{hbw|ARG}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/92OMR.PDF
+|goals1=[[Fadwa Aouij|Aouij]] 7
+|goals2=[[Elke Karsten|Karsten]] 8
+|HT=10–17
+|twomin1=7
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=2,050
+|referee=Weijmans, Wolbertus 
+|refnat=NED
+}}
+{{handballbox
+|date=8 December 2025
+|time=18:00
+|team1={{hbw-rt|POL}}
+|score=35–30
+|team2={{hbw|AUT}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/91OMR.PDF
+|goals1=[[Magda Balsam|Balsam]] 10
+|goals2=[[Klara Schlegel|Schlegel]] 9
+|HT=17–18
+|twomin1=5
+|yellow1=1
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=5,125
+|referee=Conberse, Correa
+|refnat=ARG
+}}
+{{handballbox
+|date=8 December 2025
+|time=20:30
+|team1={{hbw-rt|FRA}}
+|score=23–26
+|team2={{hbw|NED}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/90OMR.PDF
+|goals1=[[Tamara Horacek|Horacek]] 7
+|goals2=[[Romée Maarschalkerweerd|Maarschalkerweerd]], [[Bo van Wetering|Van Wetering]] 5
+|HT=13–14
+|twomin1=2
+|yellow1=1
+|red1=
+|twomin2=5
+|yellow2=1
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=9,000
+|referee=Fremstad, Jørstad
+|refnat=NOR
+}}
+
+===Group IV===
+Results between advancing teams from [[#Group G|Group G]] and [[#Group H|Group H]] were carried over.
+
+{{#invoke:Sports table|main|style=WDL
+|update=complete
+|source=[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/groups-rankings IHF]
+|winpoints=2
+
+|team_order=NOR, BRA, ANG, SWE, CZE, KOR
+
+|win_BRA=4 |draw_BRA=0 |loss_BRA=1 |gf_BRA=137|ga_BRA=133
+|win_NOR=5 |draw_NOR=0 |loss_NOR=0 |gf_NOR=174|ga_NOR= 92
+|win_SWE=2 |draw_SWE=0 |loss_SWE=3 |gf_SWE=140|ga_SWE=146
+|win_ANG=3 |draw_ANG=0 |loss_ANG=2 |gf_ANG=133|ga_ANG=135
+|win_KOR=0 |draw_KOR=0 |loss_KOR=5 |gf_KOR=122|ga_KOR=164
+|win_CZE=1 |draw_CZE=0 |loss_CZE=4 |gf_CZE=116|ga_CZE=152
+
+|name_BRA={{hbw|BRA}}
+|name_NOR={{hbw|NOR}}
+|name_SWE={{hbw|SWE}}
+|name_ANG={{hbw|ANG}}
+|name_KOR={{hbw|KOR}}
+|name_CZE={{hbw|CZE}}
+
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+|result1=Q |result2=Q
+
+|res_col_header=Q
+|col_Q=green1 |text_Q=[[#Quarterfinals|Quarterfinals]]
+}}
+
+{{handballbox
+|date=3 December 2025
+|time=15:30
+|team1={{hbw-rt|CZE}}
+|score=25–28
+|team2={{hbw|ANG}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/57OMR.PDF
+|goals1=[[Eliška Desortová|Desortová]] 6
+|goals2=[[Vilma Nenganga|Nenganga]] 8
+|HT=13–15
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=2
+|yellow2=
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=1,925
+|referee=A. Covalciuc, I. Covalciuc
+|refnat=MDA
+}}
+{{handballbox
+|date=3 December 2025
+|time=18:00
+|team1={{hbw-rt|BRA}}
+|score=32–25
+|team2={{hbw|KOR}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/55OMR.PDF
+|goals1=[[Alexandra do Nascimento|A. do Nascimento]], [[Giulia Guarieiro|Guarieiro]] 5
+|goals2=[[Jeon Ji-yeon|Jeon]] 7
+|HT=16–11
+|twomin1=2
+|yellow1=
+|red1=
+|twomin2=1
+|yellow2=1
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=1,925
+|referee=Fabryczny, Rawicki
+|refnat=POL
+}}
+{{handballbox
+|date=3 December 2025
+|time=20:30
+|team1={{hbw-rt|NOR}}
+|score=39–26
+|team2={{hbw|SWE}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/56OMR.PDF
+|goals1=[[Ingvild Bakkerud|Bakkerud]], [[Henny Reistad|Reistad]] 6
+|goals2=[[Linn Blohm|Blohm]], [[Clara Lerby|Lerby]] 5
+|HT=24–11
+|twomin1=4
+|yellow1=1
+|red1=
+|twomin2=1
+|yellow2=
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=1,925
+|referee=Hansen, Madsen
+|refnat=DEN
+}}
+----
+{{handballbox
+|date=5 December 2025
+|time=15:30
+|team1={{hbw-rt|ANG}}
+|score=26–32
+|team2={{hbw|BRA}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/72OMR.PDF
+|goals1=[[Helena Paulo|Paulo]] 9
+|goals2=[[Gabriela Bitolo|Bitolo]] 8
+|HT=15–18
+|twomin1=2
+|yellow1=1
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=4,562
+|referee=A. Konjičanin, D. Konjičanin
+|refnat=BIH
+}}
+{{handballbox
+|date=5 December 2025
+|time=18:00
+|team1={{hbw-rt|SWE}}
+|score=32–27
+|team2={{hbw|KOR}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/71OMR.PDF
+|goals1=[[Nathalie Hagman|Hagman]] 7
+|goals2=[[Gim Bo-eun|Gim]] 7
+|HT=20–11
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=1
+|yellow2=
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=4,562
+|referee=A. Covalciuc, I. Covalciuc
+|refnat=MDA
+}}
+{{handballbox
+|date=5 December 2025
+|time=20:30
+|team1={{hbw-rt|CZE}}
+|score=14–37
+|team2={{hbw|NOR}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/83OMR.PDF
+|goals1=[[Anna Franková|Franková]] 3
+|goals2=[[Anniken Wollik|Wollik]] 6
+|HT=8–18
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=3
+|yellow2=1
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=4,562
+|referee=K. Gasmi, R. Gasmi
+|refnat=FRA
+}}
+----
+{{handballbox
+|date=7 December 2025
+|time=15:30
+|team1={{hbw-rt|KOR}}
+|score=28–32
+|team2={{hbw|CZE}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/89OMR.PDF
+|goals1=[[Lee Yeong-yeong|Lee Y.]] 8
+|goals2=[[Charlotte Cholevová|Cholevová]] 8
+|HT=15–15
+|twomin1=1
+|yellow1=1
+|red1=
+|twomin2=5
+|yellow2=
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=6,254
+|referee=García, Paolantoni
+|refnat=ARG
+}}
+{{handballbox
+|date=7 December 2025
+|time=18:00
+|team1={{hbw-rt|ANG}}
+|score=26–24
+|team2={{hbw|SWE}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/88OMR.PDF
+|goals1=[[Helena Paulo|Paulo]] 8
+|goals2=[[Clara Lerby|Lerby]] 6
+|HT=10–10
+|twomin1=5
+|yellow1=
+|red1=
+|twomin2=1
+|yellow2=1
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=6,254
+|referee=K. Gasmi, R. Gasmi
+|refnat=FRA
+}}
+{{handballbox
+|date=7 December 2025
+|time=20:30
+|team1={{hbw-rt|NOR}}
+|score=33–14
+|team2={{hbw|BRA}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/87OMR.PDF
+|goals1=[[Vilde Ingstad|Ingstad]] 6
+|goals2=[[Jamily do Nascimento|J. do Nascimento]], [[Kelly Rosa|Rosa]] 3
+|HT=18–7
+|twomin1=1
+|yellow1=
+|red1=
+|twomin2=2
+|yellow2=
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=6,254
+|referee=Altmár, Horváth
+|refnat=HUN
+}}
+
+==Final round==
+{{#invoke:RoundN|N8
+|widescore=yes
+|bold_winner=high
+|3rdplace=yes
+<!-- Quarter-finals -->
+|10 December|{{hbw|DEN}}|26|{{hbw|FRA}}|31
+|9 December|{{hbw|GER}}|30|{{hbw|BRA}}|23
+|10 December|{{hbw|NED}}|28|{{hbw|HUN}}|23
+|9 December|{{hbw|NOR}}|32|{{hbw|MNE}}|23
+<!-- Semi-finals -->
+|12 December|{{hbw|FRA}}|23|{{hbw|GER}}|29
+|12 December|{{hbw|NED}}|25|{{hbw|NOR}}|35
+<!-- Final -->
+|14 December|{{hbw|GER}}|20|{{hbw|NOR}}|23
+<!-- Third place -->
+|14 December|{{hbw|FRA}} ([[Overtime (sports)#Handball|ET]])|33 |{{hbw|NED}}|31
+}}
+
+===Quarterfinals===
+{{handballbox
+|date=9 December 2025
+|time=17:15
+|team1={{hbw-rt|GER}}
+|score= 30–23
+|team2={{hbw|BRA}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/97OMR.PDF
+|goals1=[[Antje Döll|Döll]] 6
+|goals2=[[Bruna de Paula|De Paula]] 6
+|HT= 17–11
+|twomin1=3
+|yellow1=
+|red1=
+|twomin2=4
+|yellow2=1
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=10,522
+|referee=Álvarez, Bustamante
+|refnat=ESP
+}}
+----
+{{handballbox
+|date=9 December 2025
+|time=20:30
+|team1={{hbw-rt|NOR}}
+|score=32–23
+|team2={{hbw|MNE}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/98OMR.PDF
+|goals1=[[Henny Reistad|Reistad]] 9
+|goals2=[[Đurđina Jauković|Jauković]] 8
+|HT=19–11
+|twomin1=5
+|yellow1=2
+|red1=
+|twomin2=5
+|yellow2=1
+|red2=
+|stadium=[[Westfalenhallen|Westfalenhalle]], [[Dortmund]]
+|attendance=10,522
+|referee=K. Gasmi, R. Gasmi
+|refnat=FRA
+}}
+----
+{{handballbox
+|date=10 December 2025
+|time=18:00
+|team1={{hbw-rt|NED}}
+|score=28–23
+|team2={{hbw|HUN}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/100OMR.PDF
+|goals1=[[Dione Housheer|Housheer]] 8
+|goals2=''five players'' 3
+|HT=14–9
+|twomin1=5
+|yellow1=
+|red1=1
+|twomin2=4
+|yellow2=1
+|red2=1
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=9,000
+|referee=Hansen, Madsen
+|refnat=DEN
+}}
+----
+{{handballbox
+|date=10 December 2025
+|time=21:00
+|team1={{hbw-rt|DEN}}
+|score=26–31
+|team2={{hbw|FRA}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/99OMR.PDF
+|goals1=[[Kristina Jørgensen|Jørgensen]] 11
+|goals2=[[Sarah Bouktit|Bouktit]] 8
+|HT=12–17
+|twomin1=3
+|yellow1=1
+|red1=
+|twomin2=3
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=2,845
+|referee=Altmár, Horváth
+|refnat=HUN
+}}
+
+===Semifinals===
+{{handballbox
+|date=12 December 2025
+|time=17:45
+|team1={{hbw-rt|FRA}}
+|score=23–29
+|team2={{hbw|GER}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/105OMR.PDF
+|goals1=[[Sarah Bouktit|Bouktit]], [[Léna Grandveau|Grandveau]] 5
+|goals2=[[Antje Döll|Döll]] 9
+|HT=12–15
+|twomin1=3
+|yellow1=1
+|red1=1
+|twomin2=2
+|yellow2=1
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=5,555
+|referee=Jovandić, Sekulić
+|refnat=SRB
+}}
+----
+{{handballbox
+|date=12 December 2025
+|time=20:45
+|team1={{hbw-rt|NED}}
+|score=25–35
+|team2={{hbw|NOR}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/106OMR.PDF
+|goals1=[[Dione Housheer|Housheer]], [[Estavana Polman|Polman]] 6
+|goals2=[[Henny Reistad|Reistad]] 10
+|HT=14–18
+|twomin1=2
+|yellow1=1
+|red1=
+|twomin2=4
+|yellow2=
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=9,000
+|referee=A. Konjičanin, D. Konjičanin
+|refnat=BIH
+}}
+
+===Third place game===
+{{handballbox
+|date=14 December 2025
+|time=14:30
+|team1={{hbw-rt|FRA}}
+|score=33–31
+|team2={{hbw|NED}}|
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/107OMR.PDF
+|goals1=[[Sarah Bouktit|Bouktit]] 9 
+|goals2= ''three players'' 6
+|HT=12–11
+|OT1=7–5
+|twomin1=3
+|yellow1=1
+|red1=
+|twomin2=3
+|yellow2=1
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=9,000
+|referee=Lemes, Sosa
+|refnat=URU
+}}
+
+===Final===
+{{handballbox
+|date=14 December 2025
+|time=17:30
+|team1={{hbw-rt|GER}}
+|score=20–23
+|team2={{hbw|NOR}}
+|report=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/108OMR.PDF
+|goals1=''three players'' 4
+|goals2=[[Thale Rushfeldt Deila|T. Deila]], [[Henny Reistad|Reistad]] 5
+|HT=11–11
+|twomin1=2
+|yellow1=2
+|red1=
+|twomin2=4
+|yellow2=2
+|red2=
+|stadium=[[Rotterdam Ahoy|Ahoy Arena]], [[Rotterdam]]
+|attendance=9,000
+|referee=Álvarez, Bustamante
+|refnat=ESP
+}}
+
+==Final ranking awards ==
+Places 1 to 4 and 25 to 32 will be decided by play-off or knock-out. The losers of the quarter finals will be ranked 5th to 8th according to the places in the main round, points gained and goal difference. Teams finishing third in the main round will be ranked 9th to 12th, teams finishing fourth in the main round 13th to 16th, teams finishing fifth in the main round 17th to 20th and teams ranked sixth 21st to 24th. In case of a tie in points gained, the goal difference of the main round will be taken into account, then number of goals scored. If teams are still equal, number of points gained in the preliminary round will be considered followed by the goal difference and then number of goals scored in the preliminary round. 
+
+[[Germany women's national handball team|Germany]] earned their best result since [[1993 World Women's Handball Championship|1993]]. [[Angola women's national handball team|Angola]] achieved Africa's best result since [[2013 World Women's Handball Championship|2013]]. [[Sweden women's national handball team|Sweden]], [[South Korea women's national handball team|South Korea]] and [[Senegal women's national handball team|Senegal]] had their worst placements in their history, finishing 15th, 23rd and 24th respectively.
+
+{{#invoke:Sports table|main|style=WDL
+|source=[https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/SUMMARY.PDF IHF]
+|winpoints=2
+
+<!--UPDATE standings below-->
+|update=complete
+|team1=NOR|win_NOR=9 |draw_NOR=0 |loss_NOR=0 |gf_NOR=305 |ga_NOR=176|name_NOR={{hbw|NOR}}|pos_NOR={{Gold1}}
+|team2=GER|win_GER=8 |draw_GER=0 |loss_GER=1 |gf_GER=281 |ga_GER=195|name_GER={{hbw|GER}}|pos_GER={{Silver2}}
+|team3=FRA|win_FRA=7 |draw_FRA=0 |loss_FRA=2 |gf_FRA=300 |ga_FRA=213|name_FRA={{hbw|FRA}}|pos_FRA={{Bronze3}}
+|team4=NED|win_NED=7 |draw_NED=0 |loss_NED=2 |gf_NED=285|ga_NED=219|name_NED={{hbw|NED}}
+|team5=DEN|win_DEN=6 |draw_DEN=0 |loss_DEN=1 |gf_DEN=229|ga_DEN=192|name_DEN={{hbw|DEN}}
+|team6=BRA|win_BRA=5 |draw_BRA=0 |loss_BRA=2 |gf_BRA=201|ga_BRA=183|name_BRA={{hbw|BRA}}
+|team7=HUN|win_HUN=4 |draw_HUN=1 |loss_HUN=2 |gf_HUN=215|ga_HUN=166|name_HUN={{hbw|HUN}}
+|team8=MNE|win_MNE=4 |draw_MNE=0 |loss_MNE=3 |gf_MNE=202|ga_MNE=195|name_MNE={{hbw|MNE}}
+|team9=ROU|win_ROU=3 |draw_ROU=0 |loss_ROU=2 |gf_ROU=164|ga_ROU=141|name_ROU={{hbw|ROU}} 
+|team10=ANG|win_ANG=3 |draw_ANG=0 |loss_ANG=2 |gf_ANG=133|ga_ANG=135|name_ANG={{hbw|ANG}}
+|team11=POL|win_POL=3 |draw_POL=0 |loss_POL=2 |gf_POL=142 |ga_POL=156|name_POL={{hbw|POL}}
+|team12=SRB|win_SRB=2 |draw_SRB=1 |loss_SRB=2 |gf_SRB=126|ga_SRB=150|win_POR=1 |loss_POR=2 |pf_POR=167|pa_POR=203|name_SRB={{hbw|SRB}}
+|team13=JPN|win_JPN=2 |draw_JPN=1 |loss_JPN=2 |gf_JPN=126|ga_JPN=137|name_JPN={{hbw|JPN}}
+|team14=ESP|win_ESP=2 |draw_ESP=0 |loss_ESP=3 |gf_ESP=140|ga_ESP=136|name_ESP={{hbw|ESP}}
+|team15=SWE|win_SWE=2 |draw_SWE=0 |loss_SWE=3 |gf_SWE=140|ga_SWE=146|name_SWE={{hbw|SWE}}
+|team16=AUT|win_AUT=1 |draw_AUT=0 |loss_AUT=4 |gf_AUT=121 |ga_AUT=148|name_AUT={{hbw|AUT}}
+|team17=FRO|win_FRO=1 |draw_FRO=1 |loss_FRO=3 |gf_FRO=141|ga_FRO=157|name_FRO={{hbw|FRO}}
+|team18=CZE|win_CZE=1 |draw_CZE=0 |loss_CZE=4 |gf_CZE=116|ga_CZE=152|name_CZE={{hbw|CZE}}
+|team19=SUI|win_SUI=1 |draw_SUI=0 |loss_SUI=4 |gf_SUI=118|ga_SUI=155|name_SUI={{hbw|SUI}}
+|team20=TUN|win_TUN=1 |draw_TUN=0 |loss_TUN=4 |gf_TUN=121 |ga_TUN=166|name_TUN={{hbw|TUN}}
+|team21=ISL|win_ISL=1 |draw_ISL=0 |loss_ISL=4 |gf_ISL=134|ga_ISL=155|name_ISL={{hbw|ISL}}
+|team22=ARG|win_ARG=1 |draw_ARG=0 |loss_ARG=4 |gf_ARG=120 |ga_ARG=145|name_ARG={{hbw|ARG}}
+|team23=KOR|win_KOR=0 |draw_KOR=0 |loss_KOR=5 |gf_KOR=122|ga_KOR=164|name_KOR={{hbw|KOR}}
+|team24=SEN|win_SEN=0 |draw_SEN=0 |loss_SEN=5 |gf_SEN=107|ga_SEN=155|name_SEN={{hbw|SEN}}
+|team25=CRO|win_CRO=4 |draw_CRO=0 |loss_CRO=3 |gf_CRO=210|ga_CRO=166|name_CRO={{hbw|CRO}}
+|team26=CHN|win_CHN=3 |draw_CHN=0 |loss_CHN=4 |gf_CHN=192|ga_CHN=250|name_CHN={{hbw|CHN}}
+|team27=PAR|win_PAR=3 |draw_PAR=0|loss_PAR=4
+|gf_PAR=170|ga_PAR=194|name_PAR={{hbw|PAR}}
+|team28=EGY|win_EGY=1 |draw_EGY=1 |loss_EGY=5 |gf_EGY=165|ga_EGY=202|name_EGY={{hbw|EGY}}
+|team29=URU|win_URU=2 |draw_URU=0 |loss_URU=5 |gf_URU=155|ga_URU=202|name_URU={{hbw|URU}}
+|team30=CUB|win_CUB=1 |draw_CUB=1 |loss_CUB=5 |gf_CUB=170|ga_CUB=252|name_CUB={{hbw|CUB}}
+|team31=KAZ|win_KAZ=1 |draw_KAZ=0 |loss_KAZ=6 |gf_KAZ=153|ga_KAZ=224|name_KAZ={{hbw|KAZ}}
+|team32=IRN|win_IRN=0 |draw_IRN=0 |loss_IRN=7
+|gf_IRN=107|ga_IRN=233|name_IRN={{hbw|IRN}}
+
+<!--Qualification column definitions-->
+|res_col_header=Q
+|col_1st=green1 |text_1st=Champions
+|text_2nd=Second place
+|text_3rd=Third place
+|text_4th=Fourth place
+|text_QF=Eliminated in quarterfinals
+|text_3MR=Third in main round
+|text_4MR=Fourth in main round
+|text_5MR=Fifth in main round
+|text_6MR=Sixth in main round
+|text_25=25th place match
+|text_27=27th place match
+|text_29=29th place match
+|text_31=31st place match
+
+<!--Table settings and rules-->
+|for_against_style=points
+|split2=yes|split4=yes|split8=yes|split12=yes|split16=yes|split20=yes|split24=yes|split26=yes|split28=yes|split30=yes
+|class_rules = 1) points; 2) head-to-head points; 3) head-to-head goal difference; 4) head-to-head number of goals scored; 5) goal difference.
+
+<!--UPDATE team qualifications here (defined below)-->
+|result1=1st
+|result2=2nd
+
+|result3=3rd
+|result4=4th
+
+|result5=QF
+|result6=QF
+|result7=QF
+|result8=QF
+
+|result9=3MR
+|result10=3MR
+|result11=3MR
+|result12=3MR
+
+|result13=4MR
+|result14=4MR
+|result15=4MR
+|result16=4MR
+
+|result17=5MR
+|result18=5MR
+|result19=5MR
+|result20=5MR
+
+|result21=6MR
+|result22=6MR
+|result23=6MR
+|result24=6MR
+
+|result25=25
+|result26=25
+
+|result27=27
+|result28=27
+
+|result29=29
+|result30=29
+
+|result31=31
+|result32=31
+}}
+{| class="wikitable"
+|-
+| style="width:10px; background:#CCFFCC;" | || Qualified for the [[2027 World Women's Handball Championship]]
+|}
+
+{{col-begin}}
+{{col-2}}
+{| class="wikitable" style="width: 80%;"
+|- style="text-align: center;"
+|'''2025 Women's World Champions'''
+[[Image:Flag of Norway.svg|150px|border|link=|Norway]]<br />'''[[Norway women's national handball team|Norway]]'''<br />'''5th title'''
+
+'''Team roster:''' {{nowrap|[[Veronica Kristiansen]]}}, {{nowrap|[[Anniken Obaidli]]}}, {{nowrap|[[Maren Nyland Aardahl]]}}, {{nowrap|[[Stine Skogrand]]}}, {{nowrap|[[Live Rushfeldt Deila]]}}, {{nowrap|[[Nora Mørk]]}}, {{nowrap|[[Malin Aune]]}}, {{nowrap|[[Kristine Breistøl]]}}, {{nowrap|[[Vilde Ingstad]]}}, {{nowrap|[[Katrine Lunde]]}}, {{nowrap|[[Selma Henriksen]]}}, {{nowrap|[[Ingvild Bakkerud]]}}, {{nowrap|[[Henny Reistad]]}}, {{nowrap|[[Emilie Hovden]]}}, {{nowrap|[[Thale Rushfeldt Deila]]}}, {{nowrap|[[Anniken Wollik]]}}, {{nowrap|[[Eli Marie Raasok]]}}, {{nowrap|[[June Krogh]]}}<br />'''Head Coach''': [[Ole Gustav Gjekstad|Ole Gjekstad]]
+|}
+{{col-2}}
+=== All-star Team ===
+The All-star Team was announced on 14 December 2025.<ref>{{cite web|url=https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/news/258583|title=2025 IHF Women's World Championship: All-Star team
+|website=ihf.info|publisher=[[International Handball Federation|IHF]]|date=14 December 2025|access-date=14 December 2025}}</ref>
+
+{| class="wikitable"
+|-
+! Position !! Player
+|-
+| Goalkeeper || {{hbwicon|NOR}} [[Katrine Lunde]]
+|-
+| Left wing || {{hbwicon|GER}} [[Antje Döll]]
+|-
+| Left back || {{hbwicon|GER}} [[Emily Bölk|Emily Vogel]]
+|-
+| Centre back || {{hbwicon|BRA}} [[Bruna de Paula]]
+|-
+| Right back || {{hbwicon|NED}} [[Dione Housheer]]
+|-
+| Right wing || {{hbwicon|NOR}} [[Emilie Hovden]]
+|-
+| Pivot || {{hbwicon|FRA}} [[Sarah Bouktit]]
+|-
+| Best young player || {{hbwicon|GER}} [[Viola Leuchter]]
+|-
+| [[Most valuable player|MVP]] || {{hbwicon|NOR}} [[Henny Reistad]]
+|}
+{{col-end}}
+
+==Statistics==
+{{col-begin}}
+{{col-2}}
+=== Top goalscorers ===
+{| class="wikitable sortable" style="text-align: center; font-size: 96%;"
+! Rank
+! Name<ref>{{cite web|url=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/TOPSCORER.PDF|title=Top goalscorer|date=27 November 2025|access-date=14 December 2025|publisher=[[International Handball Federation|IHF]]|website=ihf.info}}</ref>
+! Goals
+! Shots
+! %
+|-
+| 1
+| style="text-align: left;" | {{hbwicon|NOR}} [[Henny Reistad]]
+| 55 || 71 || 77
+|-
+| 2
+| style="text-align: left;" | {{hbwicon|CUB}} [[Lorena Téllez]]
+| 54 || 82 || 66
+|-
+| 3
+| style="text-align: left;" | {{hbwicon|GER}} [[Antje Döll]]
+| 49 || 56 || 88
+|-
+| 4
+| style="text-align: left;" | {{hbwicon|ROU}} [[Sorina Grozav]]
+| 46 || 75 || 61
+|-
+| rowspan=3|5
+| style="text-align: left;" | {{hbwicon|FRA}} [[Sarah Bouktit]]
+| rowspan=3|44 || 51 || 86
+|-
+| style="text-align: left;" | {{hbwicon|NED}} [[Bo van Wetering]]
+| 55 || 80
+|-
+| style="text-align: left;" | {{hbwicon|NED}} [[Dione Housheer]]
+| 80 || 55
+|-
+| 8
+| style="text-align: left;" | {{hbwicon|ESP}} [[Danila So Delgado]]
+| 43 || 68 || 63
+|-
+| 9
+| style="text-align: left;" | {{hbwicon|POL}} [[Magda Balsam]]
+| 42 || 53 || 79
+|-
+| 10
+| style="text-align: left;" | {{hbwicon|PAR}} [[Fernanda Insfrán]]
+| 40 || 66 || 61
+|-
+|}
+{{col-2}}
+
+=== Top goalkeepers ===
+{| class="wikitable sortable" style="text-align: center; font-size: 96%;"
+! Rank
+! Name<ref>{{cite web|url=https://www.ihf.info/sites/default/files/competitions/127e6fd3-18c5-4633-9276-8c293ab34311/pdf/TOPGK.PDF|title=Top goalkeeper|date=27 November 2025|access-date=14 December 2025|publisher=[[International Handball Federation|IHF]]|website=ihf.info}}</ref>
+! %
+! Saves
+! Shots
+|-
+| 1
+| style="text-align: left;" | {{hbwicon|NOR}} [[Katrine Lunde]]
+| 48 || 86 || 180
+|-
+| 2
+| style="text-align: left;" | {{hbwicon|SUI}} [[Seraina Kuratli]]
+| 47 || 17 || 36
+|-
+| 3
+| style="text-align: left;" | {{hbwicon|NOR}} [[Eli Marie Raasok]]
+| 45 || 50 || 112
+|-
+| 4
+| style="text-align: left;" | {{hbwicon|FRA}} [[Camille Depuiset]]
+| 44 || 15 || 34
+|-
+| rowspan=2|5
+| style="text-align: left;" | {{hbwicon|MNE}} [[Marija Marsenić]]
+| rowspan=2|40 || 17 || 42
+|-
+| style="text-align: left;" | {{hbwicon|HUN}} [[Kinga Janurik]]
+| 26 || 65
+|-
+| 7
+| style="text-align: left;" | {{hbwicon|ROU}} [[Bianca Curmenț]]
+| 39 || 40 || 103
+|-
+| rowspan=4|8
+| style="text-align: left;" | {{hbwicon|GER}} [[Katharina Filter]]
+| rowspan=4|36 || 81 || 225
+|-
+| style="text-align: left;" | {{hbwicon|CRO}} [[Lucija Bešen]]
+| 60 || 168
+|-
+| style="text-align: left;" | {{hbwicon|NED}} [[Yara ten Holte]]
+| 87 || 244
+|-
+| style="text-align: left;" | {{hbwicon|CZE}} [[Sabrina Novotná]]
+| 53 || 149
+|-
+|}
+{{col-end}}
+
+=== Top assists ===
+{| class="wikitable sortable" style="text-align: center;"
+! Rank
+! Name
+! Team
+! Assists
+! Matches played
+|-
+| 1
+| style="text-align: left;" | [[Léna Grandveau]]
+| style="text-align: left;" | {{hbw|FRA}}
+| 44
+| 9
+|-
+|rowspan=2| 2
+| style="text-align: left;" | [[Matea Pletikosić]]
+| style="text-align: left;" | {{hbw|MNE}}
+|rowspan=2|41
+| 7
+|-
+| style="text-align: left;" | [[Dione Housheer]]
+| style="text-align: left;" | {{hbw|NED}}
+| rowspan="2" | 9
+|-
+| 4
+| style="text-align: left;" | [[Nora Mørk]]
+| style="text-align: left;" | {{hbw|NOR}}
+| 31
+|-
+| 5
+| style="text-align: left;" | [[Paula Ruegger]]
+| style="text-align: left;" | {{hbw|URU}}
+| 30
+| rowspan="2" | 7
+|-
+| rowspan=3|6
+| style="text-align: left;" | [[Bruna de Paula]]
+| style="text-align: left;" | {{hbw|BRA}}
+| rowspan=3|29
+|-
+| style="text-align: left;" | [[Jana Mittún]]
+| style="text-align: left;" | {{hbw|FAR}}
+| rowspan="2" | 6
+|-
+| style="text-align: left;" | [[Kerstin Kündig]]
+| style="text-align: left;" | {{hbw|SUI}}
+|-
+| rowspan="2" | 9
+| style="text-align: left;" | [[Tamara Horacek]]
+| style="text-align: left;" | {{hbw|FRA}}
+| rowspan="2" | 28
+| rowspan="2" | 9
+|-
+| style="text-align: left;" | [[Henny Reistad]]
+| style="text-align: left;" | {{hbw|NOR}}
+|}
+{{small|Source: [https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823/statistics/top-assists IHF]}}
+
+==Notes==
+{{Notelist}}
+{{Notelist-ua}}
+
+==References==
+{{reflist}}
+
+==External links==
+{{Commons}}
+*[https://worldhandball25.com/ Official website]
+*[https://www.ihf.info/competitions/women/307/27th-ihf-womens-world-championship-2025-ger-ned/220823 IHF website]
+
+{{World Women's Handball Championship}}
+{{2025 World Women's Handball Championship qualification}}
+{{World championships in 2025}}
+{{Portal bar|Germany|Netherlands|Europe|Sports}}
+
+{{DEFAULTSORT:Handball, World Championship, Women, 2025}}
+[[Category:World Women's Handball Championship|2025]]
+[[Category:International handball competitions hosted by Germany|World Championship, Women, 2025]]
+[[Category:International handball competitions hosted by the Netherlands|2025 World Women's]]
+[[Category:Women's handball in Germany|2025 World Women's]]
+[[Category:Women's handball in the Netherlands]]
+[[Category:Women's sports competitions in the Netherlands]]
+[[Category:2025 in Dutch women's sport]]
+[[Category:2025 in German women's sport]]
+[[Category:2025 in women's handball|2025 World Championship]]
+[[Category:December 2025 sports events in Europe]]
+[[Category:November 2025 sports events in Europe]]
+[[Category:Sports competitions in Dortmund|2025]]
+[[Category:Sports competitions in 's-Hertogenbosch|2025]]
+[[Category:Sports competitions in Rhineland-Palatinate|2025]]
+[[Category:Sports competitions in Rotterdam|2025]]
+[[Category:Sports competitions in Stuttgart|2025]]
+[[Category:Sport in Trier|2025]]
+[[Category:2020s in Baden-Württemberg|2025]]
+[[Category:2020s in North Rhine-Westphalia|2025]]
+[[Category:November 2025 in the Netherlands]]
+[[Category:21st century in Dortmund|2025]]
+[[Category:21st century in Rotterdam|2025]]
+[[Category:21st century in Stuttgart|2025]]
+[[Category:Germany–Netherlands sports relations|2025]]

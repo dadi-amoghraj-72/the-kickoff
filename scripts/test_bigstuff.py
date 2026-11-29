@@ -256,5 +256,22 @@ check("no games and no stars: still nothing to invent (an empty list, handled by
 _b = bigstuff.build([_heat], [], [], 4)
 check("a quiet morning is flagged (fewer than three key scores) and its headline list comes from the fill", _b["quiet"] is True and _b["headlines"] == [_heat["text"]], _b["headlines"])
 
+# ---- D, 2026-11-30: Key Overnight Scores keep only the games he reads
+_k = {"LAL", "SAS", "PHI", "DET"}                       # his three plus each conference's leader (Detroit leading the East, say)
+check("NBA: a plain regular-season game of two other teams (Clippers at Heat) is no longer a key score", events.nba([_ng(95, 110)], set(), 4, key_teams=_k) == [])
+_lal = {**_ng(95, 110), "home": {"abbr": "LAL", "name": "Los Angeles Lakers", "score": 110}}
+_det = {**_ng(95, 110), "home": {"abbr": "DET", "name": "Detroit Pistons", "score": 110}}
+check("NBA: a Lakers game and the East leader's game stay", len(events.nba([_lal, _det], set(), 4, key_teams=_k)) == 2)
+check("NBA: every NBA Cup game stays (group play too), whoever plays", len(events.nba([_ng(95, 110, cup="Group Play"), _ng(95, 110, cup="Quarterfinals")], set(), 4, key_teams=_k)) == 2)
+check("NBA: every playoff and play-in game stays", len(events.nba([_ng(95, 110, phase="playoffs"), _ng(95, 110, phase="playin")], set(), 4, key_teams=_k)) == 2)
+_rk = {"La Liga": {"83": 1, "86": 2, "1068": 3, "244": 6, "92": 7, "3751": 15}}
+_ll = lambda h, a, hs, as_, hid, aid: events.football([("La Liga", [_mk(h, a, hs, as_, hid, aid)])], 0, _rk)  # noqa: E731
+check("La Liga: Barcelona beating a mid-table side (15th) is left out", _ll("Barcelona", "Girona", 3, 0, "83", "3751") == [])
+check("La Liga: Barcelona beating a top-6 side stays", len(_ll("Barcelona", "Real Betis", 2, 1, "83", "244")) == 1)
+check("La Liga: Barcelona beating the 7th is left out (top 6 only)", _ll("Barcelona", "Sevilla", 2, 1, "83", "92") == [])
+check("La Liga: Real Madrid drawing with a small side stays; losing stays", len(_ll("Real Madrid", "Girona", 1, 1, "86", "3751")) == 1 and len(_ll("Girona", "Real Madrid", 2, 1, "3751", "86")) == 1)
+check("La Liga: two clubs outside the listed 17 are left out", _ll("Girona", "Sevilla", 4, 0, "3751", "92") == [])
+check("the Premier League is untouched by the rule", len(events.football([("Premier League", [_mk("Brentford", "Burnley", 1, 0, "337", "379")])], 0, _rk)) == 1)
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

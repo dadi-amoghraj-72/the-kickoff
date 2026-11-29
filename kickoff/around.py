@@ -12,7 +12,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 
-from kickoff import athletics, badminton, chess_live, golf, importance, majors, notes, rugbytables, settings
+from kickoff import athletics, badminton, chess_live, darts, golf, importance, majors, notes, rugbytables, settings
 from kickoff import ufc as ufc_mod
 from kickoff import ufcrank
 from kickoff import render as r
@@ -315,7 +315,7 @@ def run(now, st, source, client=None):
             stats["failed"] += 1
         stats["failed"] += len(fails)
     sgt_today = (now + timedelta(hours=8)).date()
-    blocks = {"golf": [], "badminton": [], "ufc": [], "rugby": [], "chess": []}    # tables and notes that are not one-line items: the golf standings, the badminton draws and scorecards, rugby tables
+    blocks = {"golf": [], "badminton": [], "ufc": [], "rugby": [], "chess": [], "darts": []}    # tables and notes that are not one-line items: the golf standings, the badminton draws and scorecards, rugby tables
     for league, name in rugbytables.TABLES.items():        # a competition that played this morning gets its table under the results (D, 2026-11-08)
         if any(t.endswith(f"({name})") for t in rugby_shown):
             try:
@@ -368,8 +368,26 @@ def run(now, st, source, client=None):
         story_events += [ev.story(sp_, name_, t, importance.story_score(sp_, "final"), False, "final") for sp_, name_, texts in (("ufc", "UFC", ufc_stories), ("badminton", "Badminton", badminton_stories)) for t in texts]
     except Exception:
         story_events = []
-    for fn in (lambda: [(sp, t, uid, link, "Wikipedia") for sp, t, uid, link in majors.run(source, sgt_today, wiki_fails)],
-               lambda: [("chess", t, uid, link, "Lichess") for t, uid, link in chess_live.run(source, now)]):
+    darts_state = st.get("darts") or {}
+    try:                                               # the PDC World Championship: its own tables (kickoff/darts.py); before the majors, so its champion is not also a bare line
+        d_html, d_uids, d_champ, d_title = darts.run(source, now, darts_state.get("seen", []))
+        if d_html:
+            blocks["darts"].append(d_html)
+            darts_state = {"seen": (darts_state.get("seen", []) + d_uids)[-200:]}
+        if d_champ:
+            seen.append(f"maj:{d_title}")
+            from kickoff import events as ev_d
+            story_events.append(ev_d.story("darts", "Darts", d_champ, importance.story_score("darts", "final"), False, "final"))
+    except Exception:
+        stats["failed"] += 1
+    try:                                               # the majors from Wikipedia: each as a final card (D, 2026-11-30), never a bare "X won"
+        for sp, card, uid, link in majors.run(source, sgt_today, wiki_fails):
+            if uid not in seen:
+                blocks.setdefault(sp, []).append(card)
+                seen.append(uid)
+    except Exception:
+        stats["failed"] += 1
+    for fn in (lambda: [("chess", t, uid, link, "Lichess") for t, uid, link in chess_live.run(source, now)],):
         try:                                           # the majors from Wikipedia and the chess from Lichess: exact lines, written by code
             for sp, text, uid, link, label in fn():
                 if uid not in seen:
@@ -455,4 +473,4 @@ def run(now, st, source, client=None):
     if picks:
         sections.append({"id": "stories", "title": "Story Of The Day", "html": stories_html(picks)})
     story_events = story_events + record_perfs
-    return {"sections": sections, "state": {"around": {"seen": seen[-300:], "stories": story_log, "told": told, "golf": g["state"], "badminton": badminton_state, "ufc": ufc_state, "ufcrank": rank_state}}, "stats": stats, "events": story_events}
+    return {"sections": sections, "state": {"around": {"seen": seen[-300:], "stories": story_log, "told": told, "golf": g["state"], "badminton": badminton_state, "ufc": ufc_state, "ufcrank": rank_state, "darts": darts_state}}, "stats": stats, "events": story_events}

@@ -12,7 +12,7 @@ from kickoff import render as r
 from kickoff.http import safe
 from kickoff.sources import espn, feeds, fpl
 
-LEAGUE_ORDER = ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "tur.1"]
+LEAGUE_ORDER = ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"]
 LC_ROUND = {"quarterfinals": "Quarter-finals", "semifinals": "Semi-finals", "final": "Final"}
 COVERED = set(LEAGUE_ORDER) | {espn.CHAMPIONS_LEAGUE, espn.FA_CUP, espn.WSL}   # the competitions whose results the football run reads; an Arsenal game anywhere else comes from the Arsenal section (D, 2026-11-13: Arsenal Women 1-1 Barcelona was missing)
 
@@ -334,7 +334,8 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
              "season_cost": round(season_out.get("cost", 0.0), 5), "news_candidates": len(cands), "news_shown": len(shown_news), "injury_items": len(inj_items)}
     comps = [(leagues[lg], results[lg] or []) for lg in LEAGUE_ORDER] + [("Champions League", cl_matches), ("FA Cup", fa_cup), ("League Cup", league_cup), ("Women's Super League", wsl_res)] + arsenal_extra + intl_games
     try:                                                 # the stories and facts The Big Stuff picks from (kickoff/bigstuff.py); never costs the section its games
-        story_events = events.football(comps, day.weekday()) + [p for lst in perf_lists for p in events.football_perf("", lst)]
+        ranks = {leagues[lg]: {str(x["id"]): x["rank"] for x in (rows.get(lg) or [])} for lg in LEAGUE_ORDER}
+        story_events = events.football(comps, day.weekday(), ranks) + [p for lst in perf_lists for p in events.football_perf("", lst)]
         big_news, big_injuries = events.football_news(shown_news), events.hurt_in_game(arsenal_hurt) + events.football_injuries(inj_items)
     except Exception:
         story_events, big_news, big_injuries = [], [], []

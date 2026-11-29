@@ -109,8 +109,69 @@ def champion_of(box):
     for key in ("winner", "champion", "champions", "gold", "winners"):
         v = box.get(key, "")
         if v and not re.search(r"\b(tbd|tba|vacant|none)\b", v, re.I) and not v.startswith("<!--"):
-            return name_of(v)
+            return _team(v)              # '{{PDCFlag|Gerwyn Price|b=1}}' is Gerwyn Price, not the template's text
     return None
+
+
+# ---- The final card (D, 2026-11-30: "India won" alone tells me nothing; give me the final) -------------------------------------
+
+def _team(text):
+    """A team or player from a box or bracket cell: '{{fhw|IND}}' -> India, '{{PDCFlag|Gerwyn Price|txt=(4)}}' -> Gerwyn Price, a link -> its text."""
+    m = re.search(r"\{\{\s*(?:PDCFlag|flagathlete|flagicon[^|]*)\|((?:\[\[[^\]]*\]\]|[^|}])+)", text)
+    if m and not re.fullmatch(r"[A-Z]{3}", m.group(1).strip()):
+        v = m.group(1).strip()
+        return name_of(v) if "[[" in v else v
+    return name_of(text)
+
+
+def _field(block, key):
+    m = re.search(r"^\s*\|\s*" + key + r"\s*=\s*(.*)$", block, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def final_of(text):
+    """(team1, score1, score2, team2) of the event's final, or None. First the match box under a 'Final' / 'Gold medal match' / 'Grand final' heading
+    ({{Fieldhockeybox}}, {{handballbox}}, {{Football box}}...: team1, score '3–1', team2), else the last round of a bracket (RDn-team01/02, RDn-score01/02)."""
+    sec = re.search(r"^=+\s*(?:Final|Gold medal match|Grand final|Gold medal game)\s*=+\s*$(.*?)(?=^=+[^=]|\Z)", text, re.M | re.S | re.I)
+    if sec:
+        box = re.search(r"\{\{\s*[A-Za-z #:]*box\b(.*?)\n\}\}", sec.group(1), re.S | re.I)
+        if box:
+            b = box.group(1)
+            sc = re.search(r"(\d+)\s*[–\-−]\s*(\d+)", re.sub(r"<[^>]+>|\{\{[^}]*\}\}", " ", _field(b, "score")))
+            t1, t2 = _team(_field(b, "team1")), _team(_field(b, "team2"))
+            if sc and t1 and t2:
+                return t1, int(sc.group(1)), int(sc.group(2)), t2
+    rounds = [int(n) for n in re.findall(r"\|\s*RD(\d+)-team02\s*=", text)]
+    if rounds:
+        n = max(rounds)
+        t1, t2 = re.search(rf"RD{n}-team01\s*=\s*([^\n]*)", text), re.search(rf"RD{n}-team02\s*=\s*([^\n]*)", text)
+        s1, s2 = re.search(rf"RD{n}-score01\s*=\s*(\d+)", text), re.search(rf"RD{n}-score02\s*=\s*(\d+)", text)
+        if t1 and t2 and s1 and s2:
+            return _team(t1.group(1)), int(s1.group(1)), int(s2.group(1)), _team(t2.group(1))
+    return None
+
+
+def card_html(name, year, box, final, champ=None):
+    """The final as a small table: the title row (the event), a grey line (where and when), then 'Final · winner · score · runner-up' with the winner first and
+    in gold; grey lines under it for third place and the top scorer when the page has them."""
+    from html import escape as esc
+    t1, s1, s2, t2 = final
+    if (champ == t2) or (champ != t1 and s2 > s1):           # the champion first; when the page's champion matches neither name, the higher score
+        t1, s1, s2, t2 = t2, s2, s1, t1
+    where = ", ".join(x for x in (name_of(box.get("city") or box.get("location") or ""), name_of(box.get("country") or "")) if x)
+    when = re.sub(r"\{\{[^|}]*\||[{}]|<[^>]+>|&nbsp;", " ", box.get("dates") or box.get("date") or "").strip()
+    when = re.sub(r"\s+", " ", re.sub(r"\s*\d{4}\s*$", "", when))
+    sub = " \u00b7 ".join(x for x in (where, when) if x)
+    notes = []
+    if box.get("third"):
+        notes.append(f"Third: {name_of(box['third'])}")
+    if box.get("top_scorer"):
+        g = re.sub(r"\D", "", box.get("top_scorer_goals") or "")
+        notes.append(f"Top scorer: {name_of(box['top_scorer'])}" + (f", {g} goals" if g else ""))
+    foot = "".join(f'<tr><td class="mj-note" colspan="4">{esc(x)}</td></tr>' for x in notes)
+    return (f'<div class="pts f1 mj"><div class="table-wrap"><table><colgroup><col style="width:14%"><col style="width:33%"><col style="width:20%"><col style="width:33%"></colgroup>'
+            f'<thead><tr><th class="tt" colspan="4">{esc(name)} {year}' + (f'<span class="prog">{esc(sub)}</span>' if sub else "") + '</th></tr></thead>'
+            f'<tbody><tr><td class="mj-lab">Final</td><td class="mj-win">{esc(t1)}</td><td class="mj-sc">{s1}\u2013{s2}</td><td class="mj-lose">{esc(t2)}</td></tr>{foot}</tbody></table></div></div>')
 
 
 # ---- The run ------------------------------------------------------------------------------------
@@ -129,8 +190,9 @@ def candidates(today):
 
 
 def run(wiki, today, fails=None):
-    """[(sport key, line, unique id, link)] for the events that ended in the last three days with a champion on their page. wiki.wikitext(title) -> text ('' when missing)."""
-    lines = []
+    """[(sport key, card html, unique id, link)] for the events that ended in the last three days with a champion and a readable final on their page.
+    wiki.wikitext(title) -> text ('' when missing)."""
+    cards = []
     for sport, name, titles, layout, year in candidates(today):
         text = ""
         for t in titles:
@@ -150,7 +212,9 @@ def run(wiki, today, fails=None):
             end = end_date(box.get("dates") or box.get("date"), year)
             champ = champion_of(box)
             if end and champ and timedelta(0) <= today - end <= WINDOW:
-                lines.append((sport, f"{name} {year}: {champ} won", f"maj:{title}", link))
+                final = final_of(text)
+                if final:                                  # the final as a card, never a bare "X won" (D, 2026-11-30); no final score on the page: left out
+                    cards.append((sport, card_html(name, year, box, final, champ), f"maj:{title}", link))
         except Exception:
             (fails if fails is not None else []).append(sport)
-    return lines
+    return cards

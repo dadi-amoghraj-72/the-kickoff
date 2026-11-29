@@ -1,0 +1,692 @@
+{{Short description|Asian field hockey tournament}}
+{{Infobox field hockey
+| tournament   = 2026 Men's Asian Champions Trophy
+| other_titles = 
+| image        = File:Asian Champions Trophy Punjab 2026 logo.png
+| size         =
+| dates        = 27 October – 5 November
+| country         = India
+| venues       = * [[Surjit Hockey Stadium]]<br>
+* [[Mohali International Hockey Stadium|Olympian Balbir Singh Senior International Hockey Stadium]]
+| city     = [[Jalandhar]] and [[Mohali]], [[Punjab, India|Punjab]]
+| teams        = 6
+| confederations = 1
+| champions = {{fh|IND}}
+| second = {{fh|JPN}}
+| third = {{fh|MAS}}
+| count = 6
+| matches = 20
+| goals = 107
+| top_scorer = {{fhicon|IND}} [[Harmanpreet Singh]]
+| best_player = {{fhicon|IND}} [[Harmanpreet Singh]]
+| top_scorer_goals = 10
+| young_player = {{fhicon|MAS}} [[Azimuddin Kamaruddin]]
+| goalkeeper = {{fhicon|IND}} [[Krishan Bahadur Pathak]]
+| previous_year = 2024
+| previous_tournament     = 2024 Men's Asian Champions Trophy
+| next         = 
+}}
+
+The '''2026 Men's Asian Champions Trophy''' (officially known as '''Hero Asian Champions Trophy Punjab 2026''' for sponsorship reasons) was the 9th edition of the [[Men's Asian Champions Trophy]], an international [[field hockey]] tournament organized by the [[Asian Hockey Federation]] (AHF). The tournament was held from 27 October to 5 November 2026 across two cities in [[Punjab, India]].<ref name="HT">{{cite news |last=Sharma |first=Nitin |date=15 September 2026 |title=Punjab set to host maiden Asian Champions Trophy from Oct 27 |newspaper=[[Hindustan Times]] |url=https://www.hindustantimes.com/cities/chandigarh-news/punjab-set-to-host-maiden-asian-champions-trophy-from-oct-27-101789414756906.html |access-date=15 September 2026}}</ref> [[India men's national field hockey team|India]] defeated [[Japan men's national field hockey team|Japan]] in the final to win a record sixth title and complete a hat-trick of titles, having won the [[2023 Men's Asian Champions Trophy|2023]] and [[2024 Men's Asian Champions Trophy|2024]] editions.<ref>{{cite web
+ |url=https://www.espn.in/field-hockey/story/_/id/50386830/india-vs-japan-live-asian-champions-trophy-final-november-5-2026-scores-updates-commentary-news
+ |title=India vs Japan Live: Asian Champions Trophy Final, November 5, 2026 – Scores, Updates, Commentary, News
+ |website=ESPN
+ |access-date=5 November 2026
+}}</ref>
+
+It marked the first time that the state of Punjab hosted the competition.
+
+== Background and organisation ==
+On 14 September 2026, the Chief Minister of Punjab, [[Bhagwant Mann]], officially launched the tournament logo alongside members of [[Hockey India]] and the [[Asian Hockey Federation]] at the Municipal Corporation building in [[Mohali]].<ref name="TheHindu">{{cite news |agency=[[Press Trust of India|PTI]] |date=14 September 2026 |title=Pakistan to play in Asian Champions Trophy hockey in India: Punjab CM Mann |newspaper=[[The Hindu]] |url-access=limited |url=https://www.thehindu.com/sport/pakistan-to-play-in-asian-champions-trophy-hockey-in-india-punjab-cm-mann/article71465976.ece |access-date=15 September 2026}}</ref> 
+
+The [[Government of Punjab, India|Government of Punjab]] approved a total budget of {{INRconvert|25.40|c}}, including {{INRconvert|22.96|c}} for infrastructure development and upgrading facilities across both venues.<ref name="HT" /> The state government also announced that spectator admission to all tournament matches would be entirely free of cost.<ref name="TheHindu" />
+
+=== Pakistan's exit ===
+Despite political tensions halting bilateral sports between India and Pakistan, the [[Ministry of Youth Affairs and Sports|Government of India]] approved the participation of the [[Pakistan men's national field hockey team|Pakistan team]] in line with multilateral tournament guidelines and the Olympic Charter. The group match between India and Pakistan was scheduled for 1 November 2026 in Jalandhar, coinciding with Punjab Day.<ref name="TheHindu" /> However, Pakistan withdrew from the tournament, raising security concerns and sought a neutral venue which was rejected by the AHF. [[Bangladesh men's national field hockey team|Bangladesh]] was named as Pakistan's replacement.<ref>{{cite web|title=Pakistan pull out of Asian Hockey Champions Trophy in India; Bangladesh named as replacement|url=https://www.indiatvnews.com/amp/sports/hockey/pakistan-pull-out-of-asian-hockey-champions-trophy-in-india-bangladesh-named-as-replacement-2026-10-09-1056557|website=India TV News|date=9 October 2026|access-date=9 October 2026}}</ref>
+
+== Venues ==
+The tournament was shared between two cities in Punjab. [[Surjit Hockey Stadium|Olympian Surjit Hockey Stadium]] in [[Jalandhar]] staged the opening ceremony and all round-robin league fixtures, while the [[Mohali International Hockey Stadium|Olympian Balbir Singh (Senior) International Hockey Stadium]] in [[Mohali]] hosted the semi-finals, medal matches, and closing ceremony.
+
+{| class="wikitable" style="text-align:center;"
+|-
+!{{flagicon|IND}} [[Jalandhar]]
+| style="background:#ececec;color:#2C2C2C;vertical-align:middle;text-align: center;" rowspan="5" |{{location map+|India Punjab|float=middle 
+|width=300|caption=
+|places=
+{{location map~ |India Punjab|lat=31.343375 |long=75.557677 |label='''[[Jalandhar]]'''}}
+{{location map~ |India Punjab|lat=30.689303 |long=76.735868 |label='''[[Mohali]]'''}}
+}}
+!{{flagicon|IND}} [[Mohali]]
+|-
+|[[Surjit Hockey Stadium]]
+|[[Balbir Singh (Senior) International Hockey Stadium]]
+|-
+|Capacity: '''7,000'''
+|Capacity: '''13,648'''
+|-
+|
+| 
+|}
+
+== Teams ==
+Six nations, including hosts India, competed in the tournament. 
+
+{| class="wikitable sortable" style=white-space:nowrap
+!Team
+!Appearance
+!Last appearance
+!Previous best performance
+|-
+|{{fh|BAN}}
+|align=center|2nd
+|align=center|[[2021 Men's Asian Champions Trophy|2021]]
+|5th ([[2021 Men's Asian Champions Trophy|2021]])
+|-
+|{{fh|CHN}}
+|align=center|7th
+|align=center|[[2024 Men's Asian Champions Trophy|2024]]
+|Runners-up ([[2024 Men's Asian Champions Trophy|2024]])
+|-
+|{{fh|IND}}
+|align=center|9th
+|align=center|[[2024 Men's Asian Champions Trophy|2024]]
+|'''Champions''' ([[2011 Men's Asian Champions Trophy|2011]], [[2016 Men's Asian Champions Trophy|2016]], [[2018 Men's Asian Champions Trophy|2018]], [[2023 Men's Asian Champions Trophy|2023]], [[2024 Men's Asian Champions Trophy|2024]]) 
+|-
+|{{fh|JPN}}||align=center|9th
+|align=center|[[2024 Men's Asian Champions Trophy|2024]]
+|Runners-up ([[2013 Men's Asian Champions Trophy|2013]], [[2021 Men's Asian Champions Trophy|2021]])
+|-
+|{{fh|MAS}}
+|align=center|8th
+|align=center|[[2024 Men's Asian Champions Trophy|2024]]
+|Runners-up ([[2023 Men's Asian Champions Trophy|2023]])
+|-
+|{{fh|KOR|name=Korea}}
+|align=center|7th
+|align=center|[[2024 Men's Asian Champions Trophy|2024]]
+|'''Champions''' ([[2021 Men's Asian Champions Trophy|2021]])
+|}
+
+== Squads ==
+{{hidden begin|title={{fh|BAN}}<ref>{{cite news|title=Bangladesh announce 18-member squad for Asian|url=https://www.dhakatribune.com/amp/sport/hockey/422450/bangladesh-announce-18-member-squad-for-asian|work=Dhaka Tribune|date=19 October 2026|access-date=24 October 2026}}</ref>|bodystyle=font-size:110%}}
+Head Coach: {{flagicon|GER}} [[Gerhard Rach]]
+{{Div col|colwidth=18em}}
+#<li value=2>[[Ashraful Islam (field hockey)|Ashraful Islam]] <small>([[Captain (sports)|C]])</small>
+#<li value=3>[[Farhad Shetul|Farhad  Ahmed]]
+#<li value=4>[[Khaled Rakin]]
+#<li value=6>[[Roman Sarkar]]
+#<li value=7>[[Rashel Mahmud]]
+#<li value=9>[[Md Abdullah]]
+#<li value=10>[[Puskar Khisa]]
+#<li value=11>[[Rakibul Hasan (field hockey)|Rakibul Hasan]]
+#<li value=12>[[Obidul Joy]]
+#<li value=13>[[Rezaul Babu]]
+#<li value=16>[[Md Uddin]]
+#<li value=17>[[Amirul Islam (field hockey)|Amirul Islam]]
+#<li value=18>[[Hozifa Hossain]]
+#<li value=21>[[Ashraful Shad]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=22>[[Biplob Kujur]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=27>[[Mahbub Hossain]]
+#<li value=30>[[Tayab Ali]]
+#<li value=75>[[Md Shohanur Rahman]]
+{{Div col end}}
+{{hidden end}}
+
+{{hidden begin|title={{fh|CHN}}<ref>{{cite web|title=China roster|url=https://tms.fih.ch/teams/8829#players|website=International Hockey Federation|access-date=24 October 2026}}</ref>|bodystyle=font-size:110%}}
+Head Coach: {{flagicon|CHN}} [[Liu Xiantang]]
+{{Div col|colwidth=18em}}
+#<li value=1>[[Huanyu Wu]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=5>[[Yuanfeng Meng]] <small>([[Captain (sports)|C]])</small>
+#<li value=6>[[Chongcong Chen]] <small>([[Captain (sports)|C]])</small>
+#<li value=7>[[Xiaojia Zhang]]
+#<li value=8>[[Boran Li]]
+#<li value=10>[[Moda Ne]]
+#<li value=11>[[Benhai Chen]]
+#<li value=12>[[Jiebin Xu]]
+#<li value=15>[[Jianjun Wu]]
+#<li value=16>[[Minjian Sun]]
+#<li value=17>[[Xiangkai Kong]]
+#<li value=18>[[Yaqi Wang]]
+#<li value=19>[[Hongliang Teng]]
+#<li value=20>[[Rui Su]]
+#<li value=24>[[Pengfei Li]]
+#<li value=25>[[Jingwen Deng]]
+#<li value=28>[[Jialiang Zhang]]
+#<li value=56>[[Peng Yang (field hockey, born 2002)|Peng Yang]]
+#<li value=77>[[Yulai Zhao]]
+#<li value=99>[[Pengyang Zhang]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+{{Div col end}}
+{{hidden end}}
+
+{{hidden begin|title={{fh|IND}}<ref>{{cite web|title=Hockey India announces Indian men's squad for Hero Asian Champions Trophy Punjab 2026|url=https://hockeyindia.org/news/hockey-india-announces-indian-mens-squad-for-hero-asian-champions-trophy-punjab-2026|date=13 October 2026|website=Hockey India|access-date=24 October 2026}}</ref>|bodystyle=font-size:110%}}
+Head Coach: {{flagicon|RSA}} [[Craig Fulton]]
+{{Div col|colwidth=18em}}
+#<li value=4>[[Jarmanpreet Singh]]
+#<li value=5>[[Abhishek Nain|Abhishek]]
+#<li value=8>[[Hardik Singh]]
+#<li value=9>[[Dilpreet Singh]]
+#<li value=11>[[Mandeep Singh (field hockey)|Mandeep Singh]]
+#<li value=12>[[Krishan Bahadur Pathak]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=13>[[Harmanpreet Singh]] <small>([[Captain (sports)|C]])</small>
+#<li value=18>[[Nilakanta Sharma]]
+#<li value=19>[[Aditya Lalage]]
+#<li value=30>[[Amit Rohidas]]
+#<li value=31>[[Jugraj Singh (field hockey, born 1996)|Jugraj Singh]]
+#<li value=32>[[Vivek Prasad]]
+#<li value=34>[[Sukhjeet Singh]]
+#<li value=38>[[Amandeep Lakra]]
+#<li value=70>[[Sanjay Rana|Sanjay]]
+#<li value=77>[[Suraj Karkera]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=78>[[Rajinder Singh (field hockey, born 2002)|Rajinder Singh]]
+#<li value=99>[[Shilanand Lakra]]
+Reserves:
+#<li value=40>[[Vishnukant Singh]]
+#<li value=97>[[Angad Bir Singh]]
+{{Div col end}}
+{{hidden end}}
+
+{{hidden begin|title={{fh|JPN}}<ref>{{cite web|title=サムライジャパン (ホッケー男子日本代表チーム)「第9回 AHF アジア ...|url=https://hockey.or.jp/news/nt/me/smri/pt2026102195835.html|website=日本ホッケー協会|language=ja|access-date=24 October 2026}}</ref>|bodystyle=font-size:110%}}
+Head Coach: {{flagicon|JPN}} [[Ippei Fujimoto]]
+{{Div col|colwidth=18em}}
+#<li value=2>[[Shota Yamada]]
+#<li value=5>[[Seren Tanaka]]
+#<li value=7>[[Jun Watanabe (field hockey)|Jun Watanabe]]
+#<li value=11>[[Kazumasa Matsumoto]]
+#<li value=12>[[Yuma Nagai]]
+#<li value=13>[[Manabu Yamashita]]
+#<li value=14>[[Raiki Fujishima]]  <small>([[Captain (sports)|C]])</small>
+#<li value=15>[[Ken Nagayoshi]]
+#<li value=16>[[Hiro Saito (field hockey)|Hiro Saito]]
+#<li value=17>[[Ren Kashiwagi]]
+#<li value=18>[[Tsubasa Tanaka]]
+#<li value=19>[[Ryoma Ooka]]
+#<li value=23>[[Yusuke Kawamura]]
+#<li value=24>[[Kisho Kuroda]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=26>[[Motoya Yamanaka]]
+#<li value=27>[[Haruki Ochiai]]
+#<li value=29>[[Takumi Kitagawa]]  <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=37>[[Kentaro Fukuda]]
+{{Div col end}}
+{{hidden end}}
+
+{{hidden begin|title={{fh|MAS}}<ref>{{cite web|title=Malaysia roster|url=https://tms.fih.ch/teams/8834#players|website=International Hockey Federation|access-date=24 October 2026}}</ref>|bodystyle=font-size:110%}}
+Head coach: {{flagicon|RSA}} [[Brendon Carolan]]
+{{Div col|colwidth=18em}}
+#<li value=6>[[Marhan Jalil]] <small>([[Captain (sports)|C]])</small>
+#<li value=7>[[Fitri Saari]]
+#<li value=10>[[Faizal Saari]]
+#<li value=11>[[Akhimullah Anuar]]
+#<li value=12>[[Adam Johari]]
+#<li value=15>[[Shello Silverius]]
+#<li value=16>[[Zaimi Mat Deris]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=18>[[Faiz Jali]]
+#<li value=20>[[Ashran Hamsani]]
+#<li value=21>[[Hafizuddin Othman]]  <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=23>[[Abu Kamal Azrai]]
+#<li value=24>[[Aiman Rozemi]]
+#<li value=26>[[Muhajir Abdu Rauf]]
+#<li value=27>[[Shafiq Hassan]]
+#<li value=29>[[Amirul Azahar]]
+#<li value=30>[[Faris Harizan]]
+#<li value=31>[[Azimuddin Kamaruddin]]
+#<li value=32>[[Aminuddin Mohd Zain]]
+#<li value=35>[[Andywalfian Jeffrynus]]
+#<li value=46>[[Nur Aqilrullah Che]]
+{{Div col end}}
+{{hidden end}}
+
+{{hidden begin|title={{fh|KOR|name=Korea}}<ref>{{cite web|title=South Korea roster|url=https://tms.fih.ch/teams/8833#players|website=International Hockey Federation|access-date=24 October 2026}}</ref>|bodystyle=font-size:110%}}
+Head coach: {{flagicon|KOR}} [[Lim Jung-bin]]
+{{Div col|colwidth=18em}}
+#<li value=1>[[Kim Jae-hyeon (field hockey)|Kim Jae-hyeon]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=2>[[Park Geun-woo|Park Geun-woo]]
+#<li value=3>[[Jeong Jun-seong]]
+#<li value=6>[[Go Soung Hoon]]
+#<li value=7>[[Kim Jae-ho (field hockey)|Kim Jae-ho]]
+#<li value=9>[[Son Da-in]]
+#<li value=10>[[Kim Yong Bok (field hockey)|Kim Yong Bok]] <small>([[Captain (sports)|C]])</small>
+#<li value=11>[[Chun Semin]]
+#<li value=15>[[Song Jeong-seob]]
+#<li value=16>[[Sohn Tae-min]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=17>[[Yoo Hyoguk]]
+#<li value=18>[[Kong Yoon-ho]]
+#<li value=20>[[Om Jun-young]]
+#<li value=22>[[Kwon Ye-chan]]
+#<li value=23>[[Song Hae-seong (field hockey)|Song Hae-seong]]
+#<li value=24>[[Bae Soung-min]]
+#<li value=31>[[Han Sang-jun]]
+#<li value=33>[[Kim Dae-hyun]]
+#<li value=40>[[Choi Ga-jin]]
+#<li value=47>[[Kim Dong-geon]]
+{{Div col end}}
+{{hidden end}}
+
+==Round-robin==
+''All times are local ([[Indian Standard Time|UTC+5:30]])''
+
+{{#invoke:Sports table|main|style=WDL
+|source=[https://tms.fih.ch/competitions/1942/pools FIH]
+|update=complete 
+
+|team_order=IND, JPN, MAS, KOR, CHN, BAN
+
+|win_BAN=0 |draw_BAN=1 |loss_BAN=4 |gf_BAN=2 |ga_BAN=26
+|win_CHN=0 |draw_CHN=2 |loss_CHN=3 |gf_CHN=10 |ga_CHN=15
+|win_IND=5 |draw_IND=0 |loss_IND=0 |gf_IND=34 |ga_IND=5 |status_IND=H
+|win_JPN=3 |draw_JPN=1 |loss_JPN=1 |gf_JPN=9 |ga_JPN=9 
+|win_MAS=3 |draw_MAS=0 |loss_MAS=2 |gf_MAS=17 |ga_MAS=12 
+|win_KOR=2 |draw_KOR=0 |loss_KOR=3 |gf_KOR=10 |ga_KOR=15 
+
+|name_BAN={{fh|BAN}}
+|name_CHN={{fh|CHN}}
+|name_IND={{fh|IND}}
+|name_JPN={{fh|JPN}}
+|name_MAS={{fh|MAS}}
+|name_KOR={{fh|KOR|name=Korea}}
+
+|class_rules = 1) points; 2) matches won; 3) goal difference; 4) goals for; 5) head-to-head result; 6) field goals for.<ref name="Regulations22">{{cite web|url=https://www.fih.ch/media/8997723/fih-general-tournament-regulations-current-update.pdf|title=FIH General Tournament Regulations May 2022|publisher=[[International Hockey Federation]]|accessdate=12 February 2023}}</ref>
+
+|result1=SF |result2=SF |result3=SF |result4=SF |result5=P |result6=P
+
+|res_col_header=Q
+|col_SF=green1   |text_SF=[[#Medal round|Semi-finals]] 
+|col_P=blue1    |text_P=[[#Fifth place match|Fifth place match]]
+}}
+
+{{Fieldhockeybox
+|date=27 October 2026
+|time=13:00
+|team1={{fh-rt|MAS}}
+|score=5–4
+|team2={{fh|CHN}}
+|report=[https://tms.fih.ch/matches/23224/reports/matchreport Report]
+|goals1=[[Abu Kamal Azrai|Azrai]] {{fhgoal|FG|4|FG|14}}<br />[[Akhimullah Anuar|Anuar]] {{fhgoal|FG|14}}<br />[[Faizal Saari|Fa. Saari]] {{fhgoal|PS|34}}<br />[[Azimuddin Kamaruddin|Kamaruddin]] {{fhgoal|PC|35}}
+|goals2=[[Yaqi Wang|Wang]] {{fhgoal|FG|11}}<br />[[Moda Ne|Ne]] {{fhgoal|FG|12}}<br />[[Benhai Chen|Chen. B]] {{fhgoal|PC|27|PC|44}}
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Hideki Kinoshita (JPN)<br />Gurbaj Singh (IND)
+}}
+{{Fieldhockeybox
+|date=27 October 2026
+|time=15:15
+|team1={{fh-rt|JPN}}
+|score=3–2
+|team2={{fh|KOR|name=Korea}}
+|report=[https://tms.fih.ch/matches/23225/reports/matchreport Report]
+|goals1=[[Kentaro Fukuda|Fukuda]] {{fhgoal|FG|14}}<br />[[Ryoma Ooka|Ooka]] {{fhgoal|FG|36}}<br />[[Kazumasa Matsumoto|Matsumoto]] {{fhgoal|FG|52}}
+|goals2=[[Han Sang-jun|Han]] {{fhgoal|PC|15}}<br />[[Jeong Jun-seong|Jeong]] {{fhgoal|PC|59}}
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Mohammad Shahbaz Ali (BAN)<br />Anand Dangi (IND)
+}}
+{{Fieldhockeybox
+|date=27 October 2026
+|time=19:00
+|team1={{fh-rt|IND}}
+|score=13–0
+|team2={{fh|BAN}}
+|report=[https://tms.fih.ch/matches/23226/reports/matchreport Report]
+|goals1=[[Harmanpreet Singh|Harmanpreet]] {{fhgoal|PC|2|PC|44}}<br />[[Mandeep Singh (field hockey)|Mandeep]] {{fhgoal|FG|3|FG|10|FG|54}}<br />[[Shilanand Lakra|Lakra]] {{fhgoal|FG|15}}<br />[[Abhishek Nain|Abhishek]] {{fhgoal|FG|18}}<br />[[Nilakanta Sharma|Nilakanta]] {{fhgoal|FG|26}}<br />[[Dilpreet Singh|Dilpreet]] {{fhgoal|PC|43|FG|44}}<br />[[Jugraj Singh (field hockey, born 1996)|Jugraj]] {{fhgoal|PC|46}}<br />[[Hardik Singh|Hardik]] {{fhgoal|PC|60|FG|60}}
+|goals2=
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Chi Gang (CHN)<br />Peter Kabaso (KEN)
+}}
+----
+{{Fieldhockeybox
+|date=29 October 2026
+|time=14:30
+|team1={{fh-rt|MAS}}
+|score=3–1
+|team2={{fh|KOR|name=Korea}}
+|report=[https://tms.fih.ch/matches/23227/reports/matchreport Report]
+|goals1=[[Azimuddin Kamaruddin|Kamaruddin]] {{fhgoal|FG|10}}<br />[[Akhimullah Anuar|Anuar]] {{fhgoal|PC|36}}<br />[[Faizal Saari|Fa. Saari]] {{fhgoal|FG|50}}
+|goals2=[[Song Hae-seong (field hockey)|Song. H]] {{fhgoal|FG|31}}
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Juan Pedro Rodriguez (ARG)<br />Mohammad Shahbaz Ali (BAN)
+}}
+{{Fieldhockeybox
+|date=29 October 2026
+|time=16:45
+|team1={{fh-rt|BAN}}
+|score=0–1
+|team2={{fh|JPN}}
+|report=[https://tms.fih.ch/matches/23228/reports/matchreport Report]
+|goals1=
+|goals2=[[Raiki Fujishima|Fujishima]] {{fhgoal|PC|40}}
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Anand Dangi (IND)<br />Deekshith Narayana (IND)
+}}
+{{Fieldhockeybox
+|date=29 October 2026
+|time=19:00
+|team1={{fh-rt|IND}}
+|score=5–2
+|team2={{fh|CHN}}
+|report=[https://tms.fih.ch/matches/23229/reports/matchreport Report]
+|goals1=[[Sukhjeet Singh|Sukhjeet]] {{fhgoal|FG|12|FG|34}}<br />[[Harmanpreet Singh|Harmanpreet]] {{fhgoal|PC|27|PC|31}}<br />[[Jugraj Singh (field hockey, born 1996)|Jugraj]] {{fhgoal|PC|47}}
+|goals2=[[Peng Yang (field hockey, born 2002)|Yang]] {{fhgoal|PC|26}}<br />[[Chongcong Chen|Chen. C]] {{fhgoal|PC|36}}
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Thipak Kanabathu (MAS)<br />Kim Jiyong (KOR)
+}}
+----
+{{Fieldhockeybox
+|date=30 October 2026
+|time=14:30
+|team1={{fh-rt|BAN}}
+|score=1–6
+|team2={{fh|MAS}}
+|report=[https://tms.fih.ch/matches/23230/reports/matchreport Report]
+|goals1=[[Amirul Islam (field hockey)|Amirul]] {{fhgoal|PC|26}}
+|goals2=[[Abu Kamal Azrai|Azrai]] {{fhgoal|FG|14|PC|22}}<br />[[Akhimullah Anuar|Anuar]] {{fhgoal|PC|29}}<br />[[Azimuddin Kamaruddin|Kamaruddin]] {{fhgoal|PC|32}}<br />[[Shello Silverius|Silverius]] {{fhgoal|FG|33}}<br />[[Aiman Rozemi|Rozemi]] {{fhgoal|PC|50}}
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Kim Jiyong (KOR)<br />Chi Gang (CHN)
+}}
+{{Fieldhockeybox
+|date=30 October 2026
+|time=16:45
+|team1={{fh-rt|KOR|name=Korea}}
+|score=2–1
+|team2={{fh|CHN}}
+|report=[https://tms.fih.ch/matches/23231/reports/matchreport Report]
+|goals1=[[Kim Yong Bok (field hockey)|Kim. Y]] {{fhgoal|FG|35}}<br />[[Kim Jae-ho (field hockey)|Kim. J]] {{fhgoal|FG|36}}
+|goals2=[[Chongcong Chen|Chen. C]] {{fhgoal|PS|8}}
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Gurbaj Singh (IND)<br />Deekshith Narayana (IND)
+}}
+{{Fieldhockeybox
+|date=30 October 2026
+|time=19:00
+|team1={{fh-rt|JPN}}
+|score=1–4
+|team2={{fh|IND}}
+|report=[https://tms.fih.ch/matches/23232/reports/matchreport Report]
+|goals1=[[Shota Yamada|Yamada]] {{fhgoal|PS|15}}
+|goals2=[[Abhishek Nain|Abhishek]] {{fhgoal|FG|11|FG|51}}<br />[[Harmanpreet Singh|Harmanpreet]] {{fhgoal|PC|47}}<br />[[Vishnukant Singh|Vishnukant]] {{fhgoal|FG|56}}
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Peter Kabaso (KEN)<br />Juan Pedro Rodriguez (ARG)
+}}
+----
+{{Fieldhockeybox
+|date=1 November 2026
+|time=14:30
+|team1={{fh-rt|KOR|name=Korea}}
+|score=5–0
+|team2={{fh|BAN}}
+|report=[https://tms.fih.ch/matches/23233/reports/matchreport Report]
+|goals1=[[Park Geun-woo|Park]] {{fhgoal|PC|7|PC|34}}<br />[[Son Da-in|Son]] {{fhgoal|FG|17|FG|32|FG|51}}
+|goals2=
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Gurbaj Singh (IND)<br />Thipak Kanabathu (MAS)
+}}
+{{Fieldhockeybox
+|date=1 November 2026
+|time=16:45
+|team1={{fh-rt|CHN}}
+|score=2–2
+|team2={{fh|JPN}}
+|report=[https://tms.fih.ch/matches/23234/reports/matchreport Report]
+|goals1=[[Zhang. J|Zhang. J]] {{fhgoal|FG|8}}<br />[[Benhai Chen|Chen. B]] {{fhgoal|PC|60+}}
+|goals2=[[Raiki Fujishima|Fujishima]] {{fhgoal|PC|48}}<br />[[Yuma Nagai|Nagai]] {{fhgoal|FG|48}}
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Kim Jiyong (KOR)<br />Mohammad Shahbaz Ali (BAN)
+}}
+{{Fieldhockeybox
+|date=1 November 2026
+|time=19:00
+|team1={{fh-rt|MAS}}
+|score=2–4
+|team2={{fh|IND}}
+|report=[https://tms.fih.ch/matches/23235/reports/matchreport Report]
+|goals1=[[Akhimullah Anuar|Anuar]] {{fhgoal|PC|25}}<br />[[Shello Silverius|Silverius]] {{fhgoal|FG|60}}
+|goals2=[[Harmanpreet Singh|Harmanpreet]] {{fhgoal|PC|3|PC|33|PS|58}}<br />[[Sukhjeet Singh|Sukhjeet]] {{fhgoal|FG|43}}
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Juan Pedro Rodriguez (ARG)<br />Hideki Kinoshita (JPN)
+}}
+----
+{{Fieldhockeybox
+|date=2 November 2026
+|time=14:30
+|team1={{fh-rt|CHN}}
+|score=1–1
+|team2={{fh|BAN}}
+|report=[https://tms.fih.ch/matches/23236/reports/matchreport Report]
+|goals1=[[Benhai Chen|Chen. B]] {{fhgoal|PC|2}}
+|goals2=[[Ashraful Islam (field hockey)|Ashraful]] {{fhgoal|PS|38}}
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Deekshith Narayana (IND)<br />Thipak Kanabathu (MAS)
+}}
+{{Fieldhockeybox
+|date=2 November 2026
+|time=16:45
+|team1={{fh-rt|JPN}}
+|score=2–1
+|team2={{fh|MAS}}
+|report=[https://tms.fih.ch/matches/23237/reports/matchreport Report]
+|goals1=[[Kentaro Fukuda|Fukuda]] {{fhgoal|FG|24|FG|54}}
+|goals2=[[Abu Kamal Azrai|Azrai]] {{fhgoal|FG|10}}
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Anand Dangi (IND)<br />Peter Kabaso (KEN)
+}}
+{{Fieldhockeybox
+|date=2 November 2026
+|time=19:00
+|team1={{fh-rt|IND}}
+|score=8–0
+|team2={{fh|KOR|name=Korea}}
+|report=[https://tms.fih.ch/matches/23238/reports/matchreport Report]
+|goals1=[[Dilpreet Singh|Dilpreet]] {{fhgoal|FG|8|FG|40}}<br />[[Jugraj Singh (field hockey, born 1996)|Jugraj]] {{fhgoal|PC|11}}<br />[[Harmanpreet Singh|Harmanpreet]] {{fhgoal|PC|15}}<br />[[Shilanand Lakra|Lakra]] {{fhgoal|PC|33}}<br />[[Sukhjeet Singh|Sukhjeet]] {{fhgoal|FG|34}}<br />[[Sanjay Rana|Sanjay]] {{fhgoal|FG|36}}<br />[[Angad Bir Singh|Angad]] {{fhgoal|FG|60}}
+|goals2=
+|stadium=[[Surjit Hockey Stadium]]
+|umpires=Chi Gang (CHN)<br />Hideki Kinoshita (JPN)
+}}
+
+==Fifth place match==
+{{Fieldhockeybox
+|date=4 November 2026
+|time=14:00
+|team1={{fh-rt|CHN}}
+|score=3–1
+|team2={{fh|BAN}}
+|report=[https://tms.fih.ch/matches/23239/reports/matchreport Report]
+|goals1=[[Yulai Zhao|Zhao]] {{fhgoal|FG|10}}<br />[[Yaqi Wang|Wang]] {{fhgoal|FG|18}}<br />[[Chongcong Chen|Chen. C]] {{fhgoal|PS|22}}
+|goals2=[[Md Shohanur Rahman|Rahman]] {{fhgoal|PC|48}}
+|stadium=[[Mohali International Hockey Stadium|Olympian Balbir Singh Senior International Hockey Stadium]]
+|umpires=Deekshith Narayana (IND)<br />Kim Jiyong (KOR)
+}}
+
+==Medal round==
+===Bracket===
+{{#invoke:RoundN|N4
+|widescore=yes|bold_winner=high
+|style=white-space:nowrap|3rdplace=yes
+
+|RD1=[[#Semi-finals|Semi-finals]]
+|RD2=[[#Gold medal match|Gold medal match]]
+|RD3=[[#Bronze medal match|Bronze medal match]]
+
+<!--Date|Team 1|Score 1|Team 2|Score 2 -->
+<!--semi-finals -->
+|4 November|{{fh|IND}}|8|{{fh|KOR|name=Korea}}|1
+|4 November|{{fh|JPN}} ([[Penalty shoot-out (field hockey)|p.s.o.]])|0 (5)|{{fh|MAS}}|0 (3)
+<!--final -->
+|5 November|{{fh|IND}}|4|{{fh|JPN}}|1
+<!--third place -->
+|5 November|{{fh|KOR|name=Korea}}|2|{{fh|MAS}}|5
+}}
+
+===Semi-finals===
+
+{{Fieldhockeybox
+|date=4 November 2026
+|time=16:30
+|team1={{fh-rt|JPN}}
+|score=0–0
+|team2={{fh|MAS}} 
+|report=[https://tms.fih.ch/matches/23241/reports/matchreport Report]
+|stadium=[[Mohali International Hockey Stadium|Olympian Balbir Singh Senior International Hockey Stadium]]
+|umpires=Peter Kabaso (KEN)<br />Juan Pedro Rodriguez (ARG)
+|penaltyscore=5–3
+|penalties1={{nobr|[[Kazumasa Matsumoto|Matsumoto]] {{fhps|g}}<br />[[Ryoma Ooka|Ooka]] {{fhps|g}}<br />[[Tsubasa Tanaka|T. Tanaka]] {{fhps|g}}<br />[[Haruki Ochiai|Ochiai]] {{fhps|g}}<br />[[Seren Tanaka|S. Tanaka]] {{fhps|g}}}}
+|penalties2={{nobr|{{fhps|m}} [[Faizal Saari|Fa. Saari]]<br />{{fhps|g}} [[Aiman Rozemi|Rozemi]]<br />{{fhps|g}} [[Shello Silverius|Silverius]]<br />{{fhps|g}} [[Abu Kamal Azrai|Azrai]]}}
+}}
+{{Fieldhockeybox
+|date=4 November 2026
+|time=19:00
+|team1={{fh-rt|IND}}
+|score=8–1
+|team2={{fh|KOR|name=Korea}}
+|report=[https://fih.altiusrt.com/matches/23240/reports/matchreport Report]
+|goals1=[[Shilanand Lakra|Lakra]] {{fhgoal|FG|4|PC|13}}<br />[[Harmanpreet Singh|Harmanpreet]] {{fhgoal|PC|9}}<br />[[Sukhjeet Singh|Sukhjeet]] {{fhgoal|FG|21}}<br />[[Dilpreet Singh|Dilpreet]] {{fhgoal|FG|21|FG|25}}<br />[[Angad Bir Singh|Angad]] {{fhgoal|FG|36}}<br />[[Vivek Sagar Prasad|Prasad]] {{fhgoal|FG|54}}
+|goals2=[[Han Sang-jun|Han]] {{fhgoal|FG|9}}
+|stadium=[[Mohali International Hockey Stadium|Olympian Balbir Singh Senior International Hockey Stadium]]
+|umpires=Hideki Kinoshita (JPN)<br />Mohammad Shahbaz Ali (BAN)
+}}
+
+===Bronze medal match===
+{{Fieldhockeybox
+|date=5 November 2026
+|time=16:00
+|team1={{fh-rt|KOR|name=Korea}} 
+|score=2–5
+|team2={{fh|MAS}}
+|report=[https://tms.fih.ch/matches/23242/reports/matchreport Report]
+|goals1=[[Park Geun-woo|Park]] {{fhgoal|PC|5}}<br />[[Chun Semin|Chun]] {{fhgoal|FG|13}}
+|goals2=[[Fitri Saari|Fi. Saari]] {{fhgoal|FG|2}}<br />[[Faizal Saari|Fa. Saari]] {{fhgoal|PC|34}}<br />[[Abu Kamal Azrai|Azrai]] {{fhgoal|FG|45|FG|50}}<br />[[Marhan Jalil|Jalil]] {{fhgoal|PC|58}}
+|stadium=[[Mohali International Hockey Stadium|Olympian Balbir Singh Senior International Hockey Stadium]]
+|umpires=Hideki Kinoshita (JPN)<br />Anand Dangi (IND)
+}}
+
+===Gold medal match===
+{{Fieldhockeybox
+|date=5 November 2026
+|time=19:00
+|team1={{fh-rt|IND}}
+|score=4–1
+|team2={{fh|JPN}}
+|report=[https://tms.fih.ch/matches/23243/reports/matchreport Report]
+|goals1=[[Shilanand Lakra|Lakra]] {{fhgoal|PC|42}}<br />[[Dilpreet Singh|Dilpreet]] {{fhgoal|FG|48}}<br />[[Jugraj Singh (field hockey, born 1996)|Jugraj]] {{fhgoal|PC|53}}<br />[[Sukhjeet Singh|Sukhjeet]] {{fhgoal|FG|54}}
+|goals2=[[Kazumasa Matsumoto|Matsumoto]] {{fhgoal|FG|3}}
+|stadium=[[Mohali International Hockey Stadium|Olympian Balbir Singh Senior International Hockey Stadium]]
+|umpires=Juan Pedro Rodriguez (ARG)<br />Peter Kabaso (KEN)
+}}
+
+==Statistics==
+===Final rankings===
+{{#invoke:Sports table|main|style=Custom
+|update=complete
+|source=[https://tms.fih.ch/competitions/1942/teams FIH]
+|num_cols=0
+|team_order=IND, JPN, MAS, KOR, CHN, BAN
+|status_IND=H
+|result1=C
+|col_C=gold
+|pos_IND={{Gold1}}
+|result2=R
+|col_R=silver
+|pos_JPN={{Silver2}}
+|result3=3rd
+|col_3rd=#c96
+|pos_MAS={{Bronze3}}
+|name_BAN={{fh|BAN}}
+|name_IND={{fh|IND}}
+|name_MAS={{fh|MAS}}
+|name_JPN={{fh|JPN}}
+|name_KOR={{fh|KOR|name=Korea}}
+|name_CHN={{fh|CHN}}
+}}
+
+===Goalscorers===
+{{Goalscorers
+|goals=107|matches=20
+|source=[https://tms.fih.ch/competitions/1942/statistics FIH]
+|update=complete 
+
+|10 goals=
+*{{fhicon|IND}} [[Harmanpreet Singh]]
+
+|7 goals=
+*{{fhicon|IND}} [[Dilpreet Singh]]
+*{{fhicon|MAS}} [[Abu Kamal Azrai]]
+
+|6 goals=
+*{{fhicon|IND}} [[Sukhjeet Singh]]
+
+|5 goals=
+*{{fhicon|IND}} [[Shilanand Lakra]]
+
+|4 goals=
+*{{fhicon|CHN}} [[Benhai Chen]]
+*{{fhicon|IND}} [[Jugraj Singh (field hockey, born 1996)|Jugraj Singh]]
+*{{fhicon|MAS}} [[Akhimullah Anuar]]
+
+|3 goals=
+*{{fhicon|CHN}} [[Chongcong Chen]]
+*{{fhicon|IND}} [[Abhishek Nain|Abhishek]]
+*{{fhicon|IND}} [[Mandeep Singh (field hockey)|Mandeep Singh]]
+*{{fhicon|JPN}} [[Kentaro Fukuda]]
+*{{fhicon|MAS}} [[Azimuddin Kamaruddin]]
+*{{fhicon|MAS}} [[Faizal Saari]]
+*{{fhicon|KOR}} [[Park Geun-woo]]
+*{{fhicon|KOR}} [[Son Da-in]]
+
+|2 goals=
+*{{fhicon|CHN}} [[Yaqi Wang]]
+*{{fhicon|IND}} [[Angad Bir Singh]]
+*{{fhicon|IND}} [[Hardik Singh]]
+*{{fhicon|JPN}} [[Raiki Fujishima]]
+*{{fhicon|JPN}} [[Kazumasa Matsumoto]]
+*{{fhicon|MAS}} [[Shello Silverius]]
+*{{fhicon|KOR}} [[Han Sang-jun]]
+
+|1 goal=
+*{{fhicon|BAN}} [[Amirul Islam (field hockey)|Amirul Islam]]
+*{{fhicon|BAN}} [[Ashraful Islam (field hockey)|Ashraful Islam]]
+*{{fhicon|BAN}} [[Md Shohanur Rahman]]
+*{{fhicon|CHN}} [[Moda Ne]]
+*{{fhicon|CHN}} [[Yaqi Wang]]
+*{{fhicon|CHN}} [[Peng Yang (field hockey, born 2002)|Peng Yang]]
+*{{fhicon|CHN}} [[Jialiang Zhang]]
+*{{fhicon|CHN}} [[Yulai Zhao]]
+*{{fhicon|IND}} [[Vivek Sagar Prasad]]
+*{{fhicon|IND}} [[Sanjay Rana|Sanjay]]
+*{{fhicon|IND}} [[Nilakanta Sharma]]
+*{{fhicon|IND}} [[Vishnukant Singh]]
+*{{fhicon|JPN}} [[Yuma Nagai]]
+*{{fhicon|JPN}} [[Ryoma Ooka]]
+*{{fhicon|JPN}} [[Shota Yamada]]
+*{{fhicon|MAS}} [[Marhan Jalil]]
+*{{fhicon|MAS}} [[Aiman Rozemi]]
+*{{fhicon|MAS}} [[Fitri Saari]]
+*{{fhicon|KOR}} [[Chun Semin]]
+*{{fhicon|KOR}} [[Jeong Jun-seong]]
+*{{fhicon|KOR}} [[Kim Jae-ho (field hockey)|Kim Jae-ho]]
+*{{fhicon|KOR}} [[Kim Yong Bok (field hockey)|Kim Yong Bok]]
+*{{fhicon|KOR}} [[Song Hae-seong (field hockey)|Song Hae-seong]]
+}}
+
+==Controversy==
+A hockey-themed selfie point installed at [[Surjit Hockey Stadium]] in [[Jalandhar]] for the 2026 Asian Champions Trophy depicted a player striking the ball with the rounded back of the stick, an illegal action known as a [[Field hockey stick#Early rules|back-stick]] foul. The error prompted criticism from former hockey players, veteran coach [[Baldev Singh (field hockey)|Baldev Singh]] and Olympian [[Hardeep Singh (field hockey)|Hardeep Singh]], who questioned whether knowledgeable players or coaches had reviewed the promotional material before its approval. The incident highlighted concerns about technical accuracy in publicity material for an international sporting event.<ref>{{cite news
+ |last=Datt
+ |first=Anil
+ |title=Hockey stick error in Asian Champions Trophy selfie point raises eyebrows
+ |url=https://www.tribuneindia.com/news/punjab/hockey-stick-error-in-asian-champions-trophy-selfie-point-raises-eyebrows/amp
+ |work=[[The Tribune (India)|The Tribune]]
+ |date=28 October 2026
+ |access-date=28 October 2026
+}}</ref>
+
+==See also==
+* [[2026 Women's Asian Champions Trophy]]
+
+== References ==
+{{reflist}}
+
+== External links ==
+* [http://www.asiahockey.org/ Asian Hockey Federation official website]
+
+{{Men's Asian Champions Trophy}}
+
+[[Category:October 2026 sports events in India]]
+[[Category:November 2026 sports events in India]]
+[[Category:2026 in Indian sport|Asian Champions Trophy]]
+[[Category:Men's Asian Champions Trophy]]
+[[Category:International field hockey competitions hosted by India]]
+[[Category:Field hockey in Punjab, India]]

@@ -94,19 +94,39 @@ def late_winner(m):
 
 
 # D, 2026-11-22: 'Troyes 3-1 Le Havre' in the headlines on a quiet night is fine, with the context: the league's country, outside England.
-COUNTRY = {"La Liga": "Spain", "Ligue 1": "France", "Serie A": "Italy", "Bundesliga": "Germany", "Süper Lig": "Turkey"}
+COUNTRY = {"La Liga": "Spain", "Ligue 1": "France", "Serie A": "Italy", "Bundesliga": "Germany"}
+EUROPE_LEAGUES = ("La Liga", "Serie A", "Bundesliga", "Ligue 1")
+TOP = 6                  # D, 2026-11-30: in these leagues a big club's win only counts against a top-6 side; a draw or a defeat always counts
 
 
 def with_country(comp):
     return f"{comp} ({COUNTRY[comp]})" if comp in COUNTRY else comp
 
 
-def football(comps, weekday):
-    """comps: [(competition name, [match dicts from espn.parse_match])]. Finished matches only. Arsenal's (men and women) is flagged "first"."""
+def europe_counts(m, rank_of):
+    """A La Liga, Serie A, Bundesliga or Ligue 1 game is a Key Overnight Score only when one of the listed clubs played and either the other side is in the
+    top 6 of the table or the listed club did not win (D, 2026-11-30: "even if it's Barcelona playing, unless it's one of the top 5 or 6, or they draw or lose").
+    rank_of: {team id: table position}; an unknown position never counts as top 6."""
+    ids = [str(m["home"].get("id")), str(m["away"].get("id"))]
+    hs, as_ = m["home_score"], m["away_score"]
+    for i, (me, other) in enumerate(((ids[0], ids[1]), (ids[1], ids[0]))):
+        if not clubs.is_listed(me):
+            continue
+        mine_, theirs = (hs, as_) if i == 0 else (as_, hs)
+        if mine_ <= theirs or 0 < (rank_of.get(other) or 99) <= TOP:
+            return True
+    return False
+
+
+def football(comps, weekday, ranks=None):
+    """comps: [(competition name, [match dicts from espn.parse_match])]. Finished matches only. Arsenal's (men and women) is flagged "first".
+    ranks: {competition name: {team id: table position}}, for the four European leagues' rule (europe_counts)."""
     out = []
     for comp, matches in comps:
         for m in matches:
             if not m.get("completed", True):
+                continue
+            if comp in EUROPE_LEAGUES and ranks is not None and not europe_counts(m, ranks.get(comp) or {}):
                 continue
             ids = [str(m["home"].get("id")), str(m["away"].get("id"))]
             d = overview.drama(m)
@@ -144,8 +164,10 @@ def football_perf(comp, performers_list):
 
 # ---- NBA ---------------------------------------------------------------------------------------
 
-def nba(games, mine_teams, weekday):
-    """games: nba.parse_game dicts (final ones are used). mine_teams: codes of the teams with a tracked player on them. Every playoff and play-in game counts."""
+def nba(games, mine_teams, weekday, key_teams=None):
+    """games: nba.parse_game dicts (final ones are used). mine_teams: codes of the teams with a tracked player on them. Every playoff and play-in game counts.
+    key_teams: when given, a plain regular-season game (not an NBA Cup game) is a story only when one of these teams played (D, 2026-11-30: the Lakers, Spurs,
+    76ers and each conference's leader; every playoff, play-in and NBA Cup game still counts)."""
     out = []
     for g in games:
         if g["status"] != "final":
@@ -162,6 +184,8 @@ def nba(games, mine_teams, weekday):
             stage = "final"
         else:
             stage = "regular"
+        if key_teams is not None and stage == "regular" and not g.get("cup") and not ({a["abbr"], h["abbr"]} & set(key_teams)):
+            continue
         mine = a["abbr"] in mine_teams or h["abbr"] in mine_teams
         text = f"NBA: {win['name']} {win['score']}{DASH}{lose['score']} {lose['name']}" + (" (OT)" if g.get("ot") else "")
         if g.get("series"):

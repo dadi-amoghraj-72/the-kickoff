@@ -1,5 +1,6 @@
 """Tests for the major events read from Wikipedia (darts, chess, hockey, handball, women's football ...; badminton has its own tests) and the chess results from Lichess. The Wikipedia pages are real 2025 pages;
 the Lichess tier 5 paths use made-up games in the real layout (no elite event was running when this was built). Run: .venv/bin/python scripts/test_majors.py"""
+import re
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -52,7 +53,7 @@ check("in January the PDC World Championship is found under the title of that ye
 # ---- the run ----------------------------------------------------------------------------------------------
 w = Wiki(PAGES)
 got = majors.run(w, date(2025, 11, 17))
-check("darts: the day after the Grand Slam of Darts final, the winner is reported once, with the calendar's name, the year and a Wikipedia link", [(s, t) for s, t, _, _ in got if s == "darts"] == [("darts", "Grand Slam of Darts 2025: Luke Littler won")]
+check("darts: the day after the Grand Slam of Darts final, the winner is reported once, with the calendar's name, the year and a Wikipedia link", [s for s, t, _, _ in got if s == "darts"] == ["darts"] and re.search(r'mj-win">Luke Littler</td><td class="mj-sc">16\u201311</td><td class="mj-lose">Luke Humphries', got[0][1])
       and got[0][3] == "https://en.wikipedia.org/wiki/2025_Grand_Slam_of_Darts", got)
 check("four days after the end the event is no longer news", majors.run(Wiki(PAGES), date(2025, 11, 20)) == [])
 check("before the end date nothing is reported (the champion field is not read ahead of the dates)", majors.run(Wiki(PAGES), date(2025, 11, 10)) == [])
@@ -61,7 +62,7 @@ orig = majors.CALENDAR
 majors.CALENDAR = [("handball", "World Men's Handball Championship", ["{y} World Men's Handball Championship"], {2}, "infobox")]
 got = majors.run(Wiki(PAGES), date(2025, 2, 3))
 majors.CALENDAR = orig
-check("handball: the champions of the world championship, a country not a code", got and got[0][1] == "World Men's Handball Championship 2025: Denmark won", got)
+check("handball: the champions of the world championship, a country not a code", got and 'mj-win">Denmark</td><td class="mj-sc">32\u201326</td><td class="mj-lose">Croatia' in got[0][1] and "Third: France" in got[0][1], got)
 check("a page that does not exist gives nothing and does not stop the others", majors.run(Wiki({}), date(2025, 11, 17)) == [])
 fails = []
 check("a Wikipedia that is down gives nothing and the failure is counted, never an error", majors.run(Wiki(PAGES, boom=True), date(2025, 11, 17), fails) == [] and fails, fails)
@@ -115,6 +116,10 @@ check("a minor event (tier 3) is ignored, and so is an old round", chess_live.ru
 star = chess_live.run(Lichess([item("Chola Chess Open | Open", 4, "R13", 5)], {"R13": pgn}), NOW)
 check("the spotlight: a listed Indian player's win in a tier 4 event gets a line (the draw does not)", [t for t, *_ in star] == ["Gukesh beat Firouzja in Chola Chess Open, Round 13"], star)
 check("Lichess down gives nothing, never an error", chess_live.run(Lichess([], {}, boom=True), NOW) == [])
+
+check("no bare 'won' line any more: every report is a final card (D, 2026-11-30)", all(t.startswith('<div class="pts f1 mj">') for _, t, _, _ in majors.run(Wiki(PAGES), date(2025, 11, 17))))
+check("a page with a champion but no readable final gives nothing (no half-empty card)", majors.final_of("{{Infobox x\n| winner = [[A]]\n}}\nNo final here.") is None)
+check("field hockey's final box: team codes become countries", majors.final_of("===Gold medal match===\n{{Fieldhockeybox\n|team1={{fhw-rt|CHN}}\n|score=1\u20133\n|team2={{fhw|IND}}\n}}\n") == ("China", 1, 3, "India"))
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

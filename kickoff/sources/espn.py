@@ -12,8 +12,8 @@ SCHEDULE = "https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/
 
 LEAGUES = {
     "eng.1": "Premier League", "esp.1": "La Liga", "fra.1": "Ligue 1",
-    "ita.1": "Serie A", "ger.1": "Bundesliga", "tur.1": "Süper Lig",
-}
+    "ita.1": "Serie A", "ger.1": "Bundesliga",
+}                                        # the Süper Lig was dropped everywhere (D, 2026-11-30)
 WSL = "eng.w.1"
 CHAMPIONS_LEAGUE = "uefa.champions"
 FA_CUP = "eng.fa"

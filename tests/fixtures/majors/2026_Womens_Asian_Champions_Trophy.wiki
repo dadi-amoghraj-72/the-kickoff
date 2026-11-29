@@ -1,0 +1,661 @@
+{{Short description|International field hockey tournament in India}}
+{{Infobox field hockey
+| tournament = 2026 Women's Asian Champions Trophy
+| other_titles =
+| image = File:Madhya Pradesh Women's Asian Champions Trophy 2026 logo.jpg
+| size = 
+| caption = 
+| country = India
+| city = [[Barkheda Nathu]], [[Bhopal]]
+| dates = 19–28 November
+| venues = [[Nathu Barkheda International Sports Complex]]
+| teams = 6
+| confederations = 1
+| champions = {{fhw|IND}}
+| second = {{fhw|CHN}}
+| third = {{fhw|JPN}}
+| count = 4
+| matches = 20
+| goals = 85
+| top_scorer = {{fhwicon|IND}} [[Deepika Sehrawat|Deepika]]
+| top_scorer_goals = 12
+| best_player = {{fhwicon|IND}} [[Deepika Sehrawat|Deepika]]
+| goalkeeper = {{fhwicon|JPN}} [[Yu Kudo]]
+| young_player = {{fhwicon|CHN}} [[Wei Qixiao]]
+| previous_year = 2024
+| previous_tournament = 2024 Women's Asian Champions Trophy
+| next_year = 
+| next_tournament = 
+}}
+
+The '''2026 Women's Asian Champions Trophy''' (officially known as '''Madhya Pradesh Women's Asian Champions Trophy Bhopal 2026'''<ref name=host>{{cite news
+|title=In a first, MP buys hosting rights for Asian hockey c'ship at Rs 11 cr
+|url=https://timesofindia.indiatimes.com/city/bhopal/in-a-first-mp-buys-hosting-rights-for-asian-hockey-cship-at-rs-11-cr/articleshow/132769897.cms
+|work=The Times of India
+|location=Bhopal
+|access-date=2 November 2026
+}}</ref> for sponsorship reasons) was the ninth edition of the [[Women's Asian Champions Trophy]], a biennial field hockey tournament where the six best Asian women's national teams competed, organized by the [[Asian Hockey Federation]].<ref>{{cite web
+|title=Women's Asian Champions Trophy Fixtures Announced; Madhya Pradesh Set for First International Hockey Tournament
+|url=https://revsportz.in/womens-asian-champions-trophy-fixtures-announced-madhya-pradesh-set-for-first-international-hockey-tournament/
+|website=Revsportz
+|author=Abhishek Mishra
+|date=30 October 2026
+|access-date=2 November 2026
+}}</ref> [[Bhopal]] in India hosted its first international tournament, from 19 to 28 November 2026. [[India]] hosted the Women's Asian Champions Trophy for the third consecutive time. [[India women's national field hockey team|India]] won a record fourth title, beating [[China women's national field hockey team|China]] in the final and completed a hat-trick of consecutive championships.<ref>{{cite web |title=Women’s Asian Champions Trophy 2026: India beat China to claim a record fourth crown|url=https://www.olympics.com/en/news/women-asian-champions-trophy-2026-hockey-india-vs-china-final-match-report |website=Olympics.com |date=28 November 2026|access-date=29 November 2026}}</ref> [[Japan women's national field hockey team|Japan]] won their fourth bronze.<ref>{{cite web |last=Singh |first=Aftar |title=Japan outclass speedy Tigresses to claim bronze in Bhopal |url=https://www.nst.com.my/amp/sports/hockey/2026/11/1587805/japan-outclass-speedy-tigresses-claim-bronze-bhopal |website=New Straits Times |date=28 November 2026 |access-date=29 November 2026}}</ref>
+
+The [[Government of Madhya Pradesh]] secured the presenting partner rights for the tournament from [[Hockey India]].<ref name=host/>
+
+==Venue==
+Hockey stadium at the International Sports Complex in [[Barkheda Nathu|Nathu Barkheda]] village of [[Bhopal]] hosts the tournament.<ref>{{cite news
+|title=Beyond the turf: MP plans tourism push involving Asian hockey teams
+|url=https://timesofindia.indiatimes.com/city/bhopal/beyond-the-turf-mp-plans-tourism-push-involving-asian-hockey-teams/articleshow/134920891.cms
+|work=The Times of India
+|author=Ramendra Singh
+|location=Bhopal
+|date=13 October 2026
+|access-date=2 November 2026
+}}</ref>
+ 
+{| class="wikitable" style="text-align:center"
+|-
+! {{flagicon|IND}} [[Bhopal]]
+|-
+! [[Nathu Barkheda International Sports Complex]]
+|-
+| Capacity: '''4,000'''<ref>{{cite web|title=Bhopal's state-of-the-art hockey stadium at International Sports Complex ready to welcome Asia's top teams for Madhya Pradesh Women's Asian Champions Trophy 2026|url=https://www.hockeyindia.org/news/bhopals-state-of-the-art-hockey-stadium-at-international-sports-complex-ready-to-welcome-asias-top-teams-for-madhya-pradesh-womens-asian-champions-trophy-2026|work=Hockey India|date=15 November 2026|access-date=16 November 2026}}</ref>
+|-
+| 
+|-
+! {{location map+|India Madhya Pradesh|float=left|width=300|caption=|places=
+{{location map~|India Madhya Pradesh|lat=23.209528|long=77.335147|label=[[Barkheda Nathu International Sports Complex]]|position=top}}
+}}
+|}
+
+==Teams==
+
+The top six ranked nations of the [[Asian Hockey Federation]] compete in the tournament.
+
+{| class="wikitable"
+|-
+! style="width:125px;"|Country
+! style="width:125px;"|{{nobr|[[FIH Women's World Ranking|FIH Ranking]]<ref>{{cite web |url=https://www.fih.hockey/outdoor-hockey-rankings |title=FIH Outdoor World Rankings |publisher=[[International Hockey Federation]] |access-date=2 November 2026}}</ref>}}
+! style="width:225px;"|Most Recent Appearance
+! style="width:225px;"|Best Finish 
+|- style="text-align:center;"
+|style="text-align:left;"|{{fhw|CHN}}
+|4
+|[[2024 Women's Asian Champions Trophy|2024]]
+|Runners-up ([[2011 Women's Asian Champions Trophy|2011]], [[2016 Women's Asian Champions Trophy|2016]], [[2024 Women's Asian Champions Trophy|2024]])
+|- style="text-align:center;"
+|style="text-align:left;"|{{fhw|IND}}
+|7
+|[[2024 Women's Asian Champions Trophy|2024]]
+|'''Champions''' ([[2016 Women's Asian Champions Trophy|2016]], [[2023 Women's Asian Champions Trophy|2023]], [[2024 Women's Asian Champions Trophy|2024]])
+|- style="text-align:center;"
+|style="text-align:left;"|{{fhw|JPN}}
+|11
+|[[2024 Women's Asian Champions Trophy|2024]]
+|'''Champions''' ([[2013 Women's Asian Champions Trophy|2013]], [[2021 Women's Asian Champions Trophy|2021]])
+|- style="text-align:center;"
+| style="text-align:left;" |{{nobr|{{fhw|KOR|name=Korea}}}}
+|15
+|[[2024 Women's Asian Champions Trophy|2024]]
+|'''Champions''' ([[2010 Women's Asian Champions Trophy|2010]], [[2011 Women's Asian Champions Trophy|2011]], [[2018 Women's Asian Champions Trophy|2018]])
+|- style="text-align:center;"
+|style="text-align:left;"|{{fhw|MAS}}
+|21
+|[[2024 Women's Asian Champions Trophy|2024]]
+|Third place ([[2013 Women's Asian Champions Trophy|2013]])
+|- style="text-align:center;"
+|style="text-align:left;"|{{fhw|THA}}
+|28
+|[[2024 Women's Asian Champions Trophy|2024]]
+|Fourth place ([[2021 Women's Asian Champions Trophy|2021]])
+|}
+
+==Squads==
+{{hidden begin|title={{fhw|CHN}}<ref>{{cite web|title=China – Players|url=https://tms.fih.ch/teams/8842#players|website=International Hockey Federation|publisher=FIH|access-date=11 November 2026}}</ref>|bodystyle=font-size:110%}}
+Head Coach: {{flagicon|CHN}} [[Long Fengyu]]
+#<li value=14>[[Zhang Heyang]]
+#<li value=40>[[Zhang Mengyao]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=42>[[Jing Keqing]]
+#<li value=45>[[Zhang Wenli (field hockey)|Zhang Wenli]]
+#<li value=46>[[Cai Wenqian]]
+#<li value=53>[[Chen Tong (field hockey)|Chen Tong]]
+#<li value=55>[[Chen Yujun]]
+#<li value=59>[[Deng Qiuchan]]
+#<li value=60>[[Zhang Jing (field hockey)|Zhang Jing]]
+#<li value=61>[[Fang Haixuan]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=66>[[Feng Qingmiao]]
+#<li value=68>[[Tan Lei (field hockey)|Tan Lei]]
+#<li value=69>[[Sun Chang]]
+#<li value=71>[[Li Xinting]]
+#<li value=72>[[Zuo Dandan]]
+#<li value=74>[[Zhu Sensen]]
+#<li value=75>[[Han Ruibing]]
+#<li value=76>[[Feng Jiaxin]]
+#<li value=78>[[Wei Qixiao]] <small>([[Captain (sports)|C]])</small>
+#<li value=80>[[Zhang Xue (field hockey)|Zhang Xue]]
+{{hidden end}}
+
+{{hidden begin|title={{fhw|IND}}<ref>{{Cite web|date=2026-11-10|title=No Savita as Marijne looks to experiment with India at Women's Asian Champions Trophy|url=https://www.indiatoday.in/sports/hockey/story/india-womens-hockey-squad-savita-punia-rested-bansari-solanki-asian-champions-trophy-2026-3036071-2026-11-10|access-date=2026-11-10|website=India Today}}</ref>|bodystyle=font-size:110%}}
+Head Coach: {{flagicon|NED}} [[Sjoerd Marijne]]
+#<li value=2>[[Jyoti Singh (field hockey)|Jyoti Singh]]
+#<li value=6>[[Ishika Chaudhary]]
+#<li value=8>[[Nikki Pradhan]]
+#<li value=9>[[Bichu Devi Kharibam]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=10>[[Bansari Solanki]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=15>[[Mumtaz Khan (field hockey)|Mumtaz Khan]]
+#<li value=20>[[Lalremsiami]]
+#<li value=22>[[Baljeet Kaur]]
+#<li value=23>[[Ishika Sambharwal]]
+#<li value=24>[[Jyoti Rumavat]]
+#<li value=25>[[Navneet Kaur (field hockey)|Navneet Kaur]]
+#<li value=27>[[Sushila Chanu Pukhrambam]]
+#<li value=29>[[Sunelita Toppo]]
+#<li value=30>[[Salima Tete]] <small>([[Captain (sports)|C]])</small>
+#<li value=32>[[Neha Goyal|Neha]]
+#<li value=35>[[Rutuja Pisal]]
+#<li value=37>[[Lalthantluangi]]
+#<li value=39>[[Sakshi Rana]]
+#<li value=40>[[Puja Sahoo]]
+#<li value=52>[[Beauty Dungdung]]
+#<li value=55>[[Deepika Sehrawat|Deepika]]
+{{hidden end}}
+
+{{hidden begin|title={{fhw|JPN}}<ref>{{cite web|title=日本ホッケー協会 – News|url=https://hockey.or.jp/news/nt/wn/skr/pt2026111196269.html|website=Japan Hockey Association|publisher=Japan Hockey Association|language=ja|access-date=11 November 2026}}</ref>|bodystyle=font-size:110%}}
+Head Coach: {{flagicon|JPN}} [[Akira Takahashi (field hockey)|Akira Takahashi]]
+#<li value=4>[[Hanami Saito]]
+#<li value=7>[[Mayuri Horikawa]]
+#<li value=12>[[Niko Maruyama]]
+#<li value=13>[[Hiroka Murayama]]
+#<li value=18>[[Yu Kudo]] <small>([[Captain (sports)|C]], [[Goalkeeper (field hockey)|GK]])</small>
+#<li value=19>[[Maho Ueno]]
+#<li value=20>[[Mei Matsunami]]
+#<li value=21>[[Rui Takashima]]
+#<li value=22>[[Ai Hiramitsu]]
+#<li value=24>[[Akane Wada]]
+#<li value=25>[[Haruka Kawaguchi]]
+#<li value=27>[[Nanami Kaneko]]
+#<li value=28>[[Rina Yamamoto]]
+#<li value=29>[[Kokona Tanaka]]
+#<li value=31>[[Kazuha Kageyama]]
+#<li value=33>[[Risa Sasaki]]
+#<li value=34>[[Hana Morikawa]]
+#<li value=35>[[Sayaka Kawamura]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+{{hidden end}}
+
+{{hidden begin|title={{fhw|MAS}}<ref>{{cite web|title=India dan China ujian awal skuad wanita negara di Kejohanan Trofi Juara-Juara Asia 2026|trans-title=India and China provide an early test for the national women's squad at the 2026 Women's Asian Champions Trophy|url=https://mhc.org.my/india-dan-china-ujian-awal-skuad-wanita-negara-di-kejohanan-trofi-juara-juara-asia-2026/|website=Malaysian Hockey Confederation|publisher=Malaysian Hockey Confederation|language=ms|access-date=11 November 2026}}</ref>|bodystyle=font-size:110%}}
+Head Coach: {{flagicon|IND}} [[C.R Kumar]]
+#<li value=2>[[Zati Muhamad]]
+#<li value=4>[[Siti Mohd]]
+#<li value=6>[[Zawiatul Hartomo]]
+#<li value=7>[[Azmyra Azhairy]]
+#<li value=9>[[Nurhanie Tarmizi]]
+#<li value=11>[[Nur Azhar]]
+#<li value=12>[[Nur Mazlan]]
+#<li value=14>[[Siti Shaikh]]
+#<li value=18>[[Nur Shamine Azureen]]
+#<li value=19>[[Insyirah Effarizal]]
+#<li value=20>[[Fitrinur Ramlee]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=21>[[Fatin Sukri]]
+#<li value=23>[[Dian Nazeri]]
+#<li value=25>[[Khairunnisa Mohd]]
+#<li value=26>[[Nuramirah Zulkifli]]
+#<li value=27>[[Nurmaizatul Syafi]]
+#<li value=29>[[Nur Ahmad (field hockey)|Nur Ahmad]]
+#<li value=32>[[Nur Zainal]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=35>[[Noor Hasliza Ali]] <small>([[Captain (sports)|C]])</small>
+#<li value=36>[[Nur Ridzuan]]
+{{hidden end}}
+
+{{hidden begin|title={{fhw|KOR|name=Korea}}<ref>{{cite web|title=Korea – Players|url=https://tms.fih.ch/teams/8840#players|website=International Hockey Federation|publisher=FIH|access-date=11 November 2026}}</ref>|bodystyle=font-size:110%}}
+Head Coach: {{flagicon|KOR}} [[Kim Yong-soo (field hockey)|Kim Yong-soo]]
+#<li value=1>[[Lee Seo-yeon (field hockey)|Lee Seo-yeon]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=2>[[Na Kyeong-min]]
+#<li value=3>[[Joo So-yeon]]
+#<li value=4>[[Hong Sol-beot-nara]]
+#<li value=5>[[Park Mi-gyeong]]
+#<li value=7>[[Lee Yu-ri (field hockey)|Lee Yu-ri]] <small>([[Captain (sports)|C]])</small>
+#<li value=9>[[Park Seung-ae]]
+#<li value=13>[[Mun Seung-hwa]]
+#<li value=17>[[Jin Su-yeon]]
+#<li value=18>[[Jeong Saena]]
+#<li value=19>[[Son Gayeong]]
+#<li value=20>[[Han Naryeong]]
+#<li value=21>[[Lee Ji-hae]]
+#<li value=22>[[Park Hyeon-jeong]]
+#<li value=23>[[Park Mi-hyang]]
+#<li value=24>[[Hong Youngeun]]
+#<li value=25>[[Park So-yeon (field hockey)|Park So-yeon]]
+#<li value=26>[[Son Hye-ryoung]]
+#<li value=27>[[Lee Young-eun (field hockey)|Lee Young-eun]]
+#<li value=28>[[Kim Da-hae]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+{{hidden end}}
+
+{{hidden begin|title={{fhw|THA}}<ref>{{cite web|title=Thailand – Players|url=https://tms.fih.ch/teams/8839#players|website=International Hockey Federation|publisher=FIH|access-date=11 November 2026}}</ref>|bodystyle=font-size:110%}}
+Head Coach: {{flagicon|KOR}} [[Young Wook Bae]]
+#<li value=1>[[Nantikarn Bunrit]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=4>[[Suwapat Konthong]]
+#<li value=5>[[Kunthida Khamsangwan]]
+#<li value=6>[[Marisa Al Mass]]
+#<li value=7>[[Kunjira Inpa]]
+#<li value=8>[[Sudarat Noo-Keaw]]
+#<li value=9>[[Arucha Komolwit]]
+#<li value=10>[[Jiratchaya Todkaew]]
+#<li value=11>[[Natthakarn Aunjai]]
+#<li value=13>[[Supansa Samanso]] <small>([[Captain (sports)|C]])</small>
+#<li value=14>[[Sawita Kakkaeo]]
+#<li value=15>[[Songkran Pasawat]]
+#<li value=17>[[Nadia Smeelen]]
+#<li value=17>[[Trinetr Jirapitsatja]]
+#<li value=18>[[Siraya Yimkrajang]] <small>([[Goalkeeper (field hockey)|GK]])</small>
+#<li value=19>[[Phimphakan Phakdeengam]]
+#<li value=25>[[Marisah Mock]]
+#<li value=33>[[Ariya Mock]]
+{{hidden end}}
+
+==Round-robin==
+
+''All times are local ([[Indian Standard Time|UTC+5:30]])''
+
+{{#invoke:Sports table|main|style=WDL
+|source=[https://tms.fih.ch/competitions/1943/pools FIH]
+|update=complete
+
+|team_order=IND, JPN, CHN, MAS, KOR, THA
+
+|win_CHN=2 |draw_CHN=1 |loss_CHN=2 |gf_CHN=13 |ga_CHN=11 
+|win_IND=5 |draw_IND=0 |loss_IND=0 |gf_IND=23 |ga_IND=4 |status_IND=H
+|win_JPN=4 |draw_JPN=0 |loss_JPN=1 |gf_JPN=10 |ga_JPN=6 
+|win_MAS=2 |draw_MAS=1 |loss_MAS=2 |gf_MAS=11 |ga_MAS=10 
+|win_KOR=1 |draw_KOR=0 |loss_KOR=4 |gf_KOR=3 |ga_KOR=7
+|win_THA=0 |draw_THA=0 |loss_THA=5 |gf_THA=0 |ga_THA=22
+
+|name_CHN={{fhw|CHN}}
+|name_IND={{fhw|IND}}
+|name_JPN={{fhw|JPN}}
+|name_MAS={{fhw|MAS}}
+|name_KOR={{fhw|KOR|name=Korea}}
+|name_THA={{fhw|THA}}
+
+|class_rules = 1) points; 2) matches won; 3) goal difference; 4) goals for; 5) head-to-head result; 6) field goals for.<ref name="Regulations22">{{cite web|url=https://www.fih.ch/media/8997723/fih-general-tournament-regulations-current-update.pdf|title=FIH General Tournament Regulations May 2022|publisher=[[International Hockey Federation]]|accessdate=12 February 2023}}</ref>
+
+|result1=SF |result2=SF |result3=SF |result4=SF |result5=P |result6=P
+
+|res_col_header=Q
+|col_SF=green1   |text_SF=[[#Medal round|Semi-finals]] 
+|col_P=blue1    |text_P=[[#Fifth place match|Fifth place match]]
+}}
+
+{{Fieldhockeybox
+|date=19 November 2026
+|time=12:05
+|team1={{fhw-rt|CHN}}
+|score=7–0
+|team2={{fhw|THA}}
+|report=[https://tms.fih.ch/matches/23403/reports/matchreport Report]
+|goals1=[[Feng Qingmiao|Feng. Q]] {{fhgoal|FG|27|PC|32}}<br />[[Deng Qiuchan|Deng]] {{fhgoal|FG|28|FG|42}}<br />[[Wei Qixiao|Wei]] {{fhgoal|PC|33}}<br />[[Chen Yujun|Chen. Y]] {{fhgoal|FG|38}}<br />[[Zhang Heyang|Zhang. H]] {{fhgoal|PC|56}}
+|goals2=
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Allison Mikelson (USA)<br />Sonali Singh (IND)
+}}
+{{Fieldhockeybox
+|date=19 November 2026
+|time=14:20
+|team1={{fhw-rt|JPN}}
+|score=1–0
+|team2={{fhw|KOR|name=Korea}}
+|report=[https://tms.fih.ch/matches/23404/reports/matchreport Report]
+|goals1=[[Hanami Saito|Saito]] {{fhgoal|PC|59}}
+|goals2=
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Li Lulu (CHN)<br />Shivani Sharma (IND)
+}}
+{{Fieldhockeybox
+|date=19 November 2026
+|time=16:35
+|team1={{fhw-rt|IND}}
+|score=4–1
+|team2={{fhw|MAS}}
+|report=[https://tms.fih.ch/matches/23405/reports/matchreport Report]
+|goals1=[[Mumtaz Khan (field hockey)|Mumtaz]] {{fhgoal|FG|20}}<br />[[Salima Tete|Tete]] {{fhgoal|PC|35}}<br />[[Puja Sahoo|Puja]] {{fhgoal|PC|39}}<br />[[Lalremsiami Hmarzote|Lalremsiami]] {{fhgoal|PC|49}}
+|goals2=[[Nuramirah Zulkifli|Zulkifli]] {{fhgoal|FG|19}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Minami Inamoto (JPN)<br />Fatma Mahmoud (EGY)
+}}
+----
+{{Fieldhockeybox
+|date=21 November 2026
+|time=14:30
+|team1={{fhw-rt|CHN}}
+|score=2–2
+|team2={{fhw|MAS}}
+|report=[https://fih.altiusrt.com/matches/23406/reports/matchreport Report]
+|goals1=[[Wei Qixiao|Wei]] {{fhgoal|PC|35}}<br />[[Feng Jiaxin|Feng. J]] {{fhgoal|PC|41}}
+|goals2=[[Siti Mohd|Siti]] {{fhgoal|PS|31}}<br />[[Azmyra Azhairy|Azhairy]] {{fhgoal|PC|45}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=[[Jang Hee-sun]] (KOR)<br />Wassana Pankemthong (THA)
+}}
+{{Fieldhockeybox
+|date=21 November 2026
+|time=16:45
+|team1={{fhw-rt|THA}}
+|score=0–3
+|team2={{fhw|JPN}}
+|report=[https://tms.fih.ch/matches/23407/reports/matchreport Report]
+|goals1=
+|goals2=[[Risa Sasaki|Sasaki]] {{fhgoal|FG|9|FG|23}}<br />[[Rina Yamamoto|Yamamoto]] {{fhgoal|PC|41}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Deepa (IND)<br />Fatma Mahmoud (EGY)
+}}
+{{Fieldhockeybox
+|date=21 November 2026
+|time=19:00
+|team1={{fhw-rt|IND}}
+|score=2–1
+|team2={{fhw|KOR|name=Korea}}
+|report=[https://tms.fih.ch/matches/23408/reports/matchreport Report]
+|goals1=[[Mumtaz Khan (field hockey)|Mumtaz]] {{fhgoal|FG|30}}<br />[[Sunelita Toppo|Toppo]] {{fhgoal|PC|34}}
+|goals2=[[Hong Youngeun|Hong]] {{fhgoal |FG|56}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Allison Mikelson (USA)<br />Shahiela Johari (MAS)
+}}
+----
+{{Fieldhockeybox
+|date=22 November 2026
+|time=12:45
+|team1={{fhw-rt|JPN}}
+|score=3–1
+|team2={{fhw|CHN}}
+|report=[https://tms.fih.ch/matches/23409/reports/matchreport Report]
+|goals1=[[Rina Yamamoto|Yamamoto]] {{fhgoal|PC|19}}<br />[[Nanami Kaneko|Kaneko]] {{fhgoal|FG|35}}<br />[[Niko Maruyama|Maruyama]] {{fhgoal|PC|60}}
+|goals2=[[Cai Wenqian|Cai]] {{fhgoal|PC|45}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Shahiela Johari (MAS)<br />Shivani Sharma (IND)
+}}
+{{Fieldhockeybox
+|date=22 November 2026
+|time=15:00
+|team1={{fhw-rt|KOR|name=Korea}}
+|score=1–3
+|team2={{fhw|MAS}}
+|report=[https://tms.fih.ch/matches/23410/reports/matchreport Report]
+|goals1=[[Mun Seung-hwa|Mun]] {{fhgoal|PC|36}}
+|goals2=[[Nurmaizatul Syafi|Syafi]] {{fhgoal|PC|33}}<br />[[Nuramirah Zulkifli|Zulkifli]] {{fhgoal|FG|38}}<br />[[Siti Mohd|Siti]] {{fhgoal|PS|60}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Minami Inamoto (JPN)<br />Deepa (IND)
+}}
+{{Fieldhockeybox
+|date=22 November 2026
+|time=17:15
+|team1={{fhw-rt|THA}}
+|score=0–7
+|team2={{fhw|IND}}
+|report=[https://tms.fih.ch/matches/23411/reports/matchreport Report]
+|goals1=
+|goals2=[[Navneet Kaur (field hockey)|Navneet]] {{fhgoal|PS|4|PS|56}}<br />[[Deepika Sehrawat|Deepika]] {{fhgoal|PC|10|PC|11|PC|56}}<br />[[Mumtaz Khan (field hockey)|Mumtaz]] {{fhgoal|FG|28}}<br />[[Sunelita Toppo|Toppo]] {{fhgoal|PC|32}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Li Lulu (CHN)<br />[[Jang Hee-sun]] (KOR)
+}}
+----
+{{Fieldhockeybox
+|date=24 November 2026
+|time=14:30
+|team1={{fhw-rt|KOR|name=Korea}}
+|score=1–0
+|team2={{fhw|THA}}
+|report=[https://fih.altiusrt.com/matches/23412/reports/matchreport Report]
+|goals1=[[Park Seung-ae|Park Se.]] {{fhgoal|PC|26}}
+|goals2=
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Shahiela Johari (MAS)<br />Sonali Singh (IND)
+}}
+{{Fieldhockeybox
+|date=24 November 2026
+|time=16:45
+|team1={{fhw-rt|MAS}}
+|score=1–3
+|team2={{fhw|JPN}}
+|report=[https://tms.fih.ch/matches/23413/reports/matchreport Report]
+|goals1=[[Azmyra Azhairy|Azhairy]] {{fhgoal|PC|51}}
+|goals2=[[Niko Maruyama|Maruyama]] {{fhgoal|FG|32}}<br />[[Hiroka Murayama|Murayama]] {{fhgoal|FG|52}}<br />[[Ai Hiramitsu|Hiramitsu]] {{fhgoal|PC|58}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Allison Mikelson (USA)<br />Li Lulu (CHN)
+}}
+{{Fieldhockeybox
+|date=24 November 2026
+|time=19:00
+|team1={{fhw-rt|IND}}
+|score=6–2
+|team2={{fhw|CHN}}
+|report=[https://fih.altiusrt.com/matches/23414/reports/matchreport Report]
+|goals1=[[Deepika Sehrawat|Deepika]] {{fhgoal|FG|1|PC|6|PC|14}}<br />[[Lalremsiami Hmarzote|Lalremsiami]] {{fhgoal|FG|19}}<br />[[Neha Goyal|Neha]] {{fhgoal|PC|22}}<br />[[Sakshi Rana|Sakshi]] {{fhgoal|FG|38}}
+|goals2=[[Feng Qingmiao|Feng Q.]] {{fhgoal|PC|15+}}<br />[[Chen Tong (field hockey)|Chen T.]] {{fhgoal|PS|34}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=[[Jang Hee-sun]] (KOR)<br />Fatma Mahmoud (EGY)
+}}
+----
+{{Fieldhockeybox
+|date=25 November 2026
+|time=14:30
+|team1={{fhw-rt|MAS}}
+|score=4–0
+|team2={{fhw|THA}}
+|report=[https://tms.fih.ch/matches/23415/reports/matchreport Report]
+|goals1=[[Nuramirah Zulkifli|Zulkifli]] {{fhgoal|FG|55|FG|60}}<br />[[Nur Azhar|Azhar]] {{fhgoal|FG|56|FG|60}}
+|goals2=
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Minami Inamoto (JPN)<br />Sonali Singh (IND)
+}}
+{{Fieldhockeybox
+|date=25 November 2026
+|time=16:45
+|team1={{fhw-rt|CHN}}
+|score=1–0
+|team2={{fhw|KOR|name=Korea}}
+|report=[https://fih.altiusrt.com/matches/23416/reports/matchreport Report]
+|goals1=[[Cai Wenqian|Cai]] {{fhgoal|PC|24}}
+|goals2=
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Shivani Sharma (IND)<br />Shahiela Johari (MAS)
+}}
+{{Fieldhockeybox
+|date=25 November 2026
+|time=19:00
+|team1={{fhw-rt|JPN}}
+|score=0–4
+|team2={{fhw|IND}}
+|report=[https://tms.fih.ch/matches/23417/reports/matchreport Report]
+|goals1=
+|goals2=[[Lalremsiami Hmarzote|Lalremsiami]] {{fhgoal|FG|12}}<br />[[Deepika Sehrawat|Deepika]] {{fhgoal|PC|16|PC|48}}<br />[[Neha Goyal|Neha]] {{fhgoal|PC|28}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Li Lulu (CHN)<br />[[Jang Hee-sun]] (KOR)
+}}
+
+==Fifth place match==
+{{Fieldhockeybox
+|date=27 November 2026
+|time=14:00
+|team1={{fhw-rt|KOR|name=Korea}}
+|score=4–1
+|team2={{fhw|THA}} 
+|report=[https://tms.fih.ch/matches/23418/reports/matchreport Report]
+|goals1=[[Joo So-yeon|Joo]] {{fhgoal|FG|25|FG|51}}<br />[[Park Seung-ae|Park Se.]] {{fhgoal|FG|33}}<br />[[Park Mi-hyang|Park M.H.]] {{fhgoal|FG|49}}
+|goals2=[[Kunjira Inpa|Inpa]] {{fhgoal|PS|30}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Li Lulu (CHN)<br />Deepa (IND)
+}}
+
+==Medal round==
+===Bracket===
+{{#invoke:RoundN|N4
+|widescore=yes|bold_winner=high
+|style=white-space:nowrap|3rdplace=yes
+
+|RD1=[[#Semi-finals|Semi-finals]]
+|RD2=[[#Gold medal match|Gold medal match]]
+|RD3=[[#Bronze medal match|Bronze medal match]]
+
+<!--Date|Team 1|Score 1|Team 2|Score 2 -->
+<!--semi-finals -->
+|27 November|{{fhw|JPN}}|0|{{fhw|CHN}}|1
+|27 November|{{fhw|IND}}|6|{{fhw|MAS}}|2
+<!--final -->
+|28 November|{{fhw|CHN}}|1|{{fhw|IND}}|3
+<!--third place -->
+|28 November|{{fhw|JPN}}|5|{{fhw|MAS}}|2
+}}
+
+===Semi-finals===
+{{Fieldhockeybox
+|date=27 November 2026
+|time=16:30
+|team1={{fhw-rt|JPN}}
+|score=0–1
+|team2={{fhw|CHN}}
+|report=[https://tms.fih.ch/matches/23419/reports/matchreport Report]
+|goals1=
+|goals2=[[Zhang Heyang|Zhang. H]] {{fhgoal|PC|60}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Allison Mikelson (USA)<br />Fatma Mahmoud (EGY)
+}}
+{{Fieldhockeybox
+|date=27 November 2026
+|time=19:00
+|team1={{fhw-rt|IND}}
+|score=6–2
+|team2={{fhw|MAS}}
+|report=[https://tms.fih.ch/matches/23420/reports/matchreport Report]
+|goals1=[[Mumtaz Khan (field hockey)|Mumtaz]] {{fhgoal|PC|10}}<br />[[Navneet Kaur (field hockey)|Navneet]] {{fhgoal|FG|18}}<br />[[Deepika Sehrawat|Deepika]] {{fhgoal|PC|25|PC|30}}<br />[[Sunelita Toppo|Toppo]] {{fhgoal|PC|33}}<br />[[Ishika Sambharwal|Ishika]] {{fhgoal|PC|57}}
+|goals2=[[Nur Azhar|Azhar]] {{fhgoal|PC|27}}<br />[[Nuramirah Zulkifli |Zulkifli]] {{fhgoal|FG|52}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=[[Jang Hee-sun]] (KOR)<br />Minami Inamoto (JPN)
+}}
+
+===Bronze medal match===
+{{Fieldhockeybox
+|date=28 November 2026
+|time=16:30
+|team1={{fhw-rt|JPN}}
+|score=5–2
+|team2={{fhw|MAS}}
+|report=[https://tms.fih.ch/matches/23421/reports/matchreport Report]
+|goals1=[[Risa Sasaki|Sasaki]] {{fhgoal|FG|11|PC|32|FG|47}}<br />[[Nanami Kaneko|Kaneko]] {{fhgoal|FG|23|FG|55}}
+|goals2=[[Fatin Sukri|Sukri]] {{fhgoal|PC|22}}<br />[[Nuramirah Zulkifli|Zulkifli]] {{fhgoal|FG|28}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Li Lulu (CHN)<br />Shivani Sharma (IND)
+}}
+
+===Gold medal match===
+{{Fieldhockeybox
+|date=28 November 2026
+|time=19:00
+|team1={{fhw-rt|CHN}}
+|score=1–3
+|team2={{fhw|IND}}
+|report=[https://tms.fih.ch/matches/23422/reports/matchreport Report]
+|goals1=[[Chen Yujun|Chen. Y]] {{fhgoal|FG|25}}
+|goals2=[[Deepika Sehrawat|Deepika]] {{fhgoal|PC|38|PC|43}}<br />[[Ishika Sambharwal|Ishika]] {{fhgoal|FG|42}}
+|stadium=[[Barkheda Nathu International Sports Complex]]
+|umpires=Allison Mikelson (USA)<br />[[Jang Hee-sun]] (KOR)
+}}
+
+==Statistics==
+===Final rankings===
+{{#invoke:Sports table|main|style=Custom
+|update=complete
+|source=[https://tms.fih.ch/competitions/1943/teams FIH]
+|num_cols=0
+|team_order=IND, CHN, JPN, MAS, KOR, THA
+|status_IND=H
+|result1=C
+|col_C=gold
+|pos_IND={{gold1}}
+|result2=R
+|col_R=silver
+|pos_CHN={{silver2}}
+|result3=3rd
+|col_3rd=#c96
+|pos_JPN={{bronze3}}
+|name_CHN={{fhw|CHN}}
+|name_IND={{fhw|IND}}
+|name_MAS={{fhw|MAS}}
+|name_JPN={{fhw|JPN}}
+|name_KOR={{fhw|KOR|name=Korea}}
+|name_THA={{fhw|THA}}
+}}
+
+===Goalscorers===
+{{Goalscorers
+|goals=85|matches=20
+|source=[https://tms.fih.ch/competitions/1943/statistics FIH]
+|update=complete
+
+|12 goals=
+*{{fhwicon|IND}} [[Deepika Sehrawat|Deepika]]
+
+|6 goals=
+*{{fhwicon|MAS}} [[Nuramirah Zulkifli]]
+
+|5 goals=
+*{{fhwicon|JPN}} [[Risa Sasaki]]
+
+|4 goals=
+*{{fhwicon|IND}} [[Mumtaz Khan (field hockey)|Mumtaz Khan]]
+
+|3 goals=
+*{{fhwicon|CHN}} [[Feng Qingmiao]]
+*{{fhwicon|IND}} [[Navneet Kaur (field hockey)|Navneet Kaur]]
+*{{fhwicon|IND}} [[Lalremsiami Hmarzote|Lalremsiami]]
+*{{fhwicon|IND}} [[Sunelita Toppo]]
+*{{fhwicon|JPN}} [[Nanami Kaneko]]
+*{{fhwicon|MAS}} [[Nur Azhar]]
+
+|2 goals=
+*{{fhwicon|CHN}} [[Cai Wenqian]]
+*{{fhwicon|CHN}} [[Chen Yujun]]
+*{{fhwicon|CHN}} [[Deng Qiuchan]]
+*{{fhwicon|CHN}} [[Wei Qixiao]]
+*{{fhwicon|CHN}} [[Zhang Heyang]]
+*{{fhwicon|IND}} [[Ishika Sambharwal|Ishika]]
+*{{fhwicon|IND}} [[Neha Goyal|Neha]]
+*{{fhwicon|JPN}} [[Niko Maruyama]]
+*{{fhwicon|JPN}} [[Rina Yamamoto]]
+*{{fhwicon|MAS}} [[Azmyra Azhairy]]
+*{{fhwicon|MAS}} [[Siti Mohd]]
+*{{fhwicon|KOR}} [[Joo So-yeon]]
+*{{fhwicon|KOR}} [[Park Seung-ae]]
+
+|1 goal=
+*{{fhwicon|CHN}} [[Chen Tong (field hockey)|Chen Tong]]
+*{{fhwicon|CHN}} [[Feng Jiaxin]]
+*{{fhwicon|IND}} [[Sakshi Rana]]
+*{{fhwicon|IND}} [[Puja Sahoo]]
+*{{fhwicon|IND}} [[Salima Tete]]
+*{{fhwicon|JPN}} [[Ai Hiramitsu]]
+*{{fhwicon|JPN}} [[Hiroka Murayama]]
+*{{fhwicon|JPN}} [[Hanami Saito]]
+*{{fhwicon|MAS}} [[Fatin Sukri]]
+*{{fhwicon|MAS}} [[Nurmaizatul Syafi]]
+*{{fhwicon|KOR}} [[Hong Youngeun]]
+*{{fhwicon|KOR}} [[Mun Seung-hwa]]
+*{{fhwicon|KOR}} [[Park Mi-hyang]]
+*{{fhwicon|THA}} [[Kunjira Inpa]]
+}}
+
+==See also==
+* [[2026 Men's Asian Champions Trophy]]
+
+==References==
+{{Reflist}}
+
+{{Women's Asian Champions Trophy}}
+
+[[Category:2026 in women's field hockey|Asian Champions Trophy]]
+[[Category:Women's Asian Champions Trophy]]
+[[Category:Women's international field hockey competitions hosted by India]]
+[[Category:Field hockey in Madhya Pradesh]]
+[[Category:November 2026 sports events in India]]
+[[Category:2026 in Indian women's sport|Asian Champions Trophy]]
+[[Category:Bhopal]]

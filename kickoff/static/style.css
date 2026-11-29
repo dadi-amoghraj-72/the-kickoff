@@ -587,3 +587,30 @@ table.ms tr.res td { padding-top: 10px; padding-bottom: 10px; }
 .pt .fm { color: var(--gold); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
 .pitch .pr { display: flex; justify-content: space-around; align-items: baseline; gap: 2px; padding: 9px 0; }
 .pitch .pn { flex: 1 1 0; min-width: 0; text-align: center; font-size: 13px; overflow-wrap: anywhere; line-height: 1.25; }
+
+/* Darts, the PDC World Championship (kickoff/darts.py, D 2026-11-30): laid out like a tennis Slam. Two rows per match, winner above in bold, sets in gold, the average small and grey */
+.darts { margin: 14px 0 6px; }
+.darts table { width: 100%; max-width: 520px; table-layout: fixed; font-size: 16px; }
+.darts th.tt { white-space: normal; text-align: center; font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--chalk); padding: 10px 8px 8px; }
+.darts th.tt .prog { display: block; margin-top: 2px; font-weight: 400; font-size: 14px; color: var(--muted); }
+.darts tr.dt-hd th { font-size: 11px; color: var(--muted); text-align: center; padding: 2px 3px 4px; font-weight: 400; letter-spacing: 0.04em; }
+.darts td { padding: 4px 3px; border-bottom: 0; vertical-align: middle; }
+.darts td.dt-pl { padding-left: 10px; overflow-wrap: anywhere; }
+.darts td.dt-s { text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
+.darts td.dt-av { text-align: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.darts tr.dt-w td.dt-pl { font-weight: 700; }
+.darts tr.dt-w td.dt-s { color: var(--gold); font-weight: 700; }
+.darts tr.dt-w td { padding-top: 7px; }
+.darts tr.dt-l td { padding-bottom: 7px; }
+.darts tr.dt-l { border-bottom: 1px solid var(--hairline); }
+.darts tr.dt-fut td, .darts tr.dt-fut td.dt-pl, .darts tr.dt-fut td.dt-s { color: var(--muted); font-weight: 400; opacity: 0.5; }   /* still to come: faded */
+
+/* A major event's final as a card (kickoff/majors.py, D 2026-11-30): winner first in gold, the score gold, the runner-up plain; grey notes under it */
+.pts.f1.mj table { font-size: 15px; }
+.pts.f1.mj th.tt { font-size: 16px; padding: 12px 8px 10px; white-space: normal; }
+.pts.f1.mj th.tt .prog { display: block; margin-top: 3px; font-weight: 400; font-size: 13px; color: var(--muted); }
+.pts.f1.mj td { padding: 9px 3px; text-align: center; white-space: normal; }
+.pts.f1.mj td.mj-lab { color: var(--muted); font-size: 12px; padding-left: 10px; }
+.pts.f1.mj td.mj-win { color: var(--gold); font-weight: 700; }
+.pts.f1.mj td.mj-sc { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+.pts.f1.mj td.mj-note { color: var(--muted); font-size: 13px; text-align: left; padding: 5px 10px; }

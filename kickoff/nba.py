@@ -29,6 +29,7 @@ TEAMS = {  # where each starts the season; the state keeps the latest team seen,
     "3059318": "PHI", "3917376": "PHI", "3908809": "CLE", "3992": "CLE", "3975": "GSW", "3202": "HOU", "4594268": "MIN", "4065648": "BOS",
     "4279888": "POR", "6606": "POR", "4277905": "WSH", "6583": "WSH", "4396993": "IND", "4395628": "NOP", "5041939": "DAL", "4432166": "DET"}
 FIRST = ("LAL", "PHI", "CLE", "SAS", "BOS")  # D's teams: their games always come first, in this order; every other game follows by tip-off time
+KEY = ("LAL", "SAS", "PHI")      # D's top teams: with each conference's leader, the only plain regular-season games in Key Overnight Scores (D, 2026-11-30)
 MINE_STAR = 8     # a night by a player of D's five teams ranks this much higher in Stars Of The Night
 POINTS, BIG_REB, BLOCKS, STEALS = 40, 20, 5, 5   # standout thresholds
 REBOUNDS, GUARD_REBOUNDS, ASSISTS = 15, 10, 15   # rebounds (10 for a guard, 15 for anyone else) and assists; D's choice, to be reviewed after a month of real use
@@ -836,7 +837,8 @@ def run(now, day, st, source):
         ranked = sorted(found, key=lambda x: -x[0])
         nights = [(f"{p['name']} ({p['team']}): {line(p)}", w + (MINE_STAR if p["team"] in mine_teams else 0), big_night(p), p["team"] in mine_teams)      # D, 2026-11-22: James Harden (CLE) is D's player and leads a 51-point night
                   for i, (w, p) in enumerate(ranked) if i < 3 or big_night(p)]
-        story_events = events.nba(new, mine_teams, day.weekday()) + events.nba_perf(nights)
+        key = set(KEY) | {t for seeds_ in (keep.get("seeds") or {}).values() for t, n in seeds_.items() if n == 1}
+        story_events = events.nba(new, set(KEY), day.weekday(), key_teams=key) + events.nba_perf(nights)
     except Exception:
         story_events = []
     return {"html": html, "state": keep, "stats": stats, "events": story_events, "young_in": {"nba": flat}}
