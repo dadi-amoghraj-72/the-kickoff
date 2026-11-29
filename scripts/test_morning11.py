@@ -139,7 +139,7 @@ check("goalies: wins, save % and shutouts", by["Goalie wins"][0]["value"] == 7.0
 check("a missing value (a skater stat on a goalie) is skipped, not a crash", all(x["value"] is not None for x in src.leaders("goalies", "offensive.goals")))
 html = nhl.leaders_html(by)
 check("six sub-rows and the NBA table's class, so the same layout rules apply", html.count('class="grp"') == 6 and 'class="pts f1 nba lead nhl"' in html and ">NHL Leaders<" in html, html[:200])
-check("each leader is gold, names are 'C. McDavid'", html.count('class="p1"') == 6 and "C. McDavid" in html, html[:900])
+check("each leader is gold, full names (D, 2026-11-30: 'Connor McDavid', to learn the players)", html.count('class="p1"') == 6 and "Connor McDavid" in html, html[:900])
 check("save percentage prints as .935 and counts as whole numbers", ">.935<" in html and ">58<" in html and ">45<" in html, html)
 check("the team is shown in its own column", "<td>EDM</td>" in html and "<td>OTT</td>" in html)
 sat, fri = date(2026, 11, 28), date(2026, 11, 27)

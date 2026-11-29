@@ -167,7 +167,8 @@ def rwc_block(source, year, rugby_shown, now):
             events += source.rugby_on(rwc.LEAGUE, day).get("events", [])
         except Exception:
             pass
-    return rwc.block(year, standings, events, now, played)
+    return rwc.block(year, standings, events, now, played,
+                     details=lambda eid: rwc.match_detail(source.rugby_summary(rwc.LEAGUE, eid), source.rugby_plays(rwc.LEAGUE, eid)))
 
 
 # ---- Feed items -----------------------------------------------------------------------------------

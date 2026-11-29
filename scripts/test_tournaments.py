@@ -43,6 +43,7 @@ check("NHL: the wild card is the rest of the conference in seed order", [x["seed
 sh = nhl.standings_html(nh)
 check("NHL: one table per conference, three gold sub-rows each, the cut line under the second wild card", sh.count('class="tt"') == 2 and sh.count('class="grp"') == 6
       and sh.count('class="nhcut"') == 2 and "Wild Card" in sh, sh[:200])
+check("NHL: full team names, a long one city above nickname ('Columbus<br>Blue Jackets'), a short one never broken", "Columbus<br>Blue Jackets" in sh and "Boston\u00a0Bruins" in sh)
 check("NHL: a feed of the wrong shape gives no table", nhl.standings_html({"children": [{}]}) == "")
 
 
@@ -77,6 +78,19 @@ check("RWC: the quarter-finals filled from the pools and ESPN's scores (Wales 17
 fin = dict(ko)["Final"][0]
 check("RWC: the final, South Africa the winner", fin["winner"] == "South Africa" and fin["score"] == "11–12" and fin["one"] == "New Zealand")
 bh = rwc.bracket_html(ko, utc(2023, 10, 30))
+check("RWC: the dates written out ('14 Oct')", "14 Oct" in bh and "29 Oct" in bh)
+plays = {"items": [{"type": {"text": "try"}, "clock": {"displayValue": "58'"}, "participants": [{"athlete": {"$ref": "x/athletes/1?l"}}]},
+                   {"type": {"text": "penalty goal"}, "clock": {"displayValue": "3'"}, "participants": [{"athlete": {"$ref": "x/athletes/2?l"}}]},
+                   {"type": {"text": "penalty goal"}, "clock": {"displayValue": "13'"}, "participants": [{"athlete": {"$ref": "x/athletes/2?l"}}]},
+                   {"type": {"text": "red card"}, "clock": {"displayValue": "27'"}, "participants": [{"athlete": {"$ref": "x/athletes/3?l"}}]},
+                   {"type": {"text": "player substituted"}, "clock": {"displayValue": "4'"}, "participants": [{"athlete": {"$ref": "x/athletes/1?l"}}]}]}
+summ = {"rosters": [{"team": {"displayName": "New Zealand"}, "roster": [{"athlete": {"id": 1, "displayName": "Beauden Barrett"}}, {"athlete": {"id": 3, "displayName": "Sam Cane"}}]},
+                    {"team": {"displayName": "South Africa"}, "roster": [{"athlete": {"id": 2, "displayName": "Handre Pollard"}}]}]}
+det = rwc.match_detail(summ, plays)
+check("RWC box: tries, kicks grouped per player with their minutes, cards; substitutions left out",
+      det == {"New Zealand": [["Try", "Beauden Barrett", ["58'"], ""], ["Red", "Sam Cane", ["27'"], "rc"]], "South Africa": [["Pen", "Handre Pollard", ["3'", "13'"], ""]]}, det)
+dh = rwc.detail_html(det, "New Zealand", "South Africa")
+check("RWC box: each side under its name, the red card in red", dh.index("New Zealand") < dh.index("South Africa") and 'class="rc">Sam Cane' in dh and "3&#x27; 13&#x27;" in dh, dh)
 check("RWC: knockouts as one table per round, the winners gold, nothing faded when all is played", bh.count('class="tt"') == 4 and bh.count('class="rwwin"') == 8 and "rwfade" not in bh)
 mid = rwc.bracket(2023, rwc._games(k23[:2]), pools)
 mh = rwc.bracket_html(mid, utc(2023, 10, 15))

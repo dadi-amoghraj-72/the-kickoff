@@ -56,6 +56,14 @@ class Source:
         """One rugby league's games on one day ('20271023'; ESPN refuses a range for rugby): the Rugby World Cup's knockouts (kickoff/rwc.py)."""
         return self._json(SITE + f"rugby/{league}/scoreboard?dates={day}")
 
+    def rugby_summary(self, league, event):
+        """One rugby match's summary (its rosters: player ids, names and sides)."""
+        return self._json(SITE + f"rugby/{league}/summary?event={event}")
+
+    def rugby_plays(self, league, event):
+        """One rugby match's play list from ESPN's core API: tries, conversions, penalty goals, drop goals and cards with the minute and the player's id."""
+        return self._json(f"https://sports.core.api.espn.com/v2/sports/rugby/leagues/{league}/events/{event}/competitions/{event}/plays?limit=300")
+
     def rugby_table_of(self, league, season):
         """The standings of a rugby competition for one season (the Rugby World Cup's pools)."""
         return self._json(f"https://site.api.espn.com/apis/v2/sports/rugby/{league}/standings?season={season}")

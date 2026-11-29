@@ -170,7 +170,7 @@ def bracket(key, found, by_group):
     return [(rnd, rounds[rnd]) for rnd in dict.fromkeys(x[0] for x in t["knockouts"])]
 
 
-KO_COLS = "<table><colgroup>" + "".join(f'<col style="width:{w}%">' for w in (11, 33, 23, 33)) + "</colgroup>"
+KO_COLS = "<table><colgroup>" + "".join(f'<col style="width:{w}%">' for w in (16, 31, 22, 31)) + "</colgroup>"
 
 
 def bracket_html(rounds):
@@ -188,7 +188,7 @@ def bracket_html(rounds):
             else:
                 w1 = w2 = "" if s["known"] else ' class="rwtbc"'
                 mid = f'<td class="rwtime">{r.esc(local.strftime("%-I:%M%p").lower().replace(":00", ""))}</td>'
-            rows += (f'<tr{cls}><td class="rwd">{local.day:02d}{local.strftime("%b")[0]}</td><td class="rwl"><span{w1}>{r.esc(r_name(s["one"]))}</span></td>{mid}'
+            rows += (f'<tr{cls}><td class="rwd">{local.day} {local.strftime("%b")}</td><td class="rwl"><span{w1}>{r.esc(r_name(s["one"]))}</span></td>{mid}'
                      f'<td class="rwr"><span{w2}>{r.esc(r_name(s["two"]))}</span></td></tr>')
         out += f'<div class="rwko"><div class="table-wrap">{KO_COLS}<thead><tr><th class="tt" colspan="4">{r.esc(rnd)}</th></tr></thead><tbody>{rows}</tbody></table></div></div>'
     return out

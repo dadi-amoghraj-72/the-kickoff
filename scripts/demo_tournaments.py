@@ -40,12 +40,13 @@ h27 = rwc.block(2027, s27, [], now_real, force_all=True)
 end23 = datetime(2023, 10, 29, 1, tzinfo=timezone.utc)
 s23 = src.rugby_table_of(rwc.LEAGUE, 2023)
 ev23 = [e for d in rwc.knockout_days(2023, end23) for e in src.rugby_on(rwc.LEAGUE, d).get("events", [])]
-h23 = rwc.block(2023, s23, ev23, end23, force_all=True)
-sections.append({"id": "other-sports", "title": "Rugby World Cup 2027", "html": note(
+h23 = rwc.block(2023, s23, ev23, end23, force_all=True,
+                details=lambda eid: rwc.match_detail(src.rugby_summary(rwc.LEAGUE, eid), src.rugby_plays(rwc.LEAGUE, eid)))
+sections.append({"id": "other-sports", "title": "Rugby World Cup 2027", "html": '<h4 class="sport first">Rugby</h4>' + note(
     "Real, today: the 2027 draw with nothing played, so every table is at zero and the knockouts show the whole structure, faded, the first game bright with its "
     f"Singapore time. ESPN lists Pools {', '.join(p for p in 'ABCD')} so far; Pools {' and '.join(missing)} will show once ESPN adds them." if missing else
     "Real, today: the 2027 draw with nothing played.") + h27})
-sections.append({"id": "rugby-2023", "title": "Rugby World Cup 2023, Filled In", "html": note(
+sections.append({"id": "other-sports", "title": "Rugby World Cup 2023, Filled In", "html": '<h4 class="sport first">Rugby</h4>' + note(
     "Real: the 2023 tournament, through the same code, the morning after the final (pools of five then, quarter-finals first; 2027 adds a round of 16 and the "
     "best-thirds table). On a real morning only the pools that played are shown.") + h23})
 
@@ -81,14 +82,14 @@ if SCRATCH:
 eve = cricket_morning(date(2026, 6, 1), {"ipl": dict(saved)}, extras_fn=ipl.extras_for(2026, wiki, feed), only="IPL")
 fin = cricket_morning(date(2026, 6, 1), {"ipl": {k: v for k, v in eve["state"]["ipl"].items() if k != "closed"}, "positions": eve["state"]["positions"]},
                       extras_fn=ipl.extras_for(2026, wiki, feed), only="IPL")
-sections.append({"id": "ipl", "title": "IPL 2026", "html": note(
+sections.append({"id": "cricket", "title": "IPL 2026", "html": note(
     "Real: the morning after the 2026 final, the WBBL layout with the full scorecard. New: each side's table place going into the match, \"(3)\", from the "
     "previous edition's table, and the Orange and Purple Caps from our own tally of every match's scorecard (Wikipedia is now the backup). The closing note "
     "and the caps were there before.") + fin["html"]})
 
 wpl_eve = cricket_morning(date(2026, 2, 6), {"ipl": dict(saved)}, extras_fn=ipl.extras_for(2026, wiki, feed), only="WPL")
 wpl = cricket_morning(date(2026, 2, 6), {"ipl": {k: v for k, v in wpl_eve["state"]["ipl"].items() if k != "wpl_closed"}, "positions": wpl_eve["state"]["positions"]}, extras_fn=ipl.extras_for(2026, wiki, feed), only="WPL")
-sections.append({"id": "wpl", "title": "WPL 2026", "html": note(
+sections.append({"id": "cricket", "title": "WPL 2026", "html": note(
     "Real: the morning after the 2026 WPL final. The WPL's source is ESPN's feed, the same as every other league (checked on this season); the caps come "
     "from our own tally too (there is no Wikipedia backup for the WPL).") + wpl["html"]})
 
@@ -107,7 +108,7 @@ except Exception as e:
     closing += f'<p class="muted">F1 2025 standings not available here ({type(e).__name__}).</p>'
 for slug, comp, d in (("uefa.champions", "Champions League", date(2026, 5, 31)), ("eng.fa", "FA Cup", date(2026, 5, 17))):
     closing += f"<h3>{comp}</h3>" + football_season.final_note(comp, espn.recent_results(slug, d), espn.season_year(d))
-sections.append({"id": "stories", "title": "Season-Closing Notes", "html": note(
+sections.append({"id": "quiet", "title": "Season-Closing Notes", "html": note(
     "Real, from the last finals. New: the Grand Slam note (once both singles finals are played) and the F1 season note (after the last race). The Champions "
     "League and FA Cup notes were already built, so they are shown as they are.") + closing})
 

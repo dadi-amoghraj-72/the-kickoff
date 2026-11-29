@@ -124,7 +124,7 @@ def _games(events):
             c = e["competitions"][0]
             side = {x["homeAway"]: x for x in c["competitors"]}
             done = e["status"]["type"]["name"] == "STATUS_FINAL"
-            out.append({"at": datetime.fromisoformat(e["date"].replace("Z", "+00:00")), "home": side["home"]["team"]["displayName"], "away": side["away"]["team"]["displayName"],
+            out.append({"id": e.get("id"), "at": datetime.fromisoformat(e["date"].replace("Z", "+00:00")), "home": side["home"]["team"]["displayName"], "away": side["away"]["team"]["displayName"],
                         "hs": int(float(side["home"].get("score") or 0)), "as": int(float(side["away"].get("score") or 0)), "done": done,
                         "winner": side["home"]["team"]["displayName"] if side["home"].get("winner") else (side["away"]["team"]["displayName"] if side["away"].get("winner") else None)})
         except (KeyError, IndexError, TypeError, ValueError):
@@ -165,7 +165,7 @@ def bracket(year, games, by_pool):
             slot.update({"one": g["away"] if flip else g["home"], "two": g["home"] if flip else g["away"], "known": True})
             if g["done"]:
                 s1, s2 = (g["as"], g["hs"]) if flip else (g["hs"], g["as"])
-                slot.update({"score": f"{s1}–{s2}", "done": True, "winner": g["winner"]})
+                slot.update({"score": f"{s1}–{s2}", "done": True, "winner": g["winner"], "event": g.get("id")})
         results[sid] = slot
         rounds.setdefault(rnd, []).append(slot)
     for rnd in dict.fromkeys(x[0] for x in t["knockouts"]):
@@ -174,18 +174,75 @@ def bracket(year, games, by_pool):
 
 
 def _short_date(d):
-    """'23O' like the chess table's '24N' (the month's initial; two months share an initial only across the year, never inside one tournament)."""
-    return f"{d.day:02d}{d.strftime('%b')[0]}"
+    """'23 Oct' (D, 2026-11-30: the knockout rows have room for the month; the chess table's '24N' was too cramped a code here)."""
+    return f"{d.day} {d.strftime('%b')}"
 
 
 def _sgt_time(d):
     return d.astimezone(SGT).strftime("%-I:%M%p").lower().replace(":00", "")
 
 
-KO_COLS = "<table><colgroup>" + "".join(f'<col style="width:{w}%">' for w in (11, 37, 15, 37)) + "</colgroup>"
+KO_COLS = "<table><colgroup>" + "".join(f'<col style="width:{w}%">' for w in (16, 35, 14, 35)) + "</colgroup>"
 
 
-def bracket_html(rounds, now):
+# ---- The match box under a finished knockout (D, 2026-11-30): who scored and when ----------------------------------
+# From ESPN's play list for the match (its core API: every try, conversion, penalty goal, drop goal and card with the minute and the player's id) and the match
+# summary's rosters (id -> name, team). Grouped per side, then per player and kind in time order: "Try  Beauden Barrett 58'", "Pen  Handre Pollard 3' 13' 19' 34'".
+KINDS = [("try", "Try"), ("penalty try", "Pen try"), ("conversion", "Con"), ("penalty goal", "Pen"), ("drop goal", "Drop")]
+CARDS = {"yellow card": "yc", "red card": "rc"}
+
+
+def match_detail(summary, plays):
+    """{team name: [(label, player, [minutes], card class or '')]} from ESPN's match summary and play list; {} when they cannot be read."""
+    import re
+    names = {}
+    for ro in (summary or {}).get("rosters") or []:
+        team = ((ro.get("team") or {}).get("displayName")) or ""
+        for p in ro.get("roster") or []:
+            a = p.get("athlete") or {}
+            names[str(a.get("id"))] = (a.get("displayName") or "", team)
+    out = {}
+    order = {k: i for i, (k, _) in enumerate(KINDS)}
+    for it in (plays or {}).get("items") or []:
+        kind = ((it.get("type") or {}).get("text") or "").lower().strip()
+        if kind not in order and kind not in CARDS:
+            continue
+        ids = [re.search(r"athletes/(\d+)", (x.get("athlete") or {}).get("$ref", "")) for x in it.get("participants") or []]
+        who = next((names.get(m.group(1)) for m in ids if m and m.group(1) in names), None)
+        if not who:
+            continue
+        minute = ((it.get("clock") or {}).get("displayValue") or "").strip()
+        label = dict(KINDS).get(kind) or ("Yellow" if kind == "yellow card" else "Red")
+        rows = out.setdefault(who[1], [])
+        row = next((x for x in rows if x[0] == label and x[1] == who[0]), None)
+        if row:
+            row[2].append(minute)
+        else:
+            rows.append([label, who[0], [minute], CARDS.get(kind, "")])
+    rank = {lab: i for i, (_, lab) in enumerate(KINDS)}
+    return {t: sorted(rows, key=lambda x: (rank.get(x[0], 9), x[0])) for t, rows in out.items()}
+
+
+def detail_html(detail, one, two):
+    """The box under a match row (D, 2026-11-30): each side's name, then its lines in two columns that run straight down: kind (grey) · player with his minutes (grey) after the name;
+    a carded player in the card's colour. '' when ESPN gave nothing."""
+    if not detail:
+        return ""
+    rows = ""
+    for team in (one, two):
+        lines = detail.get(team, [])
+        if not lines:
+            continue
+        rows += f'<tr class="rwteam"><td colspan="2">{r.esc(team)}</td></tr>'
+        rows += "".join(f'<tr><td class="rwk">{r.esc(lab)}</td><td><span class="{card}">{r.esc(who)}</span> <span class="rwm">{r.esc(" ".join(mins))}</span></td></tr>'
+                        for lab, who, mins, card in lines)
+    if not rows:
+        return ""
+    return (f'<tr class="rwbox"><td colspan="4"><div class="rwdet"><table><colgroup><col style="width:17%"><col style="width:83%"></colgroup>'
+            f'<tbody>{rows}</tbody></table></div></td></tr>')
+
+
+def bracket_html(rounds, now, details=None):
     """One table per round: date · side · score · side, names aligned towards the score. Played games bright with the winner and score gold; the next game to be
     played bright with its SGT time in the score column; the rest faded."""
     upcoming = sorted((s for _, ss in rounds for s in ss if not s["done"]), key=lambda s: s["at"])
@@ -204,13 +261,18 @@ def bracket_html(rounds, now):
                 mid = f'<td class="rwtime">{r.esc(_sgt_time(s["at"]))}</td>'
             rows += (f'<tr{cls}><td class="rwd">{_short_date(local)}</td><td class="rwl"><span{w1}>{r.esc(s["one"])}</span></td>{mid}'
                      f'<td class="rwr"><span{w2}>{r.esc(s["two"])}</span></td></tr>')
+            if s["done"] and details and s.get("event"):
+                try:
+                    rows += detail_html(details(s["event"]), s["one"], s["two"])
+                except Exception:                      # the box is extra: a match without one keeps its row
+                    pass
         out += f'<div class="rwko"><div class="table-wrap">{KO_COLS}<thead><tr><th class="tt" colspan="4">{r.esc(rnd)}</th></tr></thead><tbody>{rows}</tbody></table></div></div>'
     return out
 
 
 # ---- The block --------------------------------------------------------------------------------
 
-def block(year, standings, events, now, played_pools=(), force_all=False):
+def block(year, standings, events, now, played_pools=(), force_all=False, details=None):
     """The tournament's tables for this morning (html): the pools that played (`played_pools`, letters; all of them with force_all), the third-placed table with
     them once every pool has played, and the knockouts from the last round of pool games on. '' when there is nothing to show."""
     t = TOURNAMENTS[year]
@@ -226,7 +288,7 @@ def block(year, standings, events, now, played_pools=(), force_all=False):
     first_ko = _t(t["knockouts"][0][2])
     if force_all or last_round or now >= first_ko - timedelta(days=7):
         ko = bracket(year, games, by_pool)
-        html += f'<p class="subhead">Knockouts</p>{bracket_html(ko, now)}'
+        html += f'<p class="subhead">Knockouts</p>{bracket_html(ko, now, details)}'
     return f'<div class="rwc">{html}</div>' if html else ""
 
 

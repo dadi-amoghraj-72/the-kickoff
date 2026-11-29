@@ -660,3 +660,39 @@ table.ms tr.res td { padding-top: 10px; padding-bottom: 10px; }
 .rugbyt.rwpool td, .rugbyt.rwpool th { padding-left: 2px; padding-right: 2px; }
 .rugbyt.rwpool td:first-child, .rugbyt.rwpool th:first-child { padding-left: 10px; }
 .rugbyt.rwpool td:last-child, .rugbyt.rwpool th:last-child { padding-right: 8px; }
+/* NHL standings (D, 2026-11-30 review): the header cells centred over their columns exactly like the numbers; the full team name left-aligned */
+.pts.f1.nhl.nhst thead th.n, .pts.f1.nhl.nhst thead th.n:first-child, .pts.f1.nhl.nhst thead th.n:last-child { text-align: center; padding: 6px 2px; letter-spacing: 0; }
+.pts.f1.nhl.nhst th.nhteam, .pts.f1.nhl.nhst td.nhteam { text-align: left; padding: 8px 4px 8px 8px; font-size: 13px; color: var(--muted); }
+.pts.f1.nhl.nhst td.nhteam { font-size: 16px; color: var(--chalk); line-height: 1.25; }
+.pts.f1.nhl.nhst td:first-child { padding-left: 8px; }
+/* knockouts, after D's review (30 Nov): the date written out ("23 Oct"), names a size up, the row filling the line */
+.rwko td { font-size: 16px; padding: 10px 4px; }
+.rwko td.rwd { font-size: 14px; padding-left: 10px; text-align: left; }
+.rwko td.rwtime, .rwko td.cwm { font-size: 14px; }
+.rwko span.rwtbc { font-size: 14px; }
+/* the box under a finished match: who scored and when, each side under its own name */
+.rwko tr.rwbox td { padding: 0 8px 10px; border-top: 0; white-space: normal; }
+.rwdet { display: flex; gap: 10px; background: var(--pitch); border: 1px solid var(--hairline); border-radius: 6px; padding: 8px 10px; }
+.rwdet > div { flex: 1 1 50%; min-width: 0; }
+.rwdet .rwdl { text-align: right; }
+.rwdet p { margin: 0 0 4px; font-size: 14px; line-height: 1.3; }
+.rwdet .rwk { color: var(--muted); font-size: 12px; }
+.rwdet .rwm { color: var(--muted); }
+.rwdet .yc { color: #F2E14C; }
+.rwdet .rc { color: #EF5B52; }
+/* review 2 (30 Nov): one line per knockout row, a box of three straight columns under a finished match; NHL standings at 15px so full names fit */
+.rwko td { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rwko td.rwd { font-size: 13px; }
+.rwdet { display: block; padding: 6px 8px; }
+.rwdet table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.rwdet td { border: 0; padding: 3px 4px; font-size: 14px; white-space: normal; overflow: visible; vertical-align: top; text-align: left; }
+.rwdet td.rwm { text-align: right; color: var(--muted); }
+.rwdet td.rwk { color: var(--muted); font-size: 12px; padding-top: 5px; }
+.rwdet tr.rwteam td { color: var(--gold); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; padding-top: 6px; }
+.pts.f1.nhl.nhst td { font-size: 15px; }
+.pts.f1.nhl.nhst td.nhteam { font-size: 15px; }
+.pts.f1.nhl.nhst thead th.n { font-size: 12px; }
+.rwko .table-wrap td:not(.n) { white-space: nowrap; }
+.rwko .table-wrap tr.rwbox td, .rwko .rwdet td { white-space: normal; }
+.rwdet span.rwm { color: var(--muted); margin-left: 4px; }
+.pts.f1.nhl.nhst thead th.n { padding: 6px 0; font-size: 11px; }
