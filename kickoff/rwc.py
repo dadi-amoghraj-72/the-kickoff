@@ -182,7 +182,7 @@ def _sgt_time(d):
     return d.astimezone(SGT).strftime("%-I:%M%p").lower().replace(":00", "")
 
 
-KO_COLS = "<table><colgroup>" + "".join(f'<col style="width:{w}%">' for w in (16, 35, 14, 35)) + "</colgroup>"
+KO_COLS = "<table><colgroup>" + "".join(f'<col style="width:{w}%">' for w in (15, 32, 16, 37)) + "</colgroup>"
 
 
 # ---- The match box under a finished knockout (D, 2026-11-30): who scored and when ----------------------------------

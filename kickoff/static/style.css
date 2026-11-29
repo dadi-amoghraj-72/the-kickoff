@@ -696,3 +696,14 @@ table.ms tr.res td { padding-top: 10px; padding-bottom: 10px; }
 .rwko .table-wrap tr.rwbox td, .rwko .rwdet td { white-space: normal; }
 .rwdet span.rwm { color: var(--muted); margin-left: 4px; }
 .pts.f1.nhl.nhst thead th.n { padding: 6px 0; font-size: 11px; }
+/* review 3 (30 Nov): the time never cut ("6:45pm"), the date's left padding trimmed so the row sits centred */
+.rwko td.rwtime, .rwko td.rwsc { overflow: visible; text-overflow: clip; padding-left: 2px; padding-right: 2px; }
+.rwko td.rwd { padding-left: 8px; padding-right: 0; }
+.rwko td.rwd { overflow: visible; text-overflow: clip; }
+.rwko td { font-size: 14px; padding: 10px 3px; }
+.rwko td.rwd, .rwko td.rwtime, .rwko td.cwm { font-size: 13px; }
+.rwko td.rwd { padding-left: 8px; padding-right: 0; }
+.rwko span.rwtbc { font-size: 14px; }
+.rwko td.rwd, .rwko td.rwtime, .rwko td.cwm { font-size: 12px; }
+.rwko td.rwd { padding-left: 8px; }
+.rwko td.rwr { padding-right: 6px; }

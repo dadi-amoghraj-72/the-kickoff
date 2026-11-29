@@ -170,7 +170,7 @@ def bracket(key, found, by_group):
     return [(rnd, rounds[rnd]) for rnd in dict.fromkeys(x[0] for x in t["knockouts"])]
 
 
-KO_COLS = "<table><colgroup>" + "".join(f'<col style="width:{w}%">' for w in (16, 31, 22, 31)) + "</colgroup>"
+KO_COLS = "<table><colgroup>" + "".join(f'<col style="width:{w}%">' for w in (15, 32, 19, 34)) + "</colgroup>"
 
 
 def bracket_html(rounds):
