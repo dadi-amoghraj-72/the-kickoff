@@ -21620,6 +21620,7 @@
     "espn-1539442|KL Rahul|bat100",
     "espn-1539442|Rishabh Pant|bat100",
     "espn-1539443|Akash Deep|5w",
+    "espn-1539443|Rachin Ravindra|bat100",
     "espn-1543958|Ashleigh Gardner|ff64",
     "espn-1543959|Sophie Devine|ff55",
     "espn-1543964|Grace Harris|ff52",
@@ -21731,7 +21732,7 @@
     "espn-1525662": "Bangladesh trail by 57 runs",
     "espn-1525663": "South Africa lead by 403 runs",
     "espn-1539442": "New Zealand trail by 213 runs",
-    "espn-1539443": "New Zealand lead by 325 runs",
+    "espn-1539443": "India require 268 runs",
     "espn-1550711": "Pakistan lead by 45 runs",
     "espn-1550712": "Sri Lanka lead by 82 runs",
     "espn-1553296": "West Indies lead by 315 runs",
@@ -21742,7 +21743,7 @@
     "espn-1525662": 4,
     "espn-1525663": 3,
     "espn-1539442": 3,
-    "espn-1539443": 2,
+    "espn-1539443": 3,
     "espn-1550711": 3,
     "espn-1550712": 4,
     "espn-1553296": 4,
@@ -21949,21 +21950,39 @@
       },
       {
         "bat": {
-          "Daryl Mitchell": 40,
+          "Daryl Mitchell": 76,
           "Devon Conway": 51,
+          "Glenn Phillips": 10,
           "Henry Nicholls": 22,
-          "Rachin Ravindra": 92,
+          "Rachin Ravindra": 120,
+          "Tom Blundell": 14,
           "Tom Latham": 8
         },
         "bowl": {
-          "Anshul Kamboj": 0,
+          "Anshul Kamboj": 1,
           "Gurnoor Brar": 0,
           "Jasprit Bumrah": 2,
           "Prasidh Krishna": 0,
-          "Washington Sundar": 1
+          "Washington Sundar": 2
         },
-        "runs": 215,
-        "wkts": 3
+        "runs": 307,
+        "wkts": 5
+      },
+      {
+        "bat": {
+          "Devdutt Padikkal": 59,
+          "KL Rahul": 62,
+          "Yashasvi Jaiswal": 22
+        },
+        "bowl": {
+          "Glenn Phillips": 0,
+          "Jacob Duffy": 0,
+          "Kyle Jamieson": 0,
+          "Matt Henry": 0,
+          "Nathan Smith": 1
+        },
+        "runs": 150,
+        "wkts": 1
       }
     ]
   },
@@ -21971,7 +21990,7 @@
     "espn-1525662": "[{'inning': 'Bangladesh Inning 1', 'r': 400, 'w': 10, 'o': 101.2}, {'inning': 'South Africa Inning 1', 'r': 557, 'w': 10, 'o': 124.1}, {'inning': 'Bangladesh Inning 2', 'r': 168, 'w': 10, 'o': 55.3}, {'inning': 'South Africa Inning 2', 'r': 12, 'w': 1, 'o': 1.3}]",
     "espn-1525663": "[{'inning': 'Bangladesh Inning 1', 'r': 91, 'w': 10, 'o': 33.3}, {'inning': 'South Africa Inning 1', 'r': 494, 'w': 7, 'o': 115.0}, {'inning': 'Bangladesh Inning 2', 'r': 184, 'w': 10, 'o': 49.4}]",
     "espn-1539442": "[{'inning': 'New Zealand Inning 1', 'r': 368, 'w': 10, 'o': 121.0}, {'inning': 'India Inning 1', 'r': 720, 'w': 9, 'o': 166.0}, {'inning': 'New Zealand Inning 2', 'r': 239, 'w': 5, 'o': 120.0}]",
-    "espn-1539443": "[{'inning': 'New Zealand Inning 1', 'r': 356, 'w': 10, 'o': 116.3}, {'inning': 'India Inning 1', 'r': 246, 'w': 10, 'o': 86.1}, {'inning': 'New Zealand Inning 2', 'r': 215, 'w': 3, 'o': 65.1}]",
+    "espn-1539443": "[{'inning': 'New Zealand Inning 1', 'r': 356, 'w': 10, 'o': 116.3}, {'inning': 'India Inning 1', 'r': 246, 'w': 10, 'o': 86.1}, {'inning': 'New Zealand Inning 2', 'r': 307, 'w': 5, 'o': 75.0}, {'inning': 'India Inning 2', 'r': 150, 'w': 1, 'o': 65.4}]",
     "espn-1550711": "[{'inning': 'Pakistan Inning 1', 'r': 434, 'w': 9, 'o': 106.3}, {'inning': 'Sri Lanka Inning 1', 'r': 446, 'w': 10, 'o': 117.2}, {'inning': 'Pakistan Inning 2', 'r': 284, 'w': 8, 'o': 84.5}]",
     "espn-1550712": "[{'inning': 'Sri Lanka Inning 1', 'r': 98, 'w': 10, 'o': 35.3}, {'inning': 'Pakistan Inning 1', 'r': 325, 'w': 10, 'o': 87.5}, {'inning': 'Sri Lanka Inning 2', 'r': 316, 'w': 10, 'o': 95.0}, {'inning': 'Pakistan Inning 2', 'r': 90, 'w': 2, 'o': 13.0}]",
     "espn-1553296": "[{'inning': 'West Indies Inning 1', 'r': 356, 'w': 10, 'o': 106.4}, {'inning': 'Bangladesh Inning 1', 'r': 386, 'w': 9, 'o': 111.5}, {'inning': 'West Indies Inning 2', 'r': 398, 'w': 6, 'o': 93.0}, {'inning': 'Bangladesh Inning 2', 'r': 184, 'w': 4, 'o': 59.0}]",
