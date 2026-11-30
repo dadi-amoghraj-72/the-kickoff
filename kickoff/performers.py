@@ -43,6 +43,11 @@ def line(p):
     return f"{p['short']} ({code}): " + ", ".join(bits)
 
 
+def star_line(p):
+    """The same line with the full name, for the Stars Of The Night ('Raphinha (BAR): 3 goals')."""
+    return re.sub(r"^.*? \(", f"{p['name']} (", line(p), count=1)
+
+
 def best(league, matches, fetch=None, limit=LIMIT):
     """The top `limit` performers over the finished matches: [{"id", "text", "score"}], best first. A match whose summary fails is skipped."""
     fetch = fetch or espn.get_player_stats
@@ -62,7 +67,7 @@ def best(league, matches, fetch=None, limit=LIMIT):
         if p["id"] in seen:
             continue
         seen.add(p["id"])
-        out.append({"id": p["id"], "text": line(p), "score": round(s, 2)})
+        out.append({"id": p["id"], "text": line(p), "star": star_line(p), "score": round(s, 2)})
         if len(out) == limit:
             break
     return out

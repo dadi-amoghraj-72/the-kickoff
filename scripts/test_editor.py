@@ -1,0 +1,133 @@
+"""Offline tests for the editor pass and D's 30 Nov review: the editor's edits (tag, drop, add with its check, Stars from every sport, headlines), Stars
+candidates from the NFL, chess and every football league, the two-a-sport cap on milestones, red-card suspensions, the NBA 35-point standout, the one-line
+close of a Test innings, the concussion substitute, the F1 pole leaving Key Overnight Scores, and NFL play text in English.
+Run: python3 scripts/test_editor.py"""
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from kickoff import bigstuff, chess_live, cricket, editor, events, injuries, nba, nfl  # noqa: E402
+from kickoff.sources import espn_cricket  # noqa: E402
+
+results = []
+
+
+def check(name, ok, detail=""):
+    print(("PASS  " if ok else "FAIL  ") + name + ("" if ok else f"  -> {detail}"))
+    results.append(ok)
+
+
+# ---- The editor ----
+BIG = ('<h3>Key Overnight Scores</h3><p class="subhead">F1</p><ul class="standouts bigstuff"><li>On pole · George Russell · Qatar Grand Prix</li></ul>'
+       '<p class="subhead">NBA</p><ul class="standouts bigstuff"><li>Spurs 126–105 Celtics</li></ul>'
+       '<h3>Major Injuries</h3><ul class="standouts bigstuff"><li>Olivier Boscagli (BHA): suspended until 5 Dec</li></ul>'
+       '<h3>Stars Of The Night</h3><ul class="standouts bigstuff"><li>Mitchell Marsh (AUS): 119 (57)</li></ul>')
+ARS = '<p>Arsenal and Manchester City drew 2–2.</p><ul class="team-news"><li>Raya is being tested to see if he is fit to face City.</li></ul>'
+ED = {"date": "2026-11-30", "headlines": ["F1: Kimi Antonelli wins the Qatar Grand Prix", "Premier League: Arsenal 2–2 Manchester City", "Star Of The Night: Mitchell Marsh (AUS): 119 (57)"],
+      "sections": [{"id": "big-stuff", "title": "The Big Stuff", "html": BIG}, {"id": "arsenal", "title": "Arsenal", "html": ARS}]}
+tagged, where = editor.tag(ED["sections"])
+check("subheads are not tagged, list items and paragraphs are", 'class="subhead" data-e' not in tagged[0]["html"] and len(where) == 6, where)
+page = editor.page_text(tagged)
+check("the page text carries the ids", "[e1] On pole" in page and "[e5] Arsenal and Manchester City drew" in page, page)
+
+wire_items = [{"id": "w1", "text": "ESPN match report on Arsenal 2–2 Manchester City: City were denied a penalty in the last minute when the ball struck Viktor Gyökeres on the arm."},
+              {"id": "w2", "text": "Red card in Como 3–0 Juventus: Randal Kolo Muani (Juventus), 5'."}]
+cands = [{"id": "s1", "sport": "cricket", "text": "Mitchell Marsh (AUS): 119 (57)", "score": 100, "milestone": True},
+         {"id": "s2", "sport": "cricket", "text": "Lucy Hamilton (BH-W): 5/19", "score": 100, "milestone": True},
+         {"id": "s3", "sport": "cricket", "text": "Lizelle Lee (HH-W): 98 (44)", "score": 95, "milestone": True},
+         {"id": "s4", "sport": "football", "text": "Raphinha (BAR): 3 goals", "score": 100, "milestone": False},
+         {"id": "s5", "sport": "nfl", "text": "Jahmyr Gibbs (DET): 205 rushing yards, 3 TD v CHI", "score": 97, "milestone": False},
+         {"id": "s6", "sport": "chess", "text": "Javokhir Sindarov: beat Gukesh in game 5 of the World Championship, leads 3–2", "score": 92, "milestone": True}]
+obj = {"stars": ["s4", "s5", "s6", "s1", "s2", "s3"],
+       "drop": [{"id": "e1", "why": "stale pole"}, {"id": "e6", "why": "stale"}, {"id": "e3", "why": "not a listed club"}, {"id": "e99", "why": "no such"}],
+       "add": [{"where": "e5", "text": "City were denied a penalty in the last minute when the ball struck Viktor Gyökeres on the arm.", "sources": ["w1"], "why": "talking point"},
+               {"where": "injuries", "text": "Randal Kolo Muani (JUV): suspended for the next game, sent off v Como.", "sources": ["w2"], "why": "red card"},
+               {"where": "major", "text": "Rugby: France beat South Africa 40–34 to win the Nations Championship.", "sources": ["w1"], "why": "invented, not in w1"}],
+       "flags": ["Bournemouth goals out of order"]}
+secs, rec = editor.apply(ED, obj, [dict(s) for s in tagged], where, wire_items, cands)
+big, ars = secs[0]["html"], secs[1]["html"]
+stars = re.search(r"<h3>Stars Of The Night</h3>(.*?)</ul>", big, re.S).group(1)
+check("Stars from every sport, at most two cricket, at most five", "Raphinha" in stars and "Gibbs" in stars and "Sindarov" in stars and stars.count("<li>") == 5
+      and "Lizelle Lee" not in stars, stars)
+check("the stale pole is dropped and its empty F1 header goes with it", "On pole" not in big and '<p class="subhead">F1</p>' not in big, big)
+check("the stale pre-match news is dropped", "being tested" not in ars, ars)
+check("the unlisted club's suspension is dropped; the red card is added as a Major Injury", "Boscagli" not in big and "Kolo Muani (JUV)" in big, big)
+check("the talking point goes right after the match note", re.search(r"drew 2–2\.</p><p[^>]*>City were denied a penalty", ars) is not None, ars)
+check("an added line with names not in its sources is rejected", "France" not in big and any("France" in (x.get("add") or "") for x in rec["rejected"]), rec["rejected"])
+check("a missing id is rejected, not applied", any(x.get("drop") == "e99" for x in rec["rejected"]), rec["rejected"])
+check("flags are kept", rec["flags"] == ["Bournemouth goals out of order"], rec)
+heads = editor.headlines_after(ED["headlines"], rec)
+check("the ping's Star headline follows the new first Star", "Star Of The Night: Raphinha (BAR): 3 goals" in heads, heads)
+check("untag leaves no ids", "data-e" not in "".join(s["html"] for s in editor.untag(secs)))
+bad, rec2 = editor.review(ED, [], client=None, day=None, wire_items=[])
+check("any failure leaves the edition exactly as built", bad is ED and bool(rec2.get("error")), rec2)
+
+# ---- Stars from every sport ----
+def nfl_player(**st):
+    stats = {"rushing": {"YDS": str(st.get("rush", 0)), "TD": str(st.get("rtd", 0)), "CAR": "20"}, "receiving": {"YDS": str(st.get("rec", 0)), "TD": str(st.get("ctd", 0)), "REC": "5"},
+             "passing": {"YDS": str(st.get("pass", 0)), "TD": str(st.get("ptd", 0)), "INT": "0", "C/ATT": "0/0"}}
+    return {"id": "1", "name": "Jahmyr Gibbs", "short": "J. Gibbs", "team": "DET", "pos": "RB", "game": "g", "stats": stats}
+
+
+games = {"g": {"home": {"abbr": "DET"}, "away": {"abbr": "CHI"}}}
+gibbs, hundred, quiet = nfl_player(rush=205, rtd=3), nfl_player(rush=100), nfl_player(rush=60)
+check("NFL: a 100-yard game reaches the Stars bar (D: '100 is enough')", nfl.star_score(hundred) >= 70, nfl.star_score(hundred))
+check("NFL: a 60-yard game does not", nfl.star_score(quiet) < 70, nfl.star_score(quiet))
+check("NFL: Gibbs's 205 yards and 3 TD ranks well above a plain 100-yard game", nfl.star_score(gibbs) > nfl.star_score(hundred) + 15, (nfl.star_score(gibbs), nfl.star_score(hundred)))
+check("NFL: the Stars line has the full name and the figures", nfl.star_text(gibbs, games) == "Jahmyr Gibbs (DET): 205 rushing yards, 3 TD v CHI", nfl.star_text(gibbs, games))
+
+ms = [{"kind": "perf", "sport": "cricket", "text": f"c{i}", "score": 100, "mine": False, "milestone": True} for i in range(4)]
+ms += [{"kind": "perf", "sport": "nba", "text": "Victor Wembanyama (SAS): 40 pts", "score": 90, "mine": False, "milestone": True}]
+got = bigstuff.stars(ms)
+check("milestones keep the two-a-sport cap (four cricket Stars was wrong)", sum(p["sport"] == "cricket" for p in got) == 2 and len(got) == 3, [p["text"] for p in got])
+
+g5 = {"label": "5", "tb": False, "white": "Gukesh, D", "black": "Sindarov, Javokhir", "result": "0-1", "finished_at": 1795964400000}
+draws = [{"label": str(i), "tb": False, "white": "Gukesh, D", "black": "Sindarov, Javokhir", "result": "1/2-1/2", "finished_at": 1795618800000} for i in range(1, 5)]
+star = chess_live._star(g5, draws + [g5], "World Championship", datetime(2026, 11, 29, 23, 15, tzinfo=timezone.utc))
+check("chess: a decisive World Championship game is a Star", star and star["text"] == "Javokhir Sindarov: beat Gukesh in game 5 of the World Championship, leads 3–2", star)
+check("chess: a draw is not", chess_live._star(draws[0], draws, "World Championship", datetime(2026, 11, 25, tzinfo=timezone.utc)) is None)
+
+luka = {"PTS": 38, "REB": 7, "AST": 4, "STL": 1, "BLK": 2, "dnp": False, "id": "1", "pos": "G"}
+check("NBA: 35 points is a standout", nba.kinds_of(luka) == ["35-point game"] and "pts" in nba.marks_of(luka, nba.kinds_of(luka)), nba.kinds_of(luka))
+check("NBA: 38 points is not a big night (40 still is)", not nba.big_night(luka))
+check("NBA: a coloured figure never splits from its label", re.search(r"\.standouts \.hl \{[^}]*white-space: nowrap", (ROOT / "kickoff/static/style.css").read_text()) is not None)
+
+# ---- Suspensions ----
+m = {"home": {"id": "366", "name": "Sunderland", "abbr": "SUN"}, "away": {"id": "367", "name": "Tottenham Hotspur", "abbr": "TOT"},
+     "reds": [{"player": "Thomas Meunier", "side": "home", "minute": "12'"}]}
+juve = {"home": {"id": "2572", "name": "Como", "abbr": "COM"}, "away": {"id": "111", "name": "Juventus", "abbr": "JUV"},
+        "reds": [{"player": "Randal Kolo Muani", "side": "away", "minute": "5'"}]}
+aux = {"home": {"id": "999999", "name": "AJ Auxerre", "abbr": "AUX"}, "away": {"id": "176", "name": "Marseille", "abbr": "MAR"},
+       "reds": [{"player": "Axel Tuanzebe", "side": "home", "minute": "45'"}]}
+reds = injuries.sent_off({"eng.1": [m], "ita.1": [juve], "fra.1": [aux]})
+names = [i["name"] for i in reds]
+check("red cards: every Premier League club's, other leagues' listed clubs only", "Thomas Meunier" in names and "Axel Tuanzebe" not in names, names)
+check("red cards: said plainly", reds[0]["detail"] == "Sent off v Tottenham Hotspur, misses the next game", reds[0])
+mi = events.football_injuries([{"kind": "suspended", "name": "Olivier Boscagli", "team": "BHA", "detail": "Suspended until 5 Dec"}] + [i for i in reds if i["name"] == "Randal Kolo Muani"])
+check("Major Injuries: the 17 listed clubs only", [x["text"] for x in mi] == ["Randal Kolo Muani (JUV): sent off v Como, misses the next game"] if "Randal Kolo Muani" in names else
+      not any("Boscagli" in x["text"] for x in mi), mi)
+check("the Injuries footer names the red cards", "the night's red cards" in injuries.html([i for i in reds if i["league"] == "eng.1"]))
+
+# ---- Cricket ----
+inn = {"team": "India", "label": "1st innings", "runs": 246, "wickets": 10, "overs": 86.1,
+       "batting": [{"name": "Dhruv Jurel", "r": 88, "out": "c Blundell b Jamieson"}, {"name": "Akash Deep", "r": 29, "out": "c Blundell b Smith"}],
+       "bowling": [{"name": "Kyle Jamieson", "w": 4, "r": 69}, {"name": "Matt Henry", "w": 2, "r": 58}]}
+line = cricket.innings_close_html(inn)
+check("an innings that ended since the last edition is one line", re.sub(r"<[^>]+>", "", line) == "India 1st innings 246 (86.1 ov) · top score Dhruv Jurel 88 · Kyle Jamieson 4/69", line)
+note = {"notes": [{"type": "matchnote", "text": "India Concussion Player Sub: Prasidh Krishna in for Akash Deep (New Zealand 2nd innings, 0.1 ov)"}]}
+check("the concussion substitute is read from ESPN's match notes", espn_cricket.substitutes(note) == ["Concussion substitute: Prasidh Krishna for Akash Deep (India)"], espn_cricket.substitutes(note))
+check("and shown under the match", "Concussion substitute: Prasidh Krishna for Akash Deep (India)" in cricket.subs_html({"subs": espn_cricket.substitutes(note)}))
+
+# ---- Key Overnight Scores and the NFL ----
+evs = [events.story("f1", "F1", "F1: Kimi Antonelli wins the Qatar Grand Prix for Mercedes", 10, False, "final", promote="f1")] + events.f1_pole([("Qatar Grand Prix", "George Russell", "Mercedes", "1:21.695")])
+b = bigstuff.build(evs, weekday=0)
+check("a pole leaves Key Overnight Scores once its race is shown", "On pole" not in b["html"], b["html"])
+b2 = bigstuff.build(events.f1_pole([("Abu Dhabi Grand Prix", "Lando Norris", "McLaren", "1:22.0")]), weekday=5)
+check("a pole before its race stays", "On pole" in b2["html"], b2["html"])
+check("NFL play text in English", nfl.plain_play("Myles Price 99 Yd Kickoff Return") == "Myles Price 99-yard kickoff return")
+
+print(f"\n{sum(results)} of {len(results)} passed")
+sys.exit(0 if all(results) else 1)

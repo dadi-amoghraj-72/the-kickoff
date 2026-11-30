@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 
 from kickoff import f1blurb, f1grid
 from kickoff import around, awards, bigstuff, cricket_wc, budget, nhl, ontoday, young_sports, youngguns, cricket, cricketcache, f1, football, football_season, ipl, mlb, nba, nfl, order, preview, render, tennis
-from kickoff import notes, settings, sportsnews
+from kickoff import editor, notes, settings, sportsnews
 from kickoff import state as state_files
 from kickoff.sources import espn, espn_cricket, espn_mlb, espn_nba, espn_nfl, espn_nhl, espn_tennis, feeds, jolpica, wikipedia
 from kickoff.sources import cricket as cricket_source
@@ -149,7 +149,7 @@ def real_today(now, day, st):
 
 # ---- The edition --------------------------------------------------------------------------------
 
-def build_edition(now, day, st, adapters, mode="normal", today=None, client=None, age_lookup=None):
+def build_edition(now, day, st, adapters, mode="normal", today=None, client=None, age_lookup=None, editor_on=True):
     """Run every adapter. Returns {"edition", "state", "problems", "failed", "stats"}.
     edition: the dict the site renders; state: the new state for every sport (a failed sport keeps its old state); failed: the adapters that raised."""
     content, new_state, problems, failed, headlines, stats = {}, copy.deepcopy(st), [], [], [], {}
@@ -217,17 +217,23 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         stats["bigstuff"] = {"stories": len(events), "shown": [s["why"] for s in big["selected"]], "lead": lead, "promoted": promoted, "stars": [p_["text"] for p_ in big["stars"]]}
     except Exception as e:
         problems.append(f"big stuff ({type(e).__name__})")
-    try:
-        record_extra_costs(new_state, stats, day)
-    except Exception as e:
-        problems.append(f"costs ({type(e).__name__})")
     sections = order.assemble(content, lead, promoted)
     if not sections:
         sections = [{"id": "quiet", "title": "A quiet morning", "html": "<p>Nothing finished overnight in the sports we follow.</p>"}]
     edition = {"date": day.isoformat(), "dummy": False, "headlines": list(dict.fromkeys(headlines))[:3], **({"ping_today": ping_today} if ping_today else {}),
                **({"warnings": warnings} if warnings else {}), "sections": sections,
                "built": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "claude": mode}
-    return {"edition": edition, "state": new_state, "problems": problems, "failed": failed, "stats": stats}
+    if client is not None and editor_on:                         # the editor reads the finished page before it is saved or sent (D, 2026-11-30; kickoff/editor.py)
+        edition, rec = editor.review(edition, events, client, day)
+        stats["editor"] = {**rec, "claude_usage": rec.get("usage")}
+        edition["editor"] = {k: rec.get(k) for k in ("applied", "rejected", "flags", "error") if rec.get(k)}
+        if rec.get("error"):
+            problems.append(f"editor ({rec['error'][:80]})")
+    try:
+        record_extra_costs(new_state, stats, day)
+    except Exception as e:
+        problems.append(f"costs ({type(e).__name__})")
+    return {"edition": edition, "state": new_state, "problems": problems, "failed": failed, "stats": stats, "events": events}
 
 
 def extra_costs(stats):
@@ -237,7 +243,7 @@ def extra_costs(stats):
         if isinstance(s, dict) and s.get("preview_cost"):
             total += float(s["preview_cost"])
             calls += 1
-    for sid, model in (("youngguns", None), ("around", settings.NEWS_MODEL), ("f1", settings.NEWS_MODEL), ("sportsnews", settings.NEWS_MODEL)):        # F1: the grid penalties (kickoff/f1grid.py)
+    for sid, model in (("youngguns", None), ("around", settings.NEWS_MODEL), ("f1", settings.NEWS_MODEL), ("sportsnews", settings.NEWS_MODEL), ("editor", settings.OVERVIEW_MODEL)):        # F1: the grid penalties (kickoff/f1grid.py)
         usage = (stats.get(sid) or {}).get("claude_usage") or ((stats.get(sid) or {}).get("claude_tokens") if sid == "f1" else None)
         if usage and (usage.get("input") or usage.get("output")):
             total += notes.cost(usage, model)

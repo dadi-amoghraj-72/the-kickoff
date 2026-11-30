@@ -89,6 +89,34 @@ def short(name):
     return name.split()[-1] if name.split() else name
 
 
+def full(name):
+    """'Sindarov, Javokhir' -> 'Javokhir Sindarov'; 'Gukesh, D' -> 'Gukesh' (an initial is not a name to print)."""
+    if "," in name:
+        last, first = [x.strip() for x in name.split(",", 1)]
+        return f"{first} {last}" if len(first.rstrip(".")) > 1 else short(name)
+    return name
+
+
+STAR_SCORE = 92        # a decisive World Championship game is a Star Of The Night (D, 2026-11-30: Sindarov's game-five win was missing)
+
+
+def _star(g, games, title, now):
+    """The Stars line for a decisive classical game finished in the last 30 hours, or None."""
+    if g["tb"] or g["result"] not in ("1-0", "0-1") or not g.get("finished_at") or now - _utc(g["finished_at"]) > timedelta(hours=30):
+        return None
+    win, lose = (g["white"], g["black"]) if g["result"] == "1-0" else (g["black"], g["white"])
+    pts = {}
+    for x in games:
+        if x["result"] and not x["tb"] and int(x["label"]) <= int(g["label"]):
+            a, b = POINTS[x["result"]]
+            pts[short(x["white"])] = pts.get(short(x["white"]), 0) + a
+            pts[short(x["black"])] = pts.get(short(x["black"]), 0) + b
+    w, l_ = pts.get(short(win), 0), pts.get(short(lose), 0)
+    state = f"leads {_points(w)}\u2013{_points(l_)}" if w > l_ else (f"level at {_points(w)}\u2013{_points(l_)}" if w == l_ else f"trails {_points(w)}\u2013{_points(l_)}")
+    return {"kind": "perf", "sport": "chess", "text": f"{full(win)}: beat {short(lose)} in game {g['label']} of the {title}, {state}", "score": STAR_SCORE, "mine": False,
+            "milestone": True}
+
+
 def is_match(tour):
     """A two-player match (the World Championship), not a tournament: Lichess's info says 'Match' or names the pair as 'A vs B'."""
     info = tour.get("info") or {}
@@ -180,7 +208,7 @@ def match_table(title, sub, games, now):
             f'<tbody><tr class="grp"><td colspan="7">{score_row}</td></tr>{rows}<tr><td class="note" colspan="7">{note}</td></tr></tbody></table></div></div>')
 
 
-def match_blocks(source, now):
+def match_blocks(source, now, stars=None):
     """[(html, unique id, link)]: the table of each two-player match (tier 5), in EVERY edition from the day before the first game until the morning after the last game
     played (D, 2026-11-24). Lichess's list shows a tournament's current round, so the games come from the tournament's own round list; each round's PGN gives the pairing
     (colours) even before it is played. Never raises."""
@@ -215,7 +243,8 @@ def match_blocks(source, now):
                 p = pairing(source.round_pgn(x["id"]))
                 if not p:
                     continue
-                games.append({"label": m.group(1) if m else "TB", "tb": not m, "starts": x["startsAt"], "white": p[0], "black": p[1], "result": p[2] if x.get("finished") or p[2] else None})
+                games.append({"label": m.group(1) if m else "TB", "tb": not m, "starts": x["startsAt"], "white": p[0], "black": p[1], "result": p[2] if x.get("finished") or p[2] else None,
+                              "finished_at": x.get("finishedAt") if x.get("finished") else None})
             if not games:
                 continue
             decided = False
@@ -241,6 +270,8 @@ def match_blocks(source, now):
             title = re.sub(r"^FIDE\s+|\s+20\d\d$", "", name).replace("Chess Championship", "Championship") or name
             link = info_tour.get("url") or f"https://lichess.org/broadcast/{tour.get('slug', '')}"
             html_ = match_table(title, sub, games, now)
+            if stars is not None:
+                stars += [x for x in (_star(g, games, title, now) for g in games) if x]
             if html_:
                 out.append((html_, f"chess:{tour['id']}:table:{(now + timedelta(hours=8)).date().isoformat()}", link))
         except Exception:

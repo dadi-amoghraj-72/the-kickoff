@@ -31,7 +31,8 @@ TEAMS = {  # where each starts the season; the state keeps the latest team seen,
 FIRST = ("LAL", "PHI", "CLE", "SAS", "BOS")  # D's teams: their games always come first, in this order; every other game follows by tip-off time
 KEY = ("LAL", "SAS", "PHI")      # D's top teams: with each conference's leader, the only plain regular-season games in Key Overnight Scores (D, 2026-11-30)
 MINE_STAR = 8     # a night by a player of D's five teams ranks this much higher in Stars Of The Night
-POINTS, BIG_REB, BLOCKS, STEALS = 40, 20, 5, 5   # standout thresholds
+POINTS, BIG_REB, BLOCKS, STEALS = 40, 20, 5, 5   # standout thresholds; 40 points is also a big night (always a Star)
+STANDOUT_POINTS = 35                              # D, 2026-11-30: Luka Dončić's 38 was not a standout; 35 points is one (a Star only on the common scale)
 REBOUNDS, GUARD_REBOUNDS, ASSISTS = 15, 10, 15   # rebounds (10 for a guard, 15 for anyone else) and assists; D's choice, to be reviewed after a month of real use
 GUARDS = ("G", "PG", "SG")                       # ESPN's box score lists positions as G, F or C
 AUTO_HITS, AUTO_DAYS, AUTO_DROP_DAYS = 3, 30, 56  # three standouts in 30 days joins; eight weeks without one drops
@@ -161,6 +162,8 @@ def kinds_of(p, deciding_ids=()):
     k = []
     if p["PTS"] >= POINTS:
         k.append(f"{POINTS}-point game")
+    elif p["PTS"] >= STANDOUT_POINTS:
+        k.append(f"{STANDOUT_POINTS}-point game")
     if doubles(p) >= 3:
         k.append("triple-double")
     if p["PTS"] >= BIG_REB and p["REB"] >= BIG_REB:
@@ -238,7 +241,7 @@ def marks_of(p, kinds):
     """Which parts of a standout line earned it, so they can be shown in colour: stat labels ('pts', 'stl', ...), 'tag' for a named tag such as
     triple-double, 'gw' for the game-winner. 40 points marks points; a triple-double marks each category of 10 or more; 5 steals marks steals."""
     m = set()
-    if f"{POINTS}-point game" in kinds:
+    if f"{POINTS}-point game" in kinds or f"{STANDOUT_POINTS}-point game" in kinds:
         m.add("pts")
     if "triple-double" in kinds:
         m |= {lab for key, lab in STAT_KEYS if p[key] >= 10}

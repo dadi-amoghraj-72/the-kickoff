@@ -66,9 +66,8 @@ check("every Test century of the day is a milestone Star candidate: " + ", ".joi
 check("Hridoy's 242* is one line, not three (100, 150 and 200 at once)", sum(1 for e in perfs if e["text"].startswith("Towhid Hridoy")) == 1)
 check("Hasan Mahmud's six-for is a milestone too", any(e["text"].startswith("Hasan Mahmud (BAN): 6/90") for e in perfs), [e["text"][:40] for e in perfs])
 stars = bigstuff.stars(perfs)
-check("Stars Of The Night takes the milestones, at most two from one match (D, 2026-11-08): two Tests here, so four", len(stars) == 4 and all(s.get("milestone") for s in stars)
-      and max(sum(1 for x in stars if x.get("match") == s.get("match")) for s in stars) <= 2, [s["text"][:30] for s in stars])
-check("a match's second place goes to the other discipline: Hasan Mahmud's six-for joins Hridoy's 242*, ahead of Jangoo's 133 from the same Test", any(s["text"].startswith("Hasan Mahmud") for s in stars), [s["text"][:30] for s in stars])
+check("Stars Of The Night: milestones too are at most two a sport (D, 2026-11-30, replacing 8 Nov's four): the two best, one from each Test", len(stars) == 2 and all(s.get("milestone") for s in stars)
+      and len({s.get("match") for s in stars}) == 2, [s["text"][:30] for s in stars])
 from kickoff import events as _ev  # noqa: E402
 check("the haul scale: five wickets are a hundred in every format; seven are a 200 in a T20, a 150 in an ODI, a 130 in a Test",
       [_ev.haul_runs(5, f) for f in ("t20", "odi", "test")] == [100, 100, 100] and [_ev.haul_runs(7, f) for f in ("t20", "odi", "test")] == [200, 150, 130] and _ev.haul_runs(9, "t20") == 250)

@@ -17,6 +17,7 @@ from kickoff import render as r
 ET = ZoneInfo("America/New_York")
 HOME_SVG = ('<svg class="home" viewBox="0 0 16 16" width="13" height="13" role="img" aria-label="Home team">'
             '<path fill="currentColor" d="M8 1.2 0.8 7.6h2.1V14h3.6v-3.9h3V14h3.6V7.6h2.1z"/></svg>')
+MY_TEAMS = ("JAX", "PIT")                                          # D's two teams
 MY_QBS = (("Trevor Lawrence", "JAX"), ("Aaron Rodgers", "PIT"))   # always shown under the top three quarterbacks, with their rank
 BLOWOUT = 24                               # a win by this many points or more is a highlight
 COMEBACK = 14                              # a win after trailing by this many points or more is a highlight
@@ -453,6 +454,57 @@ def kinds_of(p):
     return k
 
 
+STAR_YARDS, STAR_PASS = 100, 300      # D, 2026-11-30: "100 is enough" (a 100-yard rushing or receiving game), a 300-yard passing game
+
+
+def star_score(p):
+    """A night on the Stars' 0-100 scale (kickoff/bigstuff.py, bar 70): 50 plus the fantasy-style points() above, at most 97. A 100-yard rushing or
+    receiving game, a 300-yard passing game, three touchdowns, 2.5 sacks, two interceptions or a return or defensive touchdown always reaches the bar."""
+    tds = n(p, "rushing", "TD") + n(p, "receiving", "TD")
+    big = (n(p, "rushing", "YDS") >= STAR_YARDS or n(p, "receiving", "YDS") >= STAR_YARDS or n(p, "passing", "YDS") >= STAR_PASS
+           or tds + n(p, "passing", "TD") >= 3 or n(p, "defensive", "SACKS") >= 2.5 or n(p, "interceptions", "INT") >= 2
+           or n(p, "defensive", "TD") + n(p, "interceptions", "TD") + returns(p)[1] >= 1)
+    sc = 50 + points(p)
+    return round(min(97, max(70, sc)) if big else min(69, sc), 1)
+
+
+def star_text(p, games):
+    """'Jahmyr Gibbs (DET): 205 rushing yards, 3 TD v CHI': the full name and the figures that made the night."""
+    bits = []
+    if n(p, "passing", "YDS") >= 150:
+        bits.append(f"{int(n(p, 'passing', 'YDS'))} passing yards")
+    if n(p, "rushing", "YDS") >= 50:
+        bits.append(f"{int(n(p, 'rushing', 'YDS'))} rushing yards")
+    if n(p, "receiving", "YDS") >= 50:
+        bits.append(f"{int(n(p, 'receiving', 'REC'))} catches, {int(n(p, 'receiving', 'YDS'))} receiving yards")
+    tds = int(n(p, "rushing", "TD") + n(p, "receiving", "TD") + n(p, "passing", "TD"))
+    if tds:
+        bits.append(f"{tds} TD")
+    if n(p, "passing", "INT"):
+        bits.append(f"{int(n(p, 'passing', 'INT'))} INT")
+    if n(p, "defensive", "SACKS") >= 1:
+        bits.append(f"{n(p, 'defensive', 'SACKS'):g} sacks")
+    if n(p, "interceptions", "INT"):
+        bits.append(f"{int(n(p, 'interceptions', 'INT'))} interceptions")
+    if returns(p)[1]:
+        bits.append("a return TD")
+    if n(p, "defensive", "TD") + n(p, "interceptions", "TD"):
+        bits.append("a defensive TD")
+    if not bits:
+        return None
+    g = games.get(p["game"])
+    opp = ""
+    if g:
+        opp = " v " + (g["away"]["abbr"] if g["home"]["abbr"] == p["team"] else g["home"]["abbr"])
+    return f"{p['name']} ({p['team']}): " + ", ".join(bits) + opp
+
+
+def star_perfs(players, games, limit=8):
+    """The night's best NFL performances for the Stars: [(text, score)], best first."""
+    best = sorted(((star_score(p), p) for p in players), key=lambda x: -x[0])[:limit]
+    return [(t, sc, p["team"] in MY_TEAMS) for sc, p in best if sc >= 60 and (t := star_text(p, games))]
+
+
 def st_points(p):
     """Special-teams points only: field goals (50+ yarders worth more) and return touchdowns."""
     made, _ = pair(stat(p, "kicking", "FG"))
@@ -485,7 +537,13 @@ def players_of_the_week(players, games, extras=4):
 
 def _plain(text):
     """A scoring play's description without the kick in brackets: 'Joe Burrow 9 Yd Rush'."""
-    return re.sub(r"\s*\(.*?\)\s*$", "", text).strip()
+    text = re.sub(r"\s*\(.*?\)\s*$", "", text).strip()
+    return plain_play(text)
+
+
+def plain_play(text):
+    """ESPN's play shorthand in plain English (D, 2026-11-30): 'Myles Price 99 Yd Kickoff Return' -> 'Myles Price 99-yard kickoff return'."""
+    return re.sub(r"\b(\d+) Yd ((?:[A-Z][a-z]+ ?){1,3})", lambda m: f"{m.group(1)}-yard {m.group(2).strip().lower()}" + (" " if m.group(2).endswith(" ") else ""), text)
 
 
 def game_highlights(games, boxes, limit=5):
@@ -642,7 +700,7 @@ def emphasise(text, teams):
     out = r.esc(text)
     out = re.sub(r"(?<![\w\u2013-])(\d+[\u2013-]\d+)(?![\w\u2013-])", r'<span class="n">\1</span>', out)
     out = re.sub(r"(?<![\w>\u2013-])(\d+)(?=-yard|\s+(?:points|Yd|yards|times)\b)", r'<span class="n">\1</span>', out)
-    out = re.sub(r"(?<![\w>])([A-Z][\w.'-]+(?: [A-Z][\w.'-]+)+)(?= <span class=\"n\">\d+</span> Yd)", r"<strong>\1</strong>", out)   # the player of a longest play
+    out = re.sub(r"(?<![\w>])([A-Z][\w.'-]+(?: [A-Z][\w.'-]+)+)(?= <span class=\"n\">\d+</span>(?:-yard| Yd))", r"<strong>\1</strong>", out)   # the player of a longest play
     for name in sorted(teams, key=len, reverse=True):
         out = re.sub(rf"(?<![\w>]){re.escape(r.esc(name))}(?![\w<])", lambda m: f"<strong>{m.group(0)}</strong>", out)
     return out
@@ -792,6 +850,7 @@ def run(now, day, st, source):
     stats["calls"] = getattr(source, "calls", 0)
     try:                                                  # for The Big Stuff: the games finished since the last edition
         story_events = events.nfl(new, season_type, week, day.weekday())
+        story_events += [events.perf("nfl", t, sc, mine) for t, sc, mine in star_perfs(new_players, by_id)]      # the Stars Of The Night from the NFL too (D, 2026-11-30)
     except Exception:
         story_events = []
     return {"html": html, "state": keep, "stats": stats, "week": week, "events": story_events, "young_in": {"nfl": new_players}}

@@ -122,14 +122,14 @@ for gid, b in BOXES.items():
                 continue
             v = dict(zip(t["labels"], a["stats"]))
             pts, reb, ast, stl, blk = (int(v[k]) for k in ("PTS", "REB", "AST", "STL", "BLK"))
-            if pts >= 40 or sum(x >= 10 for x in (pts, reb, ast, stl, blk)) >= 3 or (pts >= 20 and reb >= 20) or blk >= 5 or stl >= 5 \
+            if pts >= 35 or sum(x >= 10 for x in (pts, reb, ast, stl, blk)) >= 3 or (pts >= 20 and reb >= 20) or blk >= 5 or stl >= 5 \
                     or reb >= (10 if a["pos"] == "G" else 15) or ast >= 15:
                 raw_hits.add((a["id"], gid))
 texts, hits = nba.standouts(ALL, BYID, BOXES)
-check("independent: the standout hits equal a separate scan of the raw box scores (40 pts, triple-double, 20-20, 5 blocks, 5 steals, game-winner)", set(hits) >= raw_hits and len(set(hits) - raw_hits) <= 1, (set(hits) ^ raw_hits))
-check("the real standouts are Doncic (45 points, a guard with 15 rebounds), Wembanyama (43), Kessler (15 rebounds, a center) and Dunn (7 steals), best first",
-      [t.split(" (")[0] for t in texts[:4]] == ["Luka Doncic", "Victor Wembanyama", "Walker Kessler", "Kris Dunn"] and len(texts) == 4, texts)
-check("a standout line is the name, team code and stat line only: no score or result (the games are just above)", texts[3] == "Kris Dunn (LAC): 12 pts, 7 stl" and texts[0] == "Luka Doncic (LAL): 45 pts, 15 reb, 5 stl"
+check("independent: the standout hits equal a separate scan of the raw box scores (35 pts, triple-double, 20-20, 5 blocks, 5 steals, game-winner)", set(hits) >= raw_hits and len(set(hits) - raw_hits) <= 1, (set(hits) ^ raw_hits))
+check("the real standouts are Doncic (45 points, a guard with 15 rebounds) and Wembanyama (43) first, then the 35-point nights (D, 2026-11-30), five at most",
+      [t.split(" (")[0] for t in texts[:2]] == ["Luka Doncic", "Victor Wembanyama"] and "Tyrese Maxey (PHI): 38 pts" in texts and len(texts) == 5, texts)
+check("a standout line is the name, team code and stat line only: no score or result (the games are just above)", "Tyrese Maxey (PHI): 38 pts" in texts and texts[0] == "Luka Doncic (LAL): 45 pts, 15 reb, 5 stl"
       and not any(";" in t or " win over" in t or "loss to" in t or re.search(r"\d+-\d+", t) for t in texts), texts)
 check("no standout line repeats its own stat as a tag (no '40-point game' text)", not any("point game" in t or "blocks)" in t for t in texts))
 one = dict(wem, PTS=12, REB=10, AST=10, BLK=0)
@@ -143,12 +143,12 @@ check("rebounds by position: a guard (G) needs 10 (9 no, 10 yes), a forward or c
 check("15 assists is a standout for anyone (14 no); an unknown position is treated as not a guard", not kd(AST=14) and kd(AST=15) and kd(pos="G", AST=15) and not kd(pos="", REB=10) and kd(pos="", REB=15))
 check("no double counting: a triple-double or a 20-20 game is not also listed as a rebounds or assists standout", kd(pos="G", PTS=12, REB=12, AST=10) == ["triple-double"] and kd(pos="C", PTS=22, REB=21) == ["20-20 game"] and kd(pos="G", PTS=10, REB=3, AST=16) == ["16 assists"])
 check("marks: the rebounds or assists that earned the line are coloured, nothing else", nba.marks_of(dict(wem, PTS=3, REB=10, AST=2, BLK=0, STL=0, pos="G"), ["10 rebounds"]) == {"reb"} and nba.marks_of(dict(wem, PTS=3, REB=1, AST=15, BLK=0, STL=0, pos="F"), ["15 assists"]) == {"ast"})
-check("thresholds are exact: 39 points no, 40 yes; 4 blocks no, 5 yes; 4 steals no, 5 yes", not nba.kinds_of(dict(wem, PTS=39, BLK=4, STL=4, REB=1, AST=1)) and nba.kinds_of(dict(wem, PTS=40, BLK=0, STL=0, REB=1, AST=1))
+check("thresholds are exact: 34 points no, 35 yes; 4 blocks no, 5 yes; 4 steals no, 5 yes", not nba.kinds_of(dict(wem, PTS=34, BLK=4, STL=4, REB=1, AST=1)) and nba.kinds_of(dict(wem, PTS=35, BLK=0, STL=0, REB=1, AST=1))
       and nba.kinds_of(dict(wem, PTS=3, BLK=5, STL=0, REB=1, AST=1)) and nba.kinds_of(dict(wem, PTS=3, BLK=0, STL=5, REB=1, AST=1)))
 
 
 # ---- Standout highlighting ----
-rows_, _ = nba.standouts_marked(ALL, BYID, BOXES)
+rows_, _ = nba.standouts_marked(ALL, BYID, BOXES, limit=20)
 by_name = {t.split(" (")[0]: (t, m) for t, m in rows_}
 check("Dunn's standout: only the 7 steals (the reason he is a standout) is marked; his 12 points are plain", by_name["Kris Dunn"][1] == {"stl"} and nba.standout_html(*by_name["Kris Dunn"]).count('class="hl"') == 1 and '<span class="hl">7 stl</span>' in nba.standout_html(*by_name["Kris Dunn"]))
 check("Doncic's standout: his 45 points, 15 rebounds (a guard needs 10) and 5 steals are marked, his 6 assists are not", by_name["Luka Doncic"][1] == {"pts", "reb", "stl"} and all(f'<span class="hl">{x}</span>' in nba.standout_html(*by_name["Luka Doncic"]) for x in ("45 pts", "15 reb", "5 stl")) and 'class="hl">6 ast' not in nba.standout_html(*by_name["Luka Doncic"]))

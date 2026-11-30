@@ -106,8 +106,8 @@ check("Claude sees the last week's lines and the rule: the same result again is 
 # 7. Major Injuries
 inj = events.football_injuries([{"kind": "suspended", "name": "Igor Thiago Nascimento Rodrigues", "web_name": "Thiago", "team": "BRE", "detail": "Suspended until 5 Dec"},
                                 {"kind": "out", "name": "Ezri Konsa Ngoyo", "web_name": "Konsa", "team": "ARS", "detail": "Knee injury"}])
-check("'Igor Thiago (BRE): suspended until 5 Dec' (the name a fan knows, the status once)", inj[1]["text"] == "Igor Thiago (BRE): suspended until 5 Dec", inj)
-check("'Ezri Konsa (ARS): out, Knee injury'", inj[0]["text"] == "Ezri Konsa (ARS): out, Knee injury", inj)
+check("an unlisted club's player is not a Major Injury (D, 2026-11-30: Boscagli of Brighton): Brentford's Thiago is left out", len(inj) == 1, inj)
+check("'Ezri Konsa (ARS): out, Knee injury' (the name a fan knows, the status once)", inj[0]["text"] == "Ezri Konsa (ARS): out, Knee injury", inj)
 check("a single name stays single (Gabriel)", events.short_name("Gabriel dos Santos Magalhães", "Gabriel") == "Gabriel")
 
 # 8. Player of the match: the performance that won it first

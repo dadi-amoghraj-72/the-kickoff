@@ -88,6 +88,29 @@ def detect(all_players, saved, today):
     return items, new_saved
 
 
+def sent_off(results, known=()):
+    """Players sent off since the last edition (D, 2026-11-30: Meunier and Kluivert were missing): [item], the same shape as detect()'s, kind "suspended".
+    results: {league: [espn match]} (kickoff/sources/espn.py parse_match, with "reds"). The Premier League's for every club, the other leagues' for the listed clubs
+    only (those reach only Major Injuries). A red card always means at least the club's next game; the exact ban is not in the data, so it is not guessed.
+    known: names already shown as suspended by the official list."""
+    from kickoff import clubs
+    out = []
+    for league, games in results.items():
+        for m in games or []:
+            for red in m.get("reds") or []:
+                side = red.get("side")
+                if side not in ("home", "away") or red.get("player") in known:
+                    continue
+                team, opp = m[side], m["away" if side == "home" else "home"]
+                if league != "eng.1" and not clubs.is_listed(team["id"]):
+                    continue
+                code = clubs.code(team["id"], team.get("abbr") or team["name"][:3].upper())
+                out.append({"kind": "suspended", "name": red["player"], "web_name": None, "team": code, "team_name": team["name"],
+                            "detail": f"Sent off v {opp['name']}, misses the next game", "back": None, "chance": None, "minutes": None,
+                            "league": league, "listed": clubs.is_listed(team["id"])})
+    return out
+
+
 LABEL = {"out": "Out", "suspended": "Suspended", "doubt": "Doubt", "returning": "Back"}
 ORDER = ["out", "suspended", "doubt", "returning"]
 
@@ -105,4 +128,4 @@ def html(items, exclude_team=None):
     if not shown:
         return ""
     return ("<h3>Injuries And Returns</h3><ul class=\"team-news\">" + "".join(line(i) for i in shown) + "</ul>"
-            '<p class="muted">From the Premier League\'s official player status updates.</p>')
+            '<p class="muted">From the Premier League\'s official player status updates' + (" and the night's red cards" if any(i.get("league") for i in shown) else "") + '.</p>')

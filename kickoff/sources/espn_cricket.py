@@ -291,6 +291,30 @@ def _overs(text):
         return None
 
 
+SUB_NOTE = re.compile(r"^(?P<team>.+?) (?P<kind>Concussion|Covid|Like-for-like|Injury)?\s*(?:Player )?Sub(?:stitute)?:\s*(?P<on>.+?) in for (?P<off>.+?)(?: \(|$)", re.I)
+
+
+def substitutes(data):
+    """A match's player replacements from ESPN's match notes ('India Concussion Player Sub: Prasidh Krishna in for Akash Deep (...)'):
+    ["Concussion substitute: Prasidh Krishna for Akash Deep (India)"] (D, 2026-11-30)."""
+    out = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get("type") == "matchnote" and isinstance(o.get("text"), str):
+                m = SUB_NOTE.match(o["text"].strip())
+                if m:
+                    kind = (m.group("kind") or "").capitalize()
+                    out.append(f"{kind + ' substitute' if kind else 'Substitute'}: {m.group('on').strip()} for {m.group('off').strip()} ({m.group('team').strip()})")
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(data)
+    return list(dict.fromkeys(out))
+
+
 def parse_summary(data):
     """A match's scorecard from the JSON feed, in the shape of parse_scorecard + parse_meta: {"scorecard": [innings in match order], "status", "potm"}.
     An innings: {"inning": "Zimbabwe 1st Innings", "batting": [...], "bowling": [...], "espn": {"extras", "total", "dnb", "fow"}}. None when the feed has no innings."""
@@ -341,7 +365,7 @@ def parse_summary(data):
     status = comp.get("status") or {}
     potm = [{"name": (a.get("athlete") or {}).get("displayName") or "", "team": (a.get("team") or {}).get("name") or ""}
             for a in status.get("featuredAthletes") or [] if a.get("name") == "playerOfTheMatch"]
-    return {"scorecard": innings, "status": status.get("summary") or "", "potm": potm}
+    return {"scorecard": innings, "status": status.get("summary") or "", "potm": potm, "subs": substitutes(data)}
 
 
 def parse_standings(data):

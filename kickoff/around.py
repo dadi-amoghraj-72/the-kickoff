@@ -65,6 +65,7 @@ RULES = [
     # sport and saying what the event is. Last, so a sport with its own heading above keeps it.
     ("worldcups", "World Cups", r"world cup|world championships?", r"world cup|world championships?"),
 ]
+DARTS_STAR_AVG = 100          # a three-dart average this high is a Star Of The Night
 ORDER = ["rugby", "golf", "ufc", "badminton", "athletics", "swimming", "handball", "hockey", "chess", "darts", "games", "womens-football", "worldcups", "spotlight"]
 LEAD = {"games", "worldcups"}      # lines that start with their sport ("Alpine skiing: ...")
 HEADING = {"rugby": "Rugby", "ufc": "UFC", "spotlight": "Spotlight", "swimming": "Swimming", **{k: h for k, h, _, _ in RULES}}
@@ -392,11 +393,16 @@ def run(now, st, source, client=None):
     except Exception:
         story_events = []
     darts_state = st.get("darts") or {}
+    darts_stars = []
     try:                                               # the PDC World Championship: its own tables (kickoff/darts.py); before the majors, so its champion is not also a bare line
         d_html, d_uids, d_champ, d_title = darts.run(source, now, darts_state.get("seen", []))
         if d_html:
             blocks["darts"].append(d_html)
             darts_state = {"seen": (darts_state.get("seen", []) + d_uids)[-200:]}
+            m_avg = re.search(r"Best Average: (.+?) (\d+\.\d+) against (.+?)\.", d_html)
+            if m_avg and float(m_avg.group(2)) >= DARTS_STAR_AVG:    # a 100+ average is a Star Of The Night (D, 2026-11-30: every sport can have a Star)
+                from kickoff import events as ev_s
+                darts_stars.append(ev_s.perf("darts", f"{m_avg.group(1)}: averaged {m_avg.group(2)} against {m_avg.group(3)}", 70 + (float(m_avg.group(2)) - 100) * 3))
         if d_champ:
             seen.append(f"maj:{d_title}")
             from kickoff import events as ev_d
@@ -418,14 +424,15 @@ def run(now, st, source, client=None):
                     seen.append(uid)
         except Exception:
             stats["failed"] += 1
+    chess_stars = []
     try:                                               # a running world championship match: its table, once per new game (kickoff/chess_live.py)
-        for html_, uid_, _ in chess_live.match_blocks(source, now):
+        for html_, uid_, _ in chess_live.match_blocks(source, now, stars=chess_stars):
             if uid_ not in seen:
                 blocks["chess"].append(html_)
                 seen.append(uid_)
     except Exception:
         stats["failed"] += 1
-    record_perfs = []
+    record_perfs = list(chess_stars) + darts_stars                   # a decisive World Championship game is a Star Of The Night (kickoff/chess_live.py)
     try:                                               # athletics and swimming (D, 2026-11-08): world records, close finishes, world leads and meeting records only
         from kickoff import events as ev_
         for sp, found in athletics.run(source, sgt_today, wiki_fails).items():

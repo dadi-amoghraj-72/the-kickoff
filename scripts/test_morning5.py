@@ -38,7 +38,7 @@ check("a triple-double is a milestone", nba.big_night({"PTS": 25, "REB": 16, "AS
 check("32-8-10 is not", not nba.big_night({"PTS": 32, "REB": 8, "AST": 10, "STL": 5, "BLK": 2}))
 perfs = events.nba_perf([("Wembanyama (SAS): 40 pts", 95, True), ("Doncic (LAL): 32 pts", 90, False), ("Flagg (DAL): 43 pts", 80, True), ("Davis (WSH): 44 pts", 78, True)])
 names = [p["text"].split(" ")[0] for p in bigstuff.stars(perfs)]
-check("11 Nov: Wembanyama, Doncic, Flagg and Davis are all Stars", names == ["Wembanyama", "Doncic", "Flagg", "Davis"], names)
+check("two a sport, milestones included (D, 2026-11-30, replacing 11 Nov's rule that let Flagg and Davis in as third and fourth): Wembanyama and Doncic", names == ["Wembanyama", "Doncic"], names)
 check("old two-item rows still work", events.nba_perf([("x", 80)])[0].get("milestone") is None)
 
 # 3. NFL: a prime-time game always makes Key Overnight Scores

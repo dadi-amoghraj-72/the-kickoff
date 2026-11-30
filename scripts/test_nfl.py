@@ -204,7 +204,7 @@ check("highlights: comebacks from 14+ points down match an independent reading o
       and sum(t.startswith("Comeback:") for t in texts) == len(comebacks) and any("Comeback: Cardinals came back from 14 points down to beat Cowboys 33–30 in overtime, Chad Ryland kicking the 42-yard winner." == t for t in texts), (comebacks, [t for t in texts if "Comeback" in t]))
 check("highlights: a comeback and a winning kick in one game make one line, never two", sum("Cowboys" in t for t in texts) == 1 and not any(t.startswith("Game-winner:") and "Cowboys" in t for t in texts))
 long_raw = max(((int(re.search(r"(\d+) Yd", p["text"]).group(1)), p["text"]) for b in BOXES.values() for p in b["plays"] if "Touchdown" in p["type"] and re.search(r"(\d+) Yd", p["text"])), default=None)
-check("highlights: the longest scoring play of the week (a 95-yard kickoff return, Raiders) equals the longest found by reading every scoring play", long_raw[0] == 95 and any(t.startswith("Longest play:") and "95 Yd Kickoff Return" in t for t in texts), long_raw)
+check("highlights: the longest scoring play of the week (a 95-yard kickoff return, Raiders) equals the longest found by reading every scoring play", long_raw[0] == 95 and any(t.startswith("Longest play:") and "95-yard kickoff return" in t for t in texts), long_raw)
 check("highlights: at most five by default, best first, none about underdogs or individual stat lines", len(nfl.game_highlights(FINAL, BOX)) == 5 and not any("underdog" in t.lower() or "interception" in t.lower() for t in texts))
 for_giveaways = {"1": {"turnovers": "5"}}
 gwin = copy.deepcopy(FINAL[0])

@@ -159,7 +159,7 @@ def football(comps, weekday, ranks=None):
 
 def football_perf(comp, performers_list):
     """performers_list: kickoff.performers.best output ({"id", "text", "score"}): one scale for all sports (x6: a hat-trick is about 100)."""
-    return [perf("football", f"{x['text']}", x["score"] * 6) for x in performers_list]
+    return [perf("football", x.get("star") or x["text"], x["score"] * 6) for x in performers_list]
 
 
 # ---- NBA ---------------------------------------------------------------------------------------
@@ -443,11 +443,14 @@ def hurt_in_game(pairs):
 
 def football_injuries(items):
     """Major injuries: key players out or suspended (Arsenal's first). [{"text"}]. 'Igor Thiago (BRE): suspended until 5 Dec', the status said once."""
-    keep = [i for i in items if i["kind"] in ("out", "suspended")]
+    from kickoff import injuries as inj_
+    keep = [i for i in items if i["kind"] in ("out", "suspended") and (i["team"] in inj_.LISTED_PL or i.get("listed"))]   # the 17 listed clubs only (D, 2026-11-30: Boscagli of Brighton)
     keep.sort(key=lambda i: (i["team"] != "ARS", i["name"]))
     out = []
     for i in keep:
         word, detail = ("suspended" if i["kind"] == "suspended" else "out"), (i.get("detail") or "").strip()
         tail = (detail[:1].lower() + detail[1:]) if detail.lower().startswith(word) else (f"{word}, {detail}" if detail else word)
+        if i.get("league"):                                  # a red card: "sent off v Como, misses the next game"
+            tail = detail[:1].lower() + detail[1:]
         out.append({"text": f"{short_name(i['name'], i.get('web_name'))} ({i['team']}): {tail}"})
     return out

@@ -347,6 +347,11 @@ def place_tags(names, teams, pos):
     return names
 
 
+def subs_html(entry):
+    """A concussion or other substitute, under the scores (D, 2026-11-30: Prasidh Krishna for Akash Deep was missing)."""
+    return "".join(f'<span class="potm">{r.esc(t)}</span>' for t in (entry or {}).get("subs") or [])
+
+
 def result_html(m, entry=None, series="", from_innings=0, now=None, pos=None):
     """One match: the teams and its number ('New Zealand v India · 1st ODI'), the result as the big line, the scores under it, the player of the match, then the
     scorecard and the series table. A Test in progress carries its day and 'Day 3: Stumps, Australia lead by 42 runs' as the result line; from_innings: the
@@ -372,7 +377,7 @@ def result_html(m, entry=None, series="", from_innings=0, now=None, pos=None):
         where, result = (f"{result}, {where}" if where else result), ""
     line = (f'<strong class="state">{r.esc(where)}</strong>' + (f" \u00b7 {r.esc(result)}" if result else "")) if where else r.esc(result)
     return (f'<li>{flag}<span class="cm">{names}{" · " + r.esc(first) if first else ""}</span>'
-            f'<span class="cr">{live}{line}</span><span class="cs">{scores_html(m)}</span>{potm_html(entry, ended_)}{kohli_note(entry)}'
+            f'<span class="cr">{live}{line}</span><span class="cs">{scores_html(m)}</span>{potm_html(entry, ended_)}{subs_html(entry)}{kohli_note(entry)}'
             f'{full_scorecard_html(entry["innings"], from_innings) if full else ""}{match_summary_html(entry["innings"], result_row(m.get("status"), m.get("teams"))) if full and m.get("matchType") == "test" and m.get("matchEnded") else ""}'
             f'{standouts_html(entry["standouts"], inline=True) if full else ""}{series}</li>')
 
@@ -541,8 +546,14 @@ def match_summary_html(innings, result=""):
 def full_scorecard_html(innings, from_index=0):
     """A conventional scorecard for each innings: batting (with how each batter was out), then extras and a bold total with the run rate as the last two rows of the
     same table, then did-not-bat and fall of wickets (when the source has them), then the other side's bowling. Left out to fit a phone: minutes and dot balls.
-    The innings before `from_index` (a Test's earlier innings, already shown in full on an earlier day) are not shown again: the scores line carries their totals."""
+    The innings before `from_index` (a Test's earlier innings, already shown in full on an earlier day) are not shown again: the scores line carries their totals.
+    from_index may be (closed, from): the innings `closed` was in progress at the last edition and has ended since, with a new one begun: it gets one line
+    (its total, top score and best bowling), not its whole card again (D, 2026-11-30: India's 246 came back in full for its last two wickets)."""
     out = ""
+    if isinstance(from_index, tuple):
+        closed, from_index = from_index
+        if innings and 0 <= closed < len(innings):
+            out += innings_close_html(innings[closed])
     for inn in (innings or [])[from_index:]:
         wickets = "" if inn["wickets"] in (None, 10) else f"/{inn['wickets']}"
         total = f"{inn['runs']}{wickets}" if inn["runs"] is not None else ""
@@ -575,6 +586,21 @@ def full_scorecard_html(innings, from_index=0):
             out += (f'<div class="table-wrap"><table class="sc"><thead><tr><th>Bowling</th><th class="n">O</th><th class="n">M</th>'
                     f'<th class="n">R</th><th class="n">W</th><th class="n">Econ</th><th class="n">WD</th><th class="n">NB</th></tr></thead><tbody>{brows}</tbody></table></div>')
     return out
+
+
+def innings_close_html(inn):
+    """'India 1st innings 246 (86.1 ov) · top score Dhruv Jurel 88 · Kyle Jamieson 4/69': an innings that ended since the last edition, in one line."""
+    wickets = "" if inn["wickets"] in (None, 10) else f"/{inn['wickets']}"
+    overs = f" ({inn['overs']:g} ov)" if isinstance(inn["overs"], (int, float)) else ""
+    bits = []
+    bat = max((b for b in inn.get("batting") or [] if isinstance(b.get("r"), int)), key=lambda b: b["r"], default=None)
+    if bat:
+        bits.append(f"top score {bat['name']} {bat['r']}{'*' if 'not out' in (bat.get('out') or '') else ''}")
+    bowl = max((b for b in inn.get("bowling") or [] if isinstance(b.get("w"), int)), key=lambda b: (b["w"], -b["r"]), default=None)
+    if bowl and bowl["w"]:
+        bits.append(f"{bowl['name']} {bowl['w']}/{bowl['r']}")
+    head = f'<strong>{r.esc(wname(inn["team"]))}</strong>{" " + r.esc(inn["label"]) if inn.get("label") else ""} {inn["runs"]}{wickets}{overs}'
+    return f'<p class="inn">{head}{"".join(" · " + r.esc(b) for b in bits)}</p>'
 
 
 # ---- Standouts, from the scorecard ------------------------------------------------------------
@@ -826,7 +852,8 @@ def run(now, window_start, st, get_matches, get_scorecard, affordable, espn_card
         if not card_consistent(card, m):                 # a scorecard that contradicts the match's own totals is worse than none
             skipped += 1
             continue
-        entry = {"innings": slim_card(card, m), "standouts": standouts(card, m), "potm": card.get("potm") or [], "status": card.get("status") or ""}
+        entry = {"innings": slim_card(card, m), "standouts": standouts(card, m), "potm": card.get("potm") or [], "status": card.get("status") or "",
+                 **({"subs": card["subs"]} if card.get("subs") else {})}
         if m.get("matchEnded"):
             cards[m["id"]] = entry
         else:
@@ -873,6 +900,8 @@ def run(now, window_start, st, get_matches, get_scorecard, affordable, espn_card
             n = len(entry["innings"])
             sig = repr(m.get("score"))
             from_innings[m["id"]] = min(prev_done.get(m["id"], 0), max(n - 1, 0))
+            if m["id"] in prev_done and from_innings[m["id"]] < n - 1:     # the innings in progress last time has ended and a new one is under way: one line for it
+                from_innings[m["id"]] = (from_innings[m["id"]], from_innings[m["id"]] + 1)
             if not m.get("matchEnded") and prev_sig.get(m["id"]) == sig:     # nothing was played (rain, bad light): the status and the scores, no scorecard again
                 from_innings[m["id"]] = n
             test_done[m["id"]] = n if m.get("matchEnded") else max(n - 1, 0)

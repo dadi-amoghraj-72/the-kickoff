@@ -230,13 +230,13 @@ def cost(usage, model=None):
     return (usage["input"] * price[0] + usage["output"] * price[1]) / 1_000_000
 
 
-def call_json(client, system, schema, content, model=None):
+def call_json(client, system, schema, content, model=None, effort=None):
     """One Claude call that must return JSON matching the schema. Returns (parsed object or None, usage).
     Any failure (API error, refusal, cut-off, unreadable reply) returns None and a warning, never an exception."""
     import anthropic
     body = {"model": model or settings.CLAUDE_MODEL, "max_tokens": 16000, "system": system,
             "messages": [{"role": "user", "content": content}],
-            "output_config": {"effort": settings.CLAUDE_EFFORT, "format": {"type": "json_schema", "schema": schema}}}
+            "output_config": {"effort": effort or settings.CLAUDE_EFFORT, "format": {"type": "json_schema", "schema": schema}}}
     try:
         try:
             resp = client.beta.messages.create(betas=["server-side-fallback-2026-07-01"], fallbacks="default", **body)

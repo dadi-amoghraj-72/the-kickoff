@@ -165,6 +165,8 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
                 best_pl = guard("Premier League performers", performers.best, lg, res, cached_players) or []
                 perf_lists.append(best_pl)
                 parts += performers.html(best_pl)
+            else:                                # the other leagues' best feed only the Stars Of The Night, not shown here (D, 2026-11-30: Raphinha's hat-trick)
+                perf_lists.append(guard(f"{name} performers", performers.best, lg, res, cached_players) or [])
         chosen = notes.select(lg, res)
         if chosen:
             facts = [notes.match_facts(m, t, tbl, previous[lg], name) for m, t in chosen]
@@ -240,6 +242,8 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
     inj_items = []
     if players:
         inj_items, new["injuries"] = injuries.detect(players, st.get("injuries", {}), day)
+    reds = guard("red cards", injuries.sent_off, {lg: results[lg] for lg in LEAGUE_ORDER}, {i["name"] for i in inj_items if i["kind"] == "suspended"}) or []
+    inj_items += [i for i in reds if i["league"] == "eng.1"]
     football += injuries.html(inj_items, exclude_team="ARS")
 
     # ---- News ----
@@ -336,7 +340,7 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
     try:                                                 # the stories and facts The Big Stuff picks from (kickoff/bigstuff.py); never costs the section its games
         ranks = {leagues[lg]: {str(x["id"]): x["rank"] for x in (rows.get(lg) or [])} for lg in LEAGUE_ORDER}
         story_events = events.football(comps, day.weekday(), ranks) + [p for lst in perf_lists for p in events.football_perf("", lst)]
-        big_news, big_injuries = events.football_news(shown_news), events.hurt_in_game(arsenal_hurt) + events.football_injuries(inj_items)
+        big_news, big_injuries = events.football_news(shown_news), events.hurt_in_game(arsenal_hurt) + events.football_injuries(inj_items + [i for i in reds if i["league"] != "eng.1"])
     except Exception:
         story_events, big_news, big_injuries = [], [], []
     for lg_ in LEAGUE_ORDER:                             # Young Guns reads every league's goalscorers and assisters too, not only the Premier League's (D, 2026-11-08)

@@ -91,7 +91,8 @@ def stars(perfs, limit=STARS_MAX):
             per_match[p.get("match")] = per_match.get(p.get("match"), 0) + 1
             out.append(p)
     for p in best:                                          # a century or a five-wicket haul always makes it (D, 2026-11-05), up to five stars in all
-        if p.get("milestone") and p not in out and len(out) < STARS_MILESTONE_MAX and room(p):
+        if p.get("milestone") and p not in out and len(out) < STARS_MILESTONE_MAX and room(p) and per.get(p["sport"], 0) < STARS_PER_SPORT:   # still two a sport at most (D, 2026-11-30: four cricket Stars)
+            per[p["sport"]] = per.get(p["sport"], 0) + 1
             per_match[p.get("match")] = per_match.get(p.get("match"), 0) + 1
             out.append(p)
     return out
@@ -158,7 +159,7 @@ def gold_figures(text):
     """The main figure of a star line in gold (D, 2026-11-06): a cricketer's '111* (171)' or '4/35', and '52 pts', '3 goals' style figures for the other sports; the rest is plain."""
     out = r.esc(text)
     out = re.sub(r"(?<=: )(\*?\d+\*? \(\d+\)|\d+/\d+)", lambda m: f'<span class="n">{m.group(1)}</span>', out, count=1)
-    return re.sub(r"(\d+) (pts|reb|ast|stl|blk|goals?|assists?|saves?)\b", r'<span class="n">\1 \2</span>', out)
+    return re.sub(r"(\d+(?:\.\d)?) (pts|reb|ast|stl|blk|goals?|assists?|saves?|passing yards|rushing yards|receiving yards|TD|sacks?|interceptions?)\b", r'<span class="n">\1 \2</span>', out)
 
 
 def _list_gold(texts):
@@ -228,6 +229,8 @@ def promoted(stories):
 def build(events, news=(), injuries=(), weekday=1):
     """Everything the edition needs from the day's events: {"html", "headlines", "lead", "promoted", "majors" ({"f1": text}), "selected", "stars"}."""
     stories = [e for e in events if e.get("kind", "result") == "result"]
+    raced = [e["text"] for e in stories if e.get("promote") == "f1"]           # a pole is no longer news once its race is run (D, 2026-11-30)
+    stories = [e for e in stories if not (e["text"].startswith("F1: On pole") and any(e["text"].split(" \u00b7 ")[2:3] and e["text"].split(" \u00b7 ")[2] in t for t in raced))]
     selected = select(stories, weekday)
     star_list = stars([e for e in events if e.get("kind") == "perf"])
     major = {p: next(s["text"].split(": ", 1)[-1] for s in stories if s.get("promote") == p) for p in promoted(stories)}

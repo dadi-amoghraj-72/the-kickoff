@@ -65,6 +65,9 @@ print(f"Edition {day}{' (dry run, nothing real changed)' if dry else ''} | Claud
 print(f"Budget: ${b['spent']:.2f} of ${b['budget']:.2f} this month ({b['pct'] * 100:.0f}%), mode {b['mode']}")
 print("Headlines:", ed["headlines"])
 print("State files changed:", ", ".join(changed) or "none")
+ed_rec = out["stats"].get("editor")
+if ed_rec:                                                         # what the editor changed before the page went out (kickoff/editor.py)
+    print("Editor:", json.dumps({k: ed_rec.get(k) for k in ("applied", "rejected", "flags", "error", "usage", "wire") if ed_rec.get(k)}, ensure_ascii=False, indent=1))
 if out["problems"]:
     print("Parts that failed or were skipped (the rest was built):", ", ".join(out["problems"]))
 print("\nThe Telegram message would be:\n" + telegram.build_message(ed))
