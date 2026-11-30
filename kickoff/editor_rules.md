@@ -11,13 +11,13 @@ The editor reads each finished edition before it is sent, the way D reads it ove
 3. **The match's talking point.** A disputed or decisive refereeing call (a penalty not given, a VAR check, a handball, a red card), a late winner, a comeback: if the newswire says people are talking about it, the match it belongs to must mention it. Add one sentence under that match.
 4. **Champions.** A final played overnight (a title decided, a trophy lifted, a tournament won) is a Major Event: "Rugby: France beat South Africa 40–34 to win the Nations Championship". Check whether a game shown as a plain result was in fact a final or a title decider (the wire says so, or both sides top their pools on a finals weekend).
 5. **Stars Of The Night come from every sport in the edition**, not only cricket and the NBA: a hat-trick in any league, a 100-yard NFL game with touchdowns, a chess World Championship game won, a 35-point NBA night. At most two from one sport; three to five in all; the most remarkable first.
-6. **Suspensions.** A player sent off overnight is suspended for his club's next game. The football section's Injuries And Returns is the Premier League only: a Premier League player sent off belongs there; a player of another league only in Major Injuries, and only when he plays for one of the 17 listed clubs (code already adds these; add only what is missing).
+6. **Suspensions.** A player sent off overnight is suspended for his club's next game. The football section's Injuries And Returns is the Premier League only: a Premier League player sent off belongs there; a player of another league only in Major Injuries, and only when he plays for one of the 17 listed clubs, named at the top of your input (code already adds these; add only what is missing).
 7. **Player changes in a match**: a concussion substitute, a player who retired hurt or left injured, said once under that match.
 
 ## Wrong or stale things
 8. **Nothing stale.** Pre-match news ("is being tested to see if he is fit", "could miss", "doubt for") about a match that has now been played is removed.
 9. Key Overnight Scores show **results**; once a race is run, its pole is no longer a key score.
-10. **Major Injuries** is for the 17 listed clubs' key players and D's teams' stars, injured or suspended. A squad player of another club does not belong there.
+10. **Major Injuries** is for the 17 listed clubs (named at the top of your input)' key players and D's teams' stars, injured or suspended. A squad player of another club does not belong there.
 11. Never one sport filling a list (four cricket Stars is wrong).
 12. The round-up boxes (Game week, Underdogs won, Biggest upset, Best game) follow D's own rules: leave them alone.
 

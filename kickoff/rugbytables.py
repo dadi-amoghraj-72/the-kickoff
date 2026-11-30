@@ -34,6 +34,36 @@ def ranked(rows):
 COLS = "<table><colgroup>" + "".join(f'<col style="width:{w}%">' for w in (8, 40, 8, 8, 8, 16, 12)) + "</colgroup>"
 
 
+POOL_GAMES = 6        # the Nations Championship: each side plays the six of the other pool, then the finals weekend (1st v 1st is the final)
+
+
+def final_line(league, data, results):
+    """The Nations Championship final (D, 2026-11-30: France won it and the page showed a plain result). ESPN does not mark the final, so: once every side has
+    played its six pool games (the finals weekend is not in the table), a game between the two pool leaders is the final.
+    results: the morning's lines, 'France 40–34 South Africa (Nations Championship)'. Returns 'Rugby: France beat South Africa 40–34 to win the Nations Championship' or None."""
+    if league != "17567":
+        return None
+    rows = rows_of(data)
+    if len(rows) < 4 or any(x["p"] != POOL_GAMES for x in rows):
+        return None
+    north = ranked([x for x in rows if x["team"] in NORTH])
+    south = ranked([x for x in rows if x["team"] not in NORTH])
+    if not north or not south:
+        return None
+    leaders = {north[0]["team"], south[0]["team"]}
+    import re
+    for t in results:
+        m = re.match(r"(.+?) (\d+)–(\d+) (.+?) \(Nations Championship\)$", t)
+        if not m or {m.group(1), m.group(4)} != leaders:
+            continue
+        a, x, y, b = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)
+        if x == y:
+            return None                                    # a draw decided some other way: leave it to the plain result
+        w, l, hi, lo = (a, b, x, y) if x > y else (b, a, y, x)
+        return f"Rugby: {w} beat {l} {hi}–{lo} to win the Nations Championship"
+    return None
+
+
 def table_html(league, data):
     """The table(s) of one competition, or '' when there is none yet (a season not started) or it cannot be read."""
     rows = [x for x in rows_of(data) if x["p"] > 0]

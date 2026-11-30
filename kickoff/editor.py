@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 
 from . import bigstuff, notes, settings, wire
+from .clubs import CLUBS
 from . import render as r
 
 RULES = Path(__file__).with_name("editor_rules.md")
@@ -126,12 +127,13 @@ def candidates(events):
 
 
 def ask(client, page, wire_items, cands, model=None):
-    content = ("THE EDITION\n" + page + "\n\nTHE NEWSWIRE\n" + ("\n".join(f"[{w['id']}] {w['text']}" for w in wire_items) or "(nothing)")
+    content = ("THE 17 LISTED FOOTBALL CLUBS (code, name): " + ", ".join(f"{c} {n}" for n, c, _ in CLUBS.values()) + "\n\n"
+               + "THE EDITION\n" + page + "\n\nTHE NEWSWIRE\n" + ("\n".join(f"[{w['id']}] {w['text']}" for w in wire_items) or "(nothing)")
                + "\n\nSTAR CANDIDATES (id, sport, score out of about 100, line)\n"
                + ("\n".join(f"[{c['id']}] {c['sport']} {c['score']}{' milestone' if c['milestone'] else ''}: {c['text']}" for c in cands) or "(none)"))
     system = SYSTEM + (RULES.read_text() if RULES.exists() else "")
     c = client.with_options(timeout=TIMEOUT_S) if hasattr(client, "with_options") else client
-    return notes.call_json(c, system, SCHEMA, content, model=model or settings.OVERVIEW_MODEL, effort=EFFORT)
+    return notes.call_json(c, system, SCHEMA, content, model=model or settings.EDITOR_MODEL, effort=EFFORT)
 
 
 # ---- Applying the edits ---------------------------------------------------------------------------------------

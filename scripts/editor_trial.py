@@ -1,6 +1,6 @@
 """Runs the editor (kickoff/editor.py) on an edition that was already sent, to see what it would have changed. Uses Claude once (about 10 cents).
 
-  .venv/bin/python scripts/editor_trial.py 2026-11-30 [out_dir]
+  .venv/bin/python scripts/editor_trial.py 2026-11-30 [out_dir] [model]
 
 The stored edition is the page as D got it. The star candidates come from rebuilding that morning without Claude, from the state as it was before that
 edition (taken from git). Writes out_dir/editor-<date>.html (the edited page) and out_dir/editor-<date>.json (every edit, rejection and flag)."""
@@ -20,6 +20,7 @@ from kickoff.envfile import load_env  # noqa: E402
 
 day = date.fromisoformat(sys.argv[1])
 out_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "preview"
+model = sys.argv[3] if len(sys.argv) > 3 else None
 out_dir.mkdir(parents=True, exist_ok=True)
 load_env()
 
@@ -36,7 +37,7 @@ plain = daily.build_edition(now, day, st, daily.real_adapters(None), "off", None
 events = plain["events"]
 
 import anthropic  # noqa: E402
-new, rec = editor.review(ed, events, anthropic.Anthropic(), day)
+new, rec = editor.review(ed, events, anthropic.Anthropic(), day, model=model)
 (out_dir / f"editor-{day}.json").write_text(editor.dump(rec))
 page = render.render_edition({**new, "home": "../index.html"})
 (out_dir / f"editor-{day}.html").write_text(page)

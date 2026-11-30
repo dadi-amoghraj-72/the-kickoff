@@ -333,11 +333,16 @@ def run(now, st, source, client=None):
             stats["failed"] += 1
         stats["failed"] += len(fails)
     sgt_today = (now + timedelta(hours=8)).date()
+    rugby_finals = []                                      # a final decided overnight is a Major Event (kickoff/rugbytables.final_line)
     blocks = {"golf": [], "badminton": [], "ufc": [], "rugby": [], "chess": [], "darts": []}    # tables and notes that are not one-line items: the golf standings, the badminton draws and scorecards, rugby tables
     for league, name in rugbytables.TABLES.items():        # a competition that played this morning gets its table under the results (D, 2026-11-08)
         if any(t.endswith(f"({name})") for t in rugby_shown):
             try:
-                blocks["rugby"].append(rugbytables.table_html(league, source.rugby_table(league)))
+                table = source.rugby_table(league)
+                blocks["rugby"].append(rugbytables.table_html(league, table))
+                fl = rugbytables.final_line(league, table, rugby_shown)
+                if fl:
+                    rugby_finals.append(fl)
             except Exception:
                 stats["failed"] += 1
     year = rwc.season_of(sgt_today)                        # the Rugby World Cup's tournament mode: pool tables, the third-placed race and the knockouts (kickoff/rwc.py)
@@ -389,7 +394,7 @@ def run(now, st, source, client=None):
     try:
         from kickoff import events as ev
         story_events = [ev.story("golf", "Golf", t, importance.story_score("golf", "final"), False, "final") for t in g["winners"]]
-        story_events += [ev.story(sp_, name_, t, importance.story_score(sp_, "final"), False, "final") for sp_, name_, texts in (("ufc", "UFC", ufc_stories), ("badminton", "Badminton", badminton_stories)) for t in texts]
+        story_events += [ev.story(sp_, name_, t, importance.story_score(sp_, "final"), False, "final") for sp_, name_, texts in (("ufc", "UFC", ufc_stories), ("badminton", "Badminton", badminton_stories), ("rugby", "Rugby", rugby_finals)) for t in texts]
     except Exception:
         story_events = []
     darts_state = st.get("darts") or {}
