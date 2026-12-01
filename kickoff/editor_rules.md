@@ -27,3 +27,5 @@ The editor reads each finished edition before it is sent, the way D reads it ove
 15. Full names for people in sentences and lists ("Bart Verbruggen", not "Verbruggen"); team names in full in game lines.
 16. No repetition: an item appears once on the page.
 17. Never invent: every name and number you write must come from the page or the newswire.
+18. **Never talk about the source.** Not "ESPN's headline on the match says a goalkeeper error gifted Milan the win" but "Cagliari's goalkeeper's mistake gifted Milan the winner", or nothing (D, 1 Dec 2026).
+19. **Story, not only numbers.** The page should read like a fan telling the night: the big scores and moments each get one sentence of what happened and why it matters (D, 1 Dec 2026: "almost zero story").

@@ -280,8 +280,20 @@ def line_html(text, link=None, source=None, split=False, lead=""):
 
 # ---- Stories ----------------------------------------------------------------------------------------
 
+STORY_PER_SOURCE = 4                                   # D, 2026-12-01: no Story Of The Day for ten days; the 40 newest items were nearly all one US outlet
+NOT_A_STORY = re.compile(r"promo code|\bbet \$|betting|odds|sportsbook|fantasy|\bpicks?\b|predictions?|how to watch|live stream", re.I)
+
+
 def story_pool(items, now, shown):
-    pool = [i for i in items if i["link"] not in shown and timedelta(0) <= now - i["published"] <= timedelta(hours=48)]
+    """Up to STORY_POOL items of the last 48 hours, at most STORY_PER_SOURCE from one outlet, outlets taken in turn (newest first within each), betting and
+    tipping items left out."""
+    fresh = [i for i in items if i["link"] not in shown and timedelta(0) <= now - i["published"] <= timedelta(hours=48) and not NOT_A_STORY.search(i["title"])]
+    by_source = {}
+    for i in fresh:
+        by_source.setdefault(i["source"], []).append(i)
+    pool = []
+    for k in range(STORY_PER_SOURCE):
+        pool += [lst[k] for lst in by_source.values() if len(lst) > k]
     return pool[:STORY_POOL]
 
 
@@ -291,15 +303,27 @@ def stories(client, items, now, shown):
     if not client or not pool:
         return [], {"input": 0, "output": 0}
     listing = "\n".join(f"{n}. [{p['source']}] {p['title']} — {p['text']}" for n, p in enumerate(pool, 1))
-    obj, usage = notes.call_json(client, STORY_SYSTEM, STORY_SCHEMA, "Items:\n" + listing, model=settings.NEWS_MODEL)
+    prompt = "Items:\n" + listing
+    usage = {"input": 0, "output": 0}
     out = []
-    for x in (obj or {}).get("picks", []) if isinstance(obj, dict) else []:
-        if not (1 <= x.get("n", 0) <= len(pool)):
-            continue
-        p = pool[x["n"] - 1]
-        facts = {"headline": p["title"], "blurb": p["text"], "clubs": [], "source": p["source"], "length": notes.TIERS["standard"][0]}
-        if not notes.check_note(x["text"], facts) and not notes.copied_run(x["text"], [p["title"], p["text"]]):
-            out.append({"text": x["text"].strip(), "link": p["link"], "source": p["source"]})
+    for attempt in range(2):                           # one retry with the reasons, as for match notes (D, 2026-12-01: a good pick was lost to one word)
+        obj, u = notes.call_json(client, STORY_SYSTEM, STORY_SCHEMA, prompt, model=settings.NEWS_MODEL)
+        usage = {k: usage[k] + (u or {}).get(k, 0) for k in usage}
+        problems = []
+        for x in (obj or {}).get("picks", []) if isinstance(obj, dict) else []:
+            if not (1 <= x.get("n", 0) <= len(pool)):
+                continue
+            p = pool[x["n"] - 1]
+            facts = {"headline": p["title"], "blurb": p["text"], "clubs": [], "source": p["source"], "length": notes.TIERS["standard"][0]}
+            bad = notes.check_note(x["text"], facts) + (["it copies a run of six or more words from the item"] if notes.copied_run(x["text"], [p["title"], p["text"]]) else [])
+            if not bad:
+                out.append({"text": x["text"].strip(), "link": p["link"], "source": p["source"]})
+            else:
+                problems.append(f"Item {x['n']}: " + "; ".join(bad))
+        if out or not problems:
+            break
+        prompt = ("Items:\n" + listing + "\n\nYour last pick was rejected by the fact checker: " + " | ".join(problems)
+                  + "\nPick again (the same item or another), using only words the headline and blurb back up, in your own words.")
     return out[:1], usage                              # D, 2026-11-22: one Story Of The Day (it was three to five, and it appeared once in two weeks)
 
 

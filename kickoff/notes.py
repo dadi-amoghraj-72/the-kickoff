@@ -164,6 +164,7 @@ def _vocab(value, words=None):
         text = str(value)
         for token in re.findall(r"[\w'’-]+", text):
             words.add(token.lower())
+            words.add(re.sub(r"['’]s$", "", token.lower()))      # "Daigneault's" in the facts backs "Daigneault" (D, 2026-12-01: the Story Of The Day was lost to this)
             words.update(part.lower() for part in re.split(r"[-_]", token))
         words.update(re.findall(r"\d+", text))  # "2-0" gives 2 and 0, "90'+11'" gives 90 and 11
     return words

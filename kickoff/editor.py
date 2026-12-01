@@ -18,7 +18,7 @@ from .clubs import CLUBS
 from . import render as r
 
 RULES = Path(__file__).with_name("editor_rules.md")
-MAX_DROPS, MAX_ADDS, MAX_STARS, STARS_PER_SPORT = 6, 6, 5, 2
+MAX_DROPS, MAX_ADDS, MAX_STARS, STARS_PER_SPORT = 6, 12, 5, 2
 CANDIDATES = 30
 EFFORT = "medium"
 TIMEOUT_S = 180
@@ -97,7 +97,8 @@ You can only make these edits (anything else goes in "flags"):
   sports (a hat-trick, a 200-yard NFL game, a 40-point NBA night, a century, a five-for, a World Championship chess win are all star nights). Return []
   to keep the page's own choice.
 - "drop": an [eN] item of the page to remove, with the reason: stale (pre-match news about a match already played; a pole once the race is run),
-  misplaced (a squad player of an unlisted club in Major Injuries) or wrong. Never drop a result, a score line, a table row or a line of a
+  misplaced (a squad player of an unlisted club in Major Injuries) or wrong by the page's own evidence. The newswire is not all the news: never drop a
+  news item because the wire does not mention it. Never drop a result, a score line, a table row or a line of a
   round-up box (Game week, Underdogs won, Biggest upset, Best game: those follow D's own rules).
 - "add": one short sentence of plain English. "where" is "major" (a Major Event line: "Sport: what happened", for a final, a title won, a champion
   decided), "injuries" (a Major Injuries line: "Full Name (CLB): suspended for the next game, sent off v Opponent"), or an [eN] id to put the sentence
@@ -105,7 +106,18 @@ You can only make these edits (anything else goes in "flags"):
   ("sources": wire ids like "w3" and/or page ids like "e12"); never a minute symbol (write "the 90th minute"); never hype.
 - "flags": short notes on anything else that is wrong or missing, for the developer.
 
-Be selective: most mornings need only a few edits. Do not repeat what the page already says. Do not touch anything that is fine.
+THE STORY (D, 2026-12-01: "it feels like a purely code-based article with almost zero story"). The code writes scores and numbers; you add the story.
+Under each Key Overnight Score and each of the night's 3 to 6 biggest moments elsewhere on the page (a buzzer-beater, a comeback, a career high, a first win,
+a Test's final day, a decisive chess game), add ONE sentence after that item that tells what a fan would say about it: what decided it, who made the
+difference, why it matters (a first win, a lead in the match, what is left to play for). Take it from the newswire's game reports and stories.
+Write it as a fact in your own words: never mention where you read it ("ESPN says", "the headline", "a report"): if you cannot say it plainly, say nothing.
+Never repeat what the line itself already shows (the score, a stat line); add what the numbers do not say. A score with no story in the wire gets nothing.
+A fact checker reads every sentence: each name and number must be in the sources you cite, and words of history or form ("first", "in a row",
+"consecutive", "streak", "record", "debut", "career high") only in the source's own words (the source says "first victory": write "first victory", not
+"first time"; it says "second consecutive victory": write "second consecutive victory", not "second in a row"). Never write "down to" or "up to" about
+points or places; say "from 14 points behind".
+
+Otherwise be selective: do not repeat what the page already says, and do not touch anything that is fine.
 
 D's checklist:
 """
@@ -202,12 +214,29 @@ def _add(sections, where, item):
     if i is None:
         return False
     h = sections[i]["html"]
-    m = re.search(rf'<(li|p)[^>]*data-e="{w}"[^>]*>.*?</\1>', h, re.S)
+    m = re.search(rf'<(li|p)[^>]*data-e="{w}"[^>]*>(.*?)</\1>', h, re.S)
     if not m:
         return False
-    tagname = m.group(1)
-    new = f'<{tagname} class="ednote">{r.esc(text)}</{tagname}>'
-    sections[i] = {**sections[i], "html": h[:m.end()] + new + h[m.end():]}
+    if m.group(1) == "p":                              # a match note: the sentence continues it (D, 2026-12-01)
+        k = m.end() - len("</p>")
+        sections[i] = {**sections[i], "html": h[:k] + " " + r.esc(text) + h[k:]}
+        return True
+    ul = h.rfind("<ul", 0, m.start())
+    if ul >= 0 and re.match(r'<ul class="scores', h[ul:]):
+        # a score row sits in a three-column grid: never put a sentence inside it (D, 2026-12-01: the Milan line was squeezed into one column).
+        # It joins the note on that match under the list when there is one, else goes under the list as its own line.
+        end = h.find("</ul>", m.end()) + len("</ul>")
+        row = set(re.findall(r"[A-Z][\w'’-]{3,}", _plain(re.sub(r"<[^>]+>", " ", m.group(2)))))     # cells run together without a space
+        stop = re.search(r"<h3>|<ul|<table|<div", h[end:])
+        zone = h[end:end + (stop.start() if stop else len(h) - end)]
+        for pm in re.finditer(r'<p data-e="e\d+"[^>]*>(.*?)</p>', zone, re.S):
+            if row & set(re.findall(r"[A-Z][\w'’-]{3,}", _plain(pm.group(1)))):
+                k = end + pm.end() - len("</p>")
+                sections[i] = {**sections[i], "html": h[:k] + " " + r.esc(text) + h[k:]}
+                return True
+        sections[i] = {**sections[i], "html": h[:end] + f'<p class="ednote">{r.esc(text)}</p>' + h[end:]}
+        return True
+    sections[i] = {**sections[i], "html": h[:m.end()] + f'<li class="ednote">{r.esc(text)}</li>' + h[m.end():]}
     return True
 
 
@@ -242,12 +271,22 @@ def headings(sections):
                     for s in sections)
 
 
+SOURCE_TALK = re.compile(r"\b(ESPN|BBC|Guardian|newswire|the wire|headlines?|according to|reportedly|reports? (?:say|says|said|that|suggest)|is reported|were reported)\b", re.I)
+
+
 def check_add(text, src, titles=""):
-    """The same check as every Claude note: no name or number that is not in the sources it cites (or in the page's own titles)."""
+    """The same check as every Claude note: no name or number that is not in the sources it cites (or in the page's own titles). And it says what happened, never
+    where it was read (D, 2026-12-01: "ESPN's headline on the match says a goalkeeper error gifted Milan the win")."""
     if not src:
         return ["no sources"]
+    if SOURCE_TALK.search(text):
+        return [f'it talks about the source ("{SOURCE_TALK.search(text).group(0)}"): say what happened, or add nothing']
     plain = re.sub(r"\s*\([A-Z]{2,4}(?:-W)?\)", "", text)          # a club code in brackets, '(JUV)', is the house style, not a name to check
     return notes.check_note(plain, {"facts": src, "titles": titles})
+
+
+KEEP_SECTIONS = {"on-today"}                            # D's viewing plan follows his own rules (Don't Miss repeats a While You're Up game on purpose)
+NO_SUPPORT = re.compile(r"not (?:supported|in the (?:news)?wire|mentioned)|no support|unconfirmed|cannot be confirmed|nothing in the (?:news)?wire", re.I)   # D, 2026-12-01: a true IPL story was dropped for this
 
 
 def apply(edition, obj, sections, where, wire_items, cands):
@@ -269,17 +308,24 @@ def apply(edition, obj, sections, where, wire_items, cands):
         rec["rejected"].append({"stars": obj["stars"], "why": "not 3-5 valid candidates"})
     for d in (obj.get("drop") or [])[:MAX_DROPS]:
         before = element_text(sections, where, d["id"])
+        sec = sections[where[d["id"]]]["id"] if d["id"] in where else ""
+        if sec in KEEP_SECTIONS:
+            rec["rejected"].append({"drop": before, "why": f"the {sec} section is D's own plan: never edited"})
+            continue
+        if NO_SUPPORT.search(d.get("why", "")):
+            rec["rejected"].append({"drop": before, "why": "dropped only for not being in the wire: the wire is not all the news"})
+            continue
         if before is not None and _drop(sections, where, d["id"]):
             rec["applied"].append({"drop": before, "why": d.get("why", "")})
         else:
             rec["rejected"].append({"drop": d["id"], "why": "no such item"})
     for a in (obj.get("add") or [])[:MAX_ADDS]:
         src = source_text(sections, where, wire_items, a.get("sources") or [])
-        if a.get("where", "").startswith("e"):
-            src += " " + (element_text(sections, where, a["where"]) or "")
+        for k in dict.fromkeys(where[x] for x in [a.get("where", "")] + list(a.get("sources") or []) if x in where):
+            src += " " + _plain(sections[k]["html"])  # the names and numbers of the sections it goes in and cites (a scorecard's batters)
         problems = check_add(a.get("text", ""), src, headings(sections))
         if problems:
-            rec["rejected"].append({"add": a.get("text"), "why": "; ".join(problems)})
+            rec["rejected"].append({"add": a.get("text"), "where": a.get("where"), "sources": a.get("sources"), "why": "; ".join(problems)})
         elif _add(sections, where, a):
             rec["applied"].append({"add": a["text"], "where": a["where"], "why": a.get("why", "")})
         else:

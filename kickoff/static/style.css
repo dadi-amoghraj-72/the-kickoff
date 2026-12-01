@@ -710,3 +710,7 @@ table.ms tr.res td { padding-top: 10px; padding-bottom: 10px; }
 .rwko td.rwd, .rwko td.rwtime, .rwko td.cwm { font-size: 12px; }
 .rwko td.rwd { padding-left: 8px; }
 .rwko td.rwr { padding-right: 6px; }
+/* The editor's story sentence (D, 2026-12-01: "almost zero story"): under the line it tells, no bullet of its own, a step smaller so the score still leads */
+.standouts li.ednote, ul li.ednote { list-style: none; font-size: 16px; line-height: 1.45; color: var(--chalk); opacity: .88; margin-top: -2px; }
+.standouts li.ednote::before { content: none; }
+p.ednote { margin: 0 0 14px; }

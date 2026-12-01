@@ -55,7 +55,37 @@ check("Stars from every sport, at most two cricket, at most five", "Raphinha" in
 check("the stale pole is dropped and its empty F1 header goes with it", "On pole" not in big and '<p class="subhead">F1</p>' not in big, big)
 check("the stale pre-match news is dropped", "being tested" not in ars, ars)
 check("the unlisted club's suspension is dropped; the red card is added as a Major Injury", "Boscagli" not in big and "Kolo Muani (JUV)" in big, big)
-check("the talking point goes right after the match note", re.search(r"drew 2–2\.</p><p[^>]*>City were denied a penalty", ars) is not None, ars)
+check("the talking point continues the match note (D, 2026-12-01)", re.search(r"drew 2–2\. City were denied a penalty[^<]*</p>", ars) is not None, ars)
+
+print("\nD, 2026-12-01: the Milan line squeezed into the score grid and told as 'ESPN's headline says'")
+sc = [{"id": "football", "title": "Football", "html": '<h3>Serie A</h3><ul class="scores"><li><span class="h">Lecce</span><span class="s">1–2</span><span>Atalanta</span></li>'
+       '<li><span class="h">Cagliari</span><span class="s">0–1</span><span><span class="mine">Milan</span></span><span class="ga"><span class="p">Rabiot 8\'</span></span></li></ul>'
+       '<p><strong>Adrien Rabiot</strong> scored to give <strong>AC Milan</strong> a 1–0 win at <strong>Cagliari</strong>.</p><h3>Bundesliga</h3>'}]
+t2, w2 = editor.tag(sc)
+editor._add(t2, w2, {"where": "e2", "text": "Cagliari's goalkeeper's mistake gifted Milan the win."})
+h2 = t2[0]["html"]
+check("a sentence for a score row never goes inside the score grid", "ednote" not in h2.split("</ul>")[0] and "gifted Milan" not in h2.split("</ul>")[0], h2)
+check("it joins that match's note under the list", re.search(r"win at <strong>Cagliari</strong>\. Cagliari&#x27;s goalkeeper&#x27;s mistake gifted Milan the win\.</p>", h2) is not None, h2)
+sc3 = [{"id": "football", "title": "Football", "html": '<ul class="scores"><li><span class="h">Lecce</span><span class="s">1–2</span><span>Atalanta</span></li></ul><h3>Bundesliga</h3>'}]
+t3, w3 = editor.tag(sc3)
+editor._add(t3, w3, {"where": "e1", "text": "Atalanta came from behind."})
+check("with no note on that match it goes under the list, full width", '</ul><p class="ednote">Atalanta came from behind.</p>' in t3[0]["html"], t3[0]["html"])
+check("a sentence about its source is rejected", editor.check_add("ESPN's headline on the match says a goalkeeper error gifted Milan the win.", "goalkeeper error gifted Milan the win Cagliari") != [])
+check("the plain sentence passes", editor.check_add("A goalkeeper error gifted Milan the win.", "goalkeeper error gifted Milan the win Cagliari") == [])
+r4 = editor.apply({}, {"stars": [], "drop": [{"id": "e1", "why": "not supported by anything in the newswire"}], "add": [], "flags": []}, [dict(s) for s in t3], w3, [], [])[1]
+check("a drop only for not being in the wire is refused", r4["rejected"] and not r4["applied"], r4)
+
+print("\nStory Of The Day (D, 2026-12-01: none for ten days)")
+from datetime import datetime, timezone, timedelta
+from kickoff import around, notes
+now_ = datetime(2026, 12, 1, tzinfo=timezone.utc)
+items = [{"link": f"y{n}", "source": "Yahoo Sports", "title": f"Story {n}", "text": "", "published": now_ - timedelta(minutes=n)} for n in range(60)]
+items += [{"link": "g1", "source": "The Guardian", "title": "Nathan Lyon left out", "text": "", "published": now_ - timedelta(hours=5)},
+          {"link": "b1", "source": "Yahoo Sports", "title": "Fanatics Sportsbook Promo Code: Bet $20", "text": "", "published": now_}]
+pool = around.story_pool(items, now_, set())
+check("one outlet gives at most four items to the pool", sum(p["source"] == "Yahoo Sports" for p in pool) == 4 and any(p["link"] == "g1" for p in pool), [p["link"] for p in pool])
+check("betting items never enter it", all("Promo" not in p["title"] for p in pool))
+check("a possessive name in the facts backs the plain name", notes.check_note("Mark Daigneault was his roommate.", {"headline": "Thunder coach Mark Daigneault's college roommate"}) == [])
 check("an added line with names not in its sources is rejected", "France" not in big and any("France" in (x.get("add") or "") for x in rec["rejected"]), rec["rejected"])
 check("a missing id is rejected, not applied", any(x.get("drop") == "e99" for x in rec["rejected"]), rec["rejected"])
 check("flags are kept", rec["flags"] == ["Bournemouth goals out of order"], rec)
@@ -128,6 +158,14 @@ check("a pole leaves Key Overnight Scores once its race is shown", "On pole" not
 b2 = bigstuff.build(events.f1_pole([("Abu Dhabi Grand Prix", "Lando Norris", "McLaren", "1:22.0")]), weekday=5)
 check("a pole before its race stays", "On pole" in b2["html"], b2["html"])
 check("NFL play text in English", nfl.plain_play("Myles Price 99 Yd Kickoff Return") == "Myles Price 99-yard kickoff return")
+
+print("\nA Test in progress as a key score, in words (D, 2026-12-01)")
+from kickoff import events as ev_
+tm = {"teams": ["New Zealand", "India"], "status": "India require 268 runs", "score": [{"inning": "New Zealand Inning 1", "r": 356, "w": 10, "o": 116.3},
+      {"inning": "India Inning 1", "r": 246, "w": 10, "o": 86.1}, {"inning": "New Zealand Inning 2", "r": 307, "w": 5, "o": 75.0}, {"inning": "India Inning 2", "r": 150, "w": 1, "o": 65.4}]}
+check("a chase says the target and what is needed", ev_.test_now(tm) == "India 150/1 chasing 418, need 268 more", ev_.test_now(tm))
+check("a lead is said as a lead", ev_.test_now({**tm, "status": "New Zealand lead by 417 runs", "score": tm["score"][:3]}) == "New Zealand 307/5, lead by 417")
+check("a state it cannot read falls back to every innings", "India 246 (86.1)" in ev_.test_now({**tm, "status": "Stumps"}))
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

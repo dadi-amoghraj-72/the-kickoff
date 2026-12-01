@@ -288,6 +288,25 @@ def kohli_text(innings):
     return ", ".join(f"Virat Kohli {r}{'*' if n else ''} ({b})" for r, b, n in innings)
 
 
+def test_now(m):
+    """Where a Test in progress stands, in words (D, 2026-12-01: the key score was four innings of numbers): the innings being played and the state,
+    'India 150/1 chasing 418, need 268 more' or 'New Zealand 307/5, lead by 417'. Falls back to every innings when the state cannot be read."""
+    inns = m.get("score") or []
+    last = re.sub(r" \([\d.]+\)$", "", cricket_mod.wname(cricket_mod.innings_line(inns[-1], m.get("teams") or []))) if inns else ""
+    status = (m.get("status") or "").strip()
+    need = re.match(r"(.+?) (?:require|need) (\d+) runs?", status)
+    try:
+        runs = int(inns[-1].get("r", 0)) if inns else 0
+    except (TypeError, ValueError):
+        runs = 0
+    if need and last.startswith(need.group(1)):
+        return f"{last} chasing {runs + int(need.group(2))}, need {need.group(2)} more"
+    state = re.match(r"(.+?) (lead|trail) by (\d+) runs?", status)
+    if state and last.startswith(state.group(1)):
+        return f"{last}, {state.group(2)} by {state.group(3)}"
+    return ", ".join(cricket_mod.wname(cricket_mod.innings_line(x, m.get("teams") or [])) for x in inns)
+
+
 def cricket(picked, cards, weekday, reported=(), changed=None, now=None):
     """picked: cricket.pick output (ended matches are results; every match with a scorecard can give milestones). cards: {match id: saved scorecard entry}. A match with Virat Kohli in it gets
     his figures on its line and his own score bonus; a Kohli innings is also a Star Of The Night candidate.
@@ -317,9 +336,8 @@ def cricket(picked, cards, weekday, reported=(), changed=None, now=None):
         card_standouts = (cards.get(m["id"]) or {}).get("standouts", [])
         if not ended and m.get("matchType") == "test" and m.get("score") and (changed is None or m["id"] in changed):
             day = cricket_mod.day_of(m, cards.get(m["id"]), now)
-            scores = ", ".join(cricket_mod.wname(cricket_mod.innings_line(x, m.get("teams") or [])) for x in m["score"])
             where = cricket_mod.test_state(m, day)
-            out.append(story("cricket", label or "Cricket", f"Cricket: {teams}" + (f" \u00b7 {where}" if where else "") + f": {scores}", 6, mine, "regular"))
+            out.append(story("cricket", label or "Cricket", f"Cricket: {teams}" + (f" \u00b7 {where}" if where else "") + f": {test_now(m)}", 6, mine, "regular"))
         if ended:
             for r_, b_, n_ in k:
                 mine_k = next((o for o in card_standouts if o["kind"] in ("kohli", "century") and cricket_mod.KOHLI.search(o["name"]) and o["runs"] == r_), None)
