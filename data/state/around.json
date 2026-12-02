@@ -1,7 +1,7 @@
 {
   "badminton": {
     "2026 BWF World Tour Finals": {
-      "announced": false,
+      "announced": true,
       "seen": []
     },
     "2026 China Open (badminton)": {
@@ -79,9 +79,17 @@
     "chess:qfkdt8mn:table:2026-11-30",
     "https://www.theguardian.com/sport/2026/nov/29/world-chess-championship-game-5-gukesh-sindarov-draw",
     "chess:qfkdt8mn:table:2026-12-01",
-    "https://en.chessbase.com/post/world-championship-2026-6"
+    "https://en.chessbase.com/post/world-championship-2026-6",
+    "chess:qfkdt8mn:table:2026-12-02",
+    "wr:swim:World record:short course:Men's 200m individual medley:1:46.98",
+    "wr:swim:World record:short course:Men's 4 × 100m freestyle relay:3:01.33",
+    "wr:swim:World record:short course:Women's 400m freestyle:3:49.35",
+    "wr:swim:World record:short course:Women's 50m butterfly:23.62",
+    "wr:swim:World record:short course:Women's 200m individual medley:2:00.55"
   ],
-  "stories": {},
+  "stories": {
+    "https://sports.yahoo.com/wrestling/article/bronson-reeds-death-the-anger-over-wwes-response-and-the-complicated-road-forward-002132628.html": "2026-12-02T00:26:15Z"
+  },
   "told": [
     {
       "at": "2026-11-26T23:41:47Z",
@@ -104,7 +112,7 @@
     ]
   },
   "ufcrank": {
-    "month": "2026-11",
+    "month": "2026-12",
     "snapshot": {
       "Bantamweight": [
         "Petr Yan",
@@ -129,7 +137,7 @@
       "Light Heavyweight": [
         "Carlos Ulberg",
         "Magomed Ankalaev",
-        "Jiří Procházka"
+        "Navajo Stirling"
       ],
       "Lightweight": [
         "Justin Gaethje",
@@ -144,9 +152,9 @@
         "Ilia Topuria",
         "Joshua Van",
         "Sean Strickland",
+        "Ciryl Gane",
         "Tom Aspinall",
-        "Merab Dvalishvili",
-        "Alex Pereira"
+        "Merab Dvalishvili"
       ],
       "Middleweight": [
         "Sean Strickland",
@@ -160,8 +168,8 @@
       ],
       "Women's Bantamweight": [
         "Kayla Harrison",
-        "Julianna Peña",
-        "Joselyne Edwards"
+        "Amanda Nunes",
+        "Julianna Peña"
       ],
       "Women's Flyweight": [
         "Natalia Silva",
@@ -169,16 +177,16 @@
         "Alexa Grasso"
       ],
       "Women's Pound-for-Pound": [
-        "Valentina Shevchenko",
         "Kayla Harrison",
+        "Valentina Shevchenko",
         "Zhang Weili",
         "Natalia Silva",
         "Mackenzie Dern",
         "Alexa Grasso",
+        "Amanda Nunes",
         "Manon Fiorot",
         "Tatiana Suarez",
-        "Jasmine Jasudavicius",
-        "Erin Blanchfield"
+        "Jasmine Jasudavicius"
       ],
       "Women's Strawweight": [
         "Mackenzie Dern",
