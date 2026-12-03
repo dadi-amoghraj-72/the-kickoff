@@ -91,7 +91,14 @@
     "wr:swim:World record:short course:Men's 100m breaststroke:54.78",
     "wr:swim:World record:short course:Women's 800m freestyle:7:51.70",
     "wr:swim:World record:short course:Women's 100m backstroke:53.63",
-    "wr:swim:World record:short course:Women's 100m breaststroke:1:02.17"
+    "wr:swim:World record:short course:Women's 100m breaststroke:1:02.17",
+    "chess:qfkdt8mn:table:2026-12-04",
+    "wr:swim:World record:short course:Men's 400m freestyle:3:31.81",
+    "wr:swim:World record:short course:Men's 200m butterfly:1:46.30",
+    "wr:swim:World record:short course:Women's 100m freestyle:49.47",
+    "wr:swim:World record:short course:Women's 50m backstroke:25.03",
+    "wr:swim:World record:short course:Women's 50m backstroke:25.04",
+    "https://en.chessbase.com/post/world-championship-2026-7"
   ],
   "stories": {
     "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcEwzNFgweGVfRWtqcldzSHMzWFBIVzA0bmRCQUM2OTFwdDdOY1l3OHE0VUNiLUM4em5Xc2NHaUtwNVVuUDVoYkJ1ZnVJZF9uUXh2alhnZlh0YjFKZl9WUHNnM0t2ZnI3X2NJeS0xeUpCTmJhaEtZQVJEUXJZby03bHY2TEpyVkdMdkhXSVN3cDRlcGZkOUxvbUJzQUV0VXhRSkVZdkJNeXVlc3ZDWTZVNmZjTnM0RkFz?oc=5": "2026-12-03T00:30:05Z",
@@ -109,6 +116,10 @@
     {
       "at": "2026-11-30T23:46:22Z",
       "text": "World Championship Game 6: Echoes of Kasparov as Sindarov wins brilliantly"
+    },
+    {
+      "at": "2026-12-03T21:54:01Z",
+      "text": "World Championship Game 7: Gukesh regains his footing, Sindarov retains two-point lead"
     }
   ],
   "ufc": {
