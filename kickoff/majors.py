@@ -218,3 +218,67 @@ def run(wiki, today, fails=None):
         except Exception:
             (fails if fails is not None else []).append(sport)
     return cards
+
+
+# ---- Before an event starts (D, 2026-12-06: "show events before they start") --------------------------------------------------------------
+STARTING = [("swimming", "World Aquatics Championships", ["{y} World Aquatics Championships"], {6, 7, 8}, "infobox"),
+            ("swimming", "World Short Course Championships", ["{y} World Aquatics Swimming Championships (25 m)"], {10, 11, 12}, "infobox"),
+            ("athletics", "World Athletics Championships", ["{y} World Athletics Championships"], {8, 9}, "infobox"),
+            ("athletics", "World Athletics Indoor Championships", ["{y} World Athletics Indoor Championships"], {2, 3}, "infobox")]
+AHEAD_DAYS = 2
+WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
+def start_date(dates, title_year):
+    """The first day of an event from its infobox date text ('8–16 November 2025' -> 8 Nov, '15 December 2024 – 3 January 2025' -> 15 Dec); None when unreadable."""
+    text = re.sub(r"\{\{[^|}]*\||[{}]|<[^>]+>|&nbsp;", " ", dates or "")
+    m = re.search(r"\b(\d{1,2})\s*(?:[–-]|to)\s*\d{1,2}\s+([A-Za-z]+)(?:\s+(\d{4}))?", text)        # '8–16 November 2025'
+    if not (m and m.group(2).lower() in MONTHS):
+        m = re.search(r"\b(\d{1,2})\s+([A-Za-z]+)(?:\s+(\d{4}))?", text)
+        if not m or m.group(2).lower() not in MONTHS:
+            return None
+    try:
+        return date(int(m.group(3)) if m.group(3) else title_year, MONTHS[m.group(2).lower()], int(m.group(1)))
+    except ValueError:
+        return None
+
+
+def plain_place(text):
+    """'[[Alexandra Palace]], [[London]]' -> 'Alexandra Palace, London'."""
+    t = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", text or "")
+    t = re.sub(r"\{\{[^{}]*\}\}|<[^>]+>|&nbsp;|'{2,}", " ", t)
+    return re.sub(r"\s+", " ", t).strip(" ,")
+
+
+def when_words(start, today):
+    n = (start - today).days
+    return "today" if n == 0 else "tomorrow" if n == 1 else f"on {WEEKDAYS[start.weekday()]}"
+
+
+def upcoming(wiki, today, fails=None):
+    """[(sport, text, uid, link)]: the calendar's events starting today or in the next two days, e.g. 'Starts tomorrow: PDC World Championship,
+    Alexandra Palace, London (11 Dec to 3 Jan)'. A page without readable dates gives nothing."""
+    out = []
+    for sport, name, titles, months, _ in CALENDAR + STARTING:
+        if today.month not in months and (today + timedelta(days=AHEAD_DAYS)).month not in months:
+            continue
+        for y in sorted({today.year} | ({today.year + 1} if today.month == 12 else set())):
+            for t in titles:
+                title = t.format(y=y)
+                try:
+                    text = wiki.wikitext(title)
+                except Exception:
+                    (fails if fails is not None else []).append(sport)
+                    continue
+                if not text:
+                    continue
+                box = infobox(text)
+                dates = box.get("dates") or box.get("date")
+                start, end = start_date(dates, y), end_date(dates, y)
+                if start and 0 <= (start - today).days <= AHEAD_DAYS:
+                    place = plain_place(box.get("venue") or box.get("location") or box.get("host city") or box.get("city") or "")
+                    span = f" ({start.day} {start:%b} to {end.day} {end:%b})" if end and end > start else ""
+                    out.append((sport, f"Starts {when_words(start, today)}: {name}" + (f", {place}" if place else "") + span, f"start:{title}",
+                                "https://en.wikipedia.org/wiki/" + title.replace(" ", "_")))
+                break
+    return out

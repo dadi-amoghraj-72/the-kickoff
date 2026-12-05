@@ -125,5 +125,23 @@ check("no bare 'won' line any more: every report is a final card (D, 2026-11-30)
 check("a page with a champion but no readable final gives nothing (no half-empty card)", majors.final_of("{{Infobox x\n| winner = [[A]]\n}}\nNo final here.") is None)
 check("field hockey's final box: team codes become countries", majors.final_of("===Gold medal match===\n{{Fieldhockeybox\n|team1={{fhw-rt|CHN}}\n|score=1\u20133\n|team2={{fhw|IND}}\n}}\n") == ("China", 1, 3, "India"))
 
+# ---- before an event starts (D, 2026-12-06) ----
+from datetime import date as _d  # noqa: E402
+_page = "{{Infobox sports event\n| dates = 11 December 2026 – 3 January 2027\n| venue = [[Alexandra Palace]], [[London]]\n}}"
+
+
+class _W:
+    def wikitext(self, t):
+        return _page if t == "2027 PDC World Darts Championship" else ""
+
+
+_u = majors.upcoming(_W(), _d(2026, 12, 10))
+check("an event starting tomorrow: one line with its place and dates, from its Wikipedia infobox",
+      _u == [("darts", "Starts tomorrow: PDC World Championship, Alexandra Palace, London (11 Dec to 3 Jan)", "start:2027 PDC World Darts Championship",
+              "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship")], _u)
+check("two days before: the weekday; three days before: nothing yet",
+      majors.upcoming(_W(), _d(2026, 12, 9))[0][1].startswith("Starts on Friday:") and majors.upcoming(_W(), _d(2026, 12, 8)) == [])
+check("start dates read from the infobox: a range in one month, and across years",
+      majors.start_date("8–16 November 2025", 2025) == _d(2025, 11, 8) and majors.start_date("15 December 2025 – {{nowrap|3 January 2026}}", 2026) == _d(2025, 12, 15))
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

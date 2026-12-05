@@ -123,6 +123,8 @@ The first section (rail icon: a newspaper), read in about a minute:
 
 **World records name the previous holder (D, 2026-12-06):** each morning every world record on Wikipedia's athletics and swimming lists is saved (state around.wr_holders: event → "who, mark"; one event listed twice keeps the faster time). A new record's line ends "; the previous record: Name, mark" before its "(Meet, City)". The first morning has no snapshot, so it starts from the next record.
 
+**Events before they start (D, 2026-12-06):** an event on the majors calendar (and the world swimming and athletics championships) starting today or in the next two days gets one line, first in its sport in Around The Sporting World: "Starts tomorrow: PDC World Championship, Alexandra Palace, London (11 Dec to 3 Jan)", read from the event's Wikipedia infobox, said once. Wikipedia pages are fetched once per run.
+
 ## 5b. The editor (D, 2026-11-30: "when the final piece is generated, take a look and read it and make edits first")
 
 (`kickoff/editor.py`, `kickoff/wire.py`, the checklist `kickoff/editor_rules.md`)

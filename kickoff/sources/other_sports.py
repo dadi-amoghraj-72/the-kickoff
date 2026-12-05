@@ -97,8 +97,11 @@ class Source:
         if not hasattr(self, "_wiki"):
             from kickoff.sources import wikipedia
             self._wiki = wikipedia.Source(pause=2.0)
-        self.calls += 1
-        return self._wiki.wikitext(title)
+        cache = self.__dict__.setdefault("_wcache", {})         # one fetch per page per run: the majors' results and their start dates read the same pages
+        if title not in cache:
+            self.calls += 1
+            cache[title] = self._wiki.wikitext(title)
+        return cache[title]
 
     def top(self):
         """Lichess's broadcast list: the active and the recently finished events with their latest round."""

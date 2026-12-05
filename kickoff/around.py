@@ -455,6 +455,13 @@ def run(now, st, source, client=None):
                 seen.append(uid)
     except Exception:
         stats["failed"] += 1
+    try:                                               # an event starting in the next two days, said once, first in its sport (D, 2026-12-06)
+        for sp, text, uid, link in majors.upcoming(source, sgt_today, wiki_fails):
+            if uid not in seen and sp in lines:
+                lines[sp].insert(0, line_html(text))
+                seen.append(uid)
+    except Exception:
+        stats["failed"] += 1
     for fn in (lambda: [("chess", t, uid, link, "Lichess") for t, uid, link in chess_live.run(source, now)],):
         try:                                           # the majors from Wikipedia and the chess from Lichess: exact lines, written by code
             for sp, text, uid, link, label in fn():
