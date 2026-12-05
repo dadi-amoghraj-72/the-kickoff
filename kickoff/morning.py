@@ -7,6 +7,7 @@
 
 Everything here is built after the sports, from what they found, so nothing is fetched twice except the team schedules and the league tables."""
 import json
+import html as html_lib
 import re
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -133,20 +134,26 @@ def teams_html(rows):
     if not rows:
         return ""
     rows = sorted(rows, key=lambda x: not x["new"])
-    lis = "".join(f'<li><span class="yt-n">{r.esc(x["name"])}</span><span class="yt-d">{dots_html(x["dots"])}</span>'
-                  f'<span class="yt-l">{r.esc(x["last"])}</span>' + (f'<span class="yt-x">{r.esc(x["next"])}</span>' if x["next"] else "") + "</li>"
-                  for x in rows)
-    return f'<h3>Your Teams</h3><ul class="yourteams">{lis}</ul>'
+    li = lambda x: (f'<li><span class="yt-n">{r.esc(x["name"])}</span><span class="yt-d">{dots_html(x["dots"])}</span>'  # noqa: E731
+                    f'<span class="yt-l">{r.esc(x["last"])}</span>' + (f'<span class="yt-x">{r.esc(x["next"])}</span>' if x["next"] else "") + "</li>")
+    busy = lambda x: x["new"] or "today" in x["next"] or "Playing now" in x["next"]  # noqa: E731
+    now_rows, rest = [x for x in rows if busy(x)], [x for x in rows if not busy(x)]
+    if not now_rows:                       # a quiet day: show them all, nothing to tap
+        now_rows, rest = rows, []
+    more = (f'<details class="ref"><summary>Your other teams ({len(rest)})</summary><ul class="yourteams">{"".join(li(x) for x in rest)}</ul></details>'
+            if rest else "")               # D, 2026-12-06 live page: nine teams filled two phone screens; those that played or play today stay open
+    return f'<h3>Your Teams</h3><ul class="yourteams">{"".join(li(x) for x in now_rows)}</ul>{more}'
 
 
 # ---- Running Stories ---------------------------------------------------------------------------
 
 def chess_line(around_html):
     """'Chess: Javokhir Sindarov leads Gukesh 5½–4½ (first to 7½); game 11 tomorrow 8pm.' from the match table in Around The Sporting World (our own page)."""
-    m = re.search(r'<tr class="grp"><td colspan="\d+">([^<]+?) ([\d½]+) – ([\d½]+) ([^<]+?)</td>', around_html or "")
+    m = re.search(r'<tr class="grp"><td colspan="\d+"(?: data-full="([^"|]*)\|([^"]*)")?>([^<]+?) ([\d½]+) – ([\d½]+) ([^<]+?)</td>', around_html or "")
     if not m:
         return ""
-    a, sa, sb, b = m.groups()
+    fa, fb, a, sa, sb, b = m.groups()
+    a, b = html_lib.unescape(fa or a), html_lib.unescape(fb or b)          # full names when the table carries them (D's rule)
     val = lambda s: float(s.replace("½", ".5")) if s.replace("½", "") else 0.5  # noqa: E731
     if val(sa) == val(sb):
         lead = f"{a} and {b} are level at {sa}–{sb}"
@@ -192,7 +199,7 @@ OPEN_SYS = ("You write the opening of a daily sports digest read over breakfast 
 OPEN_SCHEMA = {"type": "object", "properties": {"opening": {"type": "string"}, "wry": {"type": "string"}}, "required": ["opening", "wry"], "additionalProperties": False}
 STAT_SYS = ("From the facts, pick ONE striking number from last night and write one sentence (at most 30 words) that makes it land, e.g. "
             "'Tristan Stubbs and Lhuan-dre Pretorius made 260 of South Africa's 357.' The number must appear in the facts exactly as given (no sums, "
-            "no percentages, no rounding, no comparison such as 'more than'). Return the number on its own in 'big' and the sentence in 'line'. " + STYLE)
+            "no percentages, no rounding, no comparison such as 'more than'). Never a number or game already in 'already_in_the_opening'. Return the number on its own in 'big' and the sentence in 'line'. " + STYLE)
 STAT_SCHEMA = {"type": "object", "properties": {"big": {"type": "string"}, "line": {"type": "string"}}, "required": ["big", "line"], "additionalProperties": False}
 
 
@@ -204,7 +211,7 @@ def plain(html):
     return re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", html or ""))).strip()
 
 
-def _ask(client, system, schema, facts, model, check_text, tries=3):
+def _ask(client, system, schema, facts, model, check_text, tries=3, extra=None):
     """A Claude call whose text must pass the fact checker against the facts; up to three tries with the reasons. (object or None, usage, log)."""
     usage, log, prompt = {"input": 0, "output": 0}, [], json.dumps(facts, ensure_ascii=False)
     for _ in range(tries):
@@ -218,6 +225,7 @@ def _ask(client, system, schema, facts, model, check_text, tries=3):
             bad.append("it names a source")
         if ARITHMETIC.search(check_text(obj)):            # 6 Dec 2026 dry run: "40, one more than Cooper Flagg's 38" (two more); no sums or comparisons
             bad.append(f'"{ARITHMETIC.search(check_text(obj)).group(0)}": no comparisons or sums, only the numbers as given')
+        bad += (extra(obj) if extra else [])
         if not bad:
             return obj, usage, log
         log.append("; ".join(bad))
@@ -295,7 +303,10 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
                 stats["log"].append(f"wry dropped: {wry}")
                 wry = ""
             stats["opening"] = True
-        got, u, log = _ask(client, STAT_SYS, STAT_SCHEMA, {**facts, "length": None}, settings.CLAUDE_MODEL, lambda o: f"{o['big']} {o['line']}")
+        said = lambda o: ([f"{o['big']} is already in the opening: pick a different number from a different game"]  # noqa: E731
+                          if opening and re.search(rf"(?<![\d.]){re.escape(o['big'].strip())}(?![\d.])", opening) else [])      # D's rule 22: said once
+        got, u, log = _ask(client, STAT_SYS, STAT_SCHEMA, {**facts, "already_in_the_opening": opening, "length": None}, settings.CLAUDE_MODEL,
+                           lambda o: f"{o['big']} {o['line']}", extra=said)
         stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
         stats["log"] += [f"stat: {x}" for x in log]
         if got and got["big"].strip() and got["big"].strip() in got["line"]:

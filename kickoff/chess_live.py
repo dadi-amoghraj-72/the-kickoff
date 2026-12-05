@@ -157,6 +157,11 @@ def match_table(title, sub, games, now):
     if len(pair) < 2:
         return ""
     left, right = sorted(pair, key=lambda x: (not INDIAN_STARS.search(x), pair.index(x)))
+    said = {}                                  # the full name for sentences elsewhere (The Morning's Running Stories: full names, D's rule)
+    for g in games:
+        for x in (g["white"], g["black"]):
+            f_ = full(x)
+            said.setdefault(short(x), f_ if not re.search(r"\b\w\.?$", f_) or len(f_.split()[-1].rstrip(".")) > 1 else short(x))
     pts = {left: 0.0, right: 0.0}
     tb = {left: 0.0, right: 0.0}
     rows = ""
@@ -205,7 +210,7 @@ def match_table(title, sub, games, now):
     score_row = f"{esc(left)} {_points(pts[left])} \u2013 {_points(pts[right])} {esc(right)}"
     return (f'<div class="pts f1 chm"><div class="table-wrap"><table><colgroup><col style="width:8%"><col style="width:13%"><col style="width:21%"><col style="width:9%"><col style="width:15%"><col style="width:24%"><col style="width:10%"></colgroup>'
             f'<thead><tr><th class="tt" colspan="7">{esc(title)}{f"<span class=prog>{esc(sub)}</span>" if sub else ""}</th></tr></thead>'
-            f'<tbody><tr class="grp"><td colspan="7">{score_row}</td></tr>{rows}<tr><td class="note" colspan="7">{note}</td></tr></tbody></table></div></div>')
+            f'<tbody><tr class="grp"><td colspan="7" data-full="{esc(said.get(left, left))}|{esc(said.get(right, right))}">{score_row}</td></tr>{rows}<tr><td class="note" colspan="7">{note}</td></tr></tbody></table></div></div>')
 
 
 def match_blocks(source, now, stars=None):

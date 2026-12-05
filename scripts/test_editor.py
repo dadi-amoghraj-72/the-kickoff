@@ -209,5 +209,9 @@ why = []
 around.stories(None, items, now_, set(), why)
 check("no Story Of The Day says why", why == ["no Claude"], why)
 
+check("surname_only: 'Brentford's Ajer' refused when the source says Kristoffer Ajer; club words are not people (D, live page 6 Dec)",
+      editor.surname_only("VAR declined a shout against Brentford's Ajer.", "Kristoffer Ajer handled it. Manchester United won.") == ['"Ajer" alone: write the full name, Kristoffer Ajer']
+      and editor.surname_only("United are 18th.", "Manchester United won.") == []
+      and editor.surname_only("Jean-Eudes Gourna-Douath scored.", "Hull scored through Jean-Eudes Gourna-Douath.") == [])
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
