@@ -3780,6 +3780,433 @@
       ],
       "status": "South Africa won by 6 wkts (79b rem)"
     },
+    "espn-1525665": {
+      "innings": [
+        {
+          "batting": [
+            {
+              "b": 9,
+              "fours": 1,
+              "mark": "",
+              "name": "Jordan Hermann",
+              "out": "c †Litton Das b Rahman",
+              "r": 7,
+              "sixes": 0,
+              "sr": 77.77
+            },
+            {
+              "b": 15,
+              "fours": 3,
+              "mark": "",
+              "name": "Quinton de Kock",
+              "out": " b Rahman",
+              "r": 27,
+              "sixes": 2,
+              "sr": 180.0
+            },
+            {
+              "b": 13,
+              "fours": 5,
+              "mark": "",
+              "name": "Sinethemba Qeshile",
+              "out": "c †Litton Das b Ahmed",
+              "r": 20,
+              "sixes": 0,
+              "sr": 153.84
+            },
+            {
+              "b": 2,
+              "fours": 0,
+              "mark": "",
+              "name": "Dewald Brevis",
+              "out": "c Najmul Hossain Shanto b Rahman",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 114,
+              "fours": 12,
+              "mark": "",
+              "name": "Lhuan-dre Pretorius",
+              "out": " b Islam",
+              "r": 124,
+              "sixes": 3,
+              "sr": 108.77
+            },
+            {
+              "b": 131,
+              "fours": 6,
+              "mark": "",
+              "name": "Tristan Stubbs",
+              "out": "run out (Tanzid Hasan/†Litton Das)",
+              "r": 136,
+              "sixes": 6,
+              "sr": 103.81
+            },
+            {
+              "b": 9,
+              "fours": 1,
+              "mark": "",
+              "name": "Corbin Bosch",
+              "out": "c Ahmed b Islam",
+              "r": 10,
+              "sixes": 0,
+              "sr": 111.11
+            },
+            {
+              "b": 6,
+              "fours": 0,
+              "mark": "",
+              "name": "Nqobani Mokoena",
+              "out": "c Islam b Rahman",
+              "r": 12,
+              "sixes": 2,
+              "sr": 200.0
+            },
+            {
+              "b": 2,
+              "fours": 0,
+              "mark": "",
+              "name": "Bjorn Fortuin",
+              "out": "not out",
+              "r": 2,
+              "sixes": 0,
+              "sr": 100.0
+            },
+            {
+              "b": 1,
+              "fours": 0,
+              "mark": "(c)",
+              "name": "Keshav Maharaj",
+              "out": "not out",
+              "r": 2,
+              "sixes": 0,
+              "sr": 200.0
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 8.76,
+              "m": 0,
+              "name": "Shoriful Islam",
+              "nb": 0,
+              "o": 4.2,
+              "r": 38,
+              "w": 0,
+              "wd": 2
+            },
+            {
+              "eco": 9.4,
+              "m": 0,
+              "name": "Mustafizur Rahman",
+              "nb": 2,
+              "o": 10.0,
+              "r": 94,
+              "w": 4,
+              "wd": 3
+            },
+            {
+              "eco": 6.9,
+              "m": 1,
+              "name": "Khaled Ahmed",
+              "nb": 0,
+              "o": 10.0,
+              "r": 69,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 5.7,
+              "m": 0,
+              "name": "Mehidy Hasan Miraz",
+              "nb": 0,
+              "o": 10.0,
+              "r": 57,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 6.0,
+              "m": 0,
+              "name": "Tanvir Islam",
+              "nb": 0,
+              "o": 10.0,
+              "r": 60,
+              "w": 2,
+              "wd": 3
+            },
+            {
+              "eco": 5.82,
+              "m": 0,
+              "name": "Towhid Hridoy",
+              "nb": 0,
+              "o": 5.4,
+              "r": 33,
+              "w": 0,
+              "wd": 1
+            }
+          ],
+          "bowling_team": "Bangladesh",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 6,
+            "nb": 2,
+            "total": 17,
+            "w": 9
+          },
+          "fow": "",
+          "label": "",
+          "overs": 50.0,
+          "runs": 357,
+          "team": "South Africa",
+          "wickets": 8
+        },
+        {
+          "batting": [
+            {
+              "b": 14,
+              "fours": 2,
+              "mark": "",
+              "name": "Tanzid Hasan",
+              "out": "c †de Kock b Nortje",
+              "r": 23,
+              "sixes": 2,
+              "sr": 164.28
+            },
+            {
+              "b": 106,
+              "fours": 8,
+              "mark": "",
+              "name": "Najmul Hossain Shanto",
+              "out": " b Nortje",
+              "r": 113,
+              "sixes": 6,
+              "sr": 106.6
+            },
+            {
+              "b": 16,
+              "fours": 0,
+              "mark": "(c)",
+              "name": "Litton Das",
+              "out": "c †de Kock b Mokoena",
+              "r": 8,
+              "sixes": 1,
+              "sr": 50.0
+            },
+            {
+              "b": 7,
+              "fours": 1,
+              "mark": "",
+              "name": "Towhid Hridoy",
+              "out": "c Pretorius b Mokoena",
+              "r": 4,
+              "sixes": 0,
+              "sr": 57.14
+            },
+            {
+              "b": 4,
+              "fours": 0,
+              "mark": "",
+              "name": "Parvez Hossain Emon",
+              "out": "c Brevis b Mokoena",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 39,
+              "fours": 4,
+              "mark": "",
+              "name": "Yasir Ali",
+              "out": "c Qeshile b Bosch",
+              "r": 39,
+              "sixes": 2,
+              "sr": 100.0
+            },
+            {
+              "b": 39,
+              "fours": 2,
+              "mark": "",
+              "name": "Mehidy Hasan Miraz",
+              "out": "lbw b Fortuin",
+              "r": 34,
+              "sixes": 1,
+              "sr": 87.17
+            },
+            {
+              "b": 10,
+              "fours": 0,
+              "mark": "",
+              "name": "Tanvir Islam",
+              "out": "c †de Kock b Bosch",
+              "r": 2,
+              "sixes": 0,
+              "sr": 20.0
+            },
+            {
+              "b": 2,
+              "fours": 0,
+              "mark": "",
+              "name": "Khaled Ahmed",
+              "out": " b Nortje",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 2,
+              "fours": 0,
+              "mark": "",
+              "name": "Mustafizur Rahman",
+              "out": "not out",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 4.42,
+              "m": 0,
+              "name": "Anrich Nortje",
+              "nb": 0,
+              "o": 7.0,
+              "r": 31,
+              "w": 3,
+              "wd": 3
+            },
+            {
+              "eco": 6.14,
+              "m": 2,
+              "name": "Nqobani Mokoena",
+              "nb": 1,
+              "o": 7.0,
+              "r": 43,
+              "w": 3,
+              "wd": 0
+            },
+            {
+              "eco": 5.88,
+              "m": 0,
+              "name": "Corbin Bosch",
+              "nb": 0,
+              "o": 8.4,
+              "r": 51,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 6.16,
+              "m": 0,
+              "name": "Keshav Maharaj",
+              "nb": 0,
+              "o": 6.0,
+              "r": 37,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 6.57,
+              "m": 0,
+              "name": "Bjorn Fortuin",
+              "nb": 0,
+              "o": 7.0,
+              "r": 46,
+              "w": 1,
+              "wd": 1
+            },
+            {
+              "eco": 5.5,
+              "m": 0,
+              "name": "Tristan Stubbs",
+              "nb": 0,
+              "o": 4.0,
+              "r": 22,
+              "w": 0,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "South Africa",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 6,
+            "nb": 1,
+            "total": 11,
+            "w": 4
+          },
+          "fow": "",
+          "label": "",
+          "overs": 39.4,
+          "runs": 234,
+          "team": "Bangladesh",
+          "wickets": 10
+        }
+      ],
+      "potm": [
+        {
+          "name": "Tristan Stubbs",
+          "team": "South Africa"
+        }
+      ],
+      "standouts": [
+        {
+          "against": "Bangladesh",
+          "balls": 114,
+          "fours": 12,
+          "kind": "century",
+          "match": "South Africa vs Bangladesh, 2nd ODI, Bangladesh tour of South Africa 2026/27",
+          "name": "Lhuan-dre Pretorius",
+          "not_out": false,
+          "result": "South Africa won by 123 runs",
+          "runs": 124,
+          "sixes": 3,
+          "team": "South Africa"
+        },
+        {
+          "against": "Bangladesh",
+          "balls": 131,
+          "fours": 6,
+          "kind": "century",
+          "match": "South Africa vs Bangladesh, 2nd ODI, Bangladesh tour of South Africa 2026/27",
+          "name": "Tristan Stubbs",
+          "not_out": false,
+          "result": "South Africa won by 123 runs",
+          "runs": 136,
+          "sixes": 6,
+          "team": "South Africa"
+        },
+        {
+          "against": "South Africa",
+          "balls": 106,
+          "fours": 8,
+          "kind": "century",
+          "match": "South Africa vs Bangladesh, 2nd ODI, Bangladesh tour of South Africa 2026/27",
+          "name": "Najmul Hossain Shanto",
+          "not_out": false,
+          "result": "South Africa won by 123 runs",
+          "runs": 113,
+          "sixes": 6,
+          "team": "Bangladesh"
+        },
+        {
+          "against": "Bangladesh",
+          "economy": 4.43,
+          "kind": "economy",
+          "maidens": 0,
+          "match": "South Africa vs Bangladesh, 2nd ODI, Bangladesh tour of South Africa 2026/27",
+          "name": "Anrich Nortje",
+          "overs": 7.0,
+          "result": "South Africa won by 123 runs",
+          "runs_conceded": 31,
+          "team": "South Africa",
+          "wickets": 3
+        }
+      ],
+      "status": "South Africa won by 123 runs"
+    },
     "espn-1528703": {
       "innings": [
         {
@@ -23784,6 +24211,9 @@
     "espn-1525663|Marques Ackerman|bat150",
     "espn-1525663|Wiaan Mulder|5w",
     "espn-1525663|Wiaan Mulder|bat100",
+    "espn-1525665|Lhuan-dre Pretorius|bat100",
+    "espn-1525665|Najmul Hossain Shanto|bat100",
+    "espn-1525665|Tristan Stubbs|bat100",
     "espn-1528703|Mahli Beardman|5w",
     "espn-1528704|Tom Banton|bat100",
     "espn-1528705|Ben Duckett|bat100",
@@ -23863,6 +24293,7 @@
     "espn-1525662",
     "espn-1525663",
     "espn-1525664",
+    "espn-1525665",
     "espn-1528703",
     "espn-1528704",
     "espn-1528705",

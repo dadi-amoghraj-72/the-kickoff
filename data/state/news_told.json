@@ -1,45 +1,6 @@
 {
   "told": [
     {
-      "at": "2026-11-27T23:40:32.099431+00:00",
-      "club": "Arsenal",
-      "kind": "manager_sacked",
-      "names": [
-        "Renee",
-        "Slegers"
-      ]
-    },
-    {
-      "at": "2026-11-27T23:40:32.099431+00:00",
-      "club": "Manchester United",
-      "kind": "transfer_confirmed",
-      "names": [
-        "Bruno",
-        "Fernandes"
-      ]
-    },
-    {
-      "at": "2026-11-27T23:40:32.099431+00:00",
-      "club": "Arsenal",
-      "kind": "manager_sacked",
-      "names": [
-        "Renée",
-        "Slegers",
-        "Women"
-      ]
-    },
-    {
-      "at": "2026-11-27T23:40:32.099431+00:00",
-      "club": "Manchester United",
-      "kind": "transfer_confirmed",
-      "names": [
-        "Bruno",
-        "Fernandes",
-        "Man",
-        "Utd"
-      ]
-    },
-    {
       "at": "2026-11-29T23:32:15.364940+00:00",
       "club": "Arsenal",
       "kind": "injury",

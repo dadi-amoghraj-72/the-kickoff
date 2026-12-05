@@ -98,17 +98,21 @@
     "wr:swim:World record:short course:Women's 100m freestyle:49.47",
     "wr:swim:World record:short course:Women's 50m backstroke:25.03",
     "wr:swim:World record:short course:Women's 50m backstroke:25.04",
-    "https://en.chessbase.com/post/world-championship-2026-7"
+    "https://en.chessbase.com/post/world-championship-2026-7",
+    "chess:qfkdt8mn:table:2026-12-05",
+    "wr:swim:World record:short course:Men's 200m freestyle:1:38.42",
+    "wr:swim:World record:short course:Men's 50m backstroke:22.02",
+    "wr:swim:World record:short course:Men's 4 × 200m freestyle relay:6:38.39",
+    "wr:swim:World record:short course:Women's 4 × 200m freestyle relay:7:27.66",
+    "wr:swim:World record:short course:Mixed 4 × 50m freestyle relay:1:26.03",
+    "https://www.straitstimes.com/sport/alpine-skiing-odermatt-launches-downhill-title-defence-with-beaver-creek-win"
   ],
   "stories": {
     "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcEwzNFgweGVfRWtqcldzSHMzWFBIVzA0bmRCQUM2OTFwdDdOY1l3OHE0VUNiLUM4em5Xc2NHaUtwNVVuUDVoYkJ1ZnVJZF9uUXh2alhnZlh0YjFKZl9WUHNnM0t2ZnI3X2NJeS0xeUpCTmJhaEtZQVJEUXJZby03bHY2TEpyVkdMdkhXSVN3cDRlcGZkOUxvbUJzQUV0VXhRSkVZdkJNeXVlc3ZDWTZVNmZjTnM0RkFz?oc=5": "2026-12-03T00:30:05Z",
-    "https://sports.yahoo.com/wrestling/article/bronson-reeds-death-the-anger-over-wwes-response-and-the-complicated-road-forward-002132628.html": "2026-12-02T00:26:15Z"
+    "https://sports.yahoo.com/wrestling/article/bronson-reeds-death-the-anger-over-wwes-response-and-the-complicated-road-forward-002132628.html": "2026-12-02T00:26:15Z",
+    "https://www.thehindu.com/sport/world-chess-championsips-islombek-the-younger-sindarov-whose-sacrifice-paved-the-way-for-javokhir-to-succeed/article71778395.ece": "2026-12-05T00:30:07Z"
   },
   "told": [
-    {
-      "at": "2026-11-26T23:41:47Z",
-      "text": "German forward Laura Freigang received a 16-month suspension for three missed anti-doping whereabouts checks, so she will miss next year's women's World Cup, the German football federation announced."
-    },
     {
       "at": "2026-11-29T23:32:15Z",
       "text": "Javokhir Sindarov beat defending champion Gukesh Dommaraju in game five of the world chess championship in Geneva, the match's first decisive game, and now leads 3–2."
@@ -120,6 +124,10 @@
     {
       "at": "2026-12-03T21:54:01Z",
       "text": "World Championship Game 7: Gukesh regains his footing, Sindarov retains two-point lead"
+    },
+    {
+      "at": "2026-12-05T00:30:07Z",
+      "text": "Switzerland's Marco Odermatt won the men's World Cup downhill at Beaver Creek, starting his bid for a fourth straight downhill title, with Austria's Marco Schwarz second."
     }
   ],
   "ufc": {
