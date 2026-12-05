@@ -259,7 +259,7 @@ def extra_costs(stats):
         if isinstance(s, dict) and s.get("preview_cost"):
             total += float(s["preview_cost"])
             calls += 1
-    for sid, model in (("youngguns", None), ("around", settings.NEWS_MODEL), ("f1", settings.NEWS_MODEL), ("sportsnews", settings.NEWS_MODEL), ("editor", settings.EDITOR_MODEL)):        # F1: the grid penalties (kickoff/f1grid.py)
+    for sid, model in (("youngguns", None), ("around", settings.NEWS_MODEL), ("f1", settings.NEWS_MODEL), ("sportsnews", settings.NEWS_MODEL), ("editor", settings.EDITOR_MODEL), ("morning", settings.OVERVIEW_MODEL)):        # F1: the grid penalties (kickoff/f1grid.py)
         usage = (stats.get(sid) or {}).get("claude_usage") or ((stats.get(sid) or {}).get("claude_tokens") if sid == "f1" else None)
         if usage and (usage.get("input") or usage.get("output")):
             total += notes.cost(usage, model)
