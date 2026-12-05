@@ -221,7 +221,8 @@ def short_name(name):
 
 
 def full_line(p):
-    return f"{short_name(p['name'])} ({p['team']}): {line(p)}"
+    """Full names under a game (D, 2026-12-06: 'D. Mitchell' -> 'Donovan Mitchell'); a long line wraps to a second line. Tables keep 'initial + surname'."""
+    return f"{p['name']} ({p['team']}): {line(p)}"
 
 
 def standout_text(p, kinds, games, plays):
@@ -373,7 +374,7 @@ def game_notes(g, box, players, tracked, info):
         if p and not p["dnp"]:
             continue
         if p or info["teams"].get(pid) in teams:
-            out.append(dnp_text(pid, short_name(TRACKED.get(pid) or info["auto"].get(pid, pid)), p["team"] if p else info["teams"][pid], box, p))
+            out.append(dnp_text(pid, TRACKED.get(pid) or info["auto"].get(pid, pid), p["team"] if p else info["teams"][pid], box, p))
     return out
 
 
@@ -388,13 +389,22 @@ def day_label(d):
     return f"{d:%a} {d.day} {d:%b}"
 
 
+def live_clock(detail):
+    """ESPN's '2:59 - 1st' -> '1st quarter, 2:59 left'; 'Halftime' and anything else as it is."""
+    m = re.match(r"^\s*(\d+:\d+|\d+\.\d+)\s*-\s*(1st|2nd|3rd|4th|OT|\dOT)\s*$", detail or "")
+    if not m:
+        return detail
+    period = m.group(2) if "OT" in m.group(2) else f"{m.group(2)} quarter"
+    return f"{period}, {m.group(1)} left"
+
+
 def tag_text(g, many_days):
     """The small line above a game: its day (when the games span two), the Cup round or playoff note."""
     bits = []
     if many_days:
         bits.append(day_label(day_of(g)))
     if g["status"] == "live":
-        bits.append("In progress" + (f" · {g['detail']}" if g.get("detail") else ""))
+        bits.append("In progress" + (f" · {live_clock(g['detail'])}" if g.get("detail") else ""))
     if g["cup"]:
         bits.append("NBA Cup" if g["cup"] == "Championship" else f"NBA Cup · {g['cup']}")
     elif g["headline"]:

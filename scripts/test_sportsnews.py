@@ -35,7 +35,7 @@ check("Claude sees the stories already told this week", "ALREADY TOLD:" in asked
 check("a story older than seven days is not listed (and is forgotten)", "Old story" not in asked["listing"] and len(new_st["told"]) == 2, new_st["told"])
 check("the rule is in Claude's brief: never the same story or a follow-up", "same story or a follow-up" in asked["system"])
 check("coordinators, great ex-internationals as coaches and star quotes are in the brief", "offensive or defensive coordinator" in asked["system"] and "batting or bowling coach" in asked["system"] and "genuine star" in asked["system"])
-check("today's pick is remembered with its sentence, for tomorrow's check", new_st["told"][-1]["text"].startswith("The Wizards have sacked") and items[0]["text"].startswith("NBA: The Wizards have sacked"), new_st["told"][-1])
+check("today's pick is remembered with its line (the source's headline, D 2026-12-06), for tomorrow's check", new_st["told"][-1]["text"] == items[0]["text"][len("NBA: "):] and items[0]["text"].startswith("NBA: Wizards fire coach"), new_st["told"][-1])
 items2, _, _ = sportsnews.find(object(), NOW, {"seen": {}, "told": []}, fetched)
 check("nothing told yet: no ALREADY TOLD block", "ALREADY TOLD" not in asked["listing"])
 

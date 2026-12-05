@@ -63,7 +63,7 @@ check("with the season info the box gets a first row; all 18 games of the matchd
 day1 = roundup.round_info(league([4] * 18 + [3] * 18), "Matchday", 8)
 check("day 1 of a two-day matchday: 9 of 18 games played so far gives 'Rest on day 2' under Games played", roundup.lines(FACTS, 18, "night", day1)[1] == ("Games played", "9/18", "", "Rest on day 2"), (day1, roundup.lines(FACTS, 18, "night", day1)[1]))
 sunday = roundup.lines({**FACTS, "matches": FACTS["matches"][:3]}, 10, "day", mon)
-check("a league: 3 games played and 9 of 10 done this game week says the rest are still to play", sunday[1] == ("Games played", "3/10", "", "Rest still to play"), sunday[1])
+check("a league: 3 games played and 9 of 10 done this game week has no 'Rest still to play' line (D, 2026-12-06: 3/10 says it)", sunday[1] == ("Games played", "3/10", "", ""), sunday[1])
 whole = roundup.lines(FACTS, 9, "night", {"label": "Game week", "number": 9, "total": 38, "so_far": 9, "size": 9})
 check("a whole round played in one go has no second line", whole[1] == ("Games played", "9/9", "", ""), whole[1])
 check("the box is the same rows in the same order", [x[0] for x in roundup.lines(FACTS, 18, "night", cl)] == ["Matchday", "Games played", "Underdogs won", "Biggest upset", "Best game"])

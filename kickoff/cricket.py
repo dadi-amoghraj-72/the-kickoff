@@ -313,6 +313,52 @@ def patch_series(rows, current):
     return out
 
 
+def folded_scorecard(m, html):
+    """A finished match's full scorecard behind one tap, both teams' batting and bowling inside (D, 2026-12-06); a Test in progress stays open (it is the
+    live story). The scores and the player of the match stay above it."""
+    if not html or not m.get("matchEnded"):
+        return html
+    return f'<details class="ref"><summary>Full scorecard</summary>{html}</details>'
+
+
+# Where a series match is played, for its start time in Singapore time (D, 2026-12-06: "Starts at 13:30 local time" -> "7:30pm SGT"). Time zones by city, so
+# summer time is right on the match's own date; a city not listed keeps ESPN's local time and says where.
+_TZ = {"Africa/Johannesburg": "Cape_Town Johannesburg Centurion Durban Gqeberha Paarl East_London KuGompo_City Bloemfontein Potchefstroom Kimberley",
+       "Asia/Kolkata": "Mumbai Delhi Kolkata Chennai Bengaluru Hyderabad Ahmedabad Pune Lucknow Dharamsala Rajkot Indore Nagpur Ranchi Visakhapatnam "
+                       "Guwahati Mohali Mullanpur Jaipur Thiruvananthapuram Raipur Cuttack",
+       "Asia/Colombo": "Colombo Kandy Galle Dambulla Pallekele Hambantota", "Asia/Dhaka": "Mirpur Dhaka Chattogram Sylhet",
+       "Asia/Karachi": "Karachi Lahore Rawalpindi Multan Faisalabad", "Asia/Dubai": "Dubai Abu_Dhabi Sharjah",
+       "Australia/Sydney": "Sydney Canberra", "Australia/Melbourne": "Melbourne Geelong", "Australia/Brisbane": "Brisbane Gold_Coast Cairns",
+       "Australia/Adelaide": "Adelaide", "Australia/Perth": "Perth", "Australia/Hobart": "Hobart", "Australia/Darwin": "Darwin",
+       "Pacific/Auckland": "Auckland Wellington Christchurch Hamilton Napier Mount_Maunganui Tauranga Dunedin Nelson Queenstown",
+       "Europe/London": "London Birmingham Manchester Leeds Nottingham Southampton Bristol Cardiff Chester-le-Street Taunton Hove Chelmsford",
+       "America/Port_of_Spain": "Port_of_Spain Tarouba", "America/Barbados": "Bridgetown", "America/Jamaica": "Kingston",
+       "America/Antigua": "North_Sound St_John's", "America/Guyana": "Providence Georgetown", "America/St_Lucia": "Gros_Islet",
+       "Africa/Harare": "Harare Bulawayo", "Asia/Kabul": "Kabul"}
+CITY_TZ = {city.replace("_", " "): tz for tz, cities in _TZ.items() for city in cities.split()}
+
+
+def series_start(starts, venue, day=""):
+    """'Starts at 13:30 local time' at Cape Town on 'Dec 7 2026' -> '7:30pm SGT'; '' when there is no time; a city we do not know keeps the local time and the place."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    m = re.search(r"(\d{1,2}):(\d{2})", starts or "")
+    if not m:
+        return starts or ""
+    d = re.match(r"([A-Z][a-z]{2}) (\d{1,2})(?:-\d{1,2})? (\d{4})$", day or "")
+    if venue not in CITY_TZ or not d:
+        return f"{m.group(1)}:{m.group(2)} local time{f' ({venue})' if venue else ''}"
+    local = datetime.strptime(f"{d.group(1)} {d.group(2)} {d.group(3)} {m.group(1)}:{m.group(2)}", "%b %d %Y %H:%M").replace(tzinfo=ZoneInfo(CITY_TZ[venue]))
+    t = local.astimezone(ZoneInfo("Asia/Singapore"))
+    return f"{t.hour % 12 or 12}{f':{t.minute:02d}' if t.minute else ''}{'am' if t.hour < 12 else 'pm'} SGT"
+
+
+def series_result(text):
+    """ESPN's series-page result in words: 'South Africa won by 6 wkts (79b rem)' -> 'South Africa won by 6 wickets, with 79 balls to spare'."""
+    text = re.sub(r"\s*\((\d+)b rem\)", r", with \1 balls to spare", text or "")
+    return re.sub(r"\bwkts?\b", lambda m: "wickets" if m.group(0) == "wkts" else "wicket", text)
+
+
 def series_html(rows, fmt, current=None):
     """A bilateral series as a series-style table (render.series_table) for one format: the two teams (the first listed match's order) with their wins either side
     of the word 'series', and a row for every match of the series made in advance: its number and date, both scores and the result under it once played (the
@@ -322,7 +368,9 @@ def series_html(rows, fmt, current=None):
     games = [g for g in patch_series(rows, current) or [] if g["format"] == label]
     if not games:
         return ""
-    left, right = (t["name"] for t in games[0]["teams"])
+    firsts = [g["teams"][0]["name"] for g in games]
+    left = max(dict.fromkeys(firsts), key=firsts.count)                 # the side most matches list first (the home side), so the box reads like the scorecard
+    right = next(t["name"] for t in games[0]["teams"] if t["name"] != left)
     wins = {left: 0, right: 0}
     body = []
     for g in games:
@@ -332,9 +380,10 @@ def series_html(rows, fmt, current=None):
             won = next((n for n in (left, right) if g["result"].startswith(n + " won")), None)
             if won:
                 wins[won] += 1
-            body.append({"mid": f"{g['n']} {label} · {day}", "a": sc.get(left, ""), "b": sc.get(right, ""), "win": "a" if won == left else "b" if won == right else None, "notes": [r.esc(wname(g["result"]))]})
+            body.append({"mid": f"{g['n']} {label} · {day}", "a": sc.get(left, ""), "b": sc.get(right, ""), "win": "a" if won == left else "b" if won == right else None, "notes": [r.esc(wname(series_result(g["result"])))]})
         else:
-            body.append({"mid": f"{g['n']} {label} · {day}" + (f" · {g['starts']}" if g["starts"] else ""), "pre": True})
+            when = series_start(g["starts"], g.get("venue"), g["date"])
+            body.append({"mid": f"{g['n']} {label} · {day}" + (f" · {when}" if when else "") + (f" · {g['venue']}" if g.get("venue") in CITY_TZ else ""), "pre": True})
     return r.series_table(f"{wname(left)} v {wname(right)} · {label} series", wname(left), wname(right), wins[left], wins[right], "series", body, "sm tst" if fmt == "test" else "sm")
 
 
@@ -378,7 +427,7 @@ def result_html(m, entry=None, series="", from_innings=0, now=None, pos=None):
     line = (f'<strong class="state">{r.esc(where)}</strong>' + (f" \u00b7 {r.esc(result)}" if result else "")) if where else r.esc(result)
     return (f'<li>{flag}<span class="cm">{names}{" · " + r.esc(first) if first else ""}</span>'
             f'<span class="cr">{live}{line}</span><span class="cs">{scores_html(m)}</span>{potm_html(entry, ended_)}{subs_html(entry)}{kohli_note(entry)}'
-            f'{full_scorecard_html(entry["innings"], from_innings) if full else ""}{match_summary_html(entry["innings"], result_row(m.get("status"), m.get("teams"))) if full and m.get("matchType") == "test" and m.get("matchEnded") else ""}'
+            f'{folded_scorecard(m, full_scorecard_html(entry["innings"], from_innings)) if full else ""}{match_summary_html(entry["innings"], result_row(m.get("status"), m.get("teams"))) if full and m.get("matchType") == "test" and m.get("matchEnded") else ""}'
             f'{standouts_html(entry["standouts"], inline=True) if full else ""}{series}</li>')
 
 
@@ -585,7 +634,7 @@ def full_scorecard_html(innings, from_index=0):
         if brows:
             out += (f'<div class="table-wrap"><table class="sc"><thead><tr><th>Bowling</th><th class="n">O</th><th class="n">M</th>'
                     f'<th class="n">R</th><th class="n">W</th><th class="n">Econ</th><th class="n">WD</th><th class="n">NB</th></tr></thead><tbody>{brows}</tbody></table></div>')
-    return out
+    return out.replace("\u2020", "")          # no wicketkeeper dagger: in our font it read as a "t" ("tde Kock", D 2026-12-06)
 
 
 def innings_close_html(inn):

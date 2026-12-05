@@ -32,7 +32,7 @@ def lines(facts, round_size, period="day", info=None):
         out.append((info["label"], f"{info['number']}/{info['total']}", "", ""))
     sub = ""
     if info and info["so_far"] < info["size"]:
-        sub = "Rest on day 2" if info["label"] == "Matchday" else "Rest still to play"
+        sub = "Rest on day 2" if info["label"] == "Matchday" else ""         # "Rest still to play" cut (D, 2026-12-06): 4/10 already says it
     elif info and len(rows) < round_size:
         sub = f"{info['label']} complete"
     out.append(("Games played", f"{len(rows)}/{round_size}", "", sub))
@@ -55,7 +55,7 @@ def lines(facts, round_size, period="day", info=None):
 
 
 def html(facts, round_size, period="day", info=None):
-    """The box. Empty when there were no matches, so a league with nothing to report has no box."""
-    if not facts or not facts["matches"]:
+    """The box. Empty when fewer than two matches were played, so a league with nothing to sum up has no box."""
+    if not facts or len(facts["matches"]) < 2:            # D, 2026-12-06: one game played makes a box that says the same game twice
         return ""
     return r.summary_box(lines(facts, round_size, period, info))

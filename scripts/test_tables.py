@@ -42,10 +42,10 @@ check("unchanged table leaves the snapshot alone", st3 == st2)
 moved = copy.deepcopy(PL)
 moved[10]["points"] += 3
 html4, st4 = tables.tables_html({"eng.1": moved}, st2, THU, LEAGUES)
-check("changed table shows top 6 only (6 rows, the header and the title row 'Table (top 6 only)', D 2026-11-08)", html4.count("<tr") == 8 and '(top 6 only)</th>' in html4, html4.count("<tr"))
-outside = [x for x in PL[6:] if tables.is_listed(x["id"])]
-check("line names the listed clubs outside the top 6",
-      all(tables.code(x["id"]) in html4 for x in outside) and "Other major clubs: " in html4, [x["team"] for x in outside])
+check("changed table: every row is in the page, the rows past the top 6 folded ('xtra') behind 'Show full table' (D, 2026-12-06)", html4.count("<tr") == 22 and html4.count('class="xtra"') + html4.count('xtra"') >= 1 and "Show full table" in html4 and "Show top 6 only" in html4, html4.count("<tr"))
+check("no 'Other major clubs' line any more", "Other major clubs" not in html4)
+other, _ = tables.one("Table", moved, None, THU, top_n=3)
+check("another league folds after the top 3", other.count('<tr class="xtra') + other.count(' xtra"') == len(moved) - 3 - sum(1 for x in moved[3:] if tables.is_arsenal(x)) and "Show top 3 only" in other, other.count("xtra"))
 check("changed table updates the snapshot to today", st4["eng.1"]["published"] == "2026-11-05")
 check("'No change since' now uses the new publish day",
       "since Thursday" in tables.tables_html({"eng.1": moved}, st4, date(2026, 11, 6), LEAGUES)[0])
@@ -102,7 +102,7 @@ check("a team that did not move shows a dash (20 rows minus the 5 that moved = 1
 check("an unchanged table is still just 'No change since', no arrows", "No change since" in tables.tables_html({"eng.1": PL}, first_state, THU, LEAGUES)[0])
 top6, _ = tables.tables_html({"eng.1": PL}, prev_state, THU, LEAGUES)
 check("movement works with the pure helper: movement(x, {id: 4}) for a team now 3rd is ▲1, for one now 3rd that was 3rd is –, with no earlier table it is blank", tables.movement({"id": "a", "rank": 3}, {"a": 4}) == "▲1" and tables.movement({"id": "a", "rank": 3}, {"a": 3}) == "–" and tables.movement({"id": "a", "rank": 3}, None) == "" and tables.movement({"id": "a", "rank": 3}, {"b": 1}) == "" and tables.movement({"id": "a", "rank": 5}, {"a": 2}) == "▼3")
-check("no game colours in a league table, full or top-6 view: all white", "gc" not in tables.tables_html({"eng.1": PL}, {}, WED, LEAGUES)[0] and "gc" not in tables.tables_html({"eng.1": PL}, prev_state, THU, LEAGUES)[0] and "<span" not in tables.tables_html({"eng.1": PL}, {}, WED, LEAGUES)[0] and "▲" in tables.tables_html({"eng.1": PL}, prev_state, THU, LEAGUES)[0])
+check("no game colours in a league table, full or top-6 view: all white", "gc" not in tables.tables_html({"eng.1": PL}, {}, WED, LEAGUES)[0] and "gc" not in tables.tables_html({"eng.1": PL}, prev_state, THU, LEAGUES)[0] and "<span" not in tables.tables_html({"eng.1": PL}, {}, WED, LEAGUES)[0].split("<details")[0] and "▲" in tables.tables_html({"eng.1": PL}, prev_state, THU, LEAGUES)[0])
 
 # ---- D, 2026-11-04: Arsenal's row in gold in a league table, nobody else's ----
 full = tables.block("Premier League", PL, {"mode": "full"})
@@ -117,7 +117,7 @@ _wsl = [_mk(1, "Man City", "382x", "MCI"), _mk(2, "Chelsea", "363x", "CHE"), _mk
         _mk(6, "Brighton", "2", "BHA"), _mk(7, "Aston Villa", "3", "AVL"), _mk(8, "Everton", "4", "EVE"), _mk(9, "Arsenal", "19973", "ARS"), _mk(10, "Liverpool", "364x", "LIV")]
 _h = tables.block("Table", _wsl, {"mode": "top6"})
 check("D, 2026-11-08: Arsenal outside the top 6 get their own row in the table, set apart and in gold (Arsenal Women 9th in the WSL)",
-      _h.count("<tr") == 9 and '<tr class="hl gapabove"><td class="n">9</td><td class="">Arsenal</td>' in _h and "Aston Villa" not in _h, _h[-600:])
+      '<tr class="hl gapabove"><td class="n">9</td><td class="">Arsenal</td>' in _h and '<tr class="xtra"><td class="n">7</td><td class="">Aston Villa</td>' in _h, _h[-600:])
 check("and are not repeated in the 'Other major clubs' line", "Other major clubs" not in _h or "ARS" not in _h.split("Other major clubs")[1])
 _top = tables.block("Table", [_wsl[8]] + _wsl[:8], {"mode": "top6"})
 check("Arsenal inside the top 6: no extra row", _top.count("gapabove") == 0)

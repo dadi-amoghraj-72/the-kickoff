@@ -66,7 +66,7 @@ check("every match with goals gets a scorecard, each side under its own team",
       html.count('class="gh"') + html.count('class="ga"') == with_goals and with_goals >= 12, (html.count('class="gh"'), html.count('class="ga"'), with_goals))
 row = next(x for x in html.split("<li>") if "Arsenal" in x)
 check("Arsenal's scorecard shows both teams' scorers under their own side",
-      "Davies 35&#x27;</span>, <span class=\"p\">Kane 61&#x27; (pen)" in row.split('class="ga"')[0] and "Eze 25&#x27;</span>, <span class=\"p\">Rice 82&#x27;" in row.split('class="ga"')[1], row)
+      "Davies 35&#x27;,</span> <span class=\"p\">Kane 61&#x27; (pen)" in row.split('class="ga"')[0] and "Eze 25&#x27;,</span> <span class=\"p\">Rice 82&#x27;" in row.split('class="ga"')[1], row)
 listed_sides = sum(1 for m in wed for side in ("home", "away") if m[side]["id"] in champions.scoreboard_highlight)
 check("every listed club's name is in bold in the scoreboard, and nobody else's",
       '<span class="mine">Arsenal</span>' in html and html.count('class="mine"') == listed_sides >= 5 and '<span class="mine">Lille</span>' not in html, (html.count('class="mine"'), listed_sides))

@@ -101,7 +101,7 @@ check("independent: the real Test's four innings totals from the page (329, 429,
 st = ck.series_html(SA_ROWS, "test", current=sa_m)
 raw_wins = {"Australia": sum(1 for g in SA_ROWS if g["format"] == "Test" and g["result"].startswith("Australia won")), "South Africa": sum(1 for g in SA_ROWS if g["format"] == "Test" and g["result"].startswith("South Africa won"))}
 check("the Test series table: 'Australia v South Africa · Test series', the series stands Australia 1, South Africa 2 (counted from the raw results), the dates are ranges ('27–31 Oct'), the second Test's ampersand is clean, and only Tests are in it (no ODI row)",
-      raw_wins == {"Australia": 1, "South Africa": 2} and "Test series" in st and '<span class="ws">1</span>' in st and '<span class="ws">2</span>' in st and st.index('<span class="ws">1</span>') < st.index('<span class="ws">2</span>')
+      raw_wins == {"Australia": 1, "South Africa": 2} and "Test series" in st and '<span class="ws">1</span>' in st and '<span class="ws">2</span>' in st and (st.index('<span class="ws">1</span>') < st.index('<span class="ws">2</span>')) == (st.index("Australia") < st.index("South Africa"))
       and "27–31 Oct" in st and "&amp;amp;" not in st and "inns &amp; 31 runs" in st and "ODI" not in st, st[:300])
 stale_rows = [dict(g) for g in SA_ROWS]
 stale_rows[5] = dict(stale_rows[5], result="South Africa require 90 runs", teams=[dict(t, score="1/0") for t in stale_rows[5]["teams"]])
@@ -111,8 +111,8 @@ check("a stale series row for the match being reported (ESPN's page caught mid-m
 nz_rows = [{"n": "1st", "format": "ODI", "venue": "Auckland", "date": "Nov 4 2026", "teams": [{"name": "New Zealand", "abbr": "NZ", "score": "185"}, {"name": "India", "abbr": "IND", "score": "103/1"}], "result": "India require 40 runs", "starts": None},
            {"n": "2nd", "format": "ODI", "venue": "Hamilton", "date": "Nov 7 2026", "teams": [{"name": "New Zealand", "abbr": "NZ", "score": ""}, {"name": "India", "abbr": "IND", "score": ""}], "result": None, "starts": "Starts at 15:00 local time"}]
 odi_html = ck.series_html(nz_rows, "odi", current=dls_m)
-check("D's 4 November series table: the stale 1st-ODI row ('185 v 103/1*, India require 40 runs', series 0-0) is replaced by our result, so India lead 1-0 with 'India won by 5 wickets (DLS)' and 143/5 against 185; the 2nd ODI is still to come",
-      "India require" not in odi_html and "India won by 5 wickets (DLS)" in odi_html and "143/5" in odi_html and '<span class="ws">1</span>' in odi_html and "Starts at 15:00" in odi_html, odi_html[:300])
+check("D's 4 November series table: the stale 1st-ODI row ('185 v 103/1*, India require 40 runs', series 0-0) is replaced by our result, so India lead 1-0 with 'India won by 5 wickets (DLS)' and 143/5 against 185; the 2nd ODI is still to come, its start in Singapore time (15:00 in Hamilton is 10am SGT, D 2026-12-06)",
+      "India require" not in odi_html and "India won by 5 wickets (DLS)" in odi_html and "143/5" in odi_html and '<span class="ws">1</span>' in odi_html and "10am SGT" in odi_html and "Hamilton" in odi_html, odi_html[:300])
 inn_html = ck.full_scorecard_html(ck.slim_card({"scorecard": sa_card[:1]}, sa_m))
 check("the 4s and 6s headings are lower-case 4s and 6s (a class switches off the capitals), and the strike rate heading is SR", '<th class="n lc">4s</th><th class="n lc">6s</th><th class="n">SR</th>' in inn_html)
 rows_last = inn_html.split("<tbody>")[1].split("</tbody>")[0].split("<tr")[-2:]

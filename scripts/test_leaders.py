@@ -65,15 +65,15 @@ one = lambda n, c, v: [{"name": n, "club": c, "value": v}]  # noqa: E731
 html = leaders.leaders_html(one("Erling Haaland", "MCI", 9), one("Florian Wirtz", "LIV", 6), one("Bart Verbruggen", "BHA", 6))
 check("three labelled lines in order, with Top CS", html.index("Top Scorer") < html.index("Top Assists") < html.index("Top CS"))
 check("single leader: number first, then full name and club code",
-      '<span class="n">09</span><span class="who"><span class="p">Erling Haaland (MCI)</span></span>' in html, html)
+      '<span class="n">9</span><span class="who"><span class="p">Erling Haaland (MCI)</span></span>' in html, html)
 check("every club shows as a code, never a full club name", "Manchester" not in html and "(BHA)" in html)
 tied = leaders.leaders_html([], [{"name": "Pascal Gross", "club": "BHA", "value": 4}, {"name": "Evanilson", "club": "BOU", "value": 4},
                                 {"name": "Declan Rice", "club": "ARS", "value": 4}, {"name": "Dan Ndoye", "club": "BOU", "value": 4}], [])
-check("a tie: number first, then surnames with codes, each player kept together",
-      '<span class="n">04</span><span class="who"><span class="p">Gross (BHA)</span>, <span class="p">Evanilson (BOU)</span>, '
-      '<span class="p">Rice (ARS)</span>, <span class="p">Ndoye (BOU)</span></span>' in tied, tied)
-check("numbers are zero-padded to two digits, so 9 and 15 line up",
-      '<span class="n">09</span>' in html and '<span class="n">15</span>' in leaders.leaders_html(one("A B", "X", 15), [], []))
+check("a tie: number first, then full names with codes, each player kept together (D, 2026-12-06)",
+      '<span class="n">4</span><span class="who"><span class="p">Pascal Gross (BHA)</span>, <span class="p">Evanilson (BOU)</span>, '
+      '<span class="p">Declan Rice (ARS)</span>, <span class="p">Dan Ndoye (BOU)</span></span>' in tied, tied)
+check("numbers are not zero-padded (the grid lines them up)",
+      '<span class="n">9</span>' in html and '<span class="n">15</span>' in leaders.leaders_html(one("A B", "X", 15), [], []))
 check("no 'Tied' wording", "Tied" not in tied)
 check("empty stats are left out", "Top Scorer" not in tied and "Top CS" not in tied)
 check("surnames", [leaders.surname(n) for n in ("Erling Haaland", "Kevin De Bruyne", "Virgil van Dijk", "Ederson", "Vinícius Júnior",

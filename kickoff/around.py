@@ -123,7 +123,9 @@ STORY_SYSTEM = """You pick the Story Of The Day for The Kickoff, a personal dail
 Pick the ONE story a keen sports fan would most want to tell a friend about: a human-interest story, a surprise, a record, a feature or big non-routine news from any sport.
 Skip match reports and results (the digest already has them), previews, routine transfer talk, gossip and anything you are unsure about. Write TWO or THREE sentences
 (at most 60 words) in your own words from the headline and blurb only, adding nothing from memory and never copying a run of more than five words. No hype, no emojis.
+Never name or mention the outlet, the report or the headline ("The Athletic reports", "according to"): tell the story itself (D, 2026-12-06).
 Return the item's number and the text. If nothing is genuinely interesting, return no pick."""
+OUTLET_TALK = re.compile(r"\b(The Athletic|ESPN|BBC|Guardian|Sky Sports|Reuters|AP|headlines?|according to|reportedly|reports? (?:say|says|said|that)|is reported)\b", re.I)
 STORY_SCHEMA = {"type": "object", "properties": {"picks": {"type": "array", "items": {"type": "object", "properties": {"n": {"type": "integer"}, "text": {"type": "string"}},
                 "required": ["n", "text"], "additionalProperties": False}}}, "required": ["picks"], "additionalProperties": False}
 
@@ -319,6 +321,8 @@ def stories(client, items, now, shown, log=None):
             p = pool[x["n"] - 1]
             facts = {"headline": p["title"], "blurb": p["text"], "clubs": [], "source": p["source"], "length": notes.TIERS["standard"][0]}
             bad = notes.check_note(x["text"], facts) + (["it copies a run of six or more words from the item"] if notes.copied_run(x["text"], [p["title"], p["text"]]) else [])
+            if OUTLET_TALK.search(x["text"]) or (p.get("source") and p["source"].lower() in x["text"].lower()):
+                bad.append("it names the outlet or the report: tell the story itself")      # D, 2026-12-06
             if not bad:
                 out.append({"text": x["text"].strip(), "link": p["link"], "source": p["source"]})
             else:

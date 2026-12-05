@@ -78,8 +78,8 @@ sportsnews.notes.call_json = lambda client, system, schema, content, model=None:
     {"n": 1, "summary": "Hardik Pandya and Arshdeep Singh have swapped teams, Mumbai Indians and Punjab Kings, for IPL 2027."}, {"n": 2, "summary": "Racing Bulls have kept Liam Lawson and Arvid Lindblad for 2027."},
     {"n": 9, "summary": "nonsense"}]}, {"input": 100, "output": 20})
 items, st, usage = sportsnews.find(Fake(), now, {}, fetched)
-check("Claude's picks, labelled by sport, with the link", [i["text"] for i in items] == ["Cricket: Hardik Pandya and Arshdeep Singh have swapped teams, Mumbai Indians and Punjab Kings, for IPL 2027.",
-                                                                                       "F1: Racing Bulls have kept Liam Lawson and Arvid Lindblad for 2027."] and all(i["us"] for i in items), items)
+check("Claude's picks, labelled by sport, each as the source's headline (D, 2026-12-06: never a rewritten summary)", [i["text"] for i in items] == ["Cricket: IPL 2027: MI and PBKS complete Hardik Pandya-Arshdeep Singh swap",
+                                                                                       "F1: Lindblad and Lawson to continue at Racing Bulls"] and all(i["us"] for i in items), items)
 check("a summary that fails the checks (an invented name) falls back to the source's headline",
       sportsnews.check("Sachin Tendulkar has joined Racing Bulls.", fetched["F1"][0]) != [])
 check("every candidate is now seen; usage recorded", set(st["seen"]) == {"IPL 2027: MI and PBKS complete Hardik Pandya-Arshdeep Singh swap", "Lindblad and Lawson to continue at Racing Bulls"} and usage["input"] == 100)

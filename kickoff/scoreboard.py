@@ -4,6 +4,7 @@ Home team on the right-aligned left, gold score in the middle, away team on the 
 under his own team, a repeat scorer is listed once with all his minutes, penalties are tagged (pen) and own goals
 (OG). Clubs in `highlight` have their names in bold."""
 from kickoff import render as r
+from kickoff.clubs import grid_name
 from kickoff.clubs import CLUBS
 from kickoff.leaders import surname
 
@@ -27,7 +28,8 @@ def scorers(m, side):
 
 def scorers_html(m, side):
     """Each scorer kept together on one line, so a long list wraps between players, never inside one."""
-    return ", ".join(f'<span class="p">{r.esc(e)}</span>' for e in scorer_entries(m, side))
+    entries = scorer_entries(m, side)          # the comma inside each scorer, so a line never starts with one (6 Dec 2026)
+    return " ".join(f'<span class="p">{r.esc(e)}{"," if i < len(entries) - 1 else ""}</span>' for i, e in enumerate(entries))
 
 
 # The clubs in bold: our 17 listed clubs and Arsenal Women (ESPN id 19973).
@@ -45,8 +47,8 @@ def scores_html(matches, highlight=HIGHLIGHT):
     items = []
     for m in matches:
         star = lambda side: DOG if m.get("dog") == side else ""  # noqa: E731
-        name = lambda side: ((f'<span class="mine">{r.esc(m[side]["short"])}</span>'  # noqa: E731
-                              if m[side]["id"] in highlight else r.esc(m[side]["short"])) + star(side))
+        name = lambda side: ((f'<span class="mine">{r.esc(grid_name(m[side], bold=True))}</span>'  # noqa: E731
+                              if m[side]["id"] in highlight else r.esc(grid_name(m[side]))) + star(side))
         row = (f'<span class="h">{name("home")}</span><span class="s">{m["home_score"]}–{m["away_score"]}</span>'
                f'<span>{name("away")}</span>')
         home, away = scorers_html(m, "home"), scorers_html(m, "away")

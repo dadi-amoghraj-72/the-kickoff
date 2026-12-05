@@ -1,11 +1,14 @@
 """NFL: the week's scoreboard, weekly leaders by position group, highlights, a computed Player of the Week, division tables and (from week 14)
 the playoff picture. All by code from exact data, so no Claude cost.
 
-Edition rhythm (the edition's Singapore weekday decides the extras; a scoreboard of the whole week, with games still to play marked YTP,
-appears whenever games have newly finished, and always on Wednesday):
-  Mon  Sunday's games, weekly leaders so far, highlights.   Tue  the Sunday-night game and any others, highlights.
-  Wed  the whole week's scoreboard, weekly leaders again (late-game entries marked "new", or a line saying nothing changed), highlights of the
-       Monday-night game, Player of the Week, division tables and, from week 14, the playoff picture.   Sat  Thursday night's game.
+Edition rhythm (D, 2026-12-06; the edition's Singapore weekday decides; only games new since the last edition get a scoreboard, no YTP rows):
+  Mon  Sunday's games (with the week's box), then Sunday and Monday night still to come in one line, then the weekly leaders.
+  Tue  the Sunday-night game only; the leaders only if their top three changed (new names marked).
+  Wed  the Monday-night game, then the week's wrap: Top Performances, the weekly leaders, division tables, from week 14 the playoff picture, and
+       every result of the week behind one tap ("All Week N results").
+  Fri, Sat  any game new since the last edition (Thursday night's on Saturday), then Key Games: the Sunday and Monday night games, one pick per
+       Sunday slate (a division game between two teams in playoff places, else the best combined record), any Jaguars or Steelers game, and any
+       other stand-alone game (Thursday, Saturday, Christmas).
 Which games are new is decided by the state ({"reported": [game ids]}), not the clock, so nothing is lost or shown twice."""
 import re
 from datetime import datetime, timedelta, timezone
@@ -165,7 +168,7 @@ def summary_html(games, played, total):
     best game (teams and score only)."""
     if not total:
         return ""
-    items = [("Games played", f"{played}/{total}", "", "Rest still to play" if played < total else "")]
+    items = [("Games played", f"{played}/{total}", "", "")]
     known = [g for g in games if g["status"] == "final" and g.get("dog")]
     if known:
         items.append(("Underdogs won", f"{sum(1 for g in known if underdog_win(g))}/{len(known)}", "", ""))
@@ -464,6 +467,8 @@ def star_score(p):
     big = (n(p, "rushing", "YDS") >= STAR_YARDS or n(p, "receiving", "YDS") >= STAR_YARDS or n(p, "passing", "YDS") >= STAR_PASS
            or tds + n(p, "passing", "TD") >= 3 or n(p, "defensive", "SACKS") >= 2.5 or n(p, "interceptions", "INT") >= 2
            or n(p, "defensive", "TD") + n(p, "interceptions", "TD") + returns(p)[1] >= 1)
+    if n(p, "passing", "INT") > n(p, "passing", "TD"):       # D, 2026-12-06: more interceptions than touchdowns is never a star night (Mahomes, 315 yards, 0 TD, 2 INT)
+        return 0.0
     sc = 50 + points(p)
     return round(min(97, max(70, sc)) if big else min(69, sc), 1)
 
@@ -680,6 +685,93 @@ def playoff_html(standings, seeds_shown=10, before=None):
     return out
 
 
+# ---- Key Games and the week's lines (D, 2026-12-06) ----------------------------------------------
+
+SGT = ZoneInfo("Asia/Singapore")
+
+
+def sgt_when(g):
+    """'Sun 2am' / 'Mon 9:15am': the kickoff in Singapore time."""
+    t = g["date"].astimezone(SGT)
+    return f"{t:%a} {t.hour % 12 or 12}{f':{t.minute:02d}' if t.minute else ''}{'am' if t.hour < 12 else 'pm'}"
+
+
+def game_label(g):
+    """'Sunday Night Football', 'Monday Night Football', 'Thursday Night Football', 'Saturday game', 'Christmas Day game', or '' for a Sunday daytime game."""
+    et = g["date"].astimezone(ET)
+    if et.month == 12 and et.day == 25:
+        return "Christmas Day game"
+    day, night = et.strftime("%A"), et.hour >= 19
+    if day == "Sunday":
+        return "Sunday Night Football" if night else ""
+    if day in ("Monday", "Thursday"):
+        return f"{day} Night Football"
+    return f"{day} game"
+
+
+def wins_of(record):
+    """'7-5' -> 7.0; '6-5-1' -> 6.5; '' -> 0."""
+    parts = [int(x) for x in re.findall(r"\d+", record or "")]
+    return (parts[0] + (parts[2] / 2 if len(parts) > 2 else 0)) if parts else 0.0
+
+
+def key_games(games, ranks=None):
+    """[(game, why)] in kickoff order: Sunday and Monday night and every other stand-alone game, one pick per Sunday daytime slate (a division game between
+    two teams in playoff places, else the best combined record), and any game of D's teams."""
+    seeds = (ranks or {}).get("seeds") or {}
+    todo = [g for g in games if g["status"] == "scheduled"]
+    picks = {}
+    for g in todo:
+        lab = game_label(g)
+        if lab:
+            picks[g["id"]] = (g, lab)
+        elif g["away"]["abbr"] in MY_TEAMS or g["home"]["abbr"] in MY_TEAMS:
+            picks[g["id"]] = (g, "Your team")
+    slates = {}
+    for g in todo:
+        if not game_label(g):
+            slates.setdefault(slot(g), []).append(g)
+    for group in slates.values():
+        free = [g for g in group if g["id"] not in picks]
+        if not free:
+            continue
+        both_in = lambda g: g["away"]["abbr"] in seeds and g["home"]["abbr"] in seeds and seeds[g["away"]["abbr"]] <= 7 and seeds[g["home"]["abbr"]] <= 7  # noqa: E731
+        div = [g for g in free if DIVISION.get(g["away"]["abbr"]) and DIVISION.get(g["away"]["abbr"]) == DIVISION.get(g["home"]["abbr"]) and both_in(g)]
+        best = max(div or free, key=lambda g: wins_of(g["away"]["record"]) + wins_of(g["home"]["record"]))
+        picks[best["id"]] = (best, "Division game, both in playoff places" if div else "Best records of the slate")
+    return sorted(picks.values(), key=lambda x: x[0]["date"])
+
+
+def key_games_html(games, ranks=None):
+    rows = key_games(games, ranks)
+    if not rows:
+        return ""
+    def side(t):
+        rec = f' <span class="rec">({r.esc(t["record"])})</span>' if t["record"] else ""
+        name = f"<strong>{r.esc(t['name'])}</strong>" if t["abbr"] in MY_TEAMS else r.esc(t["name"])
+        return name + rec
+    items = "".join(f'<li><span class="kgw">{r.esc(sgt_when(g))} SGT · {r.esc(why)}</span>{side(g["away"])} at {side(g["home"])}</li>' for g, why in rows)
+    return f'<h4>Key Games</h4><ul class="keygames">{items}</ul>'
+
+
+def still_to_play(games):
+    """One line on Monday: 'Still to play: Sunday Night Football, Kansas City Chiefs at Buffalo Bills (Mon 9:20am); Monday Night Football, ...'."""
+    todo = sorted((g for g in games if g["status"] == "scheduled"), key=lambda g: g["date"])
+    if not todo:
+        return ""
+    bits = [f"{game_label(g) or 'Game'}, {g['away']['name']} at {g['home']['name']} ({sgt_when(g)})" for g in todo]
+    return f'<p class="muted">Still to play: {r.esc("; ".join(bits))}.</p>'
+
+
+def new_title(new, week, season_type):
+    """The title over the new games' box: 'Week 14 · Sunday', 'Sunday Night Football', 'Thursday Night Football'."""
+    labels = {game_label(g) for g in new}
+    if len(new) == 1 and game_label(new[0]):
+        return game_label(new[0])
+    days = {g["date"].astimezone(ET).strftime("%A") for g in new}
+    return week_name(week, season_type) + (f" · {days.pop()}" if len(days) == 1 and not labels - {""} else "")
+
+
 # ---- Page -----------------------------------------------------------------------------------------
 
 LABELS = ("Offence", "Defence", "Special teams", "Also", "Shutout", "Blowout", "Overtime", "Comeback", "Game-winner", "Giveaways", "Longest play")
@@ -775,6 +867,7 @@ def run(now, day, st, source):
         return {**empty, "html": closing}
     week = sb["week"]["number"]
     games = [parse_game(e) for e in sb["events"]]
+    upcoming = games                                      # the current week's games, for Key Games even when the report falls back to last week
     byes = [t["shortDisplayName"] for t in sb["week"].get("teamsOnBye", [])]
     if week > 1 and season_type == 2 and not any(g["status"] == "final" for g in games):  # the scoreboard has moved on to the next week
         try:
@@ -788,9 +881,9 @@ def run(now, day, st, source):
     completed = [g for g in games if g["status"] == "final"]
     new = [g for g in completed if g["id"] not in set(reported) and timedelta(0) <= now - g["date"] <= LOOKBACK]
     stats.update(week=week, games=len(games), completed=len(completed), new=len(new))
-    wed, wrap_days = day.weekday() == 2, (0, 2)
-    show_board = bool(new) or wed
-    need_boxes = completed if day.weekday() in wrap_days else new + [g for g in completed if g["id"] not in dogs and g not in new]  # a scoreboard needs every finished game's underdog
+    wd = day.weekday()
+    wed, wrap_days = wd == 2, (0, 1, 2)
+    need_boxes = completed if wd in wrap_days else new + [g for g in completed if g["id"] not in dogs and g not in new]  # leaders need every finished game; a box needs each new game's underdog
     boxes = {}
     for g in need_boxes:
         try:
@@ -812,19 +905,14 @@ def run(now, day, st, source):
     all_players = [p for ps in players.values() for p in ps]
     new_players = [p for g in new for p in players.get(g["id"], [])]
     stats["unknown_positions"] = sum(1 for p in all_players if p["pos"] is None)
-    html = scoreboard_html(games, week_name(week, season_type), len(completed), len(games), byes, st.get("ranks"), str(season_type) == "3") if show_board else ""
-    leaders_shown = None
-    if day.weekday() in wrap_days and all_players and (new or wed):
-        lead = leaders(all_players)
-        ids = leader_ids(lead)
-        snap = st.get("leaders") if (st.get("leaders") or {}).get("week") == week else None
-        fresh = {p["id"] for g in GROUPS for p in lead[g] if snap and p["id"] not in snap["ids"].get(g, [])} if snap else set()
-        head = f'<h4>Weekly Leaders</h4><p class="muted">From {len(completed)} of {len(games)} games played.</p>'
-        if wed and snap and not fresh:
-            html += head + '<p class="muted">No change in the top three of any group since Monday.</p>'
-        else:
-            html += head + leaders_html(lead, all_players, fresh)
-        leaders_shown = {"week": week, "ids": ids}
+    playoffs = str(season_type) == "3"
+    html = ""
+    if new:                                               # only the games new since the last edition; the week's box only over two or more
+        html += scoreboard_html(new, new_title(new, week, season_type), len(completed), len(games), byes if wd == 0 else (), st.get("ranks"), playoffs)
+        if len(new) < 2:
+            html = re.sub(r'^<ul class="roundup">.*?</ul>', "", html, count=1, flags=re.S)
+    if wd == 0 and new:
+        html += still_to_play(games)
     hl = game_highlights([g for g in new if g["id"] in boxes], boxes)
     if hl:
         html += "<h4>Highlights</h4>" + _list([t for _, t in hl], teams={g[side]["short"] for g in games for side in ("home", "away")})
@@ -832,6 +920,18 @@ def run(now, day, st, source):
         potw = players_of_the_week(all_players, by_id)
         html += ("<h4>Top performances</h4>" + _list([f"{label}: {line}" for label, line in potw if label != "Mention"], numbers=True)
                  + (('<p class="subhead">Honourable mentions</p>' + _list([line for label, line in potw if label == "Mention"], numbers=True, cls="indent")) if any(label == "Mention" for label, _ in potw) else ""))
+    leaders_shown = None
+    if wd in wrap_days and all_players and (new or wed):
+        lead = leaders(all_players)
+        ids = leader_ids(lead)
+        snap = st.get("leaders") if (st.get("leaders") or {}).get("week") == week else None
+        fresh = {p["id"] for g in GROUPS for p in lead[g] if snap and p["id"] not in snap["ids"].get(g, [])} if snap else set()
+        head = f'<h4>Weekly Leaders</h4><p class="muted">From {len(completed)} of {len(games)} games played.</p>'
+        if wd == 1 and snap and not fresh:
+            pass                                          # Tuesday: no box when the Sunday-night game changed no top three (D, 2026-12-06)
+        else:
+            html += head + leaders_html(lead, all_players, fresh)
+        leaders_shown = {"week": week, "ids": ids}
     if wed and season_type == 2:
         try:
             standings = source.standings()
@@ -842,9 +942,13 @@ def run(now, day, st, source):
                 keep["ranks"] = ranks_of(standings)
         except Exception:
             stats["failed"] += 1
-    stats["shown"] = len(completed) if show_board else 0
-    if show_board:
-        reported += [g["id"] for g in completed if g["id"] not in set(reported)]
+    if wed and completed:
+        html += (f'<details class="ref"><summary>All {r.esc(week_name(week, season_type))} results</summary>'
+                 + scoreboard_html(completed, week_name(week, season_type), len(completed), len(games), byes, st.get("ranks"), playoffs) + "</details>")
+    if wd in (4, 5):
+        html += key_games_html(upcoming, st.get("ranks"))
+    stats["shown"] = len(new)
+    reported += [g["id"] for g in new if g["id"] not in set(reported)]
     html += closing
     keep.update(reported=reported[-300:], leaders=leaders_shown or st.get("leaders"))
     stats["calls"] = getattr(source, "calls", 0)

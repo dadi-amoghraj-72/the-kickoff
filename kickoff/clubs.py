@@ -26,3 +26,28 @@ def is_big6(team_id):
 def code(team_id, fallback=""):
     """Our three-letter code for a listed club, or ESPN's own code for anyone else."""
     return CLUBS[str(team_id)][1] if str(team_id) in CLUBS else fallback
+
+
+# D, 2026-12-06 (House Style rule 12): a club's full name in a score grid when it fits one line of its column at 360px (107px, measured; D's clubs are in
+# bold, so wider); otherwise a fixed short form, the same every day: ours below, else ESPN's own short name. Widths from the page font's measured letters
+# (kickoff/static/glyph_widths.json, Josefin Sans 16px).
+import json as _json
+from pathlib import Path as _Path
+
+GRID_PX = 106
+_GLYPHS = _json.loads((_Path(__file__).parent / "static" / "glyph_widths.json").read_text())
+GRID_SHORT = {"Tottenham Hotspur": "Tottenham", "Crystal Palace": "Palace", "Slovan Bratislava": "Slovan", "Internazionale": "Inter",
+              "Paris Saint-Germain": "PSG", "Manchester United": "Man Utd", "Manchester City": "Man City", "Atlético Madrid": "Atlético",
+              "Brighton & Hove Albion": "Brighton", "Wolverhampton Wanderers": "Wolves", "Borussia Mönchengladbach": "Gladbach"}
+
+
+def text_px(text, bold=False):
+    table = _GLYPHS["700" if bold else "400"]
+    return sum(table.get(ch, 10.0) for ch in text)
+
+
+def grid_name(team, bold=False):
+    """team: {"name", "short"}. The name shown in a score grid: full if it fits, else our short form, else ESPN's; the shortest as a last resort."""
+    full = team.get("name") or team.get("short") or ""
+    options = [x for x in (full, GRID_SHORT.get(full), team.get("short")) if x]
+    return next((x for x in options if text_px(x, bold) <= GRID_PX), min(options, key=lambda x: text_px(x, bold)))

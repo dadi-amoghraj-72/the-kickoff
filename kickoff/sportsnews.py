@@ -177,7 +177,7 @@ def find(client, now, st, fetched=None):
         if not wanted(sport, item) or (sport == "Football" and not FEAT.search(f"{item['title']} {item['text']}")):
             continue
         summary = (p.get("summary") or "").strip()
-        text = summary if summary and not check(summary, item) else item["title"]     # a summary that fails the checks: the source's own headline
+        text = item["title"]          # D, 2026-12-06: the headline, never a summary (ESPN's description said 'on Thursday night', stale by the morning)
         got = {"text": f"{sport}: {text}", "link": item["link"], "source": item["source"], "us": True}
         if p.get("lead") and not any(o.get("lead") for o in out):         # D, 2026-11-30: the Rodgers release was one line among others; the day's huge story leads
             got["lead"] = True

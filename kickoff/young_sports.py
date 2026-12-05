@@ -9,6 +9,7 @@ from kickoff import nba as nba_mod
 from kickoff import nfl as nfl_mod
 from kickoff import tennis as tennis_mod
 from kickoff import youngguns as yg
+from kickoff.clubs import code
 
 
 def _scaled(state, sport, pid):
@@ -96,7 +97,7 @@ def soccer(players, state, day, get=None):
         if not yg.is_young(age, rookie):
             continue
         bits = ([f"{p['goals']} goal" + ("s" if p["goals"] > 1 else "")] if p["goals"] else []) + ([f"{p['assists']} assist" + ("s" if p["assists"] > 1 else "")] if p["assists"] else [])
-        out.append(yg.make("soccer", p["id"], p["name"], p["team_abbr"], ", ".join(bits) + (f" ({p['match']})" if p.get("match") else ""), p["goals"] * 5 + p["assists"] * 3, age, False, day))
+        out.append(yg.make("soccer", p["id"], p["name"], code(p.get("team_id"), p["team_abbr"]), ", ".join(bits) + (f" ({p['match']})" if p.get("match") else ""), p["goals"] * 5 + p["assists"] * 3, age, False, day))
     return out
 
 

@@ -174,7 +174,8 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
         if tbl:
             html, entry = tables.one("Table", tbl, saved_tables.get(lg), day,
                                      leaders_fn=lambda lg=lg, tbl=tbl: guard(f"{leagues[lg]} leaders", leaders.league_block, lg,
-                                                                              espn.season_year(day), tbl, cs))
+                                                                              espn.season_year(day), tbl, cs),
+                                     top_n=6 if lg == "eng.1" else 3)          # D, 2026-12-06: Premier League top 6, the others top 3, each with "Show full table"
             if entry or res or parts:
                 parts += html
             else:
@@ -201,7 +202,7 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
                            rows[espn.WSL]) or ""
         wsl_parts += scoreboard.scores_html(wsl_res)
     if rows[espn.WSL]:
-        html, entry = tables.one("Table", rows[espn.WSL], saved_tables.get(espn.WSL), day)
+        html, entry = tables.one("Table", rows[espn.WSL], saved_tables.get(espn.WSL), day, top_n=3)
         if entry or wsl_res or wsl_parts:
             wsl_parts += html
         else:
@@ -222,8 +223,7 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
         football += season_out["cl"]
         if cl_rows and champions.in_league_phase(cl_matches):   # remembered so the next league-phase table can show who moved
             new.setdefault("tables", {})[espn.CHAMPIONS_LEAGUE] = {"published": day.isoformat(), "rows": tables.signature(cl_rows)}
-    if quiet:
-        football += '<h3>Other football leagues</h3><p class="muted">No new games: ' + r.esc(r.join_names(quiet)) + ".</p>"
+    # A league with no games and an unchanged table says nothing (D, 2026-12-06: the "No new games: ..." line is cut).
 
     # ---- International football: only around a break, only competitive games ----
     intl = guard("international football", international.run, day, now, client, st.get("top30"))

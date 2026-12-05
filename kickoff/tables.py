@@ -2,7 +2,6 @@
 from datetime import date
 
 from kickoff import render as r
-from kickoff.clubs import code, is_listed
 
 COLUMNS = [("#", True), ("Team", False), ("P", True), ("GD", True), ("Pts", True), ("+/-", True)]
 
@@ -50,33 +49,35 @@ def is_arsenal(x):
     return str(x.get("id")) in ARSENAL or x.get("abbr") == "ARS" or (x.get("short") or x.get("team")) in ("Arsenal", "Arsenal Women")
 
 
-def _table_html(name, rows, before=None, gap_before=None):
-    """Club names are the short ones (Man City, Brighton), so the six columns fit a 360px screen on one line each. gap_before: the index of a row that sits
-    apart from the rows above it (Arsenal below a top 6)."""
+def _table_html(name, rows, before=None, top_n=None):
+    """Club names are the short ones (Man City, Brighton), so the six columns fit a 360px screen on one line each.
+    top_n (D, 2026-12-06): the table shows its top rows (6 in the Premier League, 3 elsewhere) and Arsenal; a "Show full table" tap opens every row in place
+    and closes back. Rows past top_n carry the class "xtra", hidden until the tap (CSS :has on the wrapper)."""
     zones = [zone_for(x["zone"]) for x in rows]
     body = [[x.get("short") or x["team"], x["played"], f"{x['gd']:+d}", x["points"], movement(x, before)] for x in rows]
     body = [[x["rank"]] + b for x, b in zip(rows, body)]
-    gold = [("hl" if is_arsenal(x) else "") + (" gapabove" if i == gap_before else "") for i, x in enumerate(rows)]       # D: Arsenal's row in gold in a league table
-    return r.title_row(r.table(name, COLUMNS, body, zones=zones, row_classes=gold))
+    folding = bool(top_n) and len(rows) > top_n
+    classes = []
+    for i, x in enumerate(rows):
+        c = ["hl"] if is_arsenal(x) else []                                          # D: Arsenal's row in gold in a league table
+        if folding and i >= top_n:
+            c.append("gapabove" if is_arsenal(x) else "xtra")                      # Arsenal outside the top rows stay visible, set apart (D, 2026-11-08)
+        classes.append(" ".join(c))
+    html = r.title_row(r.table(name, COLUMNS, body, zones=zones, row_classes=classes))
+    if not folding:
+        return html
+    return (f'<div class="tblx">{html}<details class="more"><summary><span class="op">Show full table</span>'
+            f'<span class="cl">Show top {top_n} only</span></summary></details></div>')
 
 
-def block(name, rows, decision, leaders="", before=None):
+def block(name, rows, decision, leaders="", before=None, top_n=6):
     """The HTML for one league's table, following the decision. Leaders go under a table that is shown."""
     mode = decision["mode"]
     if mode == "skip":
         return ""
     if mode == "unchanged":
         return f'<p class="muted"><strong>{r.esc(name)}:</strong> No change since {decision["since"]}.</p>'
-    if mode == "full":
-        return _table_html(name, rows, before) + leaders
-    top, rest = rows[:6], rows[6:]
-    ars = next((x for x in rest if is_arsenal(x)), None)
-    html = _table_html(f"{name} (top 6 only)", top + ([ars] if ars else []), before, gap_before=6 if ars else None)     # Arsenal outside the top 6: their own row, set apart (D, 2026-11-08)
-    yours = [x for x in rest if is_listed(x["id"]) and not is_arsenal(x)]
-    if yours:
-        line = ", ".join(f"{code(x['id'], x['abbr'])} {ordinal(x['rank'])} ({x['points']} pts)" for x in yours)
-        html += f"<p>Other major clubs: {r.esc(line)}.</p>"
-    return html + leaders
+    return _table_html(name, rows, before, top_n) + leaders
 
 
 def before_of(saved_entry):
@@ -84,12 +85,12 @@ def before_of(saved_entry):
     return {x[0]: x[1] for x in saved_entry["rows"]} if saved_entry else None
 
 
-def one(name, rows, saved_entry, edition_date, tuesday_only=False, leaders_fn=None):
+def one(name, rows, saved_entry, edition_date, tuesday_only=False, leaders_fn=None, top_n=6):
     """One league's table block and its new state entry (None if nothing was published).
     leaders_fn is called only when the table is actually shown, so no requests are wasted."""
     decision = decide(rows, saved_entry, edition_date, tuesday_only=tuesday_only)
     shown = decision["mode"] in ("full", "changed")
-    html = block(name, rows, decision, (leaders_fn() or "") if (shown and leaders_fn) else "", before_of(saved_entry))
+    html = block(name, rows, decision, (leaders_fn() or "") if (shown and leaders_fn) else "", before_of(saved_entry), top_n)
     entry = {"published": edition_date.isoformat(), "rows": signature(rows)} if shown else None
     return html, entry
 

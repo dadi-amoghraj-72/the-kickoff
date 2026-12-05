@@ -81,8 +81,8 @@ check("slim card: totals and extras come from the page, not worked out", slim[0]
 check("slim card: teams are matched to the real names", [i["team"] for i in slim] == ["India", "New Zealand"] and slim[0]["bowling_team"] == "New Zealand", [i["team"] for i in slim])
 check("slim card: a full-name dismissal is shortened ('b Nitish Kumar Reddy' -> 'b Reddy')", next(b for b in slim[1]["batting"] if b["name"] == "Tim Seifert")["out"] == "b Reddy", slim[1]["batting"][0])
 html = ck.full_scorecard_html(slim)
-check("the page shows the captain and keeper marks, the real extras split, did-not-bat and fall of wickets",
-      "Shreyas Iyer (c)" in html and "Sanju Samson †" in html and "w 4, nb 1, b 1, lb 1" in html and "Did not bat:</strong> Varun" in html and "Fall of wickets:</strong> 1-2 (Sharma, 1.1)" in html, html[:400])
+check("the page shows the captain mark (the keeper's dagger is gone: it read as a 't', D 2026-12-06), the real extras split, did-not-bat and fall of wickets",
+      "Shreyas Iyer (c)" in html and "Sanju Samson" in html and "†" not in html and "w 4, nb 1, b 1, lb 1" in html and "Did not bat:</strong> Varun" in html and "Fall of wickets:</strong> 1-2 (Sharma, 1.1)" in html, html[:400])
 check("the old CricketData-style card still renders, without did-not-bat or fall of wickets", "Did not bat" not in ck.full_scorecard_html(ck.slim_card(
       json.loads((FX / "cricket_scorecard_nz_ind.json").read_text()), nzind)))
 standing = ck.standouts({"scorecard": inn}, nzind)
@@ -259,7 +259,7 @@ check("five rows made from the page (the 5th T20I's scores are put in the right 
 check("each played match shows its result line under it and the winning side in bold: 3 matches won by India (right), 2 by New Zealand (left)", t20.count('class="hm w"') == 3 and t20.count('class="aw w"') == 2 and tt3.count("won by") == 5)
 odi = ck.series_html(srows, "odi")
 ot = txt3(odi)
-check("the ODI series, not started: 0 series 0, five rows made in advance each with its date and 'Starts at 15:00 local time', no scores", "0 series 0" in ot and odi.count('class="one end pre"') == 5 and ot.count("Starts at 15:00 local time") == 5 and "1st ODI · 4 Nov" in ot and "5th ODI · 15 Nov" in ot)
+check("the ODI series, not started: 0 series 0, five rows made in advance each with its date and the start in Singapore time (15:00 in New Zealand is 10am SGT), no scores", "0 series 0" in ot and odi.count('class="one end pre"') == 5 and ot.count("10am SGT") == 5 and "1st ODI · 4 Nov" in ot and "5th ODI · 15 Nov" in ot)
 check("a format with no matches in the page gives nothing", ck.series_html([g for g in srows if g["format"] != "Test"], "test") == "" and ck.series_html([], "odi") == "" and ck.series_html(None, "odi") == "")
 tied_rows = _cp.deepcopy(srows[:5])
 tied_rows[0]["result"] = "Match tied"

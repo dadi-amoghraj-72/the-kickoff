@@ -188,23 +188,23 @@ for gid, b in BOXES.items():
     best = max((a for t in b["players"] for a in t["athletes"] if not a["dnp"] and a["stats"]),
                key=lambda a: (lambda d: (int(d["PTS"]) + 1.2 * int(d["REB"]) + 1.5 * int(d["AST"]) + 3 * int(d["STL"]) + 3 * int(d["BLK"]), a["name"]))(dict(zip(b["players"][0]["labels"], a["stats"]))))
     notes = notes_for(gid)
-    ok &= any(n.startswith(best["name"].split(" ", 1)[0][0] + ". " + best["name"].split(" ", 1)[1]) for n in notes)
+    ok &= any(n.startswith(best["name"] + " (") for n in notes)
     names = [n.split(":")[0].split(" (")[0] for n in notes]
     dup |= len(names) != len(set(names))
 check("independent: the best performer of every game (best weighted stat line, found from the raw box) is in its notes, tracked or not", ok)
 check("no player appears twice under one game", not dup)
 check("key players (D, 2026-11-05): the Spurs game has Wembanyama (tracked and best), then everyone else with 25 points or more (Dosunmu 27, Harper 25), then Edwards as DNP",
-      [n.split(":")[0] for n in notes_for("401909901")] == ["V. Wembanyama (SAS)", "A. Dosunmu (MIN)", "D. Harper (SAS)", "A. Edwards (MIN)"], notes_for("401909901"))
+      [n.split(":")[0] for n in notes_for("401909901")] == ["Victor Wembanyama (SAS)", "Ayo Dosunmu (MIN)", "Dylan Harper (SAS)", "Anthony Edwards (MIN)"], notes_for("401909901"))
 check("the 76ers game, by points (D, 2026-11-08): Maxey 38, Allen 27, then the tracked Brown's 16, and only then LeBron and Embiid as DNP",
-      [n.split(":")[0] for n in notes_for("401909897")] == ["T. Maxey (PHI)", "G. Allen (CHA)", "J. Brown (PHI)", "L. James (PHI)", "J. Embiid (PHI)"], notes_for("401909897"))
+      [n.split(":")[0] for n in notes_for("401909897")] == ["Tyrese Maxey (PHI)", "Grayson Allen (CHA)", "Jaylen Brown (PHI)", "LeBron James (PHI)", "Joel Embiid (PHI)"], notes_for("401909897"))
 _pts = lambda n: int(n.split(": ")[1].split(" pts")[0]) if " pts" in n else None  # noqa: E731
 check("in every game the players who played are in points order, most first, tracked or not", all((lambda ps: ps == sorted(ps, reverse=True))([_pts(n) for n in notes_for(g) if _pts(n) is not None]) for g in BOXES))
 bad_order = [gid for gid in BOXES if (lambda ns: any("DNP" in a and "DNP" not in b for a, b in zip(ns, ns[1:])))(notes_for(gid))]
 check("in every game the DNP lines come after every line of a player who played (D's own players included)", not bad_order and sum("DNP" in n for gid in BOXES for n in notes_for(gid)) >= 5, bad_order)
 inj = BOXES["401909897"]["injuries"]
 check("independent: ESPN lists Embiid as Day-To-Day with a foot problem and does not list LeBron: so 'DNP (Day-To-Day, Foot)' and a plain 'DNP'",
-      inj["3059318"] == {"status": "Day-To-Day", "type": "Foot"} and "1966" not in inj and "J. Embiid (PHI): DNP (Day-To-Day, Foot)" in notes_for("401909897") and "L. James (PHI): DNP" in notes_for("401909897"))
-check("Edwards: ESPN says Out with a knee: 'A. Edwards: DNP (Out, Knee)'", BOXES["401909901"]["injuries"]["4594268"] == {"status": "Out", "type": "Knee"} and "A. Edwards (MIN): DNP (Out, Knee)" in notes_for("401909901"))
+      inj["3059318"] == {"status": "Day-To-Day", "type": "Foot"} and "1966" not in inj and "Joel Embiid (PHI): DNP (Day-To-Day, Foot)" in notes_for("401909897") and "LeBron James (PHI): DNP" in notes_for("401909897"))
+check("Edwards: ESPN says Out with a knee: 'Anthony Edwards: DNP (Out, Knee)'", BOXES["401909901"]["injuries"]["4594268"] == {"status": "Out", "type": "Knee"} and "Anthony Edwards (MIN): DNP (Out, Knee)" in notes_for("401909901"))
 check("a tracked player whose team did not play gets no line (Giannis, Jokic, Flagg, Young, Davis)", not any(n.split(":")[0] in ("Giannis Antetokounmpo", "Nikola Jokić", "Cooper Flagg", "Trae Young", "Anthony Davis") for gid in BOXES for n in notes_for(gid)))
 dnp_box = copy.deepcopy(BOXES)
 for tm in dnp_box["401909902"]["players"]:
@@ -212,14 +212,14 @@ for tm in dnp_box["401909902"]["players"]:
         if a["id"] == "3202":
             a["dnp"], a["reason"], a["stats"] = True, "COACH'S DECISION", []
 dnp_box["401909902"]["injuries"].pop("3202", None)
-check("a tracked player listed as did-not-play with no injury entry shows the box score's reason: 'K. Durant: DNP (Coach's decision)'", "K. Durant (HOU): DNP (Coach's decision)" in notes_for("401909902", boxes=dnp_box), notes_for("401909902", boxes=dnp_box))
+check("a tracked player listed as did-not-play with no injury entry shows the box score's reason: 'Kevin Durant: DNP (Coach's decision)'", "Kevin Durant (HOU): DNP (Coach's decision)" in notes_for("401909902", boxes=dnp_box), notes_for("401909902", boxes=dnp_box))
 dnp_box["401909902"]["injuries"]["3202"] = {"status": "Out", "type": "Rest"}
-check("an injury entry beats the box reason: 'DNP (Out, Rest)'", "K. Durant (HOU): DNP (Out, Rest)" in notes_for("401909902", boxes=dnp_box))
+check("an injury entry beats the box reason: 'DNP (Out, Rest)'", "Kevin Durant (HOU): DNP (Out, Rest)" in notes_for("401909902", boxes=dnp_box))
 check("dnp_text: status only when ESPN gives no type; plain DNP when ESPN says nothing", nba.dnp_text("1", "A B", "XYZ", {"injuries": {"1": {"status": "Out", "type": ""}}}) == "A B (XYZ): DNP (Out)" and nba.dnp_text("1", "A B", "XYZ", {"injuries": {}}) == "A B (XYZ): DNP")
 moved = notes_for("401909900", info={"teams": {**nba.TEAMS, "1966": "MIL"}, "auto": {}})
-check("a traded player is followed: with LeBron's team set to Milwaukee, his DNP line is under the Cavaliers-Bucks game and no longer under the 76ers game", "L. James (MIL): DNP" in moved and not any(n.startswith("L. James") for n in notes_for("401909897", info={"teams": {**nba.TEAMS, "1966": "MIL"}, "auto": {}})))
+check("a traded player is followed: with LeBron's team set to Milwaukee, his DNP line is under the Cavaliers-Bucks game and no longer under the 76ers game", "LeBron James (MIL): DNP" in moved and not any(n.startswith("LeBron James") for n in notes_for("401909897", info={"teams": {**nba.TEAMS, "1966": "MIL"}, "auto": {}})))
 auto_p = next(p["id"] for p in ALL if p["name"] == "Kris Dunn")
-check("an auto-added player is followed like D's own: his stat line is under his game", any(n.startswith("K. Dunn (LAC): 12 pts, 7 stl") for n in notes_for("401909905", tracked=TR | {auto_p})))
+check("an auto-added player is followed like D's own: his stat line is under his game", any(n.startswith("Kris Dunn (LAC): 12 pts, 7 stl") for n in notes_for("401909905", tracked=TR | {auto_p})))
 
 # ---- The whole run ----
 out = nba.run(NOW, TUE, {}, Saved())
@@ -244,7 +244,7 @@ check("house rule: the play-in, playoffs, Cup group games and quarter-finals; no
 check("both US days get a label because the games span two dates; the Cup tag is not on regular games", "Sat 31 Oct" in t and "Sun 1 Nov" in t and "NBA Cup" not in games_part)
 check("a game's line is not cut off from its notes: every score row that has notes is followed straight by the notes row, and the separator is only after the notes",
       len(re.findall(r'<tr class="one"><td[^>]*>[^<]*(?:<[^>]+>[^<]*)*?</tr><tr class="note end">', games_part)) == 11 and games_part.count(' end"') == 11 and "one end" not in games_part, games_part.count(' end"'))
-check("independent: Wembanyama's line is built from the raw stats and carries his team: 'V. Wembanyama (SAS): 43 pts, 6 blk' (a center's 7 rebounds and 4 assists are not notable; no shooting line)", "V. Wembanyama (SAS): 43 pts, 6 blk" in text(out["html"]).replace("\u00a0", " ") and "17-34" not in text(out["html"]))
+check("independent: Wembanyama's line is built from the raw stats and carries his team: 'Victor Wembanyama (SAS): 43 pts, 6 blk' (a center's 7 rebounds and 4 assists are not notable; no shooting line)", "Victor Wembanyama (SAS): 43 pts, 6 blk" in text(out["html"]).replace("\u00a0", " ") and "17-34" not in text(out["html"]))
 check("standouts section lists Doncic first", "Standouts Luka Doncic (LAL)" in t)
 check("state: the 11 games are reported, underdogs saved, tracked players' teams remembered, standings saved for next time", len(out["state"]["reported"]) == 11 and set(out["state"]["dogs"]) == set(BOXES)
       and out["state"]["teams"]["1966"] == "PHI" and out["state"]["teams"]["3945274"] == "LAL" and out["state"]["seeds"]["Eastern Conference"]["PHI"] == 1)
@@ -276,7 +276,7 @@ check("every stat that makes a standout is still shown: a 10-rebound guard, a 5-
 # ---- Short names under each game (D, 2026-11-04): first initial and surname, so every line fits one line at 360px ----
 check("short_name: initial and surname; hyphenated surnames, suffixes and names that already have initials are kept whole after the first initial", [nba.short_name(n) for n in ("Shai Gilgeous-Alexander", "Wendell Carter Jr.", "P.J. Washington", "Karl-Anthony Towns", "Nene")] == ["S. Gilgeous-Alexander", "W. Carter Jr.", "P.J. Washington", "K. Towns", "Nene"])
 under = [n for gid in BOXES for n in notes_for(gid)]
-check("under the games every name is an initial and a surname (no 'Firstname Surname (XXX):' line anywhere), while the standouts list keeps full names", under and all(re.match(r"[A-Z]\.\s?[^ ]+.* \([A-Z]{3}\):", n) for n in under) and "Luka Doncic (LAL)" in text(out["html"]), [n for n in under if not re.match(r"[A-Z]\.\s?[^ ]+.* \([A-Z]{3}\):", n)][:3])
+check("under the games every name is in full (D, 2026-12-06: no 'D. Mitchell'), and so is the standouts list", under and not any(re.match(r"[A-Z]\. [A-Z]", n) for n in under) and "Luka Doncic (LAL)" in text(out["html"]), [n for n in under if re.match(r"[A-Z]\. [A-Z]", n)][:3])
 
 
 # ---- No game colours in the tables below (dropped 2026-11-04: all white) ----
@@ -320,7 +320,7 @@ check("independent: ESPN's own codes include five that are not three letters (GS
       {"GS", "NO", "NY", "SA", "UTAH", "WSH"} <= std_codes and nba.code("WSH") == "WSH" and all(len(c) == 3 for c in OFFICIAL) and {nba.code(c) for c in std_codes} == OFFICIAL and len(OFFICIAL) == 30 and nba.code("GS") == "GSW" and nba.code("BOS") == "BOS")
 check("in the page every team code is official: no (GS), (NY), (SA), (NO) or (UTAH) in brackets, and GSW is there (a shortened city like 'NY Knicks' is a name, D 2026-11-30)", not re.search(r"\((GS|NY|SA|NO|UTAH)\)", text(out["html"])) and "GSW" in text(out["html"]) and {c for c in re.findall(r"\(([A-Z]{2,4})\)", text(out["html"]))} <= OFFICIAL, sorted({c for c in re.findall(r"\(([A-Z]{2,4})\)", text(out["html"]))} - OFFICIAL))
 check("every player line carries a team code in brackets, D's own players and the DNP lines included", all(re.match(r".+ \([A-Z]{3}\): ", n) for gid in BOXES for n in notes_for(gid)) and sum(1 for gid in BOXES for n in notes_for(gid)) > 20)
-check("Curry's line shows GSW and the Spurs game uses SAS: 'S. Curry (GSW): DNP' and 'V. Wembanyama (SAS)'", any(n.startswith("S. Curry (GSW): DNP") for n in notes_for("401909905")) and nba.TEAMS["3975"] == "GSW" and nba.TEAMS["5104157"] == "SAS" and nba.FIRST[3] == "SAS")
+check("Curry's line shows GSW and the Spurs game uses SAS: 'Stephen Curry (GSW): DNP' and 'Victor Wembanyama (SAS)'", any(n.startswith("Stephen Curry (GSW): DNP") for n in notes_for("401909905")) and nba.TEAMS["3975"] == "GSW" and nba.TEAMS["5104157"] == "SAS" and nba.FIRST[3] == "SAS")
 check("all of D's players' starting teams and the order list use three-letter codes (Trae Young and Anthony Davis are WSH)", set(nba.TEAMS.values()) <= OFFICIAL and set(nba.FIRST) <= OFFICIAL and nba.TEAMS["4277905"] == nba.TEAMS["6583"] == "WSH")
 
 # ---- Standings and arrows ----
@@ -437,8 +437,8 @@ check("unplayed games that will certainly be played show their date in Singapore
 bx = SBOXES["401869193"]
 cade = next(a for t in bx["players"] for a in t["athletes"] if a["id"] == "4432166")
 cv = dict(zip(bx["players"][0]["labels"], cade["stats"]))
-check("independent: Cade Cunningham's note under game 1 is built from the raw box score: a guard with 39 points, 5 rebounds and 4 assists shows only the points (neither is notable for a guard)", re.search(rf"C\. Cunningham \(DET\): {cv['PTS']} pts(?!,)", mt.replace("\u00a0", " ")) and cv["FG"] not in mt.replace("\u00a0", " "), cv)
-check("the best performer of game 3 who is not tracked appears with his team (Banchero, ORL)", "P. Banchero (ORL):" in mt)
+check("independent: Cade Cunningham's note under game 1 is built from the raw box score: a guard with 39 points, 5 rebounds and 4 assists shows only the points (neither is notable for a guard)", re.search(rf"Cade Cunningham \(DET\): {cv['PTS']} pts(?!,)", mt.replace("\u00a0", " ")) and cv["FG"] not in mt.replace("\u00a0", " "), cv)
+check("the best performer of game 3 who is not tracked appears with his team (Banchero, ORL)", "Paolo Banchero (ORL):" in mt)
 raw_seed = {e["team"]["abbreviation"]: int(next(x["displayValue"] for x in e["stats"] if x["name"] == "playoffSeed")) for c in STAND26["children"] for e in c["standings"]["entries"]}
 check("independent: ESPN's final 2025-26 standings give Detroit seed 1 and Orlando seed 8 (the real 1-8 series), and the seeds sit beside the team names", raw_seed["DET"] == 1 and raw_seed["ORL"] == 8 and nba.seeds_by_team(STAND26)["DET"] == 1 and "(1) Detroit Pistons" in mt and "Orlando Magic (8)" in mt)
 check("the seeds come from the standings of the series' own season (2026), asked once", msrc.std_seasons == [2026], getattr(msrc, "std_seasons", None))
@@ -518,12 +518,12 @@ for i, h in enumerate(("1966", "5104157")):
     nba.update_tracking(st3, [(h, f"a{i}"), (h, f"b{i}"), (h, f"c{i}")], {}, d0)
 check("D's own list never goes into the auto list, and cannot be dropped", st3["auto"] == {} and set(nba.TRACKED) <= nba.update_tracking(st3, [], {}, d0 + timedelta(days=400)))
 dunn = {"auto": {auto_p: {"name": "Kris Dunn", "last": "2026-11-01"}}}
-check("an auto-added player is followed in the run: Kris Dunn's line is in the Clippers-Warriors notes", "K. Dunn (LAC): 12 pts, 7 stl" in text(nba.run(NOW, MON, dunn, Saved())["html"]))
+check("an auto-added player is followed in the run: Kris Dunn's line is in the Clippers-Warriors notes", "Kris Dunn (LAC): 12 pts, 7 stl" in text(nba.run(NOW, MON, dunn, Saved())["html"]))
 
 # ---- Failures and edge cases ----
 bad = nba.run(NOW, MON, {}, Saved(fail_box=["401909896"]))
 check("one failed box score: that game is left out and not marked reported; the other 10 show and it comes back next run", bad["stats"]["failed"] == 1 and "401909896" not in bad["state"]["reported"] and len(bad["state"]["reported"]) == 10
-      and "D. Lillard" not in text(bad["html"]) and "D. Lillard" in text(nba.run(NOW, MON, bad["state"], Saved())["html"]))
+      and "Damian Lillard" not in text(bad["html"]) and "Damian Lillard" in text(nba.run(NOW, MON, bad["state"], Saved())["html"]))
 none = nba.run(NOW, TUE, {}, Saved(fail_sb=True, fail_std=True))
 check("scoreboard and standings down: nothing shown, no crash; three scoreboard failures and one stopped Cup scan counted (not sixty)", none["html"] == "" and none["stats"]["failed"] == 4, none["stats"])
 nostd = nba.run(NOW, MON, {}, Saved(fail_std=True))

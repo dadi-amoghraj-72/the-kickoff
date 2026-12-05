@@ -245,7 +245,7 @@ close_ot = [e for e in raw_ot if abs(int(e["competitions"][0]["competitors"][0][
 bg = nfl.best_game(GAMES)
 check("best game: the one overtime game decided by a field goal or less (Cardinals 33-30 at Dallas), found independently from the raw scoreboard; a 43-36 overtime game and a 42-7 rout do not beat it", len(raw_ot) == 2 and len(close_ot) == 1 and bg["id"] == close_ot[0]["id"] and bg["away"]["abbr"] == "ARI", (bg["away"]["abbr"], bg["home"]["abbr"]))
 sbox = text(nfl.summary_html(GAMES, 12, 14))
-check("the summary box: games played 12/14 with 'Rest still to play' under it, underdogs won, and the best game by team codes and score with nothing underneath", re.fullmatch(r"Games played\s+12/14\s+Rest still to play\s+Underdogs won\s+\d+/\d+\s+Best game\s+ARI 33–30 DAL", sbox) and "points" not in sbox and "OT" not in sbox, sbox)
+check("the summary box: games played 12/14 (no 'Rest still to play' line, D 2026-12-06), underdogs won, and the best game by team codes and score with nothing underneath", re.fullmatch(r"Games played\s+12/14\s+Underdogs won\s+\d+/\d+\s+Best game\s+ARI 33–30 DAL", sbox) and "points" not in sbox and "OT" not in sbox, sbox)
 check("the box sits above the week's table, and the old one-line count under the title is gone", sbd.index('class="roundup"') < sbd.index('class="nflsb"') and 'class="prog"' not in sbd and "games played" not in sbd, sbd[:200])
 check("a week with nothing finished has no best game, and a week with no games has no box", "Best game" not in text(nfl.summary_html([g for g in GAMES if g["status"] != "final"], 0, 14)) and nfl.summary_html([], 0, 0) == "")
 check("scoreboard: no emoji, full team names, never shortened (D, 2026-11-30), a thick line between kickoff groups (2 for the finished games), overtime tags, the bye line", "🏠" not in sb and "Green Bay Packers" in sb and "GB Packers" not in sb and sb.count('<tr class="gap">') == 2
@@ -354,11 +354,11 @@ st0 = {"positions": POS_LATE}
 f = Fake()
 mon = nfl.run(NOW, MON, copy.deepcopy(st0), f)
 h = mon["html"]
-check("Monday: scoreboard of the 12 finished games, the bye line, weekly leaders and highlights; no Player of the Week, divisions or playoff picture",
-      "Week 8" in h and '<span class="n">12/14</span>' in h and "On bye:" in h and "Weekly Leaders" in h and "Highlights" in h and "Player of the Week" not in h and "Division" not in h and "AFC East" not in h and "Playoff" not in h, mon["stats"])
+check("Monday: a box of the 12 finished games, the bye line, Sunday and Monday night still to play in one line, weekly leaders and highlights; no Top performances, divisions or playoff picture",
+      "Week 8" in h and '<span class="n">12/14</span>' in h and "On bye:" in h and h.count("Still to play:") == 1 and "Weekly Leaders" in h and "Highlights" in h and "Top performances" not in h and "Division" not in h and "AFC East" not in h and "Playoff" not in h, mon["stats"])
 check("Monday: 1 scoreboard call plus 12 box scores and no roster calls (positions were known); all 12 games remembered, leaders snapshot saved", [x[0] for x in f.log].count("scoreboard") == 1 and [x[0] for x in f.log].count("box") == 12
       and "roster" not in [x[0] for x in f.log] and len(mon["state"]["reported"]) == 12 and mon["state"]["leaders"]["week"] == 8 and set(mon["state"]["leaders"]["ids"]) == set(nfl.GROUPS), f.log[:3])
-check("Monday's scoreboard lists the whole week: 14 games, the Sunday-night game 'In progress', the Monday-night game YTP", mon["html"].count('<tr class="a') == 14 and mon["html"].count("YTP") == 1 and mon["html"].count(">LIVE<") == 0 and mon["html"].count("In progress") == 1 and '<span class="n">12/14</span>' in mon["html"], mon["stats"])
+check("Monday's box has only the 12 finished games: no YTP row, no live row (D, 2026-12-06)", mon["html"].count('<tr class="a') == 12 and "YTP" not in mon["html"] and "In progress" not in mon["html"], mon["stats"])
 again = nfl.run(NOW, MON, mon["state"], Fake())
 check("running Monday again shows nothing new (no scoreboard, no leaders, no highlights)", again["html"] == "" and again["stats"]["new"] == 0, again["stats"])
 nopos = nfl.run(NOW, MON, {}, f3 := Fake())
@@ -367,20 +367,20 @@ check("rosters are asked for only when a position is missing: 24 teams, none rep
 
 # Tuesday: the Sunday-night game finishes
 tue = nfl.run(NOW2, TUE, copy.deepcopy(mon["state"]), Fake(sb=late_scoreboard(mnf=False), late=LATE_SNF))
-check("Tuesday: the week's scoreboard with the Sunday-night game now final (13 of 14 played, Monday night still YTP), no weekly leaders and no players of the week (Wednesday only)", tue["stats"]["new"] == 1 and tue["html"].count('<tr class="a') == 14 and tue["html"].count("YTP") == 1
-      and '<span class="n">13/14</span>' in tue["html"] and "Weekly Leaders" not in tue["html"] and "Top performances" not in tue["html"], tue["html"][:200])
+check("Tuesday: the Sunday-night game alone, titled Sunday Night Football, no summary box; the leaders box only if a top three changed (here it did)", tue["stats"]["new"] == 1 and tue["html"].count('<tr class="a') == 1 and "YTP" not in tue["html"]
+      and "Sunday Night Football" in tue["html"] and 'class="roundup"' not in tue["html"] and "Top performances" not in tue["html"] and ("Weekly Leaders" in tue["html"]) == ('class="new"' in tue["html"]), tue["html"][:200])
 tue_calls = Fake(sb=late_scoreboard(mnf=False), late=LATE_SNF)
 nfl.run(NOW2, TUE, copy.deepcopy(mon["state"]), tue_calls)
-check("Tuesday costs one box score (the new game): the underdogs of Monday's games were kept in the state, so the others are not fetched again", [x[0] for x in tue_calls.log].count("box") == 1 and len(mon["state"]["dogs"]) == 12 and all(v in ("home", "away") for v in mon["state"]["dogs"].values()), tue_calls.log)
+check("Tuesday reads every finished game's box score (to see if the leaders changed); the underdogs of Monday's games were kept in the state", [x[0] for x in tue_calls.log].count("box") == 13 and len(mon["state"]["dogs"]) == 12 and all(v in ("home", "away") for v in mon["state"]["dogs"].values()), tue_calls.log)
 # Wednesday: Monday night also done; the wrap
 wed = nfl.run(NOW2, WED, copy.deepcopy(mon["state"]), Fake(sb=SB_LATE, late=LATE_BOTH))
 hw = wed["html"]
-check("Wednesday: the whole week's scoreboard (all 14 games), the leaders again, Players of the Week and the eight division tables", hw.count('<tr class="a') == 14 and '<span class="n">14/14</span>' in hw and "Weekly Leaders" in hw
+check("Wednesday: the two new games, Top performances, the leaders, the eight division tables, and all 14 results behind one tap", hw.count('<tr class="a') == 2 + 14 and "All Week 8 results</summary>" in hw and '<span class="n">14/14</span>' in hw.split("All Week 8 results")[1] and "Weekly Leaders" in hw
       and "Top performances" in hw and hw.count("Division Standings") == 1 and "AFC East" in hw and "NFC West" in hw, wed["stats"])
 check("Wednesday: the two late-game quarterbacks (158.3 rating) enter the top three and are tagged new, and nobody else is", hw.count('class="new">new</span>') == 2 and "L. QBSEA" in hw and "L. QBWSH" in hw, hw.count('class="new"'))
 check("Wednesday: no playoff picture before week 14, and once every game is final no YTP and no LIVE are left", "Playoff Picture" not in hw and "YTP" not in hw and "In progress" not in hw)
 wed_quiet = nfl.run(NOW2, WED, copy.deepcopy(mon["state"]), Fake(sb=SB_LATE, late=[(snf_id, synth_box("WSH", "PHI", stars=(False, False))), (mnf_id, synth_box("SEA", "CHI", stars=(False, False)))]))
-check("Wednesday with nothing changed in any top three: one line says so instead of repeating the seven tables", "No change in the top three of any group since Monday." in wed_quiet["html"] and "Top QBs" not in wed_quiet["html"], wed_quiet["stats"])
+check("Wednesday shows the full leaders even when nothing changed since Monday (D, 2026-12-06: Wednesday is the full one)", "Weekly Leaders" in wed_quiet["html"] and "Top QB performances" in wed_quiet["html"] and 'class="new"' not in wed_quiet["html"], wed_quiet["stats"])
 fresh = nfl.run(NOW2, WED, {"positions": POS_LATE}, Fake(sb=SB_LATE, late=LATE_BOTH))
 check("Wednesday without a Monday snapshot shows every leader table with no 'new' tags", "Top QB performances" in fresh["html"] and 'class="new"' not in fresh["html"])
 w13 = nfl.run(NOW2, WED, copy.deepcopy(st0), Fake(sb=SB_LATE, late=LATE_BOTH, week=13))
@@ -390,7 +390,7 @@ check("playoff picture: none in week 13; from week 14 a heading plus an AFC and 
 sat_sb = copy.deepcopy(SB)
 sat_sb["week"]["number"] = 9
 sat = nfl.run(NOW, SAT, copy.deepcopy(st0), Fake(sb=sat_sb))
-check("Saturday (and any day): finished games not yet shown appear with a scoreboard only; no leaders on a Saturday", sat["html"].count('<tr class="a') == 14 and "Weekly Leaders" not in sat["html"] and "Week 9" in sat["html"], sat["stats"])
+check("Saturday (and any day): finished games not yet shown appear in a box; no leaders on a Saturday", sat["html"].count('<tr class="a') == 12 and "Weekly Leaders" not in sat["html"] and "Week 9" in sat["html"], sat["stats"])
 # Scoreboard has moved on to the next week by Wednesday
 nxt = copy.deepcopy(SB)
 nxt["week"] = {"number": 9, "teamsOnBye": []}
@@ -404,7 +404,7 @@ check("if the scoreboard has already moved to the next week, the finished week i
 dead = nfl.run(NOW, MON, copy.deepcopy(st0), Fake(broken=[("scoreboard", None)]))
 check("scoreboard down: nothing shown, no exception, state kept, failure counted", dead["html"] == "" and dead["stats"]["failed"] == 1 and dead["state"]["positions"] == POS_LATE)
 one = nfl.run(NOW, MON, copy.deepcopy(st0), Fake(broken=[("box", next(iter(BOXES)))]))
-check("one box score down: that game is still on the scoreboard, leaders use the other eleven, failure counted", one["stats"]["failed"] == 1 and one["html"].count('<tr class="a') == 14 and one["stats"]["boxes"] == 11 and "Top QB performances" in one["html"], one["stats"])
+check("one box score down: that game is still in the box, leaders use the other eleven, failure counted", one["stats"]["failed"] == 1 and one["html"].count('<tr class="a') == 12 and one["stats"]["boxes"] == 11 and "Top QB performances" in one["html"], one["stats"])
 stand_down = nfl.run(NOW2, WED, copy.deepcopy(st0), Fake(sb=SB_LATE, late=LATE_BOTH, broken=[("standings", None)]))
 check("standings down on Wednesday: the rest of the wrap still shows", "Division Standings" not in stand_down["html"] and "Top performances" in stand_down["html"] and stand_down["stats"]["failed"] == 1)
 pre = nfl.run(NOW, MON, copy.deepcopy(st0), Fake(season_type=1))
@@ -465,19 +465,19 @@ for gid, b in TBOX.items():
     last = b["plays"][-1]
     ok &= (g["away"]["score"], g["home"]["score"]) == (last["away"], last["home"])
 check("independent: all 13 final scores equal the running score of the last scoring play in their own box score (Sunday night: Commanders 27, Eagles 10)", ok and next(g for g in TG if g["id"] == t_snf["id"])["home"]["score"] == 27)
-tue = nfl.run(TUE_NOW, TUE, {"reported": t_rep, "positions": TPOS}, TueSource())
+tue = nfl.run(TUE_NOW, TUE, {**mon_state, "reported": t_rep}, TueSource())
 tt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", tue["html"]))
 raw_byes = sorted(t["shortDisplayName"] for t in TSB["teamsOnBye"])
-check("Tuesday edition on the real data: only Sunday night is new, the scoreboard shows 13/14 games played, Monday night as YTP, the four byes (Saints, Giants, 49ers, Texans) as the raw feed lists them",
-      tue["stats"]["new"] == 1 and re.search(r"Games played\s+13/14", tt) and tt.count("YTP") == 1 and sorted(x.strip() for x in tt.split("On bye:")[1].strip(" .").split(",")) == raw_byes, (tue["stats"], raw_byes))
+check("Tuesday edition on the real data: only Sunday night is new and shown alone, no YTP, no summary box, no bye line (Monday only)",
+      tue["stats"]["new"] == 1 and "Sunday Night Football" in tt and "YTP" not in tt and "Games played" not in tt and "On bye" not in tt, (tue["stats"], raw_byes))
 dogs_raw = 0
 for gid, b in TBOX.items():
     o = b["odds"]
     g = next(x for x in TG if x["id"] == gid)
     dog = "away" if o["away_dog"] else "home" if o["home_dog"] else None
     dogs_raw += bool(dog and dog == nfl.winner(g))
-check("independent: the outright underdog wins counted from the raw odds flags equal the header's number (week 8 has 2: Cardinals and Raiders), and Sunday night (Commanders) was not one", dogs_raw == 2 and re.search(r"Underdogs won\s+2/\d+", tt) and not nfl.underdog_win({**next(g for g in TG if g["id"] == t_snf["id"]), "dog": nfl.dog_of(TBOX[t_snf["id"]])}), dogs_raw)
-check("Tuesday has the scoreboard and Sunday night's highlights only: no weekly leaders, no Players of the Week, no division tables", "Weekly Leaders" not in tt and "Top performances" not in tt and "Division Standings" not in tt)
+check("independent: the outright underdog wins counted from the raw odds flags (week 8 has 2: Cardinals and Raiders), and Sunday night (Commanders) was not one", dogs_raw == 2 and not nfl.underdog_win({**next(g for g in TG if g["id"] == t_snf["id"]), "dog": nfl.dog_of(TBOX[t_snf["id"]])}), dogs_raw)
+check("Tuesday: no Top performances, no division tables; no leaders when Sunday night changed no top three", "Weekly Leaders" not in tt and "Top performances" not in tt and "Division Standings" not in tt)
 snf_box = TBOX[t_snf["id"]]
 snf_g = next(g for g in TG if g["id"] == t_snf["id"])
 turn = [int(v["turnovers"]) for v in snf_box["teamStats"].values()]
@@ -489,7 +489,7 @@ tue_all = nfl.run(TUE_NOW, TUE, {"positions": TPOS}, TueSource())
 check("a first run with no state on Tuesday reports all 13 finished games as new (the state, not the clock, decides) and shows the same scoreboard", tue_all["stats"]["new"] == 13 and re.search(r"Games played\s+13/14", re.sub(r"<[^>]+>", " ", tue_all["html"])))
 wed_real = nfl.run(WED_NOW, WED, {**mon_state, "reported": t_rep}, TueSource())
 wt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", wed_real["html"]))
-check("Wednesday on the real data (Monday night still to play): 13 of 14 games, Sunday night changed none of the top-three lists so it says so in one line, and Players of the Week and the division tables are there", "From 13 of 14 games played." in wt and "No change in the top three of any group since Monday." in wt and "Top performances" in wt and "Division Standings" in wt, wt[:200])
+check("Wednesday on the real data (Monday night still to play): the leaders from 13 of 14 games, Top performances, the division tables and the week's results behind a tap", "From 13 of 14 games played." in wt and "Top performances" in wt and "Division Standings" in wt and "All Week 8 results" in wt, wt[:200])
 raw_fg = []
 for tm in snf_box["players"]:
     for cat in tm["statistics"]:
@@ -498,13 +498,13 @@ for tm in snf_box["players"]:
                 lab = dict(zip(cat["labels"], a["stats"]))
                 raw_fg.append((a["athlete"]["displayName"], lab["FG"]))
 check("independent: by the raw box one kicker made 4 of 5 field goals on Sunday night, a Stevens, and he is the special-teams Player of the Week in the page", [n for n, f in raw_fg if f == "4/5"] != [] and all(n.endswith("Stevens") for n, f in raw_fg if f == "4/5") and "Special teams: D. Stevens (WSH): 4/5 field goals in the 27–10 win over PHI" in wt, raw_fg)
-check("the only unplayed game (Monday night) is still YTP on Wednesday, once", wt.count("YTP") == 1)
+check("no YTP rows on Wednesday (unplayed games are not listed)", "YTP" not in wt)
 
 # ---- Notes style, In progress line, movement arrows (retrofit of 2026-11-03) ----
 ptxt = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h)).strip()  # noqa: E731
 live_html = nfl.run(NOW, MON, {"positions": POS}, type("S", (), {"calls": 0, "scoreboard": lambda self, week=None, season_type=None: SB, "box": lambda self, i: BOXES[i], "roster": lambda self, t: {}, "standings": lambda self: STAND})())["html"]
 live_g = next(g for g in GAMES if g["status"] == "live")
-check("the live game has one 'In progress' tag line with ESPN's clock text, placed straight above its two team rows; nothing says LIVE", live_html.count("In progress") == 1 and f'In progress · {nfl.r.esc(live_g["detail"])}' in live_html and "LIVE" not in live_html and live_g["detail"], live_g["detail"])
+check("the NFL box lists finished games only: a live game is not in it (it comes the next morning), nothing says LIVE", "In progress" not in live_html and "LIVE" not in live_html and live_g["detail"], live_g["detail"])
 wed_html = nfl.run(WED_NOW, WED, {**mon_state, "reported": t_rep}, TueSource())["html"]
 twh = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " | ", wed_html))
 check("the block is called Top performances (not Players of the Week: the picks are our own formula, not the NFL's award); three winners, then 'Honourable mentions' with an indented list under it",
@@ -609,6 +609,30 @@ _rk = {"div": {"PIT": 3, "JAX": 1}, "seeds": {"PIT": 6, "JAX": 2}}
 check("rank tag: 'AN3' for the Steelers 3rd in the AFC North; 'A6' (the AFC's 6th seed) in the playoffs", nfl.rank_tag("PIT", _rk) == "AN3" and nfl.rank_tag("PIT", _rk, True) == "A6" and nfl.rank_tag("XXX", _rk) == "")
 check("no saved standings: no tag, no error", nfl.rank_tag("PIT", None) == "" and nfl.rank_tag("PIT", {}) == "")
 check("the 32 teams each have a division", len(nfl.DIVISION) == 32 and sorted(set(nfl.DIVISION.values())) == ["AE", "AN", "AS", "AW", "NE", "NN", "NS", "NW"])
+
+
+# ---- Key Games, Fri/Sat (D, 2026-12-06) ----
+from datetime import datetime as _dt, timezone as _tz
+def _g(i, away, home, when, ar="5-5", hr="5-5"):
+    t = lambda a, rec: {"id": a, "abbr": a, "name": f"Team {a}", "short": a, "score": None, "record": rec}  # noqa: E731
+    return {"id": str(i), "date": _dt.fromisoformat(when).replace(tzinfo=_tz.utc), "week": 15, "status": "scheduled", "ot": False, "neutral": False,
+            "broadcast": "", "detail": "", "away": t(away, ar), "home": t(home, hr)}
+KG = [_g(1, "DAL", "DET", "2026-12-11T01:15"),                    # Thursday 8:15pm ET
+      _g(2, "BUF", "NE", "2026-12-13T18:00", "9-3", "8-4"),        # Sunday 1pm ET, a division game
+      _g(3, "SF", "ARI", "2026-12-13T18:00", "10-2", "2-10"),      # Sunday 1pm ET, best records but not a division game between playoff teams
+      _g(4, "TEN", "JAX", "2026-12-13T18:00", "2-10", "4-8"),      # the Jaguars
+      _g(5, "KC", "DEN", "2026-12-13T21:25", "7-5", "8-4"),        # Sunday 4:25pm ET
+      _g(6, "LAR", "SEA", "2026-12-13T21:25", "6-6", "6-6"),
+      _g(7, "GB", "CHI", "2026-12-14T01:20"),                      # Sunday night
+      _g(8, "MIA", "NYJ", "2026-12-15T01:15")]                     # Monday night
+kg = nfl.key_games(KG, {"seeds": {"BUF": 2, "NE": 6, "SF": 1}})
+whys = {g["id"]: why for g, why in kg}
+check("Key Games: Thursday, Sunday and Monday night, the Jaguars, one 1pm pick (the division game between two playoff teams, not the best records) and one 4:25 pick (best combined record)",
+      whys == {"1": "Thursday Night Football", "2": "Division game, both in playoff places", "4": "Your team", "5": "Best records of the slate",
+               "7": "Sunday Night Football", "8": "Monday Night Football"}, whys)
+kh = nfl.key_games_html(KG, {"seeds": {"BUF": 2, "NE": 6}})
+check("Key Games html: a heading, kickoff in Singapore time (Sunday 1pm ET is Mon 2am SGT), the Jaguars in bold, no YTP", "<h4>Key Games</h4>" in kh and "Mon 2am SGT" in kh and "<strong>Team JAX</strong>" in kh and "YTP" not in kh, kh[:300])
+check("Monday's line: Sunday and Monday night in one sentence", nfl.still_to_play(KG[6:]) == '<p class="muted">Still to play: Sunday Night Football, Team GB at Team CHI (Mon 9:20am); Monday Night Football, Team MIA at Team NYJ (Tue 9:15am).</p>', nfl.still_to_play(KG[6:]))
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

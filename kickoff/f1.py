@@ -117,7 +117,7 @@ def moved(x):
 def results_table(caption, rows):
     """Race or sprint: position, driver, places gained, gap to the winner (or why out), points."""
     laps = int(rows[0]["laps"]) if rows and rows[0].get("laps") else 0
-    body = [[x["position"], short_name(x["Driver"]), moved(x), _gap(x, laps), f"{int(float(x['points'])):02d}"] for x in rows]
+    body = [[x["position"], short_name(x["Driver"]), moved(x), _gap(x, laps), f"{int(float(x['points']))}"] for x in rows]
     podium = ["p1", "p2", "p3"] + [""] * (len(body) - 3)          # gold, silver and bronze for the first three (D, 2026-11-04)
     return _tight(r.table(f"{caption} Results", [("P", True), ("Driver", False), ("+/-", True), ("Gap", True), ("Pts", True)], body, row_classes=podium[:len(body)]), (9, 34, 12, 29, 16), " race")
 
