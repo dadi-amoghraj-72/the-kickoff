@@ -71,7 +71,7 @@ LIS = ["<li><strong>World record:</strong> Léon Marchand (France), Men&#x27;s 2
 f = Fake()
 h1, st = context.group(LIS, "swimming", date(2026, 12, 3), {}, f)
 check("first sight: the event introduced from its Wikipedia summary, tense put right; its results under it without the event's name",
-      h1.startswith('<p class="evhead intro">The 2026 World Aquatics Swimming Championships is the 18th edition') and "take place in Beijing" in h1
+      h1.startswith('<p class="evhead intro">The 2026 World Aquatics Swimming Championships are the 18th edition') and "take place in Beijing" in h1
       and "(World Championships, Beijing)" not in h1 and h1.count("<li>") == 3, h1[:300])
 h2, st2 = context.group(LIS, "swimming", date(2026, 12, 5), st, Fake())
 check("later days: one line, 'World Championships, Beijing · day 5 of 6', no second look-up", '<p class="evhead">World Championships, Beijing · day 5 of 6</p>' in h2, h2[:200])
@@ -81,5 +81,6 @@ check("no Wikipedia page that names the city and year: just the event and the ci
 check("dates: 'from 28 November to 6 December 2026'", context.dates_in("from 28 November to 6 December 2026", 2026) == (date(2026, 11, 28), date(2026, 12, 6)))
 check("old events are forgotten after 60 days", context.group(["<li>x</li>"], "swimming", date(2027, 3, 1), st)[1] == {})
 
+check("present(): a plural event keeps 'are' ('Championships are', not 'is')", context.present("The 2026 World Aquatics Swimming Championships (25 m) will be the 17th edition.").startswith("The 2026 World Aquatics Swimming Championships (25 m) are"))
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

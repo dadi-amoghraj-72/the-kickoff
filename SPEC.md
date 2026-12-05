@@ -121,6 +121,8 @@ The first section (rail icon: a newspaper), read in about a minute:
 - **Monday**: "Your Teams' Weekend" (each team's Saturday-to-Monday results) above Your Teams, and the opening sums up the weekend. **Friday**: "The Weekend Ahead" (each team's games in the next three days).
 - **The wry line**: one dry line in italics under the opening, at most 20 words, only when something is honestly funny, never mocking a player's or a team's misfortune. It is checked on its own; a line that fails is dropped and the opening stays. A missing opening is logged as a problem of the run.
 
+**World records name the previous holder (D, 2026-12-06):** each morning every world record on Wikipedia's athletics and swimming lists is saved (state around.wr_holders: event → "who, mark"; one event listed twice keeps the faster time). A new record's line ends "; the previous record: Name, mark" before its "(Meet, City)". The first morning has no snapshot, so it starts from the next record.
+
 ## 5b. The editor (D, 2026-11-30: "when the final piece is generated, take a look and read it and make edits first")
 
 (`kickoff/editor.py`, `kickoff/wire.py`, the checklist `kickoff/editor_rules.md`)

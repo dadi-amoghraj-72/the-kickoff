@@ -8,6 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from kickoff import around, daily, order  # noqa: E402
+from kickoff import context as _ctx  # noqa: E402
+_ctx.get_json = lambda *a, **k: {}      # no live Wikipedia calls in tests (event intros are tested in test_the_morning)
 from kickoff.sources import feeds  # noqa: E402
 
 FX = ROOT / "tests" / "fixtures"

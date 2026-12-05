@@ -196,6 +196,11 @@ def findings(finals, meet, record_word="meeting record"):
     return out
 
 
+def record_key(uid):
+    """The event part of a record's uid ('wr:swim:World record:short course:Men's 200m freestyle'), the same before and after the record changes."""
+    return re.sub(r":[\d.:]*$", "", uid)                # the mark may hold colons itself (3:18.48)
+
+
 def wr_uid(event, mark):
     """One id for one record however it is written ('6.31' at the meeting, '6.31 m' on the list), so it is said once."""
     return f"wr:{event.lower()}:{re.sub(r'[^0-9.:]', '', mark)}"
@@ -248,9 +253,10 @@ def champ_dates_city(wikitext, year):
 
 # ---- World-record lists ------------------------------------------------------------------------------------
 
-def recent_records(sport, wikitext, today, label="World record"):
+def recent_records(sport, wikitext, today, label="World record", holders=None):
     """[(text, uid)] for the world records on the official list set in the last three days. Athletics: the table rows ({{#invoke:dts|main|12 Mar 2026}}); swimming: the
-    {{swimmingrecord ...}} entries (long course, then short course)."""
+    {{swimmingrecord ...}} entries (long course, then short course). holders: a dict filled with every record on the list, {key: "who, mark"}, so the
+    next morning can name the previous holder of a record that changed (D, 2026-12-06)."""
     out, rec_label = [], label
     if sport == "swimming":
         course = ""
@@ -270,7 +276,8 @@ def recent_records(sport, wikitext, today, label="World record"):
                 for rec in re.findall(r"\{\{[Ss]wimmingrecord(.*?)\n?\}\}(?=\s*(?:\{\{[Ss]wimmingrecord|\{\{|\|\}|$))", part, re.S):
                     f = {k.strip(): v.strip() for k, v in re.findall(r"\|\s*(\w+)\s*=\s*((?:[^|{}\[\]]|\{\{[^{}]*\}\}|\[\[[^\]]*\]\])*)", rec)}
                     when = _parse_date(plain(f.get("date", "")))
-                    if not when or not (timedelta(0) <= today - when <= WINDOW):
+                    fresh = bool(when) and timedelta(0) <= today - when <= WINDOW
+                    if not fresh and holders is None:
                         continue
                     who = plain(f.get("chinesename") or "") or f"{plain(f.get('firstname', ''))} {plain(f.get('lastname', ''))}".strip()
                     flag = re.search(r"\|\s*club\s*=[^\n]*?\{\{flag\w*\|([^|}]+)", rec, re.I)
@@ -284,7 +291,15 @@ def recent_records(sport, wikitext, today, label="World record"):
                     ev = plain(f.get("event", ""))
                     meet = ", ".join(x for x in (plain(f.get("meet", "")), plain(f.get("city", ""))) if x)
                     label_ = short_event(ev, sex) if sex else ev
-                    out.append((f"{rec_label}: {who}, {label_} ({course}), {plain(f.get('time', ''))}" + (f" ({meet})" if meet else ""), f"wr:swim:{rec_label}:{course}:{label_}:{plain(f.get('time', ''))}"))
+                    uid = f"wr:swim:{rec_label}:{course}:{label_}:{plain(f.get('time', ''))}"
+                    t_ = plain(f.get("time", ""))
+                    if holders is not None and who and ev and t_:     # one event listed twice (a newer record above an older one): the faster time holds it
+                        k_ = record_key(uid)
+                        old_t = holders.get(k_, "").rsplit(", ", 1)[-1]
+                        if not old_t or (seconds(t_) or 1e9) < (seconds(old_t) or 1e9):
+                            holders[k_] = f"{who}, {t_}"
+                    if fresh:
+                        out.append((f"{rec_label}: {who}, {label_} ({course}), {plain(f.get('time', ''))}" + (f" ({meet})" if meet else ""), uid))
         return out
     if label != "World record":                            # the under-20 list: a plain table (Event, Record, Athlete, Nationality, Date, Meet, Place), outdoor then indoor
         return u20_records(wikitext, today, label)
@@ -303,7 +318,8 @@ def recent_records(sport, wikitext, today, label="World record"):
             if not (d and ev and sex):
                 continue
             when = _parse_date(d.group(1))
-            if not when or not (timedelta(0) <= today - when <= WINDOW):
+            fresh = bool(when) and timedelta(0) <= today - when <= WINDOW
+            if not fresh and holders is None:
                 continue
             mark = re.search(r"\{\{nowrap\|([\d:.,]+\s*(?:m|pts)?)\}\}", row) or re.search(r"\|\s*([\d:.]+)\s*$", row, re.M)
             who = re.search(r"\{\{#invoke:sort\|name\|([^|}]+)\|([^|}]+)", row)
@@ -315,7 +331,10 @@ def recent_records(sport, wikitext, today, label="World record"):
             name = f"{who.group(1)} {who.group(2)}" if who else "?"
             e = short_event(plain(ev.group(1)), sex if sex != "Mixed" else "")
             where = ", ".join(x for x in (meet, city) if x)
-            out.append((f"World record: {name}, {e}, {mk}" + (f" ({where})" if where else ""), wr_uid(e, mk)))
+            if holders is not None:
+                holders[record_key(wr_uid(e, mk))] = f"{name}, {mk}"
+            if fresh:
+                out.append((f"World record: {name}, {e}, {mk}" + (f" ({where})" if where else ""), wr_uid(e, mk)))
     return out
 
 
@@ -360,14 +379,15 @@ def _parse_date(text):
 
 # ---- The morning -------------------------------------------------------------------------------------------
 
-def run(source, today, fails=None):
+def run(source, today, fails=None, holders=None):
     """{"athletics": [(kind, text, uid)], "swimming": [(kind, text, uid)]} for the morning of `today` (a date in Singapore). source.wikitext(title) -> '' when missing.
     A page that fails is skipped and counted in `fails`; nothing raises."""
     fails = fails if fails is not None else []
     got = {"athletics": [], "swimming": []}
     for sport, title, label in WR_PAGES:
         try:
-            got[sport] += [("wr" if label == "World record" else "youth", t, u) for t, u in recent_records(sport, source.wikitext(title), today, label)]
+            got[sport] += [("wr" if label == "World record" else "youth", t, u)
+                           for t, u in recent_records(sport, source.wikitext(title), today, label, holders if label == "World record" else None)]
         except Exception:
             fails.append(title)
     year = today.year

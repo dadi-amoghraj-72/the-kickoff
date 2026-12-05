@@ -349,6 +349,7 @@ def run(now, st, source, client=None):
     told = [t for t in (st.get("told") or []) if now - _utc(t["at"]) <= timedelta(days=TOLD_DAYS)]
     story_log = {k: v for k, v in (st.get("stories") or {}).items() if now - _utc(v) <= timedelta(days=STORY_DAYS)}
     lines = {k: [] for k in ORDER}
+    wr_holders = st.get("wr_holders") or {}
     stats = {"candidates": 0, "shown": 0, "failed": 0, "claude_usage": {"input": 0, "output": 0}}
     rugby_shown, rugby_comp = [], {}
     for key, fn in (("rugby", rugby),):
@@ -473,17 +474,25 @@ def run(now, st, source, client=None):
     record_perfs = list(chess_stars) + darts_stars                   # a decisive World Championship game is a Star Of The Night (kickoff/chess_live.py)
     try:                                               # athletics and swimming (D, 2026-11-08): world records, close finishes, world leads and meeting records only
         from kickoff import events as ev_
-        for sp, found in athletics.run(source, sgt_today, wiki_fails).items():
+        before, holders = st.get("wr_holders") or {}, {}          # yesterday's holder of every world record (D, 2026-12-06: say whose record fell)
+        for sp, found in athletics.run(source, sgt_today, wiki_fails, holders).items():
             room = RECORD_LINES[sp]
             for kind, text, uid in found:
                 if uid in seen or room <= 0:
                     continue                           # a line not shown today is not marked seen: tomorrow it can still come
                 lead, _, rest = text.partition(": ") if kind in ("wr", "youth") else (("Close finish", "", text) if kind == "close" else ("", "", text))
+                old = before.get(athletics.record_key(uid)) if kind == "wr" else None
+                if old and old != holders.get(athletics.record_key(uid)):
+                    m_ = context.SUFFIX.search(rest)          # before the '(Meet, City)' ending, which groups the line under its event
+                    cut = m_.start() if m_ else len(rest)
+                    rest = f"{rest[:cut]}; the previous record: {old}{rest[cut:]}"
                 lines[sp].append(line_html(rest if lead else text, lead=lead))
                 seen.append(uid)
                 room -= 1
                 if kind == "wr":                       # a world record is a Star Of The Night and can make the headlines
                     record_perfs.append({**ev_.perf(sp, "World record: " + rest, 96), "milestone": True})
+        if holders:
+            wr_holders = {**before, **holders}
     except Exception:
         stats["failed"] += 1
     stats["failed"] += min(len(wiki_fails), 1)         # a page that did not answer, however many events looked at it
@@ -549,4 +558,4 @@ def run(now, st, source, client=None):
     if picks:
         sections.append({"id": "stories", "title": "Story Of The Day", "html": stories_html(picks)})
     story_events = story_events + record_perfs
-    return {"sections": sections, "state": {"around": {"seen": seen[-300:], "stories": story_log, "told": told, "golf": g["state"], "badminton": badminton_state, "ufc": ufc_state, "ufcrank": rank_state, "darts": darts_state, "events": events_state}}, "stats": stats, "events": story_events}
+    return {"sections": sections, "state": {"around": {"seen": seen[-300:], "stories": story_log, "told": told, "golf": g["state"], "badminton": badminton_state, "ufc": ufc_state, "ufcrank": rank_state, "darts": darts_state, "events": events_state, "wr_holders": wr_holders}}, "stats": stats, "events": story_events}

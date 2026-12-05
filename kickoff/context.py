@@ -45,8 +45,10 @@ def dates_in(extract, year):
 
 
 def present(extract):
-    """Wikipedia's 'will be ... are scheduled to take place' read on the day of the event: 'is ... take place'."""
-    text = re.sub(r"\bwill be\b", "is", extract)
+    """Wikipedia's 'will be ... are scheduled to take place' read on the day of the event: 'is ... take place'
+    ('The 2026 World Championships will be' becomes '... Championships are', not 'is')."""
+    text = re.sub(r"\b(Championships|Games|Finals|Series|Trials)( \([^)]*\))? will be\b", r"\1\2 are", extract)
+    text = re.sub(r"\bwill be\b", "is", text)
     text = re.sub(r"\b(?:are|is) scheduled to take place\b", "take place", text)
     return re.sub(r"\s{2,}", " ", text).strip()
 
@@ -61,8 +63,9 @@ def first_sentences(text, n=2, max_words=60):
     return out
 
 
-def find_page(meet, city, sport, year, fetch=get_json):
+def find_page(meet, city, sport, year, fetch=None):
     """(title, extract) of the Wikipedia page for this edition of the event: the summary must name the city and the year. None when not found."""
+    fetch = fetch or get_json                  # looked up at call time, so tests can stub context.get_json
     queries = [f"{year} {meet} {city}", f"{year} {SEARCH_HINT.get(sport, meet)}", f"{year} {meet} {sport}"]
     tried = set()
     for q in queries:
@@ -85,7 +88,7 @@ def find_page(meet, city, sport, year, fetch=get_json):
     return None
 
 
-def head_line(meet, city, sport, today, st, fetch=get_json):
+def head_line(meet, city, sport, today, st, fetch=None):
     """The line above an event's results, and the state entry. First sight: the Wikipedia intro; after: 'World Championships, Beijing · day 3 of 6'."""
     key = f"{sport}:{meet}:{city}:{today.year}"
     seen = st.get(key)
@@ -107,7 +110,7 @@ def head_line(meet, city, sport, today, st, fetch=get_json):
     return f'<p class="evhead">{r.esc(meet)}, {r.esc(city)}{day_txt}</p>', key, seen
 
 
-def group(lis, sport, today, st, fetch=get_json):
+def group(lis, sport, today, st, fetch=None):
     """lis: the sport's list items (html). Items of one event go under its line, the event's name taken off each item; the rest stay as they are.
     Returns (html body, new state)."""
     new = {k: v for k, v in (st or {}).items() if (today - date.fromisoformat(v["first"])).days <= KEEP_DAYS}

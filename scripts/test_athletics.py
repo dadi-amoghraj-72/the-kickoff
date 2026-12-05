@@ -8,6 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from kickoff import athletics as a  # noqa: E402
+from kickoff import context as _ctx  # noqa: E402
+_ctx.get_json = lambda *a, **k: {}      # no live Wikipedia calls in tests (event intros are tested in test_the_morning)
 from kickoff import around  # noqa: E402
 
 F = ROOT / "tests" / "fixtures" / "athletics"
@@ -61,6 +63,13 @@ sw = a.recent_records("swimming", page("wr_swimming_2026-11-08"), date(2026, 11,
 check("the swimming list: the six short-course world records of the US trials on 30 October 2026, each with its course and the swimmer's country (D, 2026-12-06)",
       len(sw) == 6 and "World record: Jack Alexy (United States), Men's 100m freestyle (short course), 44.64 (U.S. Short Course World Championship Trials, Westmont)" in [t for t, _ in sw], [t for t, _ in sw])
 check("nothing on a day with no new record", a.recent_records("swimming", page("wr_swimming_2026-11-08"), date(2026, 11, 20)) == [])
+_h = {}
+_same = a.recent_records("swimming", page("wr_swimming_2026-11-08"), date(2026, 11, 1), holders=_h)
+check("holders: every record on the list is remembered, not only the new ones, and the new-record lines are unchanged (D, 2026-12-06)",
+      len(_h) > 40 and _same == sw and _h[a.record_key([u for t, u in sw if "Alexy" in t][0])] == "Jack Alexy (United States), 44.64", [(k, v) for k, v in _h.items() if "100m freestyle" in k] + [u for t, u in sw if "Alexy" in t])
+_ha = {}
+a.recent_records("athletics", page("wr_athletics_2026-11-08"), date(2026, 3, 13), holders=_ha)
+check("athletics holders keyed by the event, the same key whatever the mark", _ha.get("wr:men's pole vault") == "Armand Duplantis, 6.31m", _ha.get("wr:men's pole vault"))
 _u = page("u20_athletics_2026-11-08")
 check("youth records (D, 2026-11-08): the World U20 record list, Gout Gout's 19.67 of 12 April 2026 the next morning, a time with no stray 'm'",
       a.recent_records("athletics", _u, date(2026, 4, 13), "World U20 record") == [("World U20 record: Gout Gout, Men's 200m, 19.67 (Australian Championships)", "u20:wr:men's 200m:19.67")],
