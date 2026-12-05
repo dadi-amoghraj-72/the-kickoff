@@ -1,5 +1,6 @@
 """Send a message through the Telegram bot. Standard library only."""
 import os
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -14,6 +15,10 @@ def build_message(edition, base_url=None):
     d = date.fromisoformat(edition["date"])
     head = f"The Kickoff · {d:%a} {d.day} {d:%b}" + (" (test edition)" if edition.get("dummy") else "")
     lines = [f"{i}. {h}" for i, h in enumerate(edition["headlines"][:3], 1)]
+    first = re.split(r"(?<=[.!?])\s+(?=[A-Z])", edition.get("opening") or "")[0]          # the richer ping (D, 2026-12-06): the opening's first sentence,
+    lines = ([first, ""] if first else []) + lines                                           # then the headlines, then D's teams that played
+    if edition.get("your_teams"):
+        lines += ["", "Your teams:", *[f"\u2022 {x}" for x in edition["your_teams"][:5]]]
     today = ["", "Today:", *[f"\u2022 {x}" for x in edition["ping_today"][:3]]] if edition.get("ping_today") else []     # only on a quiet morning (D, 2026-11-05)
     w_ = edition.get("warnings") or []                     # missing data and the morning health check are never silent (D, 2026-11-08)
     warn = ["", *[f"\u26a0 {w}" for w in w_[:4]], *([f"\u26a0 and {len(w_) - 4} more (see the run log on GitHub)"] if len(w_) > 4 else [])] if w_ else []

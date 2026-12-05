@@ -1,0 +1,80 @@
+"""v2 part 5 (D, 2026-12-06): Called It?, the richer ping, the trust footer, the Monday and Friday specials. Offline. Run: python3 scripts/test_v2_touches.py"""
+import sys
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from kickoff import calledit, daily, morning, render, telegram  # noqa: E402
+
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append(bool(ok))
+    print(("PASS  " if ok else "FAIL  ") + name + ("" if ok else f"  -> {detail}"))
+
+
+NOW = datetime(2026, 12, 6, 0, 0, tzinfo=timezone.utc)
+DAY = date(2026, 12, 6)
+
+
+def comp(home, away, state="pre", hs=None, as_=None, hw=None):
+    side = lambda n, ha, sc, w: {"homeAway": ha, "team": {"displayName": n}, "score": sc, "winner": w, "records": [{"type": "total", "summary": "10-5"}]}  # noqa: E731
+    return {"status": {"type": {"state": state, "completed": state == "post"}}, "competitors": [side(home, "home", hs, hw), side(away, "away", as_, None if hw is None else not hw)]}
+
+
+class Fetch:
+    def __call__(self, url, params=None):
+        if url.endswith("/scoreboard"):
+            if "nba" in url:
+                return {"events": [{"id": "9", "date": "2026-12-06T08:00Z", "competitions": [comp("Boston Celtics", "Detroit Pistons")]},
+                                   {"id": "8", "date": "2026-12-05T08:00Z", "competitions": [comp("A", "B", "post")]}]}
+            return {"events": []}
+        if url.endswith("/summary"):
+            if params["event"] == "1":
+                return {"header": {"competitions": [comp("Boston Celtics", "Detroit Pistons", "post", "110", "100", True)]}}
+            if params["event"] == "2":
+                return {"header": {"competitions": [comp("Arsenal", "Spurs", "post", "1", "1")]}}
+            return {"header": {"competitions": [comp("X", "Y")]}}
+        return {}
+
+
+c = calledit.candidates(NOW, Fetch())
+check("candidates: games starting in the next 24 hours only, with records", [x["id"] for x in c] == ["9"] and c[0]["records"]["Boston Celtics"] == "10-5", c)
+check("outcome: right, a draw read from equal scores, not finished", calledit.outcome({"id": "1", "path": "basketball/nba", "pick": "Boston Celtics"}, Fetch()) is True
+      and calledit.outcome({"id": "2", "path": "soccer/eng.1", "pick": "Draw"}, Fetch()) is True and calledit.outcome({"id": "3", "path": "x", "pick": "X"}, Fetch()) is None)
+st = {"season": "2026-27", "record": [3, 2], "picks": [{"id": "1", "path": "basketball/nba", "game": "Detroit Pistons at Boston Celtics", "pick": "Detroit Pistons", "date": "2026-12-05"},
+                                                      {"id": "3", "path": "x", "game": "Y at X", "pick": "X", "date": "2026-12-05"}]}
+out = calledit.run(None, NOW, DAY, st, Fetch())
+check("yesterday's pick scored Wrong, the record moves to 3–3, the unfinished one waits for tomorrow",
+      "ci-no" in out["html"] and "Season record: 3–3" in out["html"] and out["state"]["record"] == [3, 3] and [p["id"] for p in out["state"]["picks"]] == ["3"], out)
+check("a new season starts the record again", calledit.run(None, NOW, date(2027, 8, 10), {"season": "2026-27", "record": [50, 40], "picks": []}, Fetch())["state"]["record"] == [0, 0])
+check("nothing to score and no client: no box", calledit.run(None, NOW, DAY, {}, Fetch())["html"] == "")
+
+ed = {"date": "2026-12-06", "headlines": ["a", "b"], "opening": "Chelsea beat Liverpool 3–0. More here.", "your_teams": ["Spurs: W 129–122 at Dallas Mavericks (5 Dec)"]}
+msg = telegram.build_message(ed)
+check("the ping: the date, the opening's first sentence, the headlines, D's teams that played, the link",
+      msg.splitlines()[2] == "Chelsea beat Liverpool 3–0." and "1. a" in msg and "Your teams:" in msg and "• Spurs: W 129–122" in msg and msg.endswith("/editions/2026-12-06/"), msg)
+check("an edition without an opening keeps the old ping", telegram.build_message({"date": "2026-12-06", "headlines": ["a"]}).splitlines()[2] == "1. a")
+
+t = daily.trust_line({"editor": {"applied": [{"add": "x"}, {"add": "y"}, {"drop": "z"}], "rejected": [1]}, "claude": "normal"}, NOW, [], [])
+check("trust line: built time in Singapore, sources, the editor's counts, the check", t == "Built 8:00am · every source answered · the editor added 2 sentences and refused 1 of its own changes · every Claude sentence checked against the data", t)
+check("a missing part is said", "2 parts missing" in daily.trust_line({"warnings": ["a"], "claude": "off"}, NOW, [], ["nba"]))
+page = render.render_edition({"date": "2026-12-06", "sections": [{"id": "x", "title": "X", "html": "<p>x</p>"}], "trust": "Built 7:01am"})
+check("the trust line is printed above the footer", '<p class="trust">Built 7:01am</p><footer>' in page)
+
+def ev(i, when, state, us=None, them=None):
+    me = {"homeAway": "home", "team": {"id": "20"}, "score": {"displayValue": str(us)} if us is not None else None}
+    op = {"homeAway": "away", "team": {"id": "1", "displayName": "Atlanta Hawks"}, "score": {"displayValue": str(them)} if them is not None else None}
+    return {"id": str(i), "date": when, "competitions": [{"competitors": [me, op], "status": {"type": {"state": state}}}]}
+
+
+MON = date(2026, 12, 7)
+evs = morning.parse_events({"events": [ev(1, "2026-12-05T12:00Z", "post", 100, 90), ev(2, "2026-12-06T12:00Z", "post", 90, 100), ev(3, "2026-12-03T12:00Z", "post", 1, 0),
+                                       ev(4, "2026-12-08T12:00Z", "pre")]}, "20")
+row = morning.team_line("76ers", evs, "", "", MON, datetime(2026, 12, 7, 0, 0, tzinfo=timezone.utc), NOW)
+check("Monday special: the weekend's results (Saturday and Sunday in Singapore), not Thursday's", row["weekend"] == ["W 100–90 v Atlanta Hawks", "L 90–100 v Atlanta Hawks"], row["weekend"])
+check("Friday special: the games in the next three days", row["ahead"] == ["v Atlanta Hawks, tomorrow 8pm"], row["ahead"])
+
+print(f"\n{sum(results)} of {len(results)} passed")
+sys.exit(0 if all(results) else 1)

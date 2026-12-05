@@ -775,3 +775,10 @@ details.ref > :not(summary) { margin-left: 4px; margin-right: 4px; }
 .evhead.intro { color: inherit; font-size: 15px; line-height: 1.45; }
 .sotn { line-height: 1.45; }
 .sotn .big { display: block; line-height: 1.1; margin: 2px 0 4px; }
+.wry { font-style: italic; color: var(--muted); margin: 0 0 10px; }
+.trust { color: var(--muted); font-size: 13px; text-align: center; margin: 10px 0 4px; }
+.called { list-style: none; padding: 0; margin: 2px 0 6px; }
+.called li { padding: 3px 0; }
+.ci-h { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; }
+.ci-ok { color: #4caf6a; font-weight: 700; } .ci-no { color: #d05a5a; font-weight: 700; }
+.ci-rec { margin: 4px 0 0; }

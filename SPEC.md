@@ -114,6 +114,13 @@ The first section (rail icon: a newspaper), read in about a minute:
 
 **Match notes from the match (D, 2026-12-06):** each football note's facts carry ESPN's match report (headline and the first ~1,800 characters) and the key events a fan talks about (red cards, missed or saved penalties, own goals, VAR, goals ruled out, injuries). The note tells what turned the match and why it matters, in Claude's own words (six words in a row copied from the report are refused); it does not list the scorers again; with no report and nothing notable, one short sentence on what the result means. **NBA Standouts** never repeat a line already under its game (a triple-double, 20-20, game-winner, blocks or steals still count). **The morning check** lists and checks every sentence Claude wrote (names, teams, exact numbers, no invented arithmetic).
 
+**Small touches (v2 part 5, D 2026-12-06):**
+- **Called It?** (kickoff/calledit.py): a gold callout at the end of On Today. Claude picks the winners of three games starting in the next 24 hours (Premier League, NBA, NFL; at most two from one sport; a Premier League pick may be a draw). The next edition scores each pick from ESPN's result for that game id ("Right" / "Wrong"); a game not yet finished waits up to two days. A season record (August to July) is kept in data/state/calledit.json.
+- **The ping** opens with the first sentence of The Morning's opening, then the three headlines, then D's teams that played ("Spurs: W 129–122 at Dallas Mavericks").
+- **The trust line** above the footer: when it was built (Singapore time), whether every source answered, the editor's sentences added and changes refused, and that every Claude sentence was checked against the data.
+- **Monday**: "Your Teams' Weekend" (each team's Saturday-to-Monday results) above Your Teams, and the opening sums up the weekend. **Friday**: "The Weekend Ahead" (each team's games in the next three days).
+- **The wry line**: one dry line in italics under the opening, at most 20 words, only when something is honestly funny, never mocking a player's or a team's misfortune. It is checked on its own; a line that fails is dropped and the opening stays. A missing opening is logged as a problem of the run.
+
 ## 5b. The editor (D, 2026-11-30: "when the final piece is generated, take a look and read it and make edits first")
 
 (`kickoff/editor.py`, `kickoff/wire.py`, the checklist `kickoff/editor_rules.md`)

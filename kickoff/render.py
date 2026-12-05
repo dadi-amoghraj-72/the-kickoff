@@ -273,7 +273,8 @@ def render_edition(ed):
     counter = f'<span class="edno">Edition #{no:03d}</span>' if no else ""
     if ed.get("edition_label"):                              # a rehearsal of a day's edition with newer code (D, 2026-11-08: 'Edition #002-b')
         counter = f'<span class="edno">Edition #{esc(ed["edition_label"])}</span>'
-    footer = f'<footer><a href="{home}">All editions</a> · The Kickoff, your daily sports digest.{counter}</footer>'
+    trust = f'<p class="trust">{esc(ed["trust"])}</p>' if ed.get("trust") else ""
+    footer = trust + f'<footer><a href="{home}">All editions</a> · The Kickoff, your daily sports digest.{counter}</footer>'
     body = f"<main>{_masthead(nice_date(ed['date']))}{banner}{secs}{end}{footer}</main>{rail}"
     script = f"<script>{(STATIC / 'rail-icons.js').read_text()}\n{(STATIC / 'rail.js').read_text()}</script>"
     return _page(f"The Kickoff · {nice_date(ed['date'])}", topbar, body, script)

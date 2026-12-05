@@ -9,6 +9,7 @@ was, so tomorrow it picks up where it left off. Nothing is sent or published her
 Each sport is an adapter: (state id list, section id, title, function(now, day, st) -> {"sections", "state", "headlines", "problems"}).
 Adapters take the real data sources through `real_adapters()`; tests pass fake ones."""
 import copy
+from zoneinfo import ZoneInfo
 import os
 from datetime import datetime, timedelta, timezone
 
@@ -21,7 +22,7 @@ from kickoff.sources import cricket as cricket_source
 from kickoff.sources import other_sports
 
 FOOTBALL_STATE = ["tables", "clean_sheets", "injuries", "fpl", "news_seen", "costs", "top30", "seasons", "news_told"]
-STATE_NAMES = FOOTBALL_STATE + ["cricket", "f1", "tennis", "nfl", "nba", "mlb", "nhl", "youngguns", "around", "sportsnews"]
+STATE_NAMES = FOOTBALL_STATE + ["cricket", "f1", "tennis", "nfl", "nba", "mlb", "nhl", "youngguns", "around", "sportsnews", "calledit"]
 
 
 def load_state(directory=None):
@@ -201,7 +202,7 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
             problems += [f"on today: {s_}" for s_ in got_today["failed"]]
         except Exception as e:
             problems.append(f"on today ({type(e).__name__})")
-    lead, promoted, edition_opening = None, (), ""
+    lead, promoted, edition_opening, edition_extra = None, (), "", {}
     try:                                                         # The Big Stuff and the section order: plain rules over the day's stories (bigstuff.py, importance.py)
         big = bigstuff.build(events, news, injuries, day.weekday())
         if big["html"]:
@@ -219,14 +220,24 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         problems.append(f"big stuff ({type(e).__name__})")
     try:                                                         # The Morning (D, 2026-12-06): the opening, Your Teams, Running Stories, Stat Of The Night
         since = now - timedelta(hours=24)
-        mo = the_morning(content, now, day, since, client) if the_morning else {"html": "", "opening": "", "stats": {"usage": {}}}
+        mo = the_morning(content, now, day, since, client, st=st.get("calledit")) if the_morning else {"html": "", "opening": "", "stats": {"usage": {}}}
         if mo["html"]:
             content["the-morning"] = {"title": "The Morning", "html": mo["html"]}
         if mo.get("watch") and "on-today" in content:
             content["on-today"] = {**content["on-today"], "html": mo["watch"] + content["on-today"]["html"]}
+        if mo.get("called"):                                     # Called It? at the end of On Today (D, 2026-12-06)
+            on = content.get("on-today") or {"title": "On Today", "html": ""}
+            content["on-today"] = {**on, "html": on["html"] + mo["called"]}
+        if mo.get("called_state") is not None:
+            new_state["calledit"] = mo["called_state"]
+        for k_ in ("your_teams", "trust_bits"):
+            if mo.get(k_):
+                edition_extra[k_] = mo[k_]
         stats["morning"] = {**{k: v for k, v in mo["stats"].items() if k != "usage"}, "claude_usage": mo["stats"]["usage"]}
         if mo["opening"]:
             edition_opening = mo["opening"]
+        elif client is not None:                                 # never silent (D): the opening was refused or never came back
+            problems.append("the morning: no opening (" + ("; ".join(mo["stats"].get("log", [])[-2:]) or "no reason logged")[:200] + ")")
     except Exception as e:
         problems.append(f"the morning ({type(e).__name__})")
     sections = order.assemble(content, lead, promoted)
@@ -235,7 +246,7 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
     edition = {"date": day.isoformat(), "dummy": False, "headlines": list(dict.fromkeys(headlines))[:3], **({"ping_today": ping_today} if ping_today else {}),
                **({"warnings": warnings} if warnings else {}), "sections": sections,
                "built": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "claude": mode,
-               **({"opening": edition_opening} if edition_opening else {})}
+               **({"opening": edition_opening} if edition_opening else {}), **edition_extra}
     story = (stats.get("around") or {}).get("story")
     if client is not None and story and not story.get("picked"):  # no Story Of The Day: the reason goes in the edition's record for the morning check
         edition["story"] = story
@@ -245,11 +256,27 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         edition["editor"] = {k: rec.get(k) for k in ("applied", "rejected", "flags", "error") if rec.get(k)}
         if rec.get("error"):
             problems.append(f"editor ({rec['error'][:80]})")
+    edition["trust"] = trust_line(edition, now, problems, failed)       # the footer says how the morning went (D, 2026-12-06)
     try:
         record_extra_costs(new_state, stats, day)
     except Exception as e:
         problems.append(f"costs ({type(e).__name__})")
     return {"edition": edition, "state": new_state, "problems": problems, "failed": failed, "stats": stats, "events": events}
+
+
+def trust_line(edition, now, problems, failed):
+    """'Built 6:58am · every source answered · the editor added 3 sentences and refused 1 of its own changes · every Claude sentence checked against the data'."""
+    built = now.astimezone(ZoneInfo("Asia/Singapore"))
+    bits = [f"Built {built.hour % 12 or 12}:{built.minute:02d}{'am' if built.hour < 12 else 'pm'}"]
+    n = len(failed) + len(edition.get("warnings") or [])
+    bits.append("every source answered" if not n else f"{n} part{'s' if n > 1 else ''} missing (see the ping)")
+    ed_ = edition.get("editor") or {}
+    if ed_:
+        added = len([a for a in ed_.get("applied") or [] if isinstance(a, dict) and a.get("add")])
+        bits.append(f"the editor added {added} sentence{'s' if added != 1 else ''} and refused {len(ed_.get('rejected') or [])} of its own changes")
+    if edition.get("claude") not in ("off", "plain", None):
+        bits.append("every Claude sentence checked against the data")
+    return " \u00b7 ".join(bits)
 
 
 def extra_costs(stats):

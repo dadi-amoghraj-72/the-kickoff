@@ -93,8 +93,11 @@ def team_line(name, events, record, standing, day, now, since):
         nxt = f"Playing now {where(e)}" + (f", {e['us']}–{e['them']}" if e["us"] is not None else "")
     elif future:
         nxt = f"Next: {where(future[0])}, {when_sgt(future[0]['when'], day)}"
+    sgt = lambda e: e["when"].astimezone(SGT)  # noqa: E731
+    weekend = [f"{e['result']} {e['us']}\u2013{e['them']} {where(e)}" for e in past if 0 < (day - sgt(e).date()).days <= 3 and sgt(e).weekday() in (5, 6, 0)]
+    ahead = [f"{where(e)}, {when_sgt(e['when'], day)}" for e in future if 0 <= (sgt(e).date() - day).days <= 3]
     return {"name": name, "dots": dots, "last": " · ".join(x for x in (stand, last) if x), "next": nxt,
-            "new": bool(past) and past[-1]["when"] >= since}
+            "new": bool(past) and past[-1]["when"] >= since, "weekend": weekend, "ahead": ahead}
 
 
 def your_teams(now, day, since, fetch=get_json):
@@ -183,8 +186,10 @@ STYLE = ("British English, plain words, a keen fan's breakfast read. Full names 
          "Never name a news outlet or say 'reports'. Use only the facts given; if a fact is not given, leave it out.")
 OPEN_SYS = ("You write the opening of a daily sports digest read over breakfast in Singapore: what a friend would text about last night, in three or four "
             "sentences, at most 80 words. Lead with what mattered most, then the reader's own teams if they played, then one thing still running or "
-            "coming today. Only results that are final; a game still being played has no result yet. " + STYLE)
-OPEN_SCHEMA = {"type": "object", "properties": {"opening": {"type": "string"}}, "required": ["opening"], "additionalProperties": False}
+            "coming today. Only results that are final; a game still being played has no result yet. On a Monday, sum up the weekend for the reader's teams. "
+            "Then, separately in 'wry', one dry line (at most 20 words) about the night, never mocking a player or a team's misfortune; leave it empty "
+            "unless something is honestly funny. " + STYLE)
+OPEN_SCHEMA = {"type": "object", "properties": {"opening": {"type": "string"}, "wry": {"type": "string"}}, "required": ["opening", "wry"], "additionalProperties": False}
 STAT_SYS = ("From the facts, pick ONE striking number from last night and write one sentence (at most 30 words) that makes it land, e.g. "
             "'Tristan Stubbs and Lhuan-dre Pretorius made 260 of South Africa's 357.' The number must appear in the facts exactly as given (no sums, "
             "no percentages, no rounding, no comparison such as 'more than'). Return the number on its own in 'big' and the sentence in 'line'. " + STYLE)
@@ -259,7 +264,7 @@ def callout(label, body):
     return f'<div class="callout"><span class="co-label">{r.esc(label)}</span>{body}</div>'
 
 
-def build(content, now, day, since, client=None, fetch=get_json, tables=None):
+def build(content, now, day, since, client=None, fetch=get_json, tables=None, st=None):
     """{"html", "opening", "stats"}. content: the sections built so far ({id: {"title", "html"}}). since: when the last edition was built (UTC).
     tables: {league name: rows}; fetched here when not given. Never raises."""
     stats = {"teams": 0, "running": 0, "opening": False, "stat": False, "usage": {"input": 0, "output": 0}, "log": []}
@@ -277,7 +282,7 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None):
                 pass
     run_html, items = running((content.get("other-sports") or {}).get("html", ""), tables)
     stats.update(teams=len(rows), running=len(items))
-    opening, stat = "", ""
+    opening, stat, wry = "", "", ""
     if client is not None:
         facts = facts_for(content, rows, items)
         got, u, log = _ask(client, OPEN_SYS, OPEN_SCHEMA, {**facts, "length": None}, settings.OVERVIEW_MODEL, lambda o: o["opening"])
@@ -285,6 +290,10 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None):
         stats["log"] += [f"opening: {x}" for x in log]
         if got and got["opening"].strip():
             opening = got["opening"].strip()
+            wry = (got.get("wry") or "").strip()
+            if wry and (notes.check_note(wry, facts) or ARITHMETIC.search(wry) or len(wry.split()) > 20):   # a wry line that fails is dropped alone
+                stats["log"].append(f"wry dropped: {wry}")
+                wry = ""
             stats["opening"] = True
         got, u, log = _ask(client, STAT_SYS, STAT_SCHEMA, {**facts, "length": None}, settings.CLAUDE_MODEL, lambda o: f"{o['big']} {o['line']}")
         stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
@@ -298,5 +307,25 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None):
         stats["watch"] = bool(watch)
     else:
         watch = ""
-    html = (f'<p class="lede">{r.esc(opening)}</p>' if opening else "") + teams_html(rows) + run_html + stat
-    return {"html": html, "opening": opening, "watch": watch, "stats": stats}
+    called, called_state = "", None
+    try:
+        from kickoff import calledit
+        ci = calledit.run(client, now, day, st, fetch)
+        called, called_state = ci["html"], ci["state"]
+    except Exception:
+        stats["log"].append("called it failed")
+    wd = day.weekday()
+    special = ""
+    if wd == 0:                                      # Monday: the weekend's results of D's teams (D, 2026-12-06)
+        rows_w = [x for x in rows if x.get("weekend")]
+        if rows_w:
+            special = '<h3>Your Teams\' Weekend</h3><ul class="standouts">' + "".join(f"<li><strong>{r.esc(x['name'])}:</strong> {r.esc('; '.join(x['weekend']))}</li>" for x in rows_w) + "</ul>"
+    elif wd == 4:                                    # Friday: the weekend ahead for D's teams
+        rows_a = [x for x in rows if x.get("ahead")]
+        if rows_a:
+            special = '<h3>The Weekend Ahead</h3><ul class="standouts">' + "".join(f"<li><strong>{r.esc(x['name'])}:</strong> {r.esc('; '.join(x['ahead']))}</li>" for x in rows_a) + "</ul>"
+    html = ((f'<p class="lede">{r.esc(opening)}</p>' if opening else "") + (f'<p class="wry">{r.esc(wry)}</p>' if wry else "")
+            + special + teams_html(rows) + run_html + stat)
+    played = [f"{x['name']}: {x['last'].split(' · ')[-1]}" for x in rows if x["new"]]
+    return {"html": html, "opening": opening, "watch": watch, "called": called, "called_state": called_state, "stats": stats,
+            "your_teams": played}
