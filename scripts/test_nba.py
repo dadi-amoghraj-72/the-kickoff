@@ -245,11 +245,13 @@ check("both US days get a label because the games span two dates; the Cup tag is
 check("a game's line is not cut off from its notes: every score row that has notes is followed straight by the notes row, and the separator is only after the notes",
       len(re.findall(r'<tr class="one"><td[^>]*>[^<]*(?:<[^>]+>[^<]*)*?</tr><tr class="note end">', games_part)) == 11 and games_part.count(' end"') == 11 and "one end" not in games_part, games_part.count(' end"'))
 check("independent: Wembanyama's line is built from the raw stats and carries his team: 'Victor Wembanyama (SAS): 43 pts, 6 blk' (a center's 7 rebounds and 4 assists are not notable; no shooting line)", "Victor Wembanyama (SAS): 43 pts, 6 blk" in text(out["html"]).replace("\u00a0", " ") and "17-34" not in text(out["html"]))
-check("standouts section lists Doncic first", "Standouts Luka Doncic (LAL)" in t)
+_so = t.split("Standouts")[1] if "Standouts" in t else ""
+check("Standouts repeat no line already under a game (D, 2026-12-06): each one left is a triple-double, 20-20, game-winner, blocks or steals",
+      all(nba.SPECIAL.search(x) for x in re.findall(r"[A-Z][^()]+ \([A-Z]{2,4}\):[^◆]*", _so)) if _so else True, _so[:300])
 check("state: the 11 games are reported, underdogs saved, tracked players' teams remembered, standings saved for next time", len(out["state"]["reported"]) == 11 and set(out["state"]["dogs"]) == set(BOXES)
       and out["state"]["teams"]["1966"] == "PHI" and out["state"]["teams"]["3945274"] == "LAL" and out["state"]["seeds"]["Eastern Conference"]["PHI"] == 1)
 
-check("in the page the standouts list carries the highlights, and the colour rule exists", out["html"].count('<span class="hl">') >= 5 and ".standouts .hl { color: var(--gold)" in (ROOT / "kickoff" / "static" / "style.css").read_text())
+check("in the page the standouts list carries the highlights, and the colour rule exists", (out["html"].count('<span class="hl">') >= 1 or "Standouts" not in out["html"]) and ".standouts .hl { color: var(--gold)" in (ROOT / "kickoff" / "static" / "style.css").read_text())
 
 # ---- The Yesterday's Games heading and box (D, 2026-11-04) ----
 from datetime import datetime as _dt, timezone as _tz  # noqa: E402
@@ -638,5 +640,9 @@ check("the underdog star on the shorter line: after 'Dallas', or straight after 
 check("both marks after a short city: 'Dallas*' and the icon, the rank alone on the nickname line", nba._team_cell({"name": "Dallas Mavericks", "rank": "W8"}, "home", nba.DOG, nba.HOME_SVG).startswith('<span class="cy">Dallas<span class="dog"'))
 check("two-word nicknames stay whole: 'Portland' / 'Trail Blazers'; 'Philadelphia' / '76ers'", _rr.split_name("Portland Trail Blazers") == ("Portland", "Trail Blazers") and _rr.split_name("Philadelphia 76ers") == ("Philadelphia", "76ers") and _rr.split_name("Oklahoma City Thunder") == ("Oklahoma City", "Thunder"))
 
+check("repeats_game_line: a points-only standout already under its game is dropped; a triple-double stays",
+      nba.repeats_game_line("Cooper Flagg (DAL): 38 pts, 8 ast", [], "<li>Cooper Flagg (DAL): 38 pts</li>")
+      and not nba.repeats_game_line("De'Aaron Fox (SAS): 19 pts, 10 reb, 13 ast (triple-double)", [], "<li>De'Aaron Fox (SAS): 19 pts</li>")
+      and not nba.repeats_game_line("Cooper Flagg (DAL): 38 pts", [], "<li>Someone else (DAL): 38 pts</li>"))
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

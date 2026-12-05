@@ -112,6 +112,8 @@ The first section (rail icon: a newspaper), read in about a minute:
 
 **The Telegram ping:** the date, three headlines (an F1 race win or Slam final first, then the key scores, the Stars, then the best game, so it is never empty), a "Today:" block of up to three items on a quiet morning, any ⚠ health lines, and the link.
 
+**Match notes from the match (D, 2026-12-06):** each football note's facts carry ESPN's match report (headline and the first ~1,800 characters) and the key events a fan talks about (red cards, missed or saved penalties, own goals, VAR, goals ruled out, injuries). The note tells what turned the match and why it matters, in Claude's own words (six words in a row copied from the report are refused); it does not list the scorers again; with no report and nothing notable, one short sentence on what the result means. **NBA Standouts** never repeat a line already under its game (a triple-double, 20-20, game-winner, blocks or steals still count). **The morning check** lists and checks every sentence Claude wrote (names, teams, exact numbers, no invented arithmetic).
+
 ## 5b. The editor (D, 2026-11-30: "when the final piece is generated, take a look and read it and make edits first")
 
 (`kickoff/editor.py`, `kickoff/wire.py`, the checklist `kickoff/editor_rules.md`)

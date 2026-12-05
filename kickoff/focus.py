@@ -121,8 +121,12 @@ def build(club, edition_date, tables, previous=None, now=None, tier="arsenal"):
     for g in new:
         details = espn.get_match_details(g["id"], g["league"])
         played.append(match_dict(g, details))
+        try:
+            rep = espn.match_report(g["league"], g["id"])            # the match's story (D, 2026-12-06)
+        except Exception:
+            rep = None
         f = notes.match_facts(played[-1], tier, tables.get(g["league"]), (previous or {}).get(g["league"]),
-                              g["competition"] or "match")
+                              g["competition"] or "match", rep)
         f["focus_team"] = club["name"]
         f["form"] = form(games, club["id"], upto=g)
         facts.append(f)

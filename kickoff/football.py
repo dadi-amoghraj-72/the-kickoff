@@ -169,7 +169,8 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
                 perf_lists.append(guard(f"{name} performers", performers.best, lg, res, cached_players) or [])
         chosen = notes.select(lg, res)
         if chosen:
-            facts = [notes.match_facts(m, t, tbl, previous[lg], name) for m, t in chosen]
+            facts = [notes.match_facts(m, t, tbl, previous[lg], name, guard(f"{name} match report", espn.match_report, lg, m["id"]) if client else None)
+                     for m, t in chosen]
             parts += write_notes_for(f"{name} notes", facts, {m["id"]: m for m, _ in chosen}, claude_only=True)
         if tbl:
             html, entry = tables.one("Table", tbl, saved_tables.get(lg), day,

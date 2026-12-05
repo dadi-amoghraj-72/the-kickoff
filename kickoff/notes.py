@@ -34,6 +34,11 @@ Hard rules:
 - Write minutes in plain words ("the 38th minute", "stoppage time"). Never copy symbols such as ' or +.
 - Mention a red card whenever there is one. State a team's table position and points as they are now. Say a team
   moved, climbed, dropped or stayed only if the facts include "position_before" for that team.
+- The scorers and their minutes are already printed above the note. When the facts include a "report" (the match report),
+  tell what turned the match and why it matters, in your own words from the report; never copy six words in a row from it.
+  When there are only "key_events", use those. Do not list the scorers again unless a goal itself is the story.
+- When there is no report and nothing notable in the key events, write one short sentence on what the result means
+  (the table facts), nothing more.
 
 Return one note for every match id supplied."""
 
@@ -108,7 +113,7 @@ def select(league, matches, premier_league="eng.1"):
 
 # ---- The facts sheet -----------------------------------------------------------------------
 
-def match_facts(m, tier, rows=None, previous=None, competition="Premier League"):
+def match_facts(m, tier, rows=None, previous=None, competition="Premier League", report=None):
     """Everything Claude may use for one match. rows: the league table now. previous: the last published
     snapshot, {team_id: rank}, used only to say whether a team moved."""
     names = {"home": m["home"]["name"], "away": m["away"]["name"]}
@@ -132,6 +137,8 @@ def match_facts(m, tier, rows=None, previous=None, competition="Premier League")
                 table[names[side]] = entry
         if table:
             facts["table"] = table
+    if report:                                         # ESPN's match report and key events (D, 2026-12-06: the story, not the scorers again)
+        facts.update(report)
     return facts
 
 
@@ -288,6 +295,8 @@ def write_notes(client, facts_list):
         for f in pending:
             note = notes.get(f["id"])
             problems = check_note(note, f) if note else ["no note returned"]
+            if note and f.get("report") and copied_run(note, [f["report"]["text"], f["report"]["headline"]]):
+                problems.append("it copies six or more words in a row from the match report: use your own words")
             if note and not problems:
                 result[f["id"]] = {"note": note.strip(), "source": "claude", "problems": []}
             else:

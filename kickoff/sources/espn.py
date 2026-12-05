@@ -361,3 +361,32 @@ def get_odds(event_id, league="all"):
     """The pre-match betting lines (a list of records) for one match, from its summary. May be empty."""
     data = get_json(SUMMARY.format(league=league), {"event": event_id})
     return data.get("pickcenter") or data.get("odds") or []
+
+
+_KEY = ("Red Card", "Penalty - Missed", "Penalty - Saved", "Own Goal", "VAR", "Goal Disallowed")
+
+
+def match_report(league, event_id, max_chars=1800):
+    """The match's story for its note (D, 2026-12-06): ESPN's report when there is one (headline and the first part of the text), and the key
+    events a fan talks about (red cards, missed or saved penalties, own goals, VAR, goals ruled out, a player injured). {} when there is nothing."""
+    import html as _html
+    import re as _re
+    data = get_json(SUMMARY.format(league=league), {"event": event_id})
+    art = data.get("article") or {}
+    text = _re.sub(r"\s+", " ", _html.unescape(_re.sub(r"<[^>]+>", " ", art.get("story") or ""))).strip()
+    if len(text) > max_chars:
+        cut = text[:max_chars]
+        text = cut[:cut.rfind(". ") + 1] or cut
+    keys = []
+    for k in data.get("keyEvents") or []:
+        kind, line = (k.get("type") or {}).get("text", ""), (k.get("text") or "").strip()
+        if not line:
+            continue
+        if any(kind.startswith(x) for x in _KEY) or "injury" in line.lower() and kind == "Start Delay":
+            keys.append(f"{(k.get('clock') or {}).get('displayValue', '')} {kind}: {line}".strip())
+    out = {}
+    if text:
+        out["report"] = {"headline": art.get("headline") or "", "text": text}
+    if keys:
+        out["key_events"] = keys[:12]
+    return out
