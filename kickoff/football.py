@@ -5,6 +5,7 @@ Claude is optional: with client=None every note and overview is the plain versio
 State is passed in and handed back, never written here, so a test run can't disturb the real state files."""
 import copy
 import re
+import sys
 from datetime import datetime, timezone
 
 from kickoff import champions, events, facup, focus, fplcorner, headlines, injuries, international, leaders, matchboard, news, notes, overview, performers, roundup, scoreboard, settings, tables
@@ -88,6 +89,7 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
     st = copy.deepcopy(st or {})
     new = copy.deepcopy(st)
     ledger, problems = Ledger(), []
+    refused_notes = []
 
     def guard(name, fn, *a, **k):
         out = safe(name, fn, *a, **k)
@@ -131,6 +133,11 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
         else:
             written = {f["id"]: {"note": notes.plain_note(f), "source": "plain", "problems": []} for f in facts}
         if claude_only:
+            for k, v in written.items():                   # a refused note is recorded, never silent (6 Dec: Brentford v Man City and Monza v Como had none)
+                if client and v["source"] != "claude" and k in match_by_id:
+                    m = match_by_id[k]
+                    refused_notes.append({"match": f"{m['home']['name']} v {m['away']['name']}", "problems": list(v.get("problems") or [])[:4]})
+                    print(f"WARN  note refused: {refused_notes[-1]['match']}: {'; '.join(refused_notes[-1]['problems'])}", file=sys.stderr)
             written = {k: v for k, v in written.items() if v["source"] == "claude"}
         return _paragraphs(written, match_by_id)
 
@@ -336,7 +343,8 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
     costs["days"][day.isoformat()] = {"spent": ledger.total(), "calls": len(ledger.rows)}
     stats = {"matches": {**{leagues[lg]: len(results[lg] or []) for lg in LEAGUE_ORDER}, "Women's Super League": len(wsl_res)},
              "cl_matches": len(cl_matches),
-             "season_cost": round(season_out.get("cost", 0.0), 5), "news_candidates": len(cands), "news_shown": len(shown_news), "injury_items": len(inj_items)}
+             "season_cost": round(season_out.get("cost", 0.0), 5), "news_candidates": len(cands), "news_shown": len(shown_news), "injury_items": len(inj_items),
+             **({"notes_refused": refused_notes} if refused_notes else {})}
     comps = [(leagues[lg], results[lg] or []) for lg in LEAGUE_ORDER] + [("Champions League", cl_matches), ("FA Cup", fa_cup), ("League Cup", league_cup), ("Women's Super League", wsl_res)] + arsenal_extra + intl_games
     try:                                                 # the stories and facts The Big Stuff picks from (kickoff/bigstuff.py); never costs the section its games
         ranks = {leagues[lg]: {str(x["id"]): x["rank"] for x in (rows.get(lg) or [])} for lg in LEAGUE_ORDER}

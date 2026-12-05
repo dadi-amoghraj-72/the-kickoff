@@ -250,6 +250,9 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
     story = (stats.get("around") or {}).get("story")
     if client is not None and story and not story.get("picked"):  # no Story Of The Day: the reason goes in the edition's record for the morning check
         edition["story"] = story
+    refused = (stats.get("football") or {}).get("notes_refused")
+    if refused:                                                  # match notes that failed the checks, with why, for the morning check (6 Dec)
+        edition["notes_refused"] = refused
     if client is not None and editor_on:                         # the editor reads the finished page before it is saved or sent (D, 2026-11-30; kickoff/editor.py)
         edition, rec = editor.review(edition, events, client, day)
         stats["editor"] = {**rec, "claude_usage": rec.get("usage")}

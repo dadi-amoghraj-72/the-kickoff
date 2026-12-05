@@ -8,7 +8,7 @@ from types import SimpleNamespace as NS
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from kickoff import football, rankings, settings  # noqa: E402
+from kickoff import football, notes, rankings, settings  # noqa: E402
 from kickoff.http import SourceError  # noqa: E402
 from kickoff.sources import espn, feeds, fpl  # noqa: E402
 
@@ -186,6 +186,13 @@ check("the box is identical with and without Claude (it is built by code)", "8/1
 check("the cost is totalled and recorded in the monthly state", out3["new_state"]["costs"]["2026-11"]["spent"] == out3["ledger"].total() > 0 and out3["new_state"]["costs"]["2026-11"]["calls"] == len(labels))
 check("news candidates are sent to Claude and remembered, so they are never sent twice",
       out3["stats"]["news_candidates"] == 0 or ("news classification" in labels and len(out3["new_state"]["news_seen"]) == out3["stats"]["news_candidates"]), out3["stats"])
+
+_real_write = notes.write_notes
+notes.write_notes = lambda client, facts: ({f["id"]: {"note": "x", "source": "plain", "problems": ["name Ajer is not in the facts"]} for f in facts}, {"input": 0, "output": 0})
+_ref = football.run(DAY, client=c, st={}, now=NOW)["stats"].get("notes_refused") or []
+notes.write_notes = _real_write
+check("a match note refused by the checks is recorded with its reasons, never silent (6 Dec: Brentford v Man City and Monza v Como had none)",
+      _ref and all(" v " in x["match"] and x["problems"] == ["name Ajer is not in the facts"] for x in _ref), _ref)
 
 # ---- The WSL: its own block, with box, scoreboard and table, on a day that is not a Tuesday ----
 plain_get = espn.get_json

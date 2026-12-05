@@ -52,7 +52,7 @@ big, ars = secs[0]["html"], secs[1]["html"]
 stars = re.search(r"<h3>Stars Of The Night</h3>(.*?)</ul>", big, re.S).group(1)
 check("Stars from every sport, at most two cricket, at most five", "Raphinha" in stars and "Gibbs" in stars and "Sindarov" in stars and stars.count("<li>") == 5
       and "Lizelle Lee" not in stars, stars)
-check("the stale pole is dropped and its empty F1 header goes with it", "On pole" not in big and '<p class="subhead">F1</p>' not in big, big)
+check("the editor never drops a pole (6 Dec: it dropped one before the race; bigstuff.build removes a pole once its race is run)", "On pole" in big and any("pole stays" in r.get("why", "") for r in rec["rejected"]), rec["rejected"])
 check("the stale pre-match news is dropped", "being tested" not in ars, ars)
 check("the unlisted club's suspension is dropped; the red card is added as a Major Injury", "Boscagli" not in big and "Kolo Muani (JUV)" in big, big)
 check("the talking point continues the match note (D, 2026-12-01)", re.search(r"drew 2–2\. City were denied a penalty[^<]*</p>", ars) is not None, ars)
@@ -208,6 +208,21 @@ check("a relay world record names the country and its swimmers", got and got[0][
 why = []
 around.stories(None, items, now_, set(), why)
 check("no Story Of The Day says why", why == ["no Claude"], why)
+
+# Morning check, 6 Dec 2026: two drops got through and a true sentence was refused
+from kickoff import notes as notes6
+tg6, wh6 = editor.tag([{"id": "big-stuff", "title": "The Big Stuff", "html": "<ul><li>On pole · Isack Hadjar · Abu Dhabi Grand Prix · 1:23.956</li><li>Harry Maguire (MUN) Doubt: 50% chance of playing</li></ul>"}])
+_, rec6 = editor.apply({}, {"stars": [], "drop": [
+    {"id": "e1", "why": "The race has not been run, but the pole is a qualifying result and not a key overnight score once decided."},
+    {"id": "e2", "why": "Pre-match doubt for a match already played is not confirmed as stale by the wire, so this should not be dropped."}], "add": [], "flags": []},
+    [dict(s_) for s_ in tg6], wh6, [], [])
+check("6 Dec: a pole line is never dropped by the editor (code removes it once the race is run)", any("pole stays" in r.get("why", "") for r in rec6["rejected"]) and not any("Hadjar" in (a.get("drop") or "") for a in rec6["applied"]), rec6)
+check("6 Dec: a drop whose reason says 'should not be dropped' is refused", not any("Maguire" in (a.get("drop") or "") for a in rec6["applied"]), rec6)
+check("6 Dec: a plural possessive (Hawks') is checked as the team name",
+      notes6.check_note("The Hawks' Aaron Wiggins scored all 18 of his points in the fourth quarter.", {"text": "Atlanta Hawks: Aaron Wiggins scored 18 points, all in the fourth quarter"}) == [])
+check("6 Dec: an invented name with a plural possessive is still caught", any("Smiths" in x for x in notes6.check_note("The Hawks beat the Smiths' side.", {"text": "Atlanta Hawks won"})))
+check("6 Dec: Major Injuries uses the full name when FPL's short name is the surname of two words", events.short_name("Alexis Mac Allister", "Mac Allister") == "Alexis Mac Allister"
+      and events.short_name("Virgil van Dijk", "Van Dijk") == "Virgil van Dijk" and events.short_name("Ezri Konsa Ngoyo", "Konsa") == "Ezri Konsa" and events.short_name("Gabriel dos Santos Magalhães", "Gabriel") == "Gabriel")
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

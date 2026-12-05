@@ -205,7 +205,7 @@ def check_note(note, f):
                 and not first.lower().endswith(ORDINARY_ENDINGS)):
             problems.append(f"name {first} is not in the facts")
         for w in words[1:]:  # later capitalised words are names; the first word was handled above
-            base = re.sub(r"['’]s$", "", w)  # "Villa's" is checked as "Villa"
+            base = re.sub(r"['’]s?$", "", w)  # "Villa's" is checked as "Villa", "Hawks'" as "Hawks" (6 Dec: a true Hawks sentence was refused)
             if base[0].isupper() and base.lower() not in vocab and base.lower() not in ALLOWED_WORDS \
                     and not all(p.lower() in vocab for p in base.split("-")):
                 problems.append(f"name {base} is not in the facts")

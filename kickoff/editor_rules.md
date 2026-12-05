@@ -16,7 +16,7 @@ The editor reads each finished edition before it is sent, the way D reads it ove
 
 ## Wrong or stale things
 8. **Nothing stale.** Pre-match news ("is being tested to see if he is fit", "could miss", "doubt for") about a match that has now been played is removed.
-9. Key Overnight Scores show **results**; once a race is run, its pole is no longer a key score.
+9. Key Overnight Scores show **results**. An F1 pole stays there until its race is run; code removes it then, so never drop a pole (6 Dec 2026: dropped before the race, and code now refuses it).
 10. **Major Injuries** is for the 17 listed clubs (named at the top of your input)' key players and D's teams' stars, injured or suspended. A squad player of another club does not belong there.
 11. Never one sport filling a list (four cricket Stars is wrong).
 12. The round-up boxes (Game week, Underdogs won, Biggest upset, Best game) follow D's own rules: leave them alone.
@@ -34,3 +34,4 @@ The editor reads each finished edition before it is sent, the way D reads it ove
 22. **A story told once.** A news item in Biggest News is not told again in a sentence under a game (5 Dec 2026: Klay Thompson passing Ray Allen was in Biggest News and again under the Heat's game). Under the game, keep only what is new: "Miami came back from 16 down."
 23. **Repeat nothing a reader can see right above.** Not the scorers and their minutes under a score grid, not a stat line already in Stars or Best Performers ("Doncic's 45 points, 12 rebounds and 11 assists"); say what turned the game instead (D, 6 Dec 2026).
 24. **Key Overnight Scores are bare scorelines** (D, 6 Dec 2026): never add a sentence under them; The Morning's opening tells the story. A sentence for a game goes under that game in its own section.
+25. **Full names in football sentences too:** not "Brentford's Ajer" or "Hull City's opening goal from Gourna-Douath" but the player's full name as the wire gives it, or no name (6 Dec 2026).

@@ -318,8 +318,8 @@ def team_problems(text, players):
 
 
 KEEP_SECTIONS = {"on-today"}                            # D's viewing plan follows his own rules (Don't Miss repeats a While You're Up game on purpose)
-KEEP_WORDS = re.compile(r"\b(?:keep|kept|no issue|leave it|is fine)\b", re.I)   # D, 3-4 Dec 2026: Verstappen at Daytona and Lamine Yamal's injury removed with 'so kept'
-NO_SUPPORT = re.compile(r"not (?:supported|in the (?:news)?wire|mentioned)|no support|unconfirmed|cannot be confirmed|nothing in the (?:news)?wire", re.I)   # D, 2026-12-01: a true IPL story was dropped for this
+KEEP_WORDS = re.compile(r"\b(?:keep|kept|no issue|leave it|is fine)\b|\bnot (?:be )?drop(?:ped)?\b", re.I)   # 6 Dec: Maguire dropped with "so this should not be dropped"   # D, 3-4 Dec 2026: Verstappen at Daytona and Lamine Yamal's injury removed with 'so kept'
+NO_SUPPORT = re.compile(r"not (?:supported|in the (?:news)?wire|mentioned)|no support|unconfirmed|cannot be confirmed|nothing in the (?:news)?wire|not confirmed (?:as \w+ )?by the (?:news)?wire", re.I)   # D, 2026-12-01: a true IPL story was dropped for this
 
 
 def apply(edition, obj, sections, where, wire_items, cands):
@@ -348,6 +348,9 @@ def apply(edition, obj, sections, where, wire_items, cands):
         sec = sections[where[d["id"]]]["id"] if d["id"] in where else ""
         if sec in KEEP_SECTIONS:
             rec["rejected"].append({"drop": before, "why": f"the {sec} section is D's own plan: never edited"})
+            continue
+        if (before or "").lstrip().startswith("On pole"):     # code removes a pole once its race result is shown (6 Dec: dropped before the race)
+            rec["rejected"].append({"drop": before, "why": "a pole stays until its race is run: code removes it then"})
             continue
         if KEEP_WORDS.search(d.get("why", "")):
             rec["rejected"].append({"drop": before, "why": "its own reason says keep it"})

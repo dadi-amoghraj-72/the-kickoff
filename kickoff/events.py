@@ -469,7 +469,11 @@ def short_name(name, web_name=None):
     first = (name or "").split()[0] if name else ""
     if not web_name:
         return name
-    return web_name if " " in web_name or not first or web_name == first or web_name.startswith(first) else f"{first} {web_name}"
+    if not first or web_name == first or web_name.startswith(first):
+        return web_name
+    if name.lower().endswith(" " + web_name.lower()):      # 'Mac Allister' from 'Alexis Mac Allister' (6 Dec: surname only in Major Injuries)
+        return f"{first} {name[-len(web_name):]}"
+    return web_name if " " in web_name else f"{first} {web_name}"
 
 
 def hurt_in_game(pairs):

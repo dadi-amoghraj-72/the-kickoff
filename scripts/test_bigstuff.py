@@ -281,5 +281,10 @@ check("La Liga: Real Madrid drawing with a small side stays; losing stays", len(
 check("La Liga: two clubs outside the listed 17 are left out", _ll("Girona", "Sevilla", 4, 0, "3751", "92") == [])
 check("the Premier League is untouched by the rule", len(events.football([("Premier League", [_mk("Brentford", "Burnley", 1, 0, "337", "379")])], 0, _rk)) == 1)
 
+_race = events.story("f1", "F1", "F1: Isack Hadjar wins the Abu Dhabi Grand Prix", 10, False, "final", promote="f1")
+_pole6 = events.f1_pole([("Abu Dhabi Grand Prix", "Isack Hadjar", "Red Bull", "1:23.956")])
+check("a pole goes from Key Overnight Scores once its race is run, and stays before (6 Dec: the editor may no longer drop it)",
+      "On pole" not in bigstuff.build(_pole6 + [_race])["html"] and "On pole" in bigstuff.build(_pole6)["html"])
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
