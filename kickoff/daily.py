@@ -10,11 +10,11 @@ Each sport is an adapter: (state id list, section id, title, function(now, day, 
 Adapters take the real data sources through `real_adapters()`; tests pass fake ones."""
 import copy
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from kickoff import f1blurb, f1grid
 from kickoff import around, awards, bigstuff, cricket_wc, budget, nhl, ontoday, young_sports, youngguns, cricket, cricketcache, f1, football, football_season, ipl, mlb, nba, nfl, order, preview, render, tennis
-from kickoff import editor, notes, settings, sportsnews
+from kickoff import editor, morning, notes, settings, sportsnews
 from kickoff import state as state_files
 from kickoff.sources import espn, espn_cricket, espn_mlb, espn_nba, espn_nfl, espn_nhl, espn_tennis, feeds, jolpica, wikipedia
 from kickoff.sources import cricket as cricket_source
@@ -149,7 +149,7 @@ def real_today(now, day, st):
 
 # ---- The edition --------------------------------------------------------------------------------
 
-def build_edition(now, day, st, adapters, mode="normal", today=None, client=None, age_lookup=None, editor_on=True):
+def build_edition(now, day, st, adapters, mode="normal", today=None, client=None, age_lookup=None, editor_on=True, the_morning=None):
     """Run every adapter. Returns {"edition", "state", "problems", "failed", "stats"}.
     edition: the dict the site renders; state: the new state for every sport (a failed sport keeps its old state); failed: the adapters that raised."""
     content, new_state, problems, failed, headlines, stats = {}, copy.deepcopy(st), [], [], [], {}
@@ -201,7 +201,7 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
             problems += [f"on today: {s_}" for s_ in got_today["failed"]]
         except Exception as e:
             problems.append(f"on today ({type(e).__name__})")
-    lead, promoted = None, ()
+    lead, promoted, edition_opening = None, (), ""
     try:                                                         # The Big Stuff and the section order: plain rules over the day's stories (bigstuff.py, importance.py)
         big = bigstuff.build(events, news, injuries, day.weekday())
         if big["html"]:
@@ -217,12 +217,25 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         stats["bigstuff"] = {"stories": len(events), "shown": [s["why"] for s in big["selected"]], "lead": lead, "promoted": promoted, "stars": [p_["text"] for p_ in big["stars"]]}
     except Exception as e:
         problems.append(f"big stuff ({type(e).__name__})")
+    try:                                                         # The Morning (D, 2026-12-06): the opening, Your Teams, Running Stories, Stat Of The Night
+        since = now - timedelta(hours=24)
+        mo = the_morning(content, now, day, since, client) if the_morning else {"html": "", "opening": "", "stats": {"usage": {}}}
+        if mo["html"]:
+            content["the-morning"] = {"title": "The Morning", "html": mo["html"]}
+        if mo.get("watch") and "on-today" in content:
+            content["on-today"] = {**content["on-today"], "html": mo["watch"] + content["on-today"]["html"]}
+        stats["morning"] = {**{k: v for k, v in mo["stats"].items() if k != "usage"}, "claude_usage": mo["stats"]["usage"]}
+        if mo["opening"]:
+            edition_opening = mo["opening"]
+    except Exception as e:
+        problems.append(f"the morning ({type(e).__name__})")
     sections = order.assemble(content, lead, promoted)
     if not sections:
         sections = [{"id": "quiet", "title": "A quiet morning", "html": "<p>Nothing finished overnight in the sports we follow.</p>"}]
     edition = {"date": day.isoformat(), "dummy": False, "headlines": list(dict.fromkeys(headlines))[:3], **({"ping_today": ping_today} if ping_today else {}),
                **({"warnings": warnings} if warnings else {}), "sections": sections,
-               "built": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "claude": mode}
+               "built": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "claude": mode,
+               **({"opening": edition_opening} if edition_opening else {})}
     story = (stats.get("around") or {}).get("story")
     if client is not None and story and not story.get("picked"):  # no Story Of The Day: the reason goes in the edition's record for the morning check
         edition["story"] = story
@@ -283,7 +296,8 @@ def run_day(now, day, st, make_adapters, use_claude=False, env=None, today=None)
     b = budget.status(st.get("costs"), day)
     client = make_client(b, env, use_claude)
     with budget.models(b["mode"]):
-        out = build_edition(now, day, st, make_adapters(client), b["mode"] if client else "plain" if use_claude else "off", today, client)
+        out = build_edition(now, day, st, make_adapters(client), b["mode"] if client else "plain" if use_claude else "off", today, client,
+                           the_morning=morning.build)
     out["budget"], out["client_used"] = b, client is not None
     return out
 

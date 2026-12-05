@@ -73,6 +73,16 @@ A section appears only when it has something in it.
 7. **Story Of The Day** (kept, D 2026-12-06; it never names the outlet or the report, checked by code): the one story a keen fan would tell a friend about, two or three sentences with a link, never a result, never repeated within a week (Claude only; nothing on a quiet day). Chosen from 40 items of the last 48 hours, at most 4 from one outlet, outlets in turn, no betting or tipping items; a pick the fact checker rejects is asked for once more with the reasons (it appeared on none of 22 Nov to 1 Dec: one outlet filled the pool and a possessive name failed the check).
 8. **The End:** a gold line.
 
+## 4b. The Morning (D, 2026-12-06; `kickoff/morning.py`)
+The first section (rail icon: a newspaper), read in about a minute:
+- **The opening:** three or four sentences on the night, what a friend would text (Claude Opus); every number and name must be in the page's own facts (`notes.check_note`), no source talk, and **no sums or comparisons** ("one more than", "twice", "%": refused by code, 6 Dec dry run). Up to three tries; nothing when it fails.
+- **Your Teams:** Arsenal, Arsenal Women, 76ers, Spurs, Lakers, Cavaliers, Celtics, Jaguars, Steelers from ESPN team schedules: form dots (last five, all competitions; green W, grey D, red L), record and place, the latest result with our score first, the next game in Singapore time ("today 8:30am", "tomorrow 2am", "Mon 8am") or "Playing now". Teams that played since the last edition first.
+- **Running Stories:** the chess World Championship score (from our own match table) and each big league's leader and gap ("Arsenal top on 30, four clear of Manchester City"; games in hand).
+- **Stat Of The Night:** one number from the night in a **callout box** (solid gold border, faint gold tint; at most three boxes a day: Stat Of The Night, Watch Tonight, Called It?). The number must be in the facts as given.
+- **Watch Tonight:** a callout at the top of On Today: one of today's lines and why, checked the same way.
+- **Key Overnight Scores** are bare scorelines; the editor never adds a sentence there or in The Morning.
+- **Context before results** (`kickoff/context.py`): swimming and athletics results of one event sit under one line. The first time the event appears, its Wikipedia summary (the page must name the city and the year; tense put right); after that "World Championships, Beijing · day 5 of 6". A swimmer's country is shown.
+
 ## 5. The Big Stuff and the Telegram ping
 
 **Key Overnight Scores** (`kickoff/bigstuff.py`, `events.py`, numbers in `importance.py`)

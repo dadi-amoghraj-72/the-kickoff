@@ -5,7 +5,7 @@ Order: The Big Stuff, On Today, then the lead sport group, then any promoted maj
 F1 and tennis (their own sections even without a major moment), Around The Sporting World and Interesting Stories. A section with nothing in it is left out.
 """
 
-TOP = ["big-stuff", "on-today"]
+TOP = ["the-morning", "big-stuff", "on-today"]          # The Morning first (D, 2026-12-06)
 # Sport groups in their normal order. Arsenal and Football always travel together.
 GROUPS = [["arsenal", "football"], ["cricket"], ["nba"], ["nfl"], ["mlb"], ["nhl"]]
 PROMOTABLE = ["f1", "tennis"]

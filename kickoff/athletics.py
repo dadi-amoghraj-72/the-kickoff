@@ -278,6 +278,8 @@ def recent_records(sport, wikitext, today, label="World record"):
                     legs = [x for x in (plain(f.get(f"{n}name", "")) for n in range(1, 5)) if x]
                     if not who and legs:                   # a relay ({{swimmingrecordrelay}}): the country and its four swimmers (D's page, 2 Dec 2026: "World record: , Men's 4 × 100m")
                         who = f"{country} ({', '.join(legs)})" if country else ", ".join(legs)
+                    elif who and country and not legs:     # the swimmer's country (D, 2026-12-06)
+                        who = f"{who} ({country})"
                     who = who or country
                     ev = plain(f.get("event", ""))
                     meet = ", ".join(x for x in (plain(f.get("meet", "")), plain(f.get("city", ""))) if x)

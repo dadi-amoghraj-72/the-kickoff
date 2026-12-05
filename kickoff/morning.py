@@ -1,0 +1,302 @@
+"""The Morning (D, 2026-12-06, v2): the first section of the edition, read in about a minute.
+
+  The opening      three or four sentences on the night, what a friend would text (Claude, checked by notes.check_note: every number and name from the facts)
+  Your Teams       D's teams at a glance: form dots (last five), the latest result, where they stand, the next game in Singapore time (ESPN team schedules)
+  Running Stories  the ongoing sagas in one line each: the chess World Championship score, each big league's leader and gap (our own data)
+  Stat Of The Night  one number from the night, in a gold callout box (Claude picks it from the facts; the number must be in them)
+
+Everything here is built after the sports, from what they found, so nothing is fetched twice except the team schedules and the league tables."""
+import json
+import re
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+from kickoff import notes, settings
+from kickoff import render as r
+from kickoff.http import get_json
+
+SGT = ZoneInfo("Asia/Singapore")
+SITE = "https://site.api.espn.com/apis/site/v2/sports"
+# (name shown, sport path, ESPN team id, schedule league) in D's order: Arsenal first, then the women, the NBA teams, the NFL teams
+TEAMS = [("Arsenal", "soccer", "359", "all"), ("Arsenal Women", "soccer", "19973", "eng.w.1"),
+         ("76ers", "basketball/nba", "20", None), ("Spurs", "basketball/nba", "24", None), ("Lakers", "basketball/nba", "13", None),
+         ("Cavaliers", "basketball/nba", "5", None), ("Celtics", "basketball/nba", "2", None),
+         ("Jaguars", "football/nfl", "30", None), ("Steelers", "football/nfl", "23", None)]
+STANDING_LEAGUE = {"359": "eng.1"}                 # Arsenal's all-competitions list has no table place: the league's own list gives it
+LEAGUES = [("Premier League", "eng.1"), ("La Liga", "esp.1"), ("Serie A", "ita.1"), ("Bundesliga", "ger.1"), ("Ligue 1", "fra.1")]
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+
+
+def _utc(text):
+    return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def when_sgt(dt, day):
+    """'today 8:30am', 'tomorrow 2am', 'Mon 12:30am', 'Sat 13 Dec 3am' (more than six days away) in Singapore time."""
+    t = dt.astimezone(SGT)
+    clock = f"{t.hour % 12 or 12}{f':{t.minute:02d}' if t.minute else ''}{'am' if t.hour < 12 else 'pm'}"
+    gap = (t.date() - day).days
+    if gap == 0:
+        return f"today {clock}"
+    if gap == 1:
+        return f"tomorrow {clock}"
+    return f"{t:%a} {clock}" if gap < 7 else f"{t:%a} {t.day} {t:%b} {clock}"
+
+
+def _score(c):
+    s = c.get("score")
+    if isinstance(s, dict):
+        s = s.get("displayValue")
+    try:
+        return int(float(s))
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_events(data, team_id):
+    """[{"when", "state" (pre/in/post), "home" (bool), "opp", "us", "them", "result" W/D/L/None, "comp"}] oldest first, from an ESPN team schedule."""
+    out = []
+    for e in data.get("events", []):
+        c = e["competitions"][0]
+        sides = c.get("competitors") or []
+        me = next((x for x in sides if str(x["team"]["id"]) == str(team_id)), None)
+        them = next((x for x in sides if x is not me), None)
+        if not me or not them:
+            continue
+        state = (c.get("status") or e.get("status") or {}).get("type", {}).get("state", "pre")
+        us, op = _score(me), _score(them)
+        res = None
+        if state == "post" and us is not None and op is not None:
+            res = "D" if us == op else ("W" if us > op else "L")
+            if me.get("winner") is True and us == op:
+                res = "W"                                   # won on penalties: a win for the form
+        out.append({"when": _utc(e["date"]), "state": state, "home": me.get("homeAway") == "home", "opp": them["team"].get("displayName", ""),
+                    "us": us, "them": op, "result": res, "comp": (e.get("league") or {}).get("name") or "", "id": e["id"]})
+    return sorted({x["id"]: x for x in out}.values(), key=lambda x: x["when"])
+
+
+def team_line(name, events, record, standing, day, now, since):
+    """One team's row: {"name", "dots", "last", "next", "new"}. new: the last result came after `since` (the last edition)."""
+    past = [e for e in events if e["state"] == "post" and e["result"]]
+    live = [e for e in events if e["state"] == "in"]
+    future = [e for e in events if e["state"] == "pre" and e["when"] > now - timedelta(hours=1)]
+    dots = "".join(e["result"] for e in past[-5:])
+    where = lambda e: ("v " if e["home"] else "at ") + e["opp"]  # noqa: E731
+    last = ""
+    if past:
+        e = past[-1]
+        last = f"{e['result']} {e['us']}–{e['them']} {where(e)} ({e['when'].astimezone(SGT):%-d %b})"
+    stand = ", ".join(x for x in (record, standing) if x)
+    nxt = ""
+    if live:
+        e = live[-1]
+        nxt = f"Playing now {where(e)}" + (f", {e['us']}–{e['them']}" if e["us"] is not None else "")
+    elif future:
+        nxt = f"Next: {where(future[0])}, {when_sgt(future[0]['when'], day)}"
+    return {"name": name, "dots": dots, "last": " · ".join(x for x in (stand, last) if x), "next": nxt,
+            "new": bool(past) and past[-1]["when"] >= since}
+
+
+def your_teams(now, day, since, fetch=get_json):
+    """The rows for D's teams; a team whose schedule fails is left out (never an error)."""
+    rows = []
+    for name, sport, tid, league in TEAMS:
+        try:
+            if sport == "soccer":
+                base = f"{SITE}/soccer/{league}/teams/{tid}/schedule"
+                done, fix = fetch(base), fetch(base, {"fixture": "true"})
+                events = parse_events(done, tid) + parse_events(fix, tid)
+                head = fetch(f"{SITE}/soccer/{STANDING_LEAGUE[tid]}/teams/{tid}/schedule") if tid in STANDING_LEAGUE else done
+                team = head.get("team") or {}
+                record, standing = "", team.get("standingSummary", "")
+                standing = re.sub(r" in (English )?", " in the ", standing) if standing else ""
+            else:
+                data = fetch(f"{SITE}/{sport}/teams/{tid}/schedule")
+                events = parse_events(data, tid)
+                team = data.get("team") or {}
+                record, standing = team.get("recordSummary", ""), team.get("standingSummary", "")
+            rows.append(team_line(name, sorted({e["id"]: e for e in events}.values(), key=lambda e: e["when"]), record, standing, day, now, since))
+        except Exception:
+            continue
+    return rows
+
+
+def dots_html(dots):
+    return "".join(f'<i class="fd {d.lower()}" title="{d}"></i>' for d in dots)
+
+
+def teams_html(rows):
+    """Teams that played since the last edition first, then the rest in D's order."""
+    if not rows:
+        return ""
+    rows = sorted(rows, key=lambda x: not x["new"])
+    lis = "".join(f'<li><span class="yt-n">{r.esc(x["name"])}</span><span class="yt-d">{dots_html(x["dots"])}</span>'
+                  f'<span class="yt-l">{r.esc(x["last"])}</span>' + (f'<span class="yt-x">{r.esc(x["next"])}</span>' if x["next"] else "") + "</li>"
+                  for x in rows)
+    return f'<h3>Your Teams</h3><ul class="yourteams">{lis}</ul>'
+
+
+# ---- Running Stories ---------------------------------------------------------------------------
+
+def chess_line(around_html):
+    """'Chess: Javokhir Sindarov leads Gukesh 5½–4½ (first to 7½); game 11 tomorrow 8pm.' from the match table in Around The Sporting World (our own page)."""
+    m = re.search(r'<tr class="grp"><td colspan="\d+">([^<]+?) ([\d½]+) – ([\d½]+) ([^<]+?)</td>', around_html or "")
+    if not m:
+        return ""
+    a, sa, sb, b = m.groups()
+    val = lambda s: float(s.replace("½", ".5")) if s.replace("½", "") else 0.5  # noqa: E731
+    if val(sa) == val(sb):
+        lead = f"{a} and {b} are level at {sa}–{sb}"
+    else:
+        (w, ws), (l_, ls) = sorted(((a, sa), (b, sb)), key=lambda x: -val(x[1]))
+        lead = f"{w} leads {l_} {ws}–{ls}"
+    nxt = re.search(r'<td class="cm-no">(\d+)</td>(?:(?!</tr>).)*?<td class="cm-sc cm-next">([^<]+)</td>', around_html, re.S)
+    return f"Chess: {lead} (first to 7½)" + (f"; game {nxt.group(1)} is at {nxt.group(2)}." if nxt else ".")
+
+
+def league_line(name, rows):
+    """'Premier League: Arsenal top on 30, four clear of Manchester City.' A tie on points says level; a gap of more than ten in figures."""
+    if not rows or len(rows) < 2:
+        return ""
+    a, b = rows[0], rows[1]
+    gap = a["points"] - b["points"]
+    if gap == 0:
+        return f"{name}: {a['team']} and {b['team']} level on {a['points']} points at the top."
+    hand = abs(a["played"] - b["played"])
+    who = b["team"] if a["played"] > b["played"] else a["team"]
+    played = "" if not hand else f" ({who} have {'a game' if hand == 1 else WORDS.get(hand, str(hand)) + ' games'} in hand)"
+    return f"{name}: {a['team']} top on {a['points']}, {WORDS.get(gap, str(gap))} clear of {b['team']}{played}."
+
+
+def running(around_html, tables):
+    """tables: {league name: rows from espn.get_table}. One line each, the chess first."""
+    items = [x for x in [chess_line(around_html)] + [league_line(n, tables.get(n)) for n, _ in LEAGUES] if x]
+    if not items:
+        return "", []
+    return '<h3>Running Stories</h3><ul class="standouts running">' + "".join(f"<li>{r.esc(i)}</li>" for i in items) + "</ul>", items
+
+
+# ---- The opening and Stat Of The Night (Claude) --------------------------------------------------
+
+STYLE = ("British English, plain words, a keen fan's breakfast read. Full names the first time. No hype, no clichés, no exclamation marks. "
+         "Never say one event caused another unless the facts say so, and never add a count, a date or a 'that night' the facts do not state. "
+         "Never name a news outlet or say 'reports'. Use only the facts given; if a fact is not given, leave it out.")
+OPEN_SYS = ("You write the opening of a daily sports digest read over breakfast in Singapore: what a friend would text about last night, in three or four "
+            "sentences, at most 80 words. Lead with what mattered most, then the reader's own teams if they played, then one thing still running or "
+            "coming today. Only results that are final; a game still being played has no result yet. " + STYLE)
+OPEN_SCHEMA = {"type": "object", "properties": {"opening": {"type": "string"}}, "required": ["opening"], "additionalProperties": False}
+STAT_SYS = ("From the facts, pick ONE striking number from last night and write one sentence (at most 30 words) that makes it land, e.g. "
+            "'Tristan Stubbs and Lhuan-dre Pretorius made 260 of South Africa's 357.' The number must appear in the facts exactly as given (no sums, "
+            "no percentages, no rounding, no comparison such as 'more than'). Return the number on its own in 'big' and the sentence in 'line'. " + STYLE)
+STAT_SCHEMA = {"type": "object", "properties": {"big": {"type": "string"}, "line": {"type": "string"}}, "required": ["big", "line"], "additionalProperties": False}
+
+
+ARITHMETIC = re.compile(r"\b(?:more|fewer|less|higher|lower) than\b|\btwice\b|\bdouble\b|\bhalf\b|\bcombined\b|\bbetween them\b|\btotal of\b|%|\bper ?cent\b", re.I)
+
+
+def plain(html):
+    import html as _h
+    return re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", html or ""))).strip()
+
+
+def _ask(client, system, schema, facts, model, check_text, tries=3):
+    """A Claude call whose text must pass the fact checker against the facts; up to three tries with the reasons. (object or None, usage, log)."""
+    usage, log, prompt = {"input": 0, "output": 0}, [], json.dumps(facts, ensure_ascii=False)
+    for _ in range(tries):
+        obj, u = notes.call_json(client, system, schema, prompt, model=model)
+        usage = {k: usage[k] + (u or {}).get(k, 0) for k in usage}
+        if not obj:
+            log.append("no reply")
+            continue
+        bad = notes.check_note(check_text(obj), facts)
+        if re.search(r"\b(ESPN|BBC|Guardian|reports?|according to)\b", check_text(obj)):
+            bad.append("it names a source")
+        if ARITHMETIC.search(check_text(obj)):            # 6 Dec 2026 dry run: "40, one more than Cooper Flagg's 38" (two more); no sums or comparisons
+            bad.append(f'"{ARITHMETIC.search(check_text(obj)).group(0)}": no comparisons or sums, only the numbers as given')
+        if not bad:
+            return obj, usage, log
+        log.append("; ".join(bad))
+        prompt = json.dumps(facts, ensure_ascii=False) + "\n\nYour last answer was rejected by the fact checker: " + "; ".join(bad) + ". Write it again using only the facts."
+    return None, usage, log
+
+
+def facts_for(content, team_rows, running_items):
+    """What the opening and the stat may use: the page itself (its first parts), the teams' lines, the running stories."""
+    pick = lambda k, n: plain((content.get(k) or {}).get("html", ""))[:n]  # noqa: E731
+    return {"big_stuff": pick("big-stuff", 2500), "football": pick("football", 1500), "cricket": pick("cricket", 1500), "nba": pick("nba", 1200),
+            "nfl": pick("nfl", 800), "around": pick("other-sports", 1200), "on_today": pick("on-today", 800),
+            "your_teams_last_night": [f"{x['name']}: {x['last']}" for x in team_rows if x["new"]],
+            "your_teams_next": [f"{x['name']}: {x['next']}" for x in team_rows if x["next"] and ("today" in x["next"] or "Playing now" in x["next"])],
+            "running": running_items}
+
+
+WATCH_SYS = ("From today's list (Singapore times), pick ONE event a keen fan should watch and say why in one sentence of at most 25 words, using only the "
+             "facts given (the tables and running stories say what is at stake). Copy the event exactly as listed into 'pick'. " + STYLE)
+WATCH_SCHEMA = {"type": "object", "properties": {"pick": {"type": "string"}, "why": {"type": "string"}}, "required": ["pick", "why"], "additionalProperties": False}
+
+
+def today_items(on_today_html):
+    """The lines of On Today (not the Week Ahead), as plain text."""
+    part = (on_today_html or "").split("In The Week Ahead")[0]
+    return list(dict.fromkeys(plain(x) for x in re.findall(r"<li[^>]*>(.*?)</li>", part, re.S)))
+
+
+def watch_tonight(client, on_today_html, facts):
+    """(callout html or '', usage, log). The pick must be one of today's lines; the reason passes the fact checker."""
+    items = today_items(on_today_html)
+    if client is None or not items:
+        return "", {"input": 0, "output": 0}, []
+    f = {"today": items, **facts, "length": None}
+    got, usage, log = _ask(client, WATCH_SYS, WATCH_SCHEMA, f, settings.CLAUDE_MODEL, lambda o: o["why"])
+    if not got or got["pick"].strip() not in items:
+        return "", usage, log + (["the pick is not one of today's lines"] if got else [])
+    body = f'<p class="watch"><strong>{r.esc(got["pick"].strip())}</strong><br>{r.esc(got["why"].strip())}</p>'
+    return callout("Watch Tonight", body), usage, log
+
+
+def callout(label, body):
+    """The gold callout box (D, 2026-12-06: solid gold border, a faint gold tint; at most three a day)."""
+    return f'<div class="callout"><span class="co-label">{r.esc(label)}</span>{body}</div>'
+
+
+def build(content, now, day, since, client=None, fetch=get_json, tables=None):
+    """{"html", "opening", "stats"}. content: the sections built so far ({id: {"title", "html"}}). since: when the last edition was built (UTC).
+    tables: {league name: rows}; fetched here when not given. Never raises."""
+    stats = {"teams": 0, "running": 0, "opening": False, "stat": False, "usage": {"input": 0, "output": 0}, "log": []}
+    try:
+        rows = your_teams(now, day, since, fetch)
+    except Exception:
+        rows = []
+    if tables is None:
+        from kickoff.sources import espn
+        tables = {}
+        for name, lg in LEAGUES:
+            try:
+                tables[name] = espn.get_table(lg)
+            except Exception:
+                pass
+    run_html, items = running((content.get("other-sports") or {}).get("html", ""), tables)
+    stats.update(teams=len(rows), running=len(items))
+    opening, stat = "", ""
+    if client is not None:
+        facts = facts_for(content, rows, items)
+        got, u, log = _ask(client, OPEN_SYS, OPEN_SCHEMA, {**facts, "length": None}, settings.OVERVIEW_MODEL, lambda o: o["opening"])
+        stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
+        stats["log"] += [f"opening: {x}" for x in log]
+        if got and got["opening"].strip():
+            opening = got["opening"].strip()
+            stats["opening"] = True
+        got, u, log = _ask(client, STAT_SYS, STAT_SCHEMA, {**facts, "length": None}, settings.CLAUDE_MODEL, lambda o: f"{o['big']} {o['line']}")
+        stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
+        stats["log"] += [f"stat: {x}" for x in log]
+        if got and got["big"].strip() and got["big"].strip() in got["line"]:
+            stat = callout("Stat Of The Night", f'<p class="sotn"><span class="big">{r.esc(got["big"].strip())}</span>{r.esc(got["line"].strip())}</p>')
+            stats["stat"] = True
+        watch, u, log = watch_tonight(client, (content.get("on-today") or {}).get("html", ""), facts)
+        stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
+        stats["log"] += [f"watch: {x}" for x in log]
+        stats["watch"] = bool(watch)
+    else:
+        watch = ""
+    html = (f'<p class="lede">{r.esc(opening)}</p>' if opening else "") + teams_html(rows) + run_html + stat
+    return {"html": html, "opening": opening, "watch": watch, "stats": stats}

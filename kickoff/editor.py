@@ -215,7 +215,7 @@ def _add(sections, where, item):
         sections[b] = {**sections[b], "html": h}
         return True
     i = where.get(w)
-    if i is None:
+    if i is None or sections[i].get("id") in ("big-stuff", "the-morning"):   # Key Overnight Scores are bare scorelines; The Morning tells the story (D, 2026-12-06)
         return False
     h = sections[i]["html"]
     m = re.search(rf'<(li|p)[^>]*data-e="{w}"[^>]*>(.*?)</\1>', h, re.S)

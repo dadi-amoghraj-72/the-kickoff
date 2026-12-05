@@ -1,0 +1,85 @@
+"""The Morning (v2 part 3, D 2026-12-06): Your Teams rows, Running Stories lines, the event context lines. Offline. Run: python3 scripts/test_the_morning.py"""
+import sys
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from kickoff import context, morning  # noqa: E402
+
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append(bool(ok))
+    print(("PASS  " if ok else "FAIL  ") + name + ("" if ok else f"  -> {detail}"))
+
+
+def ev(i, when, state, home, us, them, opp="Atlanta Hawks", winner=None):
+    me = {"homeAway": "home" if home else "away", "team": {"id": "20"}, "score": {"displayValue": str(us)} if us is not None else None, "winner": winner}
+    op = {"homeAway": "away" if home else "home", "team": {"id": "1", "displayName": opp}, "score": {"displayValue": str(them)} if them is not None else None}
+    return {"id": str(i), "date": when, "competitions": [{"competitors": [me, op], "status": {"type": {"state": state}}}]}
+
+
+NOW = datetime(2026, 12, 6, 0, 0, tzinfo=timezone.utc)       # 8am Singapore, 6 Dec
+DAY = date(2026, 12, 6)
+data = {"team": {"recordSummary": "18-6", "standingSummary": "1st in Atlantic Division"},
+        "events": [ev(1, "2026-11-28T00:00Z", "post", True, 110, 100), ev(2, "2026-11-30T00:00Z", "post", False, 99, 101),
+                   ev(3, "2026-12-02T00:00Z", "post", True, 120, 90), ev(4, "2026-12-05T23:00Z", "post", False, 98, 107),
+                   ev(5, "2026-12-07T00:30Z", "pre", True, None, None, "Boston Celtics"), ev(6, "2026-12-09T00:00Z", "pre", True, None, None)]}
+evs = morning.parse_events(data, "20")
+row = morning.team_line("76ers", evs, "18-6", "1st in Atlantic Division", DAY, NOW, NOW - morning.timedelta(hours=24))
+check("Your Teams: form dots oldest to newest (W L W L), the last result with our score first, the place, new since the last edition",
+      row["dots"] == "WLWL" and row["last"] == "18-6, 1st in Atlantic Division · L 98–107 at Atlanta Hawks (6 Dec)" and row["new"], row)
+check("the next game in Singapore time, 'tomorrow 8:30am'", row["next"] == "Next: v Boston Celtics, tomorrow 8:30am", row["next"])
+live = morning.parse_events({"events": [ev(7, "2026-12-05T23:30Z", "in", True, 50, 48)]}, "20")
+check("a game being played: 'Playing now v Atlanta Hawks, 50–48'", morning.team_line("76ers", live, "", "", DAY, NOW, NOW)["next"] == "Playing now v Atlanta Hawks, 50–48")
+pens = morning.parse_events({"events": [ev(8, "2026-12-01T20:00Z", "post", True, 1, 1, winner=True)]}, "20")
+check("a draw won on penalties counts as a W in the form", pens[0]["result"] == "W")
+html = morning.teams_html([dict(row, new=False, name="B"), dict(row, name="A")])
+check("teams that played since the last edition come first; the dots are coloured circles", html.index(">A<") < html.index(">B<") and html.count('class="fd ') == 8)
+check("no rows, no block", morning.teams_html([]) == "")
+
+AROUND = ('<tr class="grp"><td colspan="7">Gukesh 4½ – 5½ Sindarov</td></tr><tr><td class="cm-no">10</td><td>x</td></tr>'
+          '<tr><td class="cm-no">11</td><td class="cm-dt">06D</td><td class="cm-sc cm-next">8pm</td></tr>')
+check("chess: the leader named first with the score, first to 7½, the next game", morning.chess_line(AROUND) == "Chess: Sindarov leads Gukesh 5½–4½ (first to 7½); game 11 is at 8pm.", morning.chess_line(AROUND))
+check("chess level", "are level at 5–5" in morning.chess_line(AROUND.replace("4½ – 5½", "5 – 5")))
+T = [{"team": "Arsenal", "points": 30, "played": 13}, {"team": "Manchester City", "points": 26, "played": 13}]
+check("league: 'Arsenal top on 30, four clear of Manchester City.'", morning.league_line("Premier League", T) == "Premier League: Arsenal top on 30, four clear of Manchester City.")
+check("league with a game in hand, either way round", "(Manchester City have a game in hand)" in morning.league_line("X", [dict(T[0], played=14), T[1]])
+      and "(Arsenal have two games in hand)" in morning.league_line("X", [T[0], dict(T[1], played=15)]))
+check("arithmetic is refused: 'one more than', 'twice', '%'", all(morning.ARITHMETIC.search(t) for t in ("40, one more than Flagg's 38", "twice as many", "73% of the runs")) and not morning.ARITHMETIC.search("Victor Wembanyama scored 40."))
+check("level on points", "level on 30 points" in morning.league_line("X", [T[0], dict(T[1], points=30)]))
+check("when: today / tomorrow / weekday / far date", [morning.when_sgt(datetime(2026, 12, d, 12, 30, tzinfo=timezone.utc), DAY) for d in (6, 7, 9, 20)] == ["today 8:30pm", "tomorrow 8:30pm", "Wed 8:30pm", "Sun 20 Dec 8:30pm"])
+check("callout: the label in the box", morning.callout("Stat Of The Night", "<p>x</p>").startswith('<div class="callout"><span class="co-label">Stat Of The Night</span>'))
+check("On Today lines, not the Week Ahead", morning.today_items("<ul><li>A <b>1</b></li><li>B</li></ul><h3>In The Week Ahead</h3><ul><li>C</li></ul>") == ["A 1", "B"])
+
+
+class Fake:
+    def __init__(self):
+        self.calls = 0
+
+    def __call__(self, url, params=None):
+        self.calls += 1
+        if "search" in url:
+            return {"pages": [{"key": "2026_World_Aquatics_Swimming_Championships_(25_m)"}]}
+        return {"title": "2026 World Aquatics Swimming Championships (25 m)",
+                "extract": "The 2026 World Aquatics Swimming Championships will be the 18th edition of the championships. The championships are scheduled to take place in Beijing, China from 1 to 6 December 2026."}
+
+
+LIS = ["<li><strong>World record:</strong> Léon Marchand (France), Men&#x27;s 200m freestyle (short course), 1:38.42 (World Championships, Beijing)</li>",
+       "<li><strong>World record:</strong> Pieter Coetze (South Africa), Men&#x27;s 50m backstroke (short course), 22.02 (World Championships, Beijing)</li>", "<li>A close finish</li>"]
+f = Fake()
+h1, st = context.group(LIS, "swimming", date(2026, 12, 3), {}, f)
+check("first sight: the event introduced from its Wikipedia summary, tense put right; its results under it without the event's name",
+      h1.startswith('<p class="evhead intro">The 2026 World Aquatics Swimming Championships is the 18th edition') and "take place in Beijing" in h1
+      and "(World Championships, Beijing)" not in h1 and h1.count("<li>") == 3, h1[:300])
+h2, st2 = context.group(LIS, "swimming", date(2026, 12, 5), st, Fake())
+check("later days: one line, 'World Championships, Beijing · day 5 of 6', no second look-up", '<p class="evhead">World Championships, Beijing · day 5 of 6</p>' in h2, h2[:200])
+miss = type("M", (), {"__call__": lambda self, u, p=None: {"pages": [], "extract": ""}})()
+h3, _ = context.group(LIS, "swimming", date(2026, 12, 3), {}, miss)
+check("no Wikipedia page that names the city and year: just the event and the city", h3.startswith('<p class="evhead">World Championships, Beijing</p>'), h3[:120])
+check("dates: 'from 28 November to 6 December 2026'", context.dates_in("from 28 November to 6 December 2026", 2026) == (date(2026, 11, 28), date(2026, 12, 6)))
+check("old events are forgotten after 60 days", context.group(["<li>x</li>"], "swimming", date(2027, 3, 1), st)[1] == {})
+
+print(f"\n{sum(results)} of {len(results)} passed")
+sys.exit(0 if all(results) else 1)

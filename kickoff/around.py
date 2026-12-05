@@ -12,7 +12,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 
-from kickoff import athletics, badminton, chess_live, darts, golf, importance, majors, notes, rugbytables, rwc, settings
+from kickoff import athletics, badminton, chess_live, context, darts, golf, importance, majors, notes, rugbytables, rwc, settings
 from kickoff import ufc as ufc_mod
 from kickoff import ufcrank
 from kickoff import render as r
@@ -516,6 +516,7 @@ def run(now, st, source, client=None):
             told.append({"text": v["summary"] or c["title"], "at": now.strftime("%Y-%m-%dT%H:%M:%SZ")})
             seen.append(c["link"])
     html = ""
+    events_state = dict(st.get("events") or {})
     on = games_on(sgt_today)
     if on and lines["games"]:                          # a Games on with something to say (D, 2026-11-08: an empty header was no use): it leads Other Sports, named, with its day
         blocks["games"] = [games_html(on)] + blocks.get("games", [])
@@ -525,6 +526,11 @@ def run(now, st, source, client=None):
             shown = lines[key][:RECORD_LINES.get(key, PER_SPORT)]
             head = on[0] if key == "games" and on and lines["games"] else HEADING[key]
             body = f'<ul class="standouts">{"".join(shown)}</ul>' if shown else ""
+            if key in ("swimming", "athletics") and shown:      # one event's results under one line that says what the event is (D, 2026-12-06)
+                try:
+                    body, events_state = context.group(shown, key, sgt_today, events_state)
+                except Exception:
+                    stats["failed"] += 1
             if key == "rugby" and shown:
                 body = ""
                 for comp in dict.fromkeys(rugby_comp.get(li, "") for li in shown):
@@ -543,4 +549,4 @@ def run(now, st, source, client=None):
     if picks:
         sections.append({"id": "stories", "title": "Story Of The Day", "html": stories_html(picks)})
     story_events = story_events + record_perfs
-    return {"sections": sections, "state": {"around": {"seen": seen[-300:], "stories": story_log, "told": told, "golf": g["state"], "badminton": badminton_state, "ufc": ufc_state, "ufcrank": rank_state, "darts": darts_state}}, "stats": stats, "events": story_events}
+    return {"sections": sections, "state": {"around": {"seen": seen[-300:], "stories": story_log, "told": told, "golf": g["state"], "badminton": badminton_state, "ufc": ufc_state, "ufcrank": rank_state, "darts": darts_state, "events": events_state}}, "stats": stats, "events": story_events}
