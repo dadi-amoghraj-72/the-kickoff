@@ -1,4 +1,5 @@
 # The Kickoff daily run.
+# Started at 6:55am SGT by the Mac (scripts/trigger.py, D 2026-12-06); this cron is the backup.
 # LIVE since 8 November 2026 (D's go after the three test mornings): every day at 6:55am Singapore time (cron "55 22 * * *" is 22:55 UTC the day before; D, 2026-11-22: GitHub starts it 30-45 minutes late, so it lands about 7:30-7:45, never after 8).
 # A scheduled run uses Claude and sends the ping on its own; a manual run (Actions tab > Run workflow) does so only when its boxes are set to true.
 name: Daily edition
@@ -46,8 +47,17 @@ jobs:
         with:
           python-version: "3.15"
           cache: pip
+      - name: Already built today?
+        # The Mac starts this run at 6:55 (scripts/trigger.py) and GitHub's own timer starts it again later: the second run finds today's edition and stops,
+        # so there is never a second build or ping (D, 2026-12-06). A forced run always goes ahead.
+        id: done
+        run: |
+          D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(TZ=Asia/Singapore date +%F)
+          if [ -f "data/editions/$D.json" ] && [ "${{ github.event.inputs.force }}" != "true" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "The edition for $D is already built: nothing to do."; fi
       - run: pip install -r requirements.txt
+        if: steps.done.outputs.skip != 'true'
       - name: Build the edition
+        if: steps.done.outputs.skip != 'true'
         run: |
           ARGS=""
           if [ -n "${{ github.event.inputs.date }}" ]; then ARGS="$ARGS --date ${{ github.event.inputs.date }}"; fi
@@ -55,6 +65,7 @@ jobs:
           if [ "${{ github.event.inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
           python scripts/daily.py $ARGS
       - name: Publish (commit the edition, the state and the site)
+        if: steps.done.outputs.skip != 'true'
         run: |
           git config user.name "the-kickoff-bot"
           git config user.email "the-kickoff-bot@users.noreply.github.com"
@@ -63,7 +74,7 @@ jobs:
       - name: Telegram ping
         # always(): even if the publish step failed (GitHub rejecting pushes), the edition built on this runner is still sent. The ping waits up to 15 minutes for the page to be
         # live; if it is not, it sends the digest as text and the whole page as an HTML file instead (kickoff/backup.py). It sends only today's edition, never an old one.
-        if: ${{ always() && (github.event_name == 'schedule' || github.event.inputs.ping == 'true') }}
+        if: ${{ always() && steps.done.outputs.skip != 'true' && (github.event_name == 'schedule' || github.event.inputs.ping == 'true') }}
         run: python scripts/send_ping.py --wait 900 ${{ github.event.inputs.date }}
       - name: Alert D if the run failed
         if: failure()

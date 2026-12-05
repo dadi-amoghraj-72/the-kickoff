@@ -32,6 +32,18 @@ check("watchdog failed: said", len(p) == 1 and "failed" in p[0], p)
 p = problems(D, GOOD, GOOD_LOG, {"cricket": "1", "watchdog": "OS_REASON_CODESIGNING"})
 check("macOS recorded failed exits: both said", len(p) == 2, p)
 check("never exited yet is not an error", problems(D, GOOD, GOOD_LOG, {"cricket": "(never exited)", "watchdog": "0"}) == [])
+T_OK = "2026-11-30 06:55:01  result: started GitHub's daily run\n"
+check("6:55 start ran: nothing to say", problems(D, GOOD, GOOD_LOG, ok, T_OK) == [])
+check("6:55 start skipped (already built) is fine", problems(D, GOOD, GOOD_LOG, ok, "2026-11-30 06:55:01  result: skip: already built\n") == [])
+p = problems(D, GOOD, GOOD_LOG, ok, "2026-11-29 06:55:01  result: started GitHub's daily run\n")
+check("6:55 start did not run today: said", len(p) == 1 and "6:55" in p[0], p)
+p = problems(D, GOOD, GOOD_LOG, ok, "2026-11-30 06:55:01  result: failed (HTTP 401)\n")
+check("6:55 start failed: said with the reason", len(p) == 1 and "401" in p[0], p)
+
+import trigger  # noqa: E402
+check("trigger: built -> skip", trigger.decide(True, False) == "skip: already built")
+check("trigger: running -> skip", trigger.decide(False, True) == "skip: already running")
+check("trigger: neither -> start", trigger.decide(False, False) == "start")
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

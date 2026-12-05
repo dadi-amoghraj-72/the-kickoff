@@ -3,7 +3,8 @@ Telegram only when one did not. Silent on a good morning. No Claude, no cost.
 
   - the cricket backup (6:40am): data/cricket_cache.json carries a "ran" stamp written on every run; it must be from today (Singapore date);
   - the watchdog (8:30am, may wait up to 45 minutes for a late GitHub run): preview/watchdog.log must have a "result:" line for today;
-  - either job's last exit, as macOS (launchd) recorded it, must be 0.
+  - the 6:55am start (D, 2026-12-06): preview/trigger.log must have a "result:" line for today that is not "failed";
+  - each job's last exit, as macOS (launchd) recorded it, must be 0.
 Why: from 26 to 29 Nov 2026 both jobs failed every morning (iCloud had moved the project's files off the Mac) and nobody knew for days.
 
   .venv/bin/python scripts/mac_check.py --dry-run     print what it finds; send nothing
@@ -20,10 +21,10 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 SGT = ZoneInfo("Asia/Singapore")
-JOBS = {"cricket": "com.thekickoff.cricket", "watchdog": "com.thekickoff.watchdog"}
+JOBS = {"cricket": "com.thekickoff.cricket", "watchdog": "com.thekickoff.watchdog", "6:55 start": "com.thekickoff.trigger"}
 
 
-def problems(today, cache, watchdog_log, exits):
+def problems(today, cache, watchdog_log, exits, trigger_log=None):
     """[plain-English problem lines] for a Singapore date. cache: the cricket cache dict (or None); watchdog_log: the log's text; exits: {job: last exit text or None}."""
     out = []
     ran = (cache or {}).get("ran")
@@ -38,6 +39,12 @@ def problems(today, cache, watchdog_log, exits):
         out.append("Watchdog (8:30am) did not finish this morning" + (" (it started but logged no result)" if mine else ""))
     elif any(re.search(r"result:\s*(failed|sent-not-pushed)", ln, re.I) for ln in mine):
         out.append("Watchdog (8:30am) reported a problem: " + next(ln for ln in mine if "result:" in ln).split("result:", 1)[1].strip()[:120])
+    if trigger_log is not None:
+        mine = [ln for ln in trigger_log.splitlines() if ln.startswith(today.isoformat()) and "result:" in ln]
+        if not mine:
+            out.append("The 6:55am start did not run this morning")
+        elif "failed" in mine[-1]:
+            out.append("The 6:55am start failed: " + mine[-1].split("result:", 1)[1].strip()[:120])
     for job, ex in exits.items():
         if ex and ex.strip() not in ("0", "(never exited)"):
             out.append(f"macOS says the {job} job last ended with an error ({ex.strip()[:60]})")
@@ -66,7 +73,11 @@ def main():
         wlog = (ROOT / "preview" / "watchdog.log").read_text()
     except Exception:
         wlog = ""
-    found = problems(today, cache, wlog, {job: last_exit(label) for job, label in JOBS.items()})
+    try:
+        tlog = (ROOT / "preview" / "trigger.log").read_text()
+    except Exception:
+        tlog = ""
+    found = problems(today, cache, wlog, {job: last_exit(label) for job, label in JOBS.items()}, tlog)
     line = f"{datetime.now():%Y-%m-%d %H:%M:%S}  " + ("ok" if not found else " | ".join(found))
     print(line)
     (ROOT / "preview").mkdir(exist_ok=True)
