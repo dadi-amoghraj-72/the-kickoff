@@ -292,6 +292,30 @@ def check_add(text, src, titles=""):
 SUFFIX = re.compile(r"\s+(?:Jr\.?|Sr\.?|II|III|IV)$")
 
 
+CLUB_WORDS = set("""United City Town Albion Hotspur Forest Villa Palace Rovers Wanderers Athletic Rangers County Madrid Munich Milan Rome Roma Leverkusen
+Dortmund Sociedad Vallecano Betis Bilbao Vigo Celta Saint-Germain Wednesday Argyle Orient Alexandra Park Lane Road Trafford Stadium Bridge Arena Cup League
+Premier Grand Prix Open Masters Championship Bay Kings Knights Sixers Thunder Clippers Lakers Spurs Mavericks Hawks Pistons Celtics Bears Steelers Jaguars""".split())
+
+
+def surname_only(text, src, clubs=()):
+    """'Brentford's Ajer' when the source says 'Kristoffer Ajer' (D's live page, 6 Dec 2026): a person the source names in full must be named in full.
+    Club and place words ('Manchester United' then 'United') are not people."""
+    firsts, name = {}, r"[A-Z][a-zà-ÿ'’]+(?:-[A-Z][a-zà-ÿ'’]+)?"           # a name has small letters ('LEC Napoli' is a code and a club)
+    skip = CLUB_WORDS | set(clubs)
+    for f_, l_ in re.findall(rf"(?<![\w-])({name}) ({name})(?![\w-])", src or ""):
+        if l_ not in skip and f_ not in skip:
+            firsts.setdefault(l_, set()).add(f_)
+    out = []
+    for m in re.finditer(r"(?<![\w-])([A-Z][\wà-ÿ'’-]+)(?![\w-])", text):
+        w = m.group(1).rstrip("'’s") if m.group(1).endswith(("'s", "’s")) else m.group(1)
+        if w not in firsts:
+            continue
+        before = text[:m.start()].rstrip().rsplit(" ", 1)[-1] if text[:m.start()].strip() else ""
+        if before not in firsts[w] and not any(f"{f_} {w}" in text for f_ in firsts[w]):      # a second mention after the full name is fine
+            out.append(f'"{w}" alone: write the full name, {sorted(firsts[w])[0]} {w}')
+    return list(dict.fromkeys(out))
+
+
 def team_problems(text, players):
     """A player named in a sentence must be named with their own team, and by their full name (D, 2026-12-02: 'The Bucks held on without Victor Wembanyama',
     a Spurs player; 'Hubbard's 198 yards'). players: {full name: [team words]} from the night's box scores. A surname that follows another first name
@@ -325,6 +349,8 @@ NO_SUPPORT = re.compile(r"not (?:supported|in the (?:news)?wire|mentioned)|no su
 def apply(edition, obj, sections, where, wire_items, cands):
     """Applies Claude's edits to a tagged copy. Returns (sections, record)."""
     rec = {"applied": [], "rejected": [], "flags": list(obj.get("flags") or [])[:12]}
+    clubs = {w for s_ in (sections.values() if isinstance(sections, dict) else sections)       # the words of the clubs on the page ('Eintracht Frankfurt', then 'Frankfurt')
+             for t in re.findall(r'<span class="[ha]">([^<]+)</span>', s_.get("html", "")) for w in t.split()}
     players = {}
     for w in wire_items:
         for k, v in (w.get("players") or {}).items():
@@ -366,7 +392,7 @@ def apply(edition, obj, sections, where, wire_items, cands):
         src = source_text(sections, where, wire_items, a.get("sources") or [])
         for k in dict.fromkeys(where[x] for x in [a.get("where", "")] + list(a.get("sources") or []) if x in where):
             src += " " + _plain(sections[k]["html"])  # the names and numbers of the sections it goes in and cites (a scorecard's batters)
-        problems = check_add(a.get("text", ""), src, headings(sections)) + team_problems(a.get("text", ""), players)
+        problems = check_add(a.get("text", ""), src, headings(sections)) + team_problems(a.get("text", ""), players) + surname_only(a.get("text", ""), src, clubs)
         if problems:
             rec["rejected"].append({"add": a.get("text"), "where": a.get("where"), "sources": a.get("sources"), "why": "; ".join(problems)})
         elif _add(sections, where, a):

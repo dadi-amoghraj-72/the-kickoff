@@ -125,6 +125,8 @@ The first section (rail icon: a newspaper), read in about a minute:
 
 **Events before they start (D, 2026-12-06):** an event on the majors calendar (and the world swimming and athletics championships) starting today or in the next two days gets one line, first in its sport in Around The Sporting World: "Starts tomorrow: PDC World Championship, Alexandra Palace, London (11 Dec to 3 Jan)", read from the event's Wikipedia infobox, said once. Wikipedia pages are fetched once per run.
 
+**After the first live v2 edition (6 Dec 2026):** Your Teams keeps open only the teams that played since the last edition or play today; the rest sit behind one "Your other teams (N)" tap (on a quiet day all are open). Stat Of The Night never uses a number already in the opening (code check). Running Stories names chess players in full (the match table carries the full names). The editor refuses a sentence that names a person by surname alone when its source names them in full ("Brentford's Ajer"); club words and the clubs on the page are not people.
+
 ## 5b. The editor (D, 2026-11-30: "when the final piece is generated, take a look and read it and make edits first")
 
 (`kickoff/editor.py`, `kickoff/wire.py`, the checklist `kickoff/editor_rules.md`)

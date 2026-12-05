@@ -224,5 +224,9 @@ check("6 Dec: an invented name with a plural possessive is still caught", any("S
 check("6 Dec: Major Injuries uses the full name when FPL's short name is the surname of two words", events.short_name("Alexis Mac Allister", "Mac Allister") == "Alexis Mac Allister"
       and events.short_name("Virgil van Dijk", "Van Dijk") == "Virgil van Dijk" and events.short_name("Ezri Konsa Ngoyo", "Konsa") == "Ezri Konsa" and events.short_name("Gabriel dos Santos Magalhães", "Gabriel") == "Gabriel")
 
+check("surname_only: 'Brentford's Ajer' refused when the source says Kristoffer Ajer; club words are not people (D, live page 6 Dec)",
+      editor.surname_only("VAR declined a shout against Brentford's Ajer.", "Kristoffer Ajer handled it. Manchester United won.") == ['"Ajer" alone: write the full name, Kristoffer Ajer']
+      and editor.surname_only("United are 18th.", "Manchester United won.") == []
+      and editor.surname_only("Jean-Eudes Gourna-Douath scored.", "Hull scored through Jean-Eudes Gourna-Douath.") == [])
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
