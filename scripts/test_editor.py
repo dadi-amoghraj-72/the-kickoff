@@ -228,5 +228,14 @@ check("surname_only: 'Brentford's Ajer' refused when the source says Kristoffer 
       editor.surname_only("VAR declined a shout against Brentford's Ajer.", "Kristoffer Ajer handled it. Manchester United won.") == ['"Ajer" alone: write the full name, Kristoffer Ajer']
       and editor.surname_only("United are 18th.", "Manchester United won.") == []
       and editor.surname_only("Jean-Eudes Gourna-Douath scored.", "Hull scored through Jean-Eudes Gourna-Douath.") == [])
+from kickoff import around as around6, notes as notes7  # noqa: E402
+check("Story Of The Day: a result already on the page is refused (Kopylov beat Adesanya, 6 Dec); a story about the same people is not",
+      around6.already_a_result("Nikita Kopylov stopped Israel Adesanya in the second round.", "UFC: Nikita Kopylov def. Israel Adesanya, KO round 2")
+      and not around6.already_a_result("Israel Adesanya says he will fight on after the loss to Nikita Kopylov.", "UFC: Nikita Kopylov def. Israel Adesanya"))
+_g = lambda s_: {"side": s_, "minute": "1", "player": "x", "own_goal": False, "penalty": False}  # noqa: E731
+check("a comeback is a fact for the note: two or more down and not beaten (Inter at Frosinone, 6 Dec check)",
+      notes7.comeback({"home": {"name": "Frosinone"}, "away": {"name": "Internazionale"}, "home_score": 4, "away_score": 4,
+                       "goals": [_g("home"), _g("home"), _g("away"), _g("home"), _g("away"), _g("away"), _g("home"), _g("away")]}) == "Internazionale were 1-3 down and drew 4-4"
+      and notes7.comeback({"home": {"name": "A"}, "away": {"name": "B"}, "home_score": 2, "away_score": 0, "goals": [_g("home"), _g("home")]}) is None)
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

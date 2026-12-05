@@ -299,7 +299,17 @@ def story_pool(items, now, shown):
     return pool[:STORY_POOL]
 
 
-def stories(client, items, now, shown, log=None):
+RESULT_WORDS = re.compile(r"\b(?:beat|beats|defeat\w*|def\.|won|wins|drew|draw|knock\w* out|stops?|stopped|submit\w*|outpoint\w*)\b", re.I)
+
+
+def already_a_result(text, page):
+    """A story that is only a result already on the page (6 Dec 2026: 'Kopylov beat Adesanya' as Story Of The Day, under the UFC block's own line):
+    a result word and two of its names both in our results."""
+    names = {w for w in re.findall(r"\b[A-Z][a-zà-ÿ'’-]{3,}\b", text) if w not in notes.STARTERS_TITLE}
+    return bool(RESULT_WORDS.search(text)) and len([w for w in names if re.search(rf"\b{re.escape(w)}\b", page)]) >= 2
+
+
+def stories(client, items, now, shown, log=None, page=""):
     """(picks [{"text", "link", "source"}], usage): one interesting story, or none. Each text is checked against its own headline and blurb.
     `log` (a list) gets why there is none, so a silent morning shows in the edition's record (D's page had none 22 Nov - 1 Dec and nobody saw why)."""
     log = log if log is not None else []
@@ -321,6 +331,8 @@ def stories(client, items, now, shown, log=None):
             p = pool[x["n"] - 1]
             facts = {"headline": p["title"], "blurb": p["text"], "clubs": [], "source": p["source"], "length": notes.TIERS["standard"][0]}
             bad = notes.check_note(x["text"], facts) + (["it copies a run of six or more words from the item"] if notes.copied_run(x["text"], [p["title"], p["text"]]) else [])
+            if page and already_a_result(x["text"], page):
+                bad.append("it is a result already on the page: pick a story, not a score")
             if OUTLET_TALK.search(x["text"]) or (p.get("source") and p["source"].lower() in x["text"].lower()):
                 bad.append("it names the outlet or the report: tell the story itself")      # D, 2026-12-06
             if not bad:
@@ -554,7 +566,7 @@ def run(now, st, source, client=None):
             html += f'<h4 class="sport{" first" if not html else ""}">{r.esc(head)}</h4>' + ((extra + body) if key == "games" else (body + extra))
             stats["shown"] += len(shown) + (1 if extra else 0)
     story_why = []
-    picks, usage2 = stories(client, items, now, set(seen) | set(story_log), story_why)
+    picks, usage2 = stories(client, items, now, set(seen) | set(story_log), story_why, re.sub(r"<[^>]+>", " ", html))
     stats["story"] = {"pool": len(story_pool(items, now, set(seen) | set(story_log))), "picked": len(picks), **({"why": story_why[:3]} if not picks else {})}
     stats["claude_usage"] = {k: stats["claude_usage"][k] + usage2[k] for k in usage2}
     for p in picks:

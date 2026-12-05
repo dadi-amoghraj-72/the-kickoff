@@ -37,6 +37,7 @@ Hard rules:
 - The scorers and their minutes are already printed above the note. When the facts include a "report" (the match report),
   tell what turned the match and why it matters, in your own words from the report; never copy six words in a row from it.
   When there are only "key_events", use those. Do not list the scorers again unless a goal itself is the story.
+- When the facts include a "comeback", that is the story: tell it first.
 - When there is no report and nothing notable in the key events, write one short sentence on what the result means
   (the table facts), nothing more.
 
@@ -83,6 +84,7 @@ HISTORY = re.compile(r"\b(former(?:ly)?|ex-\w+|previous(?:ly)?|last (?:season|ye
                      r"history|historic\w*|record|first time|streak|winning run|consecutive|in a row|perfect|unbeaten|"
                      r"invincible|hat-trick|debut|legend\w*)\b", re.I)
 
+STARTERS_TITLE = {"The", "This", "That", "After", "Before", "With", "From", "When", "While", "Their", "There", "Here"}
 ALLOWED_WORDS = NICKNAMES | {"premier", "league", "champions", "europa", "conference", "cup", "monday", "tuesday", "wednesday",
                  "thursday", "friday", "saturday", "sunday", "british", "english", "spanish", "german", "french",
                  "italian", "turkish", "uefa", "fa", "var"}
@@ -113,6 +115,30 @@ def select(league, matches, premier_league="eng.1"):
 
 # ---- The facts sheet -----------------------------------------------------------------------
 
+def comeback(m):
+    """'Internazionale were 1-4 down and drew 4-4' when a side two or more goals behind at some point did not lose (6 Dec 2026 check: Inter's
+    comeback at Frosinone went untold). Goals are in match order; None when there was no such comeback."""
+    score, worst = {"home": 0, "away": 0}, {"home": (0, None), "away": (0, None)}
+    for g in m.get("goals") or []:
+        side = g.get("side")
+        if side not in score:
+            return None
+        score[side] += 1
+        for me, them in (("home", "away"), ("away", "home")):
+            gap = score[them] - score[me]
+            if gap >= worst[me][0] and gap > 0:      # the latest of equal deficits (1-3 after 0-2) is the story
+                worst[me] = (gap, f"{score[me]}-{score[them]}")
+    final = {"home": m["home_score"], "away": m["away_score"]}
+    if (score["home"], score["away"]) != (final["home"], final["away"]):
+        return None                                    # the goal list is not complete: say nothing
+    for me, them in (("home", "away"), ("away", "home")):
+        gap, at = worst[me]
+        if gap >= 2 and final[me] >= final[them]:
+            res = "won" if final[me] > final[them] else "drew"
+            return f"{m[me]['name']} were {at} down and {res} {final[me]}-{final[them]}"
+    return None
+
+
 def match_facts(m, tier, rows=None, previous=None, competition="Premier League", report=None):
     """Everything Claude may use for one match. rows: the league table now. previous: the last published
     snapshot, {team_id: rank}, used only to say whether a team moved."""
@@ -137,6 +163,9 @@ def match_facts(m, tier, rows=None, previous=None, competition="Premier League",
                 table[names[side]] = entry
         if table:
             facts["table"] = table
+    cb = comeback(m)
+    if cb:
+        facts["comeback"] = cb
     if report:                                         # ESPN's match report and key events (D, 2026-12-06: the story, not the scorers again)
         facts.update(report)
     return facts

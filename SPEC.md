@@ -127,6 +127,8 @@ The first section (rail icon: a newspaper), read in about a minute:
 
 **After the first live v2 edition (6 Dec 2026):** Your Teams keeps open only the teams that played since the last edition or play today; the rest sit behind one "Your other teams (N)" tap (on a quiet day all are open). Stat Of The Night never uses a number already in the opening (code check). Running Stories names chess players in full (the match table carries the full names). The editor refuses a sentence that names a person by surname alone when its source names them in full ("Brentford's Ajer"); club words and the clubs on the page are not people.
 
+**From the 6 Dec morning check's proposals:** Story Of The Day refuses a pick that is only a result already on the page (a result word and two of its names in our results). A match note gets a "comeback" fact when a side two or more goals down did not lose ("Internazionale were 1-3 down and drew 4-4"), and tells it first. A cricket final says so in Key Overnight Scores ("(WBBL final)").
+
 ## 5b. The editor (D, 2026-11-30: "when the final piece is generated, take a look and read it and make edits first")
 
 (`kickoff/editor.py`, `kickoff/wire.py`, the checklist `kickoff/editor_rules.md`)

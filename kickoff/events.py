@@ -346,7 +346,7 @@ def cricket(picked, cards, weekday, reported=(), changed=None, now=None):
             is_test = m.get("matchType") == "test"
             number = cricket_mod.heading(m)[1] if is_test else ""
             draw = test_draw(m) if is_test and re.search(r"\bdrawn?\b", result or "", re.I) else ""
-            text = f"Cricket: {teams}" + (f" \u00b7 {number}" if number else "") + (f" ({label})" if label and label != "International" else "") + (f", {result}" if result else "") + (f", {draw}" if draw else "") + (f" \u00b7 {kohli_text(k)}" if k else "")
+            text = f"Cricket: {teams}" + (f" \u00b7 {number}" if number else "") + (f" ({label}{' final' if stage == 'final' else ''})" if label and label != "International" else (" (final)" if stage == "final" else "")) + (f", {result}" if result else "") + (f", {draw}" if draw else "") + (f" \u00b7 {kohli_text(k)}" if k else "")
             sc = importance.story_score("cricket", stage, mine, kohli=bool(k), weekday=weekday)
             if is_test and (m.get("class") or {}).get("kind") == "international":
                 sc = max(sc, importance.TEST_RESULT)             # a Test the edition followed for five days ends with a key score, draw or win (D, 2026-11-10)
