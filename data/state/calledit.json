@@ -1,0 +1,33 @@
+{
+  "picks": [
+    {
+      "date": "2026-12-06",
+      "game": "Arsenal at Tottenham Hotspur",
+      "id": "401879209",
+      "path": "soccer/eng.1",
+      "pick": "Arsenal",
+      "sport": "Premier League"
+    },
+    {
+      "date": "2026-12-06",
+      "game": "Jacksonville Jaguars at Chicago Bears",
+      "id": "401873100",
+      "path": "football/nfl",
+      "pick": "Chicago Bears",
+      "sport": "NFL"
+    },
+    {
+      "date": "2026-12-06",
+      "game": "Phoenix Suns at Houston Rockets",
+      "id": "401937096",
+      "path": "basketball/nba",
+      "pick": "Houston Rockets",
+      "sport": "NBA"
+    }
+  ],
+  "record": [
+    0,
+    0
+  ],
+  "season": "2026-27"
+}
