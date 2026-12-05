@@ -297,10 +297,13 @@ def story_pool(items, now, shown):
     return pool[:STORY_POOL]
 
 
-def stories(client, items, now, shown):
-    """(picks [{"text", "link", "source"}], usage): three to five interesting stories, or none. Each text is checked against its own headline and blurb."""
+def stories(client, items, now, shown, log=None):
+    """(picks [{"text", "link", "source"}], usage): one interesting story, or none. Each text is checked against its own headline and blurb.
+    `log` (a list) gets why there is none, so a silent morning shows in the edition's record (D's page had none 22 Nov - 1 Dec and nobody saw why)."""
+    log = log if log is not None else []
     pool = story_pool(items, now, shown)
     if not client or not pool:
+        log.append("no Claude" if not client else f"empty pool ({len(items)} items, none fresh)")
         return [], {"input": 0, "output": 0}
     listing = "\n".join(f"{n}. [{p['source']}] {p['title']} — {p['text']}" for n, p in enumerate(pool, 1))
     prompt = "Items:\n" + listing
@@ -320,6 +323,8 @@ def stories(client, items, now, shown):
                 out.append({"text": x["text"].strip(), "link": p["link"], "source": p["source"]})
             else:
                 problems.append(f"Item {x['n']}: " + "; ".join(bad))
+        if not out:
+            log.append(f"attempt {attempt + 1}: " + (" | ".join(problems) if problems else "Claude picked nothing" if obj else "no reply"))
         if out or not problems:
             break
         prompt = ("Items:\n" + listing + "\n\nYour last pick was rejected by the fact checker: " + " | ".join(problems)
@@ -522,7 +527,9 @@ def run(now, st, source, client=None):
                     body += (f'<p class="subhead">{r.esc(comp)}</p>' if comp else "") + f'<ul class="standouts">{"".join(li for li in shown if rugby_comp.get(li, "") == comp)}</ul>'
             html += f'<h4 class="sport{" first" if not html else ""}">{r.esc(head)}</h4>' + ((extra + body) if key == "games" else (body + extra))
             stats["shown"] += len(shown) + (1 if extra else 0)
-    picks, usage2 = stories(client, items, now, set(seen) | set(story_log))
+    story_why = []
+    picks, usage2 = stories(client, items, now, set(seen) | set(story_log), story_why)
+    stats["story"] = {"pool": len(story_pool(items, now, set(seen) | set(story_log))), "picked": len(picks), **({"why": story_why[:3]} if not picks else {})}
     stats["claude_usage"] = {k: stats["claude_usage"][k] + usage2[k] for k in usage2}
     for p in picks:
         story_log[p["link"]] = now.strftime("%Y-%m-%dT%H:%M:%SZ")

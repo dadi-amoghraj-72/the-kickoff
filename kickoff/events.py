@@ -307,6 +307,23 @@ def test_now(m):
     return ", ".join(cricket_mod.wname(cricket_mod.innings_line(x, m.get("teams") or [])) for x in inns)
 
 
+def test_draw(m):
+    """How a drawn Test ended, in words, when the side batting last was chasing (D, 2026-12-02: 'Match drawn' alone was the key score):
+    'India 150/1 chasing 418'. '' when it cannot be read."""
+    inns = m.get("score") or []
+    teams = m.get("teams") or []
+    if len(inns) != 4:
+        return ""
+    try:
+        last = cricket_mod.team_of(inns[-1].get("inning", ""), teams)
+        own = sum(int(x.get("r", 0)) for x in inns[:3] if cricket_mod.team_of(x.get("inning", ""), teams) == last)
+        other = sum(int(x.get("r", 0)) for x in inns[:3] if cricket_mod.team_of(x.get("inning", ""), teams) != last)
+    except (TypeError, ValueError):
+        return ""
+    line = re.sub(r" \([\d.]+\)$", "", cricket_mod.wname(cricket_mod.innings_line(inns[-1], teams)))
+    return f"{line} chasing {other - own + 1}" if last and other > own else ""
+
+
 def cricket(picked, cards, weekday, reported=(), changed=None, now=None):
     """picked: cricket.pick output (ended matches are results; every match with a scorecard can give milestones). cards: {match id: saved scorecard entry}. A match with Virat Kohli in it gets
     his figures on its line and his own score bonus; a Kohli innings is also a Star Of The Night candidate.
@@ -328,7 +345,8 @@ def cricket(picked, cards, weekday, reported=(), changed=None, now=None):
             result = cricket_mod.short_result(m.get("status"))
             is_test = m.get("matchType") == "test"
             number = cricket_mod.heading(m)[1] if is_test else ""
-            text = f"Cricket: {teams}" + (f" \u00b7 {number}" if number else "") + (f" ({label})" if label and label != "International" else "") + (f", {result}" if result else "") + (f" \u00b7 {kohli_text(k)}" if k else "")
+            draw = test_draw(m) if is_test and re.search(r"\bdrawn?\b", result or "", re.I) else ""
+            text = f"Cricket: {teams}" + (f" \u00b7 {number}" if number else "") + (f" ({label})" if label and label != "International" else "") + (f", {result}" if result else "") + (f", {draw}" if draw else "") + (f" \u00b7 {kohli_text(k)}" if k else "")
             sc = importance.story_score("cricket", stage, mine, kohli=bool(k), weekday=weekday)
             if is_test and (m.get("class") or {}).get("kind") == "international":
                 sc = max(sc, importance.TEST_RESULT)             # a Test the edition followed for five days ends with a key score, draw or win (D, 2026-11-10)

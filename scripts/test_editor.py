@@ -167,5 +167,47 @@ check("a chase says the target and what is needed", ev_.test_now(tm) == "India 1
 check("a lead is said as a lead", ev_.test_now({**tm, "status": "New Zealand lead by 417 runs", "score": tm["score"][:3]}) == "New Zealand 307/5, lead by 417")
 check("a state it cannot read falls back to every innings", "India 246 (86.1)" in ev_.test_now({**tm, "status": "Stumps"}))
 
+check("a drawn Test ends with where the chase stood (D, 2026-12-02: 'Match drawn' alone)", ev_.test_draw({**tm, "status": "Match drawn"}) == "India 150/1 chasing 418", ev_.test_draw(tm))
+check("a Test without a fourth innings adds nothing", ev_.test_draw({**tm, "score": tm["score"][:3]}) == "")
+
+print("\nThe 2 Dec morning check (D, 2026-12-06: the daily check)")
+P = {"Victor Wembanyama": ["San Antonio Spurs", "Spurs", "San Antonio"], "Dylan Harper": ["San Antonio Spurs", "Spurs", "San Antonio"],
+     "Chuba Hubbard": ["Carolina Panthers", "Panthers", "Carolina"], "Josh Allen": ["Buffalo Bills", "Bills", "Buffalo"],
+     "Kenneth Walker III": ["Kansas City Chiefs", "Chiefs", "Kansas City"], "Nikola Jokic": ["Denver Nuggets", "Nuggets", "Denver"]}
+check("a player tied to the wrong team is rejected", editor.team_problems("The Bucks held on without Victor Wembanyama.", P) != [])
+check("a player with his own team passes", editor.team_problems("The Spurs' Victor Wembanyama and Dylan Harper led the rally.", P) == [])
+check("a surname alone is rejected", any("alone" in x for x in editor.team_problems("Hubbard's 198 yards moved the Panthers on.", P)))
+check("another person of the same surname is left alone", editor.team_problems("He passed Ray Allen on the list.", P) == [])
+check("a suffix (III) does not hide the player", editor.team_problems("Kenneth Walker's run won it for the Chiefs.", P) == [])
+tagged, where = editor.tag([{"id": "news", "title": "Biggest News", "html": "<ul><li>F1: Verstappen to race at Daytona</li><li>Yamal out for a month</li></ul>"}])
+_, rec = editor.apply({}, {"stars": [], "drop": [{"id": "e1", "why": "Not about last night, but it is news, so kept."}, {"id": "e2", "why": "Stale: the match was played."}],
+                           "add": [{"where": "e1", "text": "The Bucks held on without Victor Wembanyama.", "sources": ["w1"], "why": "story"}], "flags": []},
+                      [dict(s_) for s_ in tagged], where, [{"id": "w1", "text": "The Bucks held on without Victor Wembanyama.", "players": P}], [])
+check("a drop whose own reason says keep is refused", any(r.get("why") == "its own reason says keep it" for r in rec["rejected"]), rec)
+check("a real drop still happens", any("Yamal" in (a.get("drop") or "") for a in rec["applied"]), rec)
+check("the wrong-team sentence is rejected in apply", any("Wembanyama" in (r.get("add") or "") for r in rec["rejected"]), rec)
+from kickoff import athletics
+from datetime import date
+wt = """==Short course (25 m pool)==
+===Men===
+{{swimmingrecordrelay
+|event = [[World record progression 4 × 200 metres freestyle relay|4 × 200 m freestyle relay]]
+|time = 6:38.39
+|1name = [[Luke Hobson]]
+|2name = [[Jack Alexy]]
+|3name = [[Maximus Williamson]]
+|4name = [[Chris Guiliano]]
+|club = {{flagu|United States}}
+|date = 4 December 2026
+|meet = [[2026 World Aquatics Swimming Championships (25 m)|World Championships]]
+|city = Beijing
+}}
+"""
+got = athletics.recent_records("swimming", wt, date(2026, 12, 5))
+check("a relay world record names the country and its swimmers", got and got[0][0].startswith("World record: United States (Luke Hobson, Jack Alexy, Maximus Williamson, Chris Guiliano), Men's 4"), got)
+why = []
+around.stories(None, items, now_, set(), why)
+check("no Story Of The Day says why", why == ["no Claude"], why)
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

@@ -29,3 +29,5 @@ The editor reads each finished edition before it is sent, the way D reads it ove
 17. Never invent: every name and number you write must come from the page or the newswire.
 18. **Never talk about the source.** Not "ESPN's headline on the match says a goalkeeper error gifted Milan the win" but "Cagliari's goalkeeper's mistake gifted Milan the winner", or nothing (D, 1 Dec 2026).
 19. **Story, not only numbers.** The page should read like a fan telling the night: the big scores and moments each get one sentence of what happened and why it matters (D, 1 Dec 2026: "almost zero story").
+20. **Every player with their own team.** "The Bucks held on without Victor Wembanyama" was wrong: he plays for the Spurs. Write "the Spurs were without Victor Wembanyama"; take who plays for whom only from the source (D, 2 Dec 2026; code checks NBA and NFL box scores).
+21. **Drop only what you remove.** Verstappen at Daytona and Lamine Yamal's injury were removed while the reason said "so kept" (3–4 Dec 2026). If you decide to keep an item, leave it out of "drop".

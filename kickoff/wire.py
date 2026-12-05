@@ -145,7 +145,23 @@ def us_games(league, deadline, now=None):
         if not art.get("headline"):
             continue
         paras = [p for p in (_text(x) for x in re.split(r"</p>|\n\n", art.get("story") or "")) if len(p) > 40][:REPORT_PARAS]
-        out.append(f"{label} game report, {name} (\"{_text(art['headline'])}\"): " + " ".join(paras)[:900])
+        text = f"{label} game report, {name} (\"{_text(art['headline'])}\"): " + " ".join(paras)[:900]
+        out.append({"text": text, "players": players_of(s)})
+    return out
+
+
+def players_of(summary):
+    """{player's full name: [the words for his team]} from a game summary's box score and injury list: what the editor's team check reads (D, 2026-12-02:
+    'The Bucks held on without Victor Wembanyama', a Spurs player)."""
+    out = {}
+    groups = [(g.get("team") or {}, [a for st in g.get("statistics") or [] for a in st.get("athletes") or []]) for g in (summary.get("boxscore") or {}).get("players") or []]
+    groups += [(g.get("team") or {}, g.get("injuries") or []) for g in summary.get("injuries") or []]
+    for team, athletes in groups:
+        words = [w for w in (team.get("displayName"), team.get("name"), team.get("location"), team.get("shortDisplayName")) if w]
+        for a in athletes:
+            n = ((a.get("athlete") or {}).get("displayName") or "").strip()
+            if n and words:
+                out.setdefault(n, list(dict.fromkeys(words)))
     return out
 
 
@@ -184,6 +200,11 @@ def gather(day, page_text=""):
             items += fn(*args, deadline)
         except Exception:
             continue
-    items = list(dict.fromkeys(i for i in items if i))
-    return [{"id": f"w{n + 1}", "text": t[:1500]} for n, t in enumerate(items)]
+    out, seen = [], set()
+    for i in items:
+        i = i if isinstance(i, dict) else {"text": i}
+        if i.get("text") and i["text"] not in seen:
+            seen.add(i["text"])
+            out.append({**i, "id": f"w{len(out) + 1}", "text": i["text"][:1500]})
+    return out
 

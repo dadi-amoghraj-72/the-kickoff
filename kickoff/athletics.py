@@ -272,7 +272,13 @@ def recent_records(sport, wikitext, today, label="World record"):
                     when = _parse_date(plain(f.get("date", "")))
                     if not when or not (timedelta(0) <= today - when <= WINDOW):
                         continue
-                    who = plain(f.get("chinesename") or "") or f"{plain(f.get('firstname', ''))} {plain(f.get('lastname', ''))}".strip() or plain(f.get("club", ""))
+                    who = plain(f.get("chinesename") or "") or f"{plain(f.get('firstname', ''))} {plain(f.get('lastname', ''))}".strip()
+                    flag = re.search(r"\|\s*club\s*=[^\n]*?\{\{flag\w*\|([^|}]+)", rec, re.I)
+                    country = flag.group(1).strip() if flag else plain(f.get("club", ""))
+                    legs = [x for x in (plain(f.get(f"{n}name", "")) for n in range(1, 5)) if x]
+                    if not who and legs:                   # a relay ({{swimmingrecordrelay}}): the country and its four swimmers (D's page, 2 Dec 2026: "World record: , Men's 4 × 100m")
+                        who = f"{country} ({', '.join(legs)})" if country else ", ".join(legs)
+                    who = who or country
                     ev = plain(f.get("event", ""))
                     meet = ", ".join(x for x in (plain(f.get("meet", "")), plain(f.get("city", ""))) if x)
                     label_ = short_event(ev, sex) if sex else ev

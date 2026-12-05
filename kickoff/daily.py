@@ -223,6 +223,9 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
     edition = {"date": day.isoformat(), "dummy": False, "headlines": list(dict.fromkeys(headlines))[:3], **({"ping_today": ping_today} if ping_today else {}),
                **({"warnings": warnings} if warnings else {}), "sections": sections,
                "built": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "claude": mode}
+    story = (stats.get("around") or {}).get("story")
+    if client is not None and story and not story.get("picked"):  # no Story Of The Day: the reason goes in the edition's record for the morning check
+        edition["story"] = story
     if client is not None and editor_on:                         # the editor reads the finished page before it is saved or sent (D, 2026-11-30; kickoff/editor.py)
         edition, rec = editor.review(edition, events, client, day)
         stats["editor"] = {**rec, "claude_usage": rec.get("usage")}

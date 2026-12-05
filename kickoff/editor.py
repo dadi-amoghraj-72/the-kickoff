@@ -116,6 +116,10 @@ A fact checker reads every sentence: each name and number must be in the sources
 "consecutive", "streak", "record", "debut", "career high") only in the source's own words (the source says "first victory": write "first victory", not
 "first time"; it says "second consecutive victory": write "second consecutive victory", not "second in a row"). Never write "down to" or "up to" about
 points or places; say "from 14 points behind".
+Name every player with their own team and by their full name, in the same sentence ("the Spurs' Victor Wembanyama", "the Nuggets' Nikola Jokic", "Chuba Hubbard"):
+a code check rejects a sentence that names a player without their team, or by his surname alone. Take who plays for whom only from the source's own words;
+"X were without Y" means Y plays for X. In cricket say "not out", never "unbeaten".
+Only list a drop when you are removing the item; if you decide to keep it, leave it out of "drop".
 
 Otherwise be selective: do not repeat what the page already says, and do not touch anything that is fine.
 
@@ -285,13 +289,46 @@ def check_add(text, src, titles=""):
     return notes.check_note(plain, {"facts": src, "titles": titles})
 
 
+SUFFIX = re.compile(r"\s+(?:Jr\.?|Sr\.?|II|III|IV)$")
+
+
+def team_problems(text, players):
+    """A player named in a sentence must be named with their own team, and by their full name (D, 2026-12-02: 'The Bucks held on without Victor Wembanyama',
+    a Spurs player; 'Hubbard's 198 yards'). players: {full name: [team words]} from the night's box scores. A surname that follows another first name
+    ('Ray Allen' when the box score has Josh Allen) is someone else."""
+    out = []
+    by_last = {}
+    for full in players:
+        base = SUFFIX.sub("", full)
+        if " " in base:
+            by_last.setdefault(base.rsplit(" ", 1)[1], []).append((full, base))
+    for last, people in by_last.items():
+        for m in re.finditer(rf"(?<![\w-])((?:[A-Z][\w.'’-]*\s+)?){re.escape(last)}(?![\w-])", text):
+            first = m.group(1).strip()
+            match = [(f, b) for f, b in people if b.split(" ")[0] == first or b == f"{first} {last}".strip()]
+            if not match:
+                if first or len(people) > 1:
+                    continue                                     # another person of that surname, or one we cannot tell apart
+                out.append(f'"{last}" alone: write the full name, {people[0][1]}')
+                match = people
+            full = match[0][0]
+            if not any(re.search(rf"\b{re.escape(w)}\b", text) for w in players[full]):
+                out.append(f"{match[0][1]} plays for the {players[full][1] if len(players[full]) > 1 else players[full][0]}: name that team in the sentence, or leave the player out")
+    return list(dict.fromkeys(out))
+
+
 KEEP_SECTIONS = {"on-today"}                            # D's viewing plan follows his own rules (Don't Miss repeats a While You're Up game on purpose)
+KEEP_WORDS = re.compile(r"\b(?:keep|kept|no issue|leave it|is fine)\b", re.I)   # D, 3-4 Dec 2026: Verstappen at Daytona and Lamine Yamal's injury removed with 'so kept'
 NO_SUPPORT = re.compile(r"not (?:supported|in the (?:news)?wire|mentioned)|no support|unconfirmed|cannot be confirmed|nothing in the (?:news)?wire", re.I)   # D, 2026-12-01: a true IPL story was dropped for this
 
 
 def apply(edition, obj, sections, where, wire_items, cands):
     """Applies Claude's edits to a tagged copy. Returns (sections, record)."""
     rec = {"applied": [], "rejected": [], "flags": list(obj.get("flags") or [])[:12]}
+    players = {}
+    for w in wire_items:
+        for k, v in (w.get("players") or {}).items():
+            players.setdefault(k, v)
     by_id = {c["id"]: c for c in cands}
     chosen = [by_id[s] for s in dict.fromkeys(obj.get("stars") or []) if s in by_id][:MAX_STARS]
     per = {}
@@ -312,6 +349,9 @@ def apply(edition, obj, sections, where, wire_items, cands):
         if sec in KEEP_SECTIONS:
             rec["rejected"].append({"drop": before, "why": f"the {sec} section is D's own plan: never edited"})
             continue
+        if KEEP_WORDS.search(d.get("why", "")):
+            rec["rejected"].append({"drop": before, "why": "its own reason says keep it"})
+            continue
         if NO_SUPPORT.search(d.get("why", "")):
             rec["rejected"].append({"drop": before, "why": "dropped only for not being in the wire: the wire is not all the news"})
             continue
@@ -323,7 +363,7 @@ def apply(edition, obj, sections, where, wire_items, cands):
         src = source_text(sections, where, wire_items, a.get("sources") or [])
         for k in dict.fromkeys(where[x] for x in [a.get("where", "")] + list(a.get("sources") or []) if x in where):
             src += " " + _plain(sections[k]["html"])  # the names and numbers of the sections it goes in and cites (a scorecard's batters)
-        problems = check_add(a.get("text", ""), src, headings(sections))
+        problems = check_add(a.get("text", ""), src, headings(sections)) + team_problems(a.get("text", ""), players)
         if problems:
             rec["rejected"].append({"add": a.get("text"), "where": a.get("where"), "sources": a.get("sources"), "why": "; ".join(problems)})
         elif _add(sections, where, a):
