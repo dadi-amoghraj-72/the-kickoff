@@ -46,5 +46,15 @@ one = {"matches": [{"match": "A v B"}]}
 check("a round-up box needs two games: one game played gives no box", roundup.html(one, 10) == "" and roundup.html({"matches": [{"match": "A v B"}, {"match": "C v D"}]}, 10) != "")
 check("Story Of The Day: naming the outlet is caught", around.OUTLET_TALK.search("The Athletic reports that X") and not around.OUTLET_TALK.search("Arsenal signed a new striker"))
 
+from kickoff import bigstuff as _bs  # noqa: E402
+_h = _bs.html([], news=[{"text": "NFL: Jaguars sign safety Jessie Bates to 3-year, $66M extension", "us": True}, {"text": "Football: Amorim sacked by Manchester United", "us": False}])
+check("signings and contracts go to Moves, not Biggest News (D, 6 Dec)", _h.index("Biggest News") < _h.index("Amorim") < _h.index("<h3>Moves</h3>") < _h.index("Jessie Bates"), _h)
+from kickoff import cricket as _cr, morning as _mo  # noqa: E402
+_fm = {"id": "1", "name": "Sydney Sixers Women vs Perth Scorchers Women, Final", "matchEnded": True, "teams": ["Sydney Sixers Women", "Perth Scorchers Women"],
+       "status": "Sydney Sixers Women won by 1 wkt", "class": {"kind": "league", "label": "WBBL"}}
+_fc = _cr.final_cards([_fm, {**_fm, "id": "2", "name": "X vs Y, 2nd Semi-Final"}], {})
+check("a finished final is a gold card headed with its competition; a semi-final is not (D, 6 Dec)", _fc.count("callout") == 1 and "WBBL final" in _fc and "won by 1 wicket" in _fc, _fc)
+_ot = '<ul><li>Cricket: Sydney Sixers W v Perth Scorchers W · Final (WBBL), 4:10pm</li><li>Cricket: A v B · 1st Semi-Final (BBL)</li></ul>'
+check("a final in On Today is a running story; a semi-final is not", _mo.finals_today(_ot) == ["Final today: Cricket: Sydney Sixers W v Perth Scorchers W · Final (WBBL), 4:10pm"], _mo.finals_today(_ot))
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

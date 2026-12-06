@@ -274,6 +274,25 @@ def potm_figures(entry, name):
     return " \u00b7 ".join(parts)
 
 
+FINAL = re.compile(r"\bfinal\b", re.I)
+
+
+def final_cards(picked, cards):
+    """A finished final as a gold card at the top of the cricket section (D, 6 Dec: 'the final here for WBBL is so small'): the competition, the two
+    teams, the result and the player of the match, all from the match and its scorecard."""
+    out = ""
+    for m in picked:
+        name = m.get("name", "")
+        if not (m.get("matchEnded") and FINAL.search(name) and not re.search(r"semi|quarter|eliminator|qualifier", name, re.I)):
+            continue
+        label = (m.get("class") or classify(m) or {}).get("label") or "Cricket"
+        teams = " v ".join(m.get("teams") or []) or name
+        result = short_result(m.get("status")) or m.get("status") or ""
+        out += (f'<div class="callout"><span class="co-label">{r.esc(label)} final</span><p class="watch"><strong>{r.esc(teams)}</strong>'
+                + (f"<br>{r.esc(result)}" if result else "") + f"</p>{potm_html(cards.get(m['id']), True)}</div>")
+    return out
+
+
 def potm_html(entry, ended=False):
     people = (entry or {}).get("potm") or []
     if not people:
@@ -955,7 +974,7 @@ def run(now, window_start, st, get_matches, get_scorecard, affordable, espn_card
                 from_innings[m["id"]] = n
             test_done[m["id"]] = n if m.get("matchEnded") else max(n - 1, 0)
             test_sig[m["id"]] = sig
-    html = results_html(picked, shown_cards, tables, series, from_innings, now, prev_pos) + standouts_html(top)
+    html = final_cards(picked, shown_cards) + results_html(picked, shown_cards, tables, series, from_innings, now, prev_pos) + standouts_html(top)
     # (until 2026-11-05 a note under the section said how many matches had their standouts checked; it was developer chatter, so it lives in the stats only: picked / checked / skipped)
     new = {"seen": sorted(seen | {m["id"] for m in picked if m.get("matchEnded")})[-400:],
            "status": {**st.get("status", {}), **{m["id"]: m.get("status") for m in picked if not m.get("matchEnded")}},

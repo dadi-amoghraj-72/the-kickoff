@@ -69,7 +69,7 @@ items, _, _ = sportsnews.find(object(), NOW, {"seen": {}, "told": []}, R)
 check("a normal day: no lead", not any(i.get("lead") for i in items))
 check("the brief says most days have no lead", "Most days" in sportsnews.SYSTEM and "no lead" in sportsnews.SYSTEM)
 from kickoff import bigstuff  # noqa: E402
-news = [{"text": "Arsenal: Saka signs a new deal.", "link": "a", "source": "BBC"}, {"text": "NBA: Wizards sack Keefe.", "link": "w", "source": "ESPN", "us": True},
+news = [{"text": "Arsenal: Saka out for a month.", "link": "a", "source": "BBC"}, {"text": "NBA: Wizards sack Keefe.", "link": "w", "source": "ESPN", "us": True},
         {"text": "NFL: Steelers release Aaron Rodgers.", "link": "r", "source": "ESPN", "us": True, "lead": True, "context": ctx}]
 h = bigstuff.html([], news=news)
 check("Biggest News: the lead first, in bold, its background under it in grey, then the usual order",

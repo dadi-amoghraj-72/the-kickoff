@@ -271,11 +271,16 @@ def nba_cup_line(day, fetch=get_json):
     return out + (f"; still to play: {'; '.join(left)}." if left else ".")
 
 
-def running(around_html, tables, rows=(), derbies=(), cup="", day=None):
+def finals_today(on_today_html):
+    """'Final today: Cricket: Sydney Sixers W v Perth Scorchers W (WBBL final), 4:10pm.' for each final in On Today (D, 6 Dec: the WBBL final came and went unannounced)."""
+    return [f"Final today: {x}" for x in today_items(on_today_html) if re.search(r"\bfinal\b", x, re.I) and not re.search(r"semi|quarter", x, re.I)][:2]
+
+
+def running(around_html, tables, rows=(), derbies=(), cup="", day=None, finals=()):
     """The stories still unfolding (D, 6 Dec: not 'who is top' every day): the chess match, the NBA Cup, a derby in the next 36 hours, a title race
     within RACE_GAP points, a run of STREAK wins or defeats for a team D follows. A quiet day has fewer lines, or none."""
     races = [league_line(n, tables.get(n)) for n, _ in LEAGUES if tables.get(n) and len(tables[n]) > 1 and tables[n][0]["points"] - tables[n][1]["points"] <= RACE_GAP]
-    items = [x for x in [chess_line(around_html), cup, *[derby_line(c, tables, day) for c in derbies], *races, *[streak_line(x) for x in rows]] if x]
+    items = [x for x in [chess_line(around_html), cup, *finals, *[derby_line(c, tables, day) for c in derbies], *races, *[streak_line(x) for x in rows]] if x]
     if not items:
         return "", []
     return '<h3>Running Stories</h3><ul class="standouts running">' + "".join(f"<li>{r.esc(i)}</li>" for i in items) + "</ul>", items
@@ -430,7 +435,8 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
         cup = nba_cup_line(day, fetch)
     except Exception:
         cup = ""
-    run_html, items = running((content.get("other-sports") or {}).get("html", ""), tables, rows, derbies, cup, day)
+    run_html, items = running((content.get("other-sports") or {}).get("html", ""), tables, rows, derbies, cup, day,
+                              finals_today((content.get("on-today") or {}).get("html", "")))
     stats.update(teams=len(rows), running=len(items))
     opening, stat, wry = "", "", ""
     if client is not None:

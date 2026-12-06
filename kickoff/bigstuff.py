@@ -31,6 +31,10 @@ def dedupe_news(items):
     return out
 
 
+MOVES = re.compile(r"\b(?:signs?|signed|signing|re-signs?|extension|extends?|contract|trade[sd]?|traded|loan(?:ed|s)?|waive[sd]?)\b", re.I)
+MAX_MOVES = 3
+
+
 def top_news(news, limit=MAX_NEWS):
     """Biggest News: football's best record first, then the other sports' best (NFL, NBA, F1, cricket: kickoff/sportsnews.py; D, 2026-11-13), then football's next,
     or the other sports' second when football has no more. Football's team news, transfers and managers are in their own sections only (D, 2026-11-21)."""
@@ -103,8 +107,12 @@ def html(stories, stars_=(), news=(), injuries=()):
     out = ""
     if stories:
         out += "<h3>Key Overnight Scores</h3>" + _grouped(stories)
-    if news:
-        out += "<h3>Biggest News</h3>" + _list_html(top_news(news))
+    moves = [i for i in news if MOVES.search(i.get("text", ""))]          # signings and contracts are not Biggest News (D, 6 Dec: Jessie Bates)
+    rest = [i for i in news if i not in moves]
+    if rest:
+        out += "<h3>Biggest News</h3>" + _list_html(top_news(rest))
+    if moves:
+        out += "<h3>Moves</h3>" + _list_html(dedupe_news(moves)[:MAX_MOVES])
     if injuries:
         out += "<h3>Major Injuries</h3>" + _list_html(injuries[:MAX_INJURIES])
     if stars_:

@@ -328,12 +328,12 @@ def cricket(src, now, end, weekday):
                 continue
         if c["kind"] is None or m.get("matchEnded") or not (live or now <= at < end):
             continue
-        if c["kind"] == "league" and c.get("label") != "IPL":                  # leagues: the IPL only (D); the test-playing nations' internationals are all in
+        name = m.get("name", "")
+        stage = "final" if re.search(r"\bfinal\b", name, re.I) and not re.search(r"semi|quarter", name, re.I) else "knockout" if events.KNOCKOUT_WORDS.search(name) else "regular"
+        if c["kind"] == "league" and c.get("label") != "IPL" and stage != "final":   # leagues: the IPL only (D), and every league's final (D, 6 Dec: the WBBL final)
             continue
         m = {**m, "class": c}
         mine = events.is_mine_cricket(m)
-        name = m.get("name", "")
-        stage = "final" if re.search(r"\bfinal\b", name, re.I) and not re.search(r"semi|quarter", name, re.I) else "knockout" if events.KNOCKOUT_WORDS.search(name) else "regular"
         teams, first = cricket_mod.heading(m)
         first = f"{first} \u00b7 Day {day}" if day and first else first                  # a Test says which day (D, 2026-11-05)
         label = c.get("label", "")
