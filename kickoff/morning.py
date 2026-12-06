@@ -303,8 +303,8 @@ OPEN_SYS = ("You write the opening of a daily sports digest read over breakfast 
 OPEN_SCHEMA = {"type": "object", "properties": {"opening": {"type": "string"}, "wry": {"type": "string"}}, "required": ["opening", "wry"], "additionalProperties": False}
 STAT_SYS = ("From the facts, pick ONE striking number from last night and write one sentence (at most 30 words) that makes it land, e.g. "
             "'Tristan Stubbs and Lhuan-dre Pretorius made 260 of South Africa's 357.' The number must appear in the facts exactly as given (no sums, "
-            "no percentages, no rounding, no comparison such as 'more than'). Never a number or game already in 'already_in_the_opening'. Return the number on its own in 'big' and the sentence in 'line'. " + STYLE)
-STAT_SCHEMA = {"type": "object", "properties": {"big": {"type": "string"}, "line": {"type": "string"}}, "required": ["big", "line"], "additionalProperties": False}
+            "no percentages, no rounding, no comparison such as 'more than'). Never a number or game already in 'already_in_the_opening'. Return the number on its own in 'big' and the sentence in 'line', and its unit in 'unit' in one or two words ('points', 'runs', 'goals', 'seconds'; empty for a score). Never short-course swimming. Pick an achievement to admire (a player's big total, a record, a milestone), never a losing side's low total. Write team and player names exactly as the facts give them, every person by first name and surname (Lamine Yamal, never Yamal). " + STYLE)
+STAT_SCHEMA = {"type": "object", "properties": {"big": {"type": "string"}, "unit": {"type": "string"}, "line": {"type": "string"}}, "required": ["big", "unit", "line"], "additionalProperties": False}
 
 
 ARITHMETIC = re.compile(r"\b(?:more|fewer|less|higher|lower) than\b|\btwice\b|\bdouble\b|\bhalf\b(?!-time)|\bcombined\b|\bbetween them\b|\btotal of\b|%|\bper ?cent\b", re.I)
@@ -315,7 +315,7 @@ def plain(html):
     return re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", html or ""))).strip()
 
 
-def _ask(client, system, schema, facts, model, check_text, tries=3, extra=None):
+def _ask(client, system, schema, facts, model, check_text, tries=3, extra=None, clubs=()):
     """A Claude call whose text must pass the fact checker against the facts; up to three tries with the reasons. (object or None, usage, log)."""
     usage, log, prompt = {"input": 0, "output": 0}, [], json.dumps(facts, ensure_ascii=False)
     for _ in range(tries):
@@ -333,7 +333,7 @@ def _ask(client, system, schema, facts, model, check_text, tries=3, extra=None):
         if re.search(r"\b[Yy]our\s+(?:the\s+)?[A-Z]", check_text(obj)):        # D follows teams, supports none (6 Dec: 'your Boston Celtics')
             bad.append("no 'your' before a team: the reader follows these teams, they are not 'theirs'")
         from kickoff import editor as editor_
-        bad += editor_.surname_only(check_text(obj), prompt)       # a person named in full in the facts is named in full (D's rule; 'Mbaye', 6 Dec)
+        bad += editor_.surname_only(check_text(obj), prompt, clubs)  # clubs from the tables are not people ('Brentford', 6 Dec); a person named in full in the facts is named in full (D's rule; 'Mbaye', 6 Dec)
         if not bad:
             return obj, usage, log
         log.append("; ".join(bad))
@@ -440,10 +440,12 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
     stats.update(teams=len(rows), running=len(items))
     opening, stat, wry = "", "", ""
     if client is not None:
+        club_words = {w for rows_ in (tables or {}).values() for x in rows_ or [] for w in re.findall(r"[A-Z][\w'’-]+", x.get("team", ""))}
+        club_words |= {w for x in rows for w in re.findall(r"[A-Z][\w'’-]+", x["name"])}
         facts = facts_for(content, rows, items)
         if stories:
             facts["match_stories"] = stories[:15]              # what made each match: a comeback, the report's headline, a red card
-        got, u, log = _ask(client, OPEN_SYS, OPEN_SCHEMA, {**facts, "length": None}, settings.OVERVIEW_MODEL, lambda o: o["opening"])
+        got, u, log = _ask(client, OPEN_SYS, OPEN_SCHEMA, {**facts, "length": None}, settings.OVERVIEW_MODEL, lambda o: o["opening"], clubs=club_words)
         stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
         stats["log"] += [f"opening: {x}" for x in log]
         if got and got["opening"].strip():
@@ -455,12 +457,22 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
             stats["opening"] = True
         said = lambda o: ([f"{o['big']} is already in the opening: pick a different number from a different game"]  # noqa: E731
                           if opening and re.search(rf"(?<![\d.]){re.escape(o['big'].strip())}(?![\d.])", opening) else [])      # D's rule 22: said once
+        said0 = said
+        said = lambda o: said0(o) + (["never short-course swimming (D does not follow it): pick another number"]  # noqa: E731
+                                     if re.search(r"short.course|\(25 ?m\)", o["line"], re.I) else []) + (
+            [f"'{o['big']}' is not a statistic: the big number is a performance figure (points, runs, goals, yards, a time), digits only, never a minute or a place"]
+            if not re.fullmatch(r"\d[\d.,:]*", o["big"].strip()) or re.search(r"\bminutes?\b", o.get("unit") or "", re.I) else [])
         got, u, log = _ask(client, STAT_SYS, STAT_SCHEMA, {**facts, "already_in_the_opening": opening, "length": None}, settings.CLAUDE_MODEL,
-                           lambda o: f"{o['big']} {o['line']}", extra=said)
+                           lambda o: f"{o['big']} {o['line']}", tries=4, extra=said, clubs=club_words)
         stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
         stats["log"] += [f"stat: {x}" for x in log]
         if got and got["big"].strip() and got["big"].strip() in got["line"]:
-            stat = callout("Stat Of The Night", f'<p class="sotn"><span class="big">{r.esc(got["big"].strip())}</span>{r.esc(got["line"].strip())}</p>')
+            got["line"] = re.sub(r"\s*</?\w+\s*/?>\s*", " ", got["line"]).strip().strip("{}[]\"'").strip()     # a stray '}' or '</br>' from the reply (6 Dec dry runs)
+            got["line"] = re.sub(r"(?<![\d.:-])(\d{1,3})-(\d{1,3})(?![\d.:-])", "\\1\u2013\\2", got["line"])   # '4-1' as the page writes it, '4–1'
+            unit = (got.get("unit") or "").strip()
+            unit = unit if unit and len(unit.split()) <= 2 and unit.lower() in got["line"].lower() else ""       # a unit the sentence itself uses, else none
+            stat = callout("Stat Of The Night", f'<p class="sotn"><span class="big">{r.esc(got["big"].strip())}'
+                           + (f'<span class="unit"> {r.esc(unit)}</span>' if unit else "") + f'</span> {r.esc(got["line"].strip())}</p>')
             stats["stat"] = True
         watch, u, log = watch_tonight(client, (content.get("on-today") or {}).get("html", ""), facts)
         stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}

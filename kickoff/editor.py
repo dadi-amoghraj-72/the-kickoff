@@ -341,9 +341,13 @@ def team_problems(text, players):
     return list(dict.fromkeys(out))
 
 
-KEEP_SECTIONS = {"on-today"}                            # D's viewing plan follows his own rules (Don't Miss repeats a While You're Up game on purpose)
+KEEP_SECTIONS = {"on-today", "the-morning"}   # the-morning (6 Dec): its team rows are code data and its sentences pass their own fact checks;                          # D's viewing plan follows his own rules (Don't Miss repeats a While You're Up game on purpose)
 KEEP_WORDS = re.compile(r"\b(?:keep|kept|no issue|leave it|is fine)\b|\bnot (?:be )?drop(?:ped)?\b", re.I)   # 6 Dec: Maguire dropped with "so this should not be dropped"   # D, 3-4 Dec 2026: Verstappen at Daytona and Lamine Yamal's injury removed with 'so kept'
 NO_SUPPORT = re.compile(r"not (?:supported|in the (?:news)?wire|mentioned)|no support|unconfirmed|cannot be confirmed|nothing in the (?:news)?wire|not confirmed (?:as \w+ )?by the (?:news)?wire", re.I)   # D, 2026-12-01: a true IPL story was dropped for this
+
+
+TABLE_PLACE = re.compile(r"\b\d{1,2}(?:st|nd|rd|th) on \d+ points?\b")
+MISTAKE = re.compile(r"\bby mistake\b|\bshould be kept\b|\bin error\b", re.I)
 
 
 def apply(edition, obj, sections, where, wire_items, cands):
@@ -377,6 +381,12 @@ def apply(edition, obj, sections, where, wire_items, cands):
             continue
         if (before or "").lstrip().startswith("On pole"):     # code removes a pole once its race result is shown (6 Dec: dropped before the race)
             rec["rejected"].append({"drop": before, "why": "a pole stays until its race is run: code removes it then"})
+            continue
+        if TABLE_PLACE.search(before or ""):                 # 6 Dec dry run: 'United are 18th on 11 points' dropped as 'wrong'; it was right (code checks places against ESPN)
+            rec["rejected"].append({"drop": before, "why": "a table place is checked by code against the league table"})
+            continue
+        if before is not None and re.fullmatch(r"\s*(?:placeholder|todo|tbd|n/?a|none|-+|\.+)?\s*", d.get("why", ""), re.I) or before is not None and any(d["id"] in f_ and MISTAKE.search(f_) for f_ in rec["flags"] if isinstance(f_, str)):
+            rec["rejected"].append({"drop": before, "why": "no real reason given, or its own flags call the drop a mistake"})   # 6 Dec: 'placeholder'; 'listed e7 in drop by mistake'
             continue
         if KEEP_WORDS.search(d.get("why", "")):
             rec["rejected"].append({"drop": before, "why": "its own reason says keep it"})

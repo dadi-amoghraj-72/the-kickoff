@@ -774,7 +774,8 @@ details.ref > :not(summary) { margin-left: 4px; margin-right: 4px; }
 .evhead { margin: 8px 0 2px; color: var(--muted); font-size: 15px; }
 .evhead.intro { color: inherit; font-size: 15px; line-height: 1.45; }
 .sotn { line-height: 1.45; }
-.sotn .big { display: block; line-height: 1.1; margin: 2px 0 4px; }
+.sotn .big { display: block; line-height: 1; margin: 4px 0 8px; font-size: 46px; letter-spacing: -0.5px; }   /* D, 6 Dec: a bigger number, with its unit */
+.sotn .big .unit { font-size: 20px; font-weight: 600; margin-left: 0; letter-spacing: 0; }
 .wry { font-style: italic; color: var(--muted); margin: 0 0 10px; }
 .trust { color: var(--muted); font-size: 12px; text-align: center; margin: 10px 0 4px; }
 .called { list-style: none; padding: 0; margin: 2px 0 6px; }

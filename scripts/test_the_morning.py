@@ -66,8 +66,8 @@ class Fake:
                 "extract": "The 2026 World Aquatics Swimming Championships will be the 18th edition of the championships. The championships are scheduled to take place in Beijing, China from 1 to 6 December 2026."}
 
 
-LIS = ["<li><strong>World record:</strong> Léon Marchand (France), Men&#x27;s 200m freestyle (short course), 1:38.42 (World Championships, Beijing)</li>",
-       "<li><strong>World record:</strong> Pieter Coetze (South Africa), Men&#x27;s 50m backstroke (short course), 22.02 (World Championships, Beijing)</li>", "<li>A close finish</li>"]
+LIS = ["<li><strong>World record:</strong> Léon Marchand (France), Men&#x27;s 200m freestyle, 1:38.42 (World Championships, Beijing)</li>",
+       "<li><strong>World record:</strong> Pieter Coetze (South Africa), Men&#x27;s 50m backstroke, 22.02 (World Championships, Beijing)</li>", "<li>A close finish</li>"]
 f = Fake()
 h1, st = context.group(LIS, "swimming", date(2026, 12, 3), {}, f)
 check("first sight: the event introduced from its Wikipedia summary, tense put right; its results under it without the event's name",

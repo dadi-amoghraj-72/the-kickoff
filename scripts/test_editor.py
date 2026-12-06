@@ -242,5 +242,7 @@ check("a comeback from a half-time deficit says so (D, 6 Dec: Palace led 3-0 at 
       notes7.comeback({"home": {"name": "Aston Villa"}, "away": {"name": "Crystal Palace"}, "home_score": 3, "away_score": 3,
                        "goals": [_gm("away", "10'"), _gm("away", "20'"), _gm("away", "45'+2'"), _gm("home", "60'"), _gm("home", "80'"), _gm("home", "90'+5'")]})
       == "Aston Villa were 0-3 down at half-time and drew 3-3")
+check("the editor never drops a table place, a drop with no real reason, or one its flags call a mistake (6 Dec dry run)",
+      editor.TABLE_PLACE.search("United are 18th on 11 points.") and editor.MISTAKE.search("I listed e7 in drop by mistake; it should be kept") and "the-morning" in editor.KEEP_SECTIONS)
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

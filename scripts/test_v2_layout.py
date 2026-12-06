@@ -56,5 +56,13 @@ _fc = _cr.final_cards([_fm, {**_fm, "id": "2", "name": "X vs Y, 2nd Semi-Final"}
 check("a finished final is a gold card headed with its competition; a semi-final is not (D, 6 Dec)", _fc.count("callout") == 1 and "WBBL final" in _fc and "won by 1 wicket" in _fc, _fc)
 _ot = '<ul><li>Cricket: Sydney Sixers W v Perth Scorchers W · Final (WBBL), 4:10pm</li><li>Cricket: A v B · 1st Semi-Final (BBL)</li></ul>'
 check("a final in On Today is a running story; a semi-final is not", _mo.finals_today(_ot) == ["Final today: Cricket: Sydney Sixers W v Perth Scorchers W · Final (WBBL), 4:10pm"], _mo.finals_today(_ot))
+from datetime import date  # noqa: E402
+from kickoff import context as _cx  # noqa: E402
+_lis = ["<li>Leon Marchand (France), Men's 400m individual medley (short course), 3:52.23 (World Championships, Beijing)</li>"]
+_wf = lambda u, p=None: ({"pages": [{"key": "2026_World_Aquatics_Swimming_Championships_(25_m)", "title": "2026 World Aquatics Swimming Championships (25 m)"}]} if "search" in u  # noqa: E731
+                         else {"extract": "The 2026 World Aquatics Swimming Championships (25 m) is held in Beijing, China, from 1 to 6 December 2026.", "title": "x"})
+_g = _cx.group(_lis, "swimming", date(2026, 12, 3), {}, _wf)[0]
+check("short-course swimming: no introduction, just 'Short-course ..., day 3 of 6' over its records (D, 6 Dec)",
+      "intro" not in _g and "Short-course World Championships, Beijing · day 3 of 6" in _g, _g)
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

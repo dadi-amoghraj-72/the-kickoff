@@ -240,8 +240,12 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
             edition_opening = mo["opening"]
         elif client is not None:                                 # never silent (D): the opening was refused or never came back
             problems.append("the morning: no opening (" + ("; ".join(mo["stats"].get("log", [])[-2:]) or "no reason logged")[:200] + ")")
+        if client is not None and not mo["stats"].get("stat"):     # nor Stat Of The Night (6 Dec: it vanished with no trace)
+            problems.append("the morning: no Stat Of The Night (" + ("; ".join(x for x in mo["stats"].get("log", []) if x.startswith("stat"))[-300:] or "no reason logged") + ")")
     except Exception as e:
-        problems.append(f"the morning ({type(e).__name__})")
+        import traceback
+        problems.append(f"the morning ({type(e).__name__}: {traceback.extract_tb(e.__traceback__)[-1].name}, line {traceback.extract_tb(e.__traceback__)[-1].lineno})")
+        traceback.print_exc()                                    # the whole trace in the run log (never a bare 'IndexError' again)
     sections = order.assemble(content, lead, promoted)
     if not sections:
         sections = [{"id": "quiet", "title": "A quiet morning", "html": "<p>Nothing finished overnight in the sports we follow.</p>"}]

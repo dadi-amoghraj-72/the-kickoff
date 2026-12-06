@@ -292,3 +292,19 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 - **Cricket finals:** every league's final is in On Today (other leagues stay out). A finished final is a gold card at the top of the cricket section, with its player of the match.
 - **Match notes** may share a phrase with the match report. Only a run of 9 words (`REPORT_RUN`) counts as copying; 6 refused ordinary phrases.
 - "At half-time" passes the arithmetic guard.
+
+## 6 Dec review, step 4
+- **Stat Of The Night:**
+  - The number is 46px, with its unit beside it at 20px ("100 goals"). Claude returns the unit, and it is shown only when the sentence itself uses it.
+  - The big number must be a performance figure in digits: never a minute, a place or an ordinal.
+  - Never short-course swimming. An achievement to admire, never a losing side's low total.
+  - Stray tags or brackets are stripped from the sentence, and scores are written with an en dash.
+  - A missing stat is a logged problem.
+- **Short-course swimming** gets its world-record lines only, under one line: "Short-course World Championships, Beijing · day 3 of 6". There is no Wikipedia introduction.
+- **The editor can no longer drop:**
+  - anything in The Morning Brief;
+  - a table place ("18th on 11 points"), which code checks against ESPN;
+  - a drop with an empty or placeholder reason;
+  - a drop its own flags call a mistake.
+- **Name checks** in the opening and stat skip every club name in the league tables ("Brentford" was refused as a surname).
+- **A Morning Brief crash** now names its function and line, and the full traceback goes to the run log.

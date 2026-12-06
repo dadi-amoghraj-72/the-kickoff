@@ -88,7 +88,7 @@ def find_page(meet, city, sport, year, fetch=None):
     return None
 
 
-def head_line(meet, city, sport, today, st, fetch=None):
+def head_line(meet, city, sport, today, st, fetch=None, brief=False):
     """The line above an event's results, and the state entry. First sight: the Wikipedia intro; after: 'World Championships, Beijing · day 3 of 6'."""
     key = f"{sport}:{meet}:{city}:{today.year}"
     seen = st.get(key)
@@ -97,9 +97,12 @@ def head_line(meet, city, sport, today, st, fetch=None):
         start, end = dates_in(found[1], today.year) if found else (None, None)
         seen = {"first": today.isoformat(), "start": start.isoformat() if start else None, "end": end.isoformat() if end else None,
                 "title": found[0] if found else ""}
-        if found:
+        if found and not brief:
             return f'<p class="evhead intro">{r.esc(first_sentences(present(found[1])))}</p>', key, seen
-        return f'<p class="evhead">{r.esc(meet)}, {r.esc(city)}</p>', key, seen
+        if not brief or not start:
+            return f'<p class="evhead">{r.esc(meet)}, {r.esc(city)}</p>', key, seen
+        st = {**st, key: seen}                       # brief: no introduction, straight to 'Short-course World Championships, Beijing · day 3 of 6'
+        seen = st[key]
     start = date.fromisoformat(seen["start"]) if seen.get("start") else date.fromisoformat(seen["first"])
     n = (today - start).days + 1
     of = ""
@@ -126,7 +129,10 @@ def group(lis, sport, today, st, fetch=None):
         groups[ev].append(SUFFIX.sub("", li.replace("</li>", ""), count=1) + "</li>")
     html = ""
     for ev in order:
-        line, key, entry = head_line(ev[0], ev[1], sport, today, new, fetch)
+        short = all(re.search(r"short.course", g, re.I) for g in groups[ev])    # D, 6 Dec: short-course swimming matters little; its records only, no introduction
+        line, key, entry = head_line(ev[0], ev[1], sport, today, new, fetch, brief=short)
+        if short:
+            line = line.replace(f">{r.esc(ev[0])},", f">Short-course {r.esc(ev[0])},", 1)
         new[key] = entry
         html += line + '<ul class="standouts">' + "".join(groups[ev]) + "</ul>"
     if loose:
