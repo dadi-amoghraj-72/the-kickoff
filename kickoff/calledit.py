@@ -16,7 +16,7 @@ PATHS = [("soccer/eng.1", "Premier League"), ("soccer/esp.1", "La Liga"), ("socc
          ("soccer/fra.1", "Ligue 1"), ("basketball/nba", "NBA"), ("football/nfl", "NFL")]
 CLEAR = {"soccer": 0.4, "other": 0.10}        # a clear favourite: 0.4 points a game better (football), 10 points of win share better (NBA, NFL)
 UNDERDOG_SYS = ("Each line is a game today with a clear favourite and an underdog (set by their records). Choose the ONE underdog with the best real chance "
-                "of winning and say why in one sentence of at most 25 words, using only what the line says (records, home or away). Return the line's number.")
+                "of winning and say why in one sentence of at most 25 words, using only what the line says (records, home or away). The favourite is clearly better: never call the gap small or close; say what gives the underdog a chance. Return the line's number.")
 UNDERDOG_SCHEMA = {"type": "object", "properties": {"n": {"type": "integer"}, "why": {"type": "string"}}, "required": ["n", "why"], "additionalProperties": False}
 RIVALRY_SYS = ("This is a great rivalry played today. From the records given, call the result: the winner's name exactly as listed, or 'Draw' for a football game.")
 RIVALRY_SCHEMA = {"type": "object", "properties": {"winner": {"type": "string"}}, "required": ["winner"], "additionalProperties": False}
@@ -112,9 +112,12 @@ def choose(client, cands):
             if 1 <= n <= len(dogs):
                 c, (dog, fav) = dogs[n - 1]
                 why = (obj.get("why") or "").strip()
-                if why and notes.check_note(why, {"text": listing}):
-                    why = ""                                     # a reason that fails the check is dropped; the pick stays
-                out.append({"id": c["id"], "path": c["path"], "kind": "underdog", "game": f"{c['away']} at {c['home']}", "pick": dog, "fav": fav, "why": why})
+                bad = notes.check_note(why, {"text": listing}) if why else ["no reason given"]
+                if bad and _ < 1:
+                    listing += f"\n(Your last reason broke a rule: {'; '.join(bad)}. Use only the records and home or away.)"
+                    continue
+                out.append({"id": c["id"], "path": c["path"], "kind": "underdog", "game": f"{c['away']} at {c['home']}", "pick": dog, "fav": fav,
+                            "why": "" if bad else why, **({"why_refused": f"{why} -> {'; '.join(bad)}"} if bad else {})})   # never silent (the morning check reads it)
                 break
     for c in cands:
         name = rivals.rivalry(c["home"], c["away"])

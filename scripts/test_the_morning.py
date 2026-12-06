@@ -86,7 +86,7 @@ _rows = [{"name": n, "dots": "", "last": "x", "next": nx, "new": nw} for n, nx, 
          [("76ers", "Next: v Orlando Magic, Sun 13 Dec 8:30am", True), ("Celtics", "Next: at Detroit Pistons, today 8:30am", False), ("Lakers", "Next: at OKC, tomorrow 8am", False)]]
 _h = morning.teams_html(_rows)
 check("Your Teams: those that played or play today stay open, the rest behind one tap (D, live page 6 Dec)",
-      _h.index("76ers") < _h.index("Celtics") < _h.index("Your other teams (1)") < _h.index("Lakers"), _h)
+      _h.index("76ers") < _h.index("Celtics") < _h.index("More teams you follow (1)") < _h.index("Lakers"), _h)
 check("a quiet day shows every team, no tap", "details" not in morning.teams_html([dict(x, new=False, next="Next: Sat") for x in _rows]))
 _t = '<tr class="grp"><td colspan="7" data-full="Gukesh|Javokhir Sindarov">Gukesh 3½ – 5½ Sindarov</td></tr>'
 check("Running Stories: chess in full names from the table", morning.chess_line(_t).startswith("Chess: Javokhir Sindarov leads Gukesh 5½–3½"), morning.chess_line(_t))

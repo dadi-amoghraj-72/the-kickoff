@@ -275,3 +275,20 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 6. **Rugby World Cup (by September 2027):** ESPN's 2027 standings list Pools A to D only (30 Nov 2026); check E and F have appeared, else read them from Wikipedia. RWC knockouts are not yet in On Today.
 7. **Cricket World Cup (by October 2027):** check ESPN's group names for 2027 ("Group A", "Super 7") and that the knockout kickoffs in `cricket_wc.TOURNAMENTS` still match the schedule.
 8. **First real IPL/WPL mornings (WPL Jan 2027, IPL Mar 2027):** check the place tags and that the caps tally reports complete. Demo: `scripts/demo_tournaments.py` → docs/demo/tournaments.html.
+
+## 6 Dec review, step 3 (D: "just go ahead as discussed")
+- **Running Stories** is now only what is still unfolding, never "who is top" every day. A quiet day has fewer lines, or none:
+  - the chess match;
+  - the NBA Cup knockout while it runs (1–20 Dec): who is through and the next round once ESPN lists it;
+  - a final in On Today ("Final today: …");
+  - a rivalry from `kickoff/rivals.py` in the next 36 hours, with each side's place and points (or record) and the kick-off in Singapore time;
+  - a title race where the top two are within 3 points (`RACE_GAP`);
+  - a run of 5 wins or defeats (`STREAK`) for a team D follows.
+- **Our Picks** (`kickoff/calledit.py`):
+  - The **Underdog Pick** is made every day. Code sets the underdog from records (NBA and NFL: win share; football: points a game). Only a clear favourite counts: 0.4 points a game or 10 points of win share. Claude picks the game and gives one checked reason. A refused reason is retried once, then kept in state as `why_refused`.
+  - The **Rivalry Pick** is made on a derby day.
+  - Each pick has its own season record, scored from ESPN by game id. Old Called It? picks are not scored.
+- **Moves:** signing, contract, extension, trade, loan and waiver headlines leave Biggest News and get their own short list (at most 3).
+- **Cricket finals:** every league's final is in On Today (other leagues stay out). A finished final is a gold card at the top of the cricket section, with its player of the match.
+- **Match notes** may share a phrase with the match report. Only a run of 9 words (`REPORT_RUN`) counts as copying; 6 refused ordinary phrases.
+- "At half-time" passes the arithmetic guard.

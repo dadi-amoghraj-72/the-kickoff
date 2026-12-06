@@ -162,7 +162,7 @@ def teams_html(rows):
     now_rows, rest = [x for x in rows if busy(x)], [x for x in rows if not busy(x)]
     if not now_rows:                       # a quiet day: show them all, nothing to tap
         now_rows, rest = rows, []
-    more = (f'<details class="ref"><summary>Your other teams ({len(rest)})</summary><ul class="yourteams">{"".join(li(x) for x in rest)}</ul></details>'
+    more = (f'<details class="ref"><summary>More teams you follow ({len(rest)})</summary><ul class="yourteams">{"".join(li(x) for x in rest)}</ul></details>'
             if rest else "")               # D, 2026-12-06 live page: nine teams filled two phone screens; those that played or play today stay open
     return f'<h3>Teams You Follow</h3><ul class="yourteams">{"".join(li(x) for x in now_rows)}</ul>{more}'
 

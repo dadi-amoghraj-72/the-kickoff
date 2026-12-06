@@ -213,6 +213,9 @@ def _vocab(value, words=None):
     return words
 
 
+REPORT_RUN = 9                  # a match report: nine words in a row is a copied sentence; six caught plain phrases ("in the fifth minute of stoppage time")
+
+
 def copied_run(note, sources, n=6):
     """True if the note repeats a run of n or more words from any of the source texts (no copied article text)."""
     note_words = re.findall(r"[a-z0-9']+", note.lower())
@@ -331,8 +334,8 @@ def write_notes(client, facts_list):
         for f in pending:
             note = notes.get(f["id"])
             problems = check_note(note, f) if note else ["no note returned"]
-            if note and f.get("report") and copied_run(note, [f["report"]["text"], f["report"]["headline"]]):
-                problems.append("it copies six or more words in a row from the match report: use your own words")
+            if note and f.get("report") and copied_run(note, [f["report"]["text"], f["report"]["headline"]], n=REPORT_RUN):
+                problems.append(f"it copies {REPORT_RUN} or more words in a row from the match report: use your own words")
             if note and not problems:
                 result[f["id"]] = {"note": note.strip(), "source": "claude", "problems": []}
             else:
