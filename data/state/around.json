@@ -118,19 +118,23 @@
     "wr:swim:World record:short course:Men's 400m individual medley:3:52.23",
     "wr:swim:World record:short course:Mixed 4 × 50m freestyle relay:1:27.05",
     "wr:swim:World record:short course:Mixed 4 × 100m medley relay:3:24.88",
-    "wr:swim:World junior record:short course:Boys' 400m freestyle:3:33.50"
+    "wr:swim:World junior record:short course:Boys' 400m freestyle:3:33.50",
+    "chess:qfkdt8mn:table:2026-12-07",
+    "wr:swim:World record:short course:Men's 200m backstroke:1:44.40",
+    "wr:swim:World record:short course:Men's 4 × 100m medley relay:3:14.79",
+    "wr:swim:World record:short course:Women's 50m freestyle:22.57",
+    "wr:swim:World record:short course:Women's 200m backstroke:1:56.85",
+    "wr:swim:World record:short course:Women's 4 × 100m medley relay:3:37.97",
+    "https://www.straitstimes.com/sport/alpine-skiing-odermatt-beats-pinheiro-braathen-to-beaver-creek-giant-slalom-win-sets-swiss-record"
   ],
   "stories": {
     "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcEwzNFgweGVfRWtqcldzSHMzWFBIVzA0bmRCQUM2OTFwdDdOY1l3OHE0VUNiLUM4em5Xc2NHaUtwNVVuUDVoYkJ1ZnVJZF9uUXh2alhnZlh0YjFKZl9WUHNnM0t2ZnI3X2NJeS0xeUpCTmJhaEtZQVJEUXJZby03bHY2TEpyVkdMdkhXSVN3cDRlcGZkOUxvbUJzQUV0VXhRSkVZdkJNeXVlc3ZDWTZVNmZjTnM0RkFz?oc=5": "2026-12-03T00:30:05Z",
     "https://sports.yahoo.com/wrestling/article/bronson-reeds-death-the-anger-over-wwes-response-and-the-complicated-road-forward-002132628.html": "2026-12-02T00:26:15Z",
     "https://www.bbc.co.uk/sport/mixed-martial-arts/articles/cq99ejkkm1y9o?at_medium=RSS&at_campaign=rss": "2026-12-05T22:55:24Z",
+    "https://www.theguardian.com/sport/2026/dec/07/lani-pallister-fourth-gold-medal-beijing-world-short-course-championships": "2026-12-06T23:40:59Z",
     "https://www.thehindu.com/sport/world-chess-championsips-islombek-the-younger-sindarov-whose-sacrifice-paved-the-way-for-javokhir-to-succeed/article71778395.ece": "2026-12-05T00:30:07Z"
   },
   "told": [
-    {
-      "at": "2026-11-29T23:32:15Z",
-      "text": "Javokhir Sindarov beat defending champion Gukesh Dommaraju in game five of the world chess championship in Geneva, the match's first decisive game, and now leads 3–2."
-    },
     {
       "at": "2026-11-30T23:46:22Z",
       "text": "World Championship Game 6: Echoes of Kasparov as Sindarov wins brilliantly"
@@ -142,6 +146,10 @@
     {
       "at": "2026-12-05T00:30:07Z",
       "text": "Switzerland's Marco Odermatt won the men's World Cup downhill at Beaver Creek, starting his bid for a fourth straight downhill title, with Austria's Marco Schwarz second."
+    },
+    {
+      "at": "2026-12-06T23:40:59Z",
+      "text": "Marco Odermatt won the Beaver Creek men's giant slalom, stopping Lucas Pinheiro Braathen's five-race run of wins and becoming Switzerland's most successful World Cup alpine skier with 56 victories."
     }
   ],
   "ufc": {
@@ -342,25 +350,25 @@
     "wr:swim:World record:short course:Men's 100m freestyle": "Jack Alexy (United States), 44.64",
     "wr:swim:World record:short course:Men's 100m individual medley": "Caeleb Dressel (United States), 49.28",
     "wr:swim:World record:short course:Men's 1500m freestyle": "Florian Wellbrock (Germany), 14:06.88",
-    "wr:swim:World record:short course:Men's 200m backstroke": "Hubert Kós (Hungary), 1:45.12",
+    "wr:swim:World record:short course:Men's 200m backstroke": "Hubert Kós (Hungary), 1:44.40",
     "wr:swim:World record:short course:Men's 200m breaststroke": "Caspar Corbeau (Netherlands), 1:59.52",
     "wr:swim:World record:short course:Men's 200m butterfly": "Léon Marchand (France), 1:46.30",
     "wr:swim:World record:short course:Men's 200m freestyle": "Léon Marchand (France), 1:38.42",
     "wr:swim:World record:short course:Men's 200m individual medley": "Léon Marchand (France), 1:46.98",
     "wr:swim:World record:short course:Men's 4 × 100m freestyle relay": "United States (Caeleb Dressel, Chris Guiliano, Luke Hobson, Jack Alexy), 3:01.33",
-    "wr:swim:World record:short course:Men's 4 × 100m medley relay": "Russia (Miron Lifintsev, Kirill Prigoda, Andrei Minakov, Egor Kornev), 3:18.68",
+    "wr:swim:World record:short course:Men's 4 × 100m medley relay": "United States (Adam Chaney, Van Mathias, Ilya Kharun, Jack Alexy), 3:14.79",
     "wr:swim:World record:short course:Men's 4 × 200m freestyle relay": "United States (Luke Hobson, Jack Alexy, Maximus Williamson, Chris Guiliano), 6:38.39",
     "wr:swim:World record:short course:Men's 4 × 50m freestyle relay": "United States (Caeleb Dressel, Ryan Held, Jack Conger, Michael Chadwick), 1:21.80",
     "wr:swim:World record:short course:Men's 4 × 50m medley relay": "Italy (Lorenzo Mora, Nicolò Martinenghi, Matteo Rivolta, Leonardo Deplano), 1:29.72",
     "wr:swim:World record:short course:Men's 400m freestyle": "Zhang Zhanshuo (China), 3:31.81",
-    "wr:swim:World record:short course:Men's 400m individual medley": "Leon Marchand (France), 3:52.23",
+    "wr:swim:World record:short course:Men's 400m individual medley": "Léon Marchand (France), 3:52.23",
     "wr:swim:World record:short course:Men's 50m backstroke": "Pieter Coetze (South Africa), 22.02",
     "wr:swim:World record:short course:Men's 50m breaststroke": "Emre Sakçı (Turkey), 24.95",
     "wr:swim:World record:short course:Men's 50m butterfly": "Egor Kornev (Russia), 21.28",
     "wr:swim:World record:short course:Men's 50m freestyle": "Jordan Crooks (Cayman Islands), 19.90",
     "wr:swim:World record:short course:Men's 800m freestyle": "Daniel Wiffen (Ireland), 7:20.46",
     "wr:swim:World record:short course:Mixed 4 × 100m freestyle relay": "Energy Standard (Evgeny Rylov, Florent Manaudou, Sarah Sjöström, Siobhán Haughey), 3:14.21",
-    "wr:swim:World record:short course:Mixed 4 × 100m medley relay": "Energy Standard (Kliment Kolesnikov, Ilya Shymanovich, Chad le Clos, Florent Manaudou), 3:18.28",
+    "wr:swim:World record:short course:Mixed 4 × 100m medley relay": "United States (Claire Curzan, Van Mathias, Ilya Kharun, Kate Douglass), 3:24.88",
     "wr:swim:World record:short course:Mixed 4 × 200m freestyle relay": "Great Britain (Jack McMillan, Matthew Richards, Freya Colbert, Freya Anderson), 7:24.13",
     "wr:swim:World record:short course:Mixed 4 × 50m freestyle relay": "France (Alain Bernard, Fabien Gilot, Amaury Leveaux, Frédérick Bousquet), 1:20.77",
     "wr:swim:World record:short course:Mixed 4 × 50m medley relay": "United States (Adam Chaney, Van Mathias, Gretchen Walsh, Kate Douglass), 1:33.20",
@@ -370,13 +378,13 @@
     "wr:swim:World record:short course:Women's 100m freestyle": "Kate Douglass (United States), 49.47",
     "wr:swim:World record:short course:Women's 100m individual medley": "Gretchen Walsh (United States), 55.11",
     "wr:swim:World record:short course:Women's 1500m freestyle": "Katie Ledecky (United States), 15:08.24",
-    "wr:swim:World record:short course:Women's 200m backstroke": "Kaylee McKeown (Australia), 1:57.33",
+    "wr:swim:World record:short course:Women's 200m backstroke": "Claire Curzan (United States), 1:56.85",
     "wr:swim:World record:short course:Women's 200m breaststroke": "Kate Douglass (United States), 2:12.50",
     "wr:swim:World record:short course:Women's 200m butterfly": "Summer McIntosh (Canada), 1:59.32",
     "wr:swim:World record:short course:Women's 200m freestyle": "Mollie O'Callaghan (Australia), 1:49.36",
     "wr:swim:World record:short course:Women's 200m individual medley": "Kate Douglass (United States), 2:00.55",
     "wr:swim:World record:short course:Women's 4 × 100m freestyle relay": "United States (Camille Spink, Liberty Clark, Gretchen Walsh, Kate Douglass), 3:21.14",
-    "wr:swim:World record:short course:Women's 4 × 100m medley relay": "United States (Regan Smith, Lilly King, Gretchen Walsh, Kate Douglass), 3:40.41",
+    "wr:swim:World record:short course:Women's 4 × 100m medley relay": "United States (Claire Curzan, Kate Douglass, Gretchen Walsh, Liberty Clark), 3:37.97",
     "wr:swim:World record:short course:Women's 4 × 200m freestyle relay": "United States (Liberty Clark, Anna Peplowski, Rylee Erisman, Simone Manuel), 7:27.66",
     "wr:swim:World record:short course:Women's 4 × 50m freestyle relay": "Netherlands (Ranomi Kromowidjojo, Maaike de Waard, Kim Busch, Femke Heemskerk), 1:32.50",
     "wr:swim:World record:short course:Women's 4 × 50m medley relay": "Australia (Mollie O'Callaghan, Chelsea Hodges, Emma McKeon, Madison Wilson), 1:42.35",
@@ -385,7 +393,7 @@
     "wr:swim:World record:short course:Women's 50m backstroke": "Claire Curzan (United States), 25.03",
     "wr:swim:World record:short course:Women's 50m breaststroke": "Rūta Meilutytė (Lithuania), 28.37",
     "wr:swim:World record:short course:Women's 50m butterfly": "Gretchen Walsh (United States), 23.62",
-    "wr:swim:World record:short course:Women's 50m freestyle": "Gretchen Walsh (United States), 22.75",
+    "wr:swim:World record:short course:Women's 50m freestyle": "Kate Douglass (United States), 22.57",
     "wr:swim:World record:short course:Women's 800m freestyle": "Lani Pallister (Australia), 7:51.70",
     "wr:women's 10 km": "Agnes Jebet Ngetich, 1317",
     "wr:women's 100 km": "Tomoe Abe, ",

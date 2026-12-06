@@ -2,19 +2,17 @@
   "budget": {
     "budget": 10.0,
     "mode": "normal",
-    "pct": 0.083,
-    "spent": 0.8345
+    "pct": 0.123,
+    "spent": 1.2274
   },
-  "built": "2026-12-06T22:55:23Z",
+  "built": "2026-12-06T23:40:59Z",
   "claude": "normal",
   "date": "2026-12-07",
   "failed": [],
   "problems": [
-    "the morning: no opening (watch: \"World\" alone: write the full name, Chess World; watch: \"Gukesh\" alone: write the full name, Dec Gukesh; \"World\" alone: write the full name, Chess World)",
-    "the morning: no Stat Of The Night (me, Standouts Alperen; \"Phoenix\" alone: write the full name, Dec Phoenix; stat: \"Alperen\" alone: write the full name, Standouts Alperen; \"Phoenix\" alone: write the full name, Dec Phoenix; stat: \"Alperen\" alone: write the full name, Standouts Alperen; \"Phoenix\" alone: write the full name, Dec Phoenix)"
+    "the morning: no opening (opening: \"stay\" implies a table move, but no previous position was given; name Gabriel is not in the facts; name Mohammed is not in the facts; opening: name Gabriel is not in the facts; name Mohammed is not in the facts; opening: \"stay\" implies a table move, but no previous position was given)"
   ],
   "warnings": [
-    "Skipped: the morning: no opening (watch: \"World\" alone: write the full name, Chess World; watch: \"Gukesh\" alone: write the full name, Dec Gukesh; \"World\" alone: write the full name, Chess World)",
-    "Skipped: the morning: no Stat Of The Night (me, Standouts Alperen; \"Phoenix\" alone: write the full name, Dec Phoenix; stat: \"Alperen\" alone: write the full name, Standouts Alperen; \"Phoenix\" alone: write the full name, Dec Phoenix; stat: \"Alperen\" alone: write the full name, Standouts Alperen; \"Phoenix\" alone: write the full name, Dec Phoenix)"
+    "Skipped: the morning: no opening (opening: \"stay\" implies a table move, but no previous position was given; name Gabriel is not in the facts; name Mohammed is not in the facts; opening: name Gabriel is not in the facts; name Mohammed is not in the facts; opening: \"stay\" implies a table move, but no previous position was given)"
   ]
 }
