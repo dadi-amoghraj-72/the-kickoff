@@ -125,7 +125,7 @@ from datetime import datetime, timezone  # noqa: E402
 around.GAMES = []
 o = around.run(datetime(2026, 11, 1, 0, 0, tzinfo=timezone.utc), {}, Src({"List of world records in swimming": page("wr_swimming_2026-11-08")}), None)
 h = o["sections"][0]["html"] if o["sections"] else ""
-check("Other Sports: a Swimming heading with each world record, 'World record:' in bold", '">Swimming</h4>' in h and "<li><strong>World record:</strong> Jack Alexy (United States), Men&#x27;s 100m freestyle (short course), 44.64" in h, h[:400])
+check("Other Sports: a Swimming heading with each world record, a gold 'WR' (D, 6 Dec)", '">Swimming</h4>' in h and '<li><strong class="wr">WR</strong> Jack Alexy (United States), Men&#x27;s 100m freestyle (short course), 44.64' in h, h[:400])
 check("at most five lines a morning; the sixth record is not marked seen, so it can come the next morning", h.count("<li>") == 5 and sum(1 for u in o["state"]["around"]["seen"] if u.startswith("wr:swim")) == 5)
 check("a world record is a Star Of The Night candidate", sum(1 for e in o["events"] if e.get("milestone") and e["text"].startswith("World record:")) == 5)
 

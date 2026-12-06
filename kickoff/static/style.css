@@ -761,7 +761,7 @@ details.ref > :not(summary) { margin-left: 4px; margin-right: 4px; }
 .yourteams li { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--hairline); }
 .yourteams .yt-n { font-weight: 700; }
 .yourteams .yt-d { justify-self: end; align-self: center; white-space: nowrap; }
-.yourteams .yt-l, .yourteams .yt-x { grid-column: 1 / -1; }
+.yourteams .yt-s, .yourteams .yt-l, .yourteams .yt-x { grid-column: 1 / -1; }
 .yourteams .yt-x { color: var(--muted); font-size: 14px; }
 .fd { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-left: 3px; }
 .fd.w { background: #4caf6a; } .fd.d { background: #9a9a9a; } .fd.l { background: #d05a5a; }
@@ -776,9 +776,11 @@ details.ref > :not(summary) { margin-left: 4px; margin-right: 4px; }
 .sotn { line-height: 1.45; }
 .sotn .big { display: block; line-height: 1.1; margin: 2px 0 4px; }
 .wry { font-style: italic; color: var(--muted); margin: 0 0 10px; }
-.trust { color: var(--muted); font-size: 13px; text-align: center; margin: 10px 0 4px; }
+.trust { color: var(--muted); font-size: 12px; text-align: center; margin: 10px 0 4px; }
 .called { list-style: none; padding: 0; margin: 2px 0 6px; }
 .called li { padding: 3px 0; }
 .ci-h { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; }
 .ci-ok { color: #4caf6a; font-weight: 700; } .ci-no { color: #d05a5a; font-weight: 700; }
 .ci-rec { margin: 4px 0 0; }
+.wr { color: var(--gold); letter-spacing: 0.04em; }
+tr.qcut td { border-bottom: 2px solid var(--muted) !important; }

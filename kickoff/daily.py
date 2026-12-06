@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 import os
 from datetime import datetime, timedelta, timezone
 
-from kickoff import f1blurb, f1grid
+from kickoff import clubs, f1blurb, f1grid
 from kickoff import around, awards, bigstuff, cricket_wc, budget, nhl, ontoday, young_sports, youngguns, cricket, cricketcache, f1, football, football_season, ipl, mlb, nba, nfl, order, preview, render, tennis
 from kickoff import editor, morning, notes, settings, sportsnews
 from kickoff import state as state_files
@@ -222,7 +222,7 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         since = now - timedelta(hours=24)
         mo = the_morning(content, now, day, since, client, st=st.get("calledit")) if the_morning else {"html": "", "opening": "", "stats": {"usage": {}}}
         if mo["html"]:
-            content["the-morning"] = {"title": "The Morning", "html": mo["html"]}
+            content["the-morning"] = {"title": "The Morning Brief", "html": mo["html"]}
         if mo.get("watch") and "on-today" in content:
             content["on-today"] = {**content["on-today"], "html": mo["watch"] + content["on-today"]["html"]}
         if mo.get("called"):                                     # Called It? at the end of On Today (D, 2026-12-06)
@@ -260,6 +260,7 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         if rec.get("error"):
             problems.append(f"editor ({rec['error'][:80]})")
     edition["trust"] = trust_line(edition, now, problems, failed)       # the footer says how the morning went (D, 2026-12-06)
+    edition = clubs.reader_names(edition)                                # 'Inter Milan', not 'Internazionale' (D, 6 Dec)
     try:
         record_extra_costs(new_state, stats, day)
     except Exception as e:
@@ -268,17 +269,13 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
 
 
 def trust_line(edition, now, problems, failed):
-    """'Built 6:58am · every source answered · the editor added 3 sentences and refused 1 of its own changes · every Claude sentence checked against the data'."""
+    """One small grey line (D, 6 Dec: 'better written, smaller'): 'Built 6:55am · all sources answered · every Claude sentence checked'."""
     built = now.astimezone(ZoneInfo("Asia/Singapore"))
     bits = [f"Built {built.hour % 12 or 12}:{built.minute:02d}{'am' if built.hour < 12 else 'pm'}"]
     n = len(failed) + len(edition.get("warnings") or [])
-    bits.append("every source answered" if not n else f"{n} part{'s' if n > 1 else ''} missing (see the ping)")
-    ed_ = edition.get("editor") or {}
-    if ed_:
-        added = len([a for a in ed_.get("applied") or [] if isinstance(a, dict) and a.get("add")])
-        bits.append(f"the editor added {added} sentence{'s' if added != 1 else ''} and refused {len(ed_.get('rejected') or [])} of its own changes")
+    bits.append("all sources answered" if not n else f"{n} part{'s' if n > 1 else ''} missing")
     if edition.get("claude") not in ("off", "plain", None):
-        bits.append("every Claude sentence checked against the data")
+        bits.append("every Claude sentence checked")
     return " \u00b7 ".join(bits)
 
 

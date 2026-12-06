@@ -19,10 +19,11 @@ from kickoff.http import get_json
 SGT = ZoneInfo("Asia/Singapore")
 SITE = "https://site.api.espn.com/apis/site/v2/sports"
 # (name shown, sport path, ESPN team id, schedule league) in D's order: Arsenal first, then the women, the NBA teams, the NFL teams
-TEAMS = [("Arsenal", "soccer", "359", "all"), ("Arsenal Women", "soccer", "19973", "eng.w.1"),
-         ("76ers", "basketball/nba", "20", None), ("Spurs", "basketball/nba", "24", None), ("Lakers", "basketball/nba", "13", None),
-         ("Cavaliers", "basketball/nba", "5", None), ("Celtics", "basketball/nba", "2", None),
-         ("Jaguars", "football/nfl", "30", None), ("Steelers", "football/nfl", "23", None)]
+TEAMS = [("Arsenal", "soccer", "359", "all"), ("Arsenal Women", "soccer", "19973", "eng.w.1"),     # full names (D's rule; 6 Dec review)
+         ("Philadelphia 76ers", "basketball/nba", "20", None), ("San Antonio Spurs", "basketball/nba", "24", None),
+         ("Los Angeles Lakers", "basketball/nba", "13", None), ("Cleveland Cavaliers", "basketball/nba", "5", None), ("Boston Celtics", "basketball/nba", "2", None),
+         ("Jacksonville Jaguars", "football/nfl", "30", None), ("Buffalo Bills", "football/nfl", "2", None)]      # Steelers out, Bills in (D, 6 Dec)
+NBA_STANDINGS = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
 STANDING_LEAGUE = {"359": "eng.1"}                 # Arsenal's all-competitions list has no table place: the league's own list gives it
 LEAGUES = [("Premier League", "eng.1"), ("La Liga", "esp.1"), ("Serie A", "ita.1"), ("Bundesliga", "ger.1"), ("Ligue 1", "fra.1")]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
@@ -87,7 +88,7 @@ def team_line(name, events, record, standing, day, now, since):
     if past:
         e = past[-1]
         last = f"{e['result']} {e['us']}–{e['them']} {where(e)} ({e['when'].astimezone(SGT):%-d %b})"
-    stand = ", ".join(x for x in (record, standing) if x)
+    stand = " · ".join(x for x in (record.replace("-", "\u2013"), standing) if x)
     nxt = ""
     if live:
         e = live[-1]
@@ -97,13 +98,29 @@ def team_line(name, events, record, standing, day, now, since):
     sgt = lambda e: e["when"].astimezone(SGT)  # noqa: E731
     weekend = [f"{e['result']} {e['us']}\u2013{e['them']} {where(e)}" for e in past if 0 < (day - sgt(e).date()).days <= 3 and sgt(e).weekday() in (5, 6, 0)]
     ahead = [f"{where(e)}, {when_sgt(e['when'], day)}" for e in future if 0 <= (sgt(e).date() - day).days <= 3]
-    return {"name": name, "dots": dots, "last": " · ".join(x for x in (stand, last) if x), "next": nxt,
+    return {"name": name, "dots": dots, "stand": stand, "last": last, "next": nxt,
             "new": bool(past) and past[-1]["when"] >= since, "weekend": weekend, "ahead": ahead}
+
+
+def nba_conference(fetch=get_json):
+    """{team id: 'East 3rd'} from ESPN's standings (playoff seed); {} when it fails."""
+    out = {}
+    try:
+        for c in fetch(NBA_STANDINGS).get("children") or []:
+            side = "East" if c.get("name", "").startswith("East") else "West"
+            for e in c["standings"]["entries"]:
+                seed = next((s.get("value") for s in e["stats"] if s.get("name") == "playoffSeed"), None)
+                if seed:
+                    n = int(seed)
+                    out[str(e["team"]["id"])] = f"{side} {n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+    except Exception:
+        return {}
+    return out
 
 
 def your_teams(now, day, since, fetch=get_json):
     """The rows for D's teams; a team whose schedule fails is left out (never an error)."""
-    rows = []
+    rows, conf = [], None
     for name, sport, tid, league in TEAMS:
         try:
             if sport == "soccer":
@@ -119,6 +136,10 @@ def your_teams(now, day, since, fetch=get_json):
                 events = parse_events(data, tid)
                 team = data.get("team") or {}
                 record, standing = team.get("recordSummary", ""), team.get("standingSummary", "")
+                if sport == "basketball/nba":            # the conference place, not the division (D, 6 Dec): 'West 1st'
+                    if conf is None:
+                        conf = nba_conference(fetch)
+                    standing = conf.get(tid, "")
             rows.append(team_line(name, sorted({e["id"]: e for e in events}.values(), key=lambda e: e["when"]), record, standing, day, now, since))
         except Exception:
             continue
@@ -135,7 +156,7 @@ def teams_html(rows):
         return ""
     rows = sorted(rows, key=lambda x: not x["new"])
     li = lambda x: (f'<li><span class="yt-n">{r.esc(x["name"])}</span><span class="yt-d">{dots_html(x["dots"])}</span>'  # noqa: E731
-                    f'<span class="yt-l">{r.esc(x["last"])}</span>' + (f'<span class="yt-x">{r.esc(x["next"])}</span>' if x["next"] else "") + "</li>")
+                    + (f'<span class="yt-s">{r.esc(x["stand"])}</span>' if x.get("stand") else "") + f'<span class="yt-l">{r.esc(x["last"])}</span>' + (f'<span class="yt-x">{r.esc(x["next"])}</span>' if x["next"] else "") + "</li>")
     busy = lambda x: x["new"] or "today" in x["next"] or "Playing now" in x["next"]  # noqa: E731
     now_rows, rest = [x for x in rows if busy(x)], [x for x in rows if not busy(x)]
     if not now_rows:                       # a quiet day: show them all, nothing to tap
@@ -272,6 +293,24 @@ def callout(label, body):
     return f'<div class="callout"><span class="co-label">{r.esc(label)}</span>{body}</div>'
 
 
+def lede_html(text, content):
+    """The opening with colour (D, 6 Dec: 'a massively white chunk'): scores in gold, and in bold every name the page already sets in bold (teams and
+    players in the match notes and lists)."""
+    names = set()
+    for sec in (content or {}).values():
+        for n in re.findall(r"<strong>([^<:]{3,40})</strong>", (sec or {}).get("html", "")):
+            n = html_lib.unescape(n).strip()
+            if n[:1].isupper() and not re.search(r"\d", n):
+                names.add(n)
+    out = r.esc(text)
+    for n in sorted(names, key=len, reverse=True):
+        out = re.sub(rf"(?<![\w>]){re.escape(r.esc(n))}(?![\w<])", lambda m: f"<strong>{m.group(0)}</strong>", out)
+    return LEDE_SCORE.sub(r'<span class="hl">\1</span>', out)
+
+
+LEDE_SCORE = re.compile(r"(?<![\w:\u2013-])(\d{1,3}\u2013\d{1,3})(?![\w:\u2013-])")      # 3–0 and 129–122
+
+
 def build(content, now, day, since, client=None, fetch=get_json, tables=None, st=None):
     """{"html", "opening", "stats"}. content: the sections built so far ({id: {"title", "html"}}). since: when the last edition was built (UTC).
     tables: {league name: rows}; fetched here when not given. Never raises."""
@@ -335,7 +374,7 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
         rows_a = [x for x in rows if x.get("ahead")]
         if rows_a:
             special = '<h3>The Weekend Ahead</h3><ul class="standouts">' + "".join(f"<li><strong>{r.esc(x['name'])}:</strong> {r.esc('; '.join(x['ahead']))}</li>" for x in rows_a) + "</ul>"
-    html = ((f'<p class="lede">{r.esc(opening)}</p>' if opening else "") + (f'<p class="wry">{r.esc(wry)}</p>' if wry else "")
+    html = ((f'<p class="lede">{lede_html(opening, content)}</p>' if opening else "") + (f'<p class="wry">{r.esc(wry)}</p>' if wry else "")
             + special + teams_html(rows) + run_html + stat)
     played = [f"{x['name']}: {x['last'].split(' · ')[-1]}" for x in rows if x["new"]]
     return {"html": html, "opening": opening, "watch": watch, "called": called, "called_state": called_state, "stats": stats,

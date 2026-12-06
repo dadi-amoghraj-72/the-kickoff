@@ -202,11 +202,33 @@ SCORE = re.compile(r"(?<![\w:\u2013-])(\d{1,2}[\u2013-]\d{1,2})(?![\w:\u2013-])"
 PLACE = re.compile(rf"(\b(?:to|are|is|sit|sits|remain|remains|stay|stays|up to|down to)\s+(?:the\s+)?)({ORDINAL})\b(?!\s+minute)", re.I)
 
 
+WORD_ORD = {w: f"{n}{'th' if 10 <= n <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}" for n, w in enumerate(
+    "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth".split(), 1)}
+NOT_A_PLACE = r"(?!\s+(?:round|half|leg|minute|game|match|goal|yellow|time|test|day|week|season|straight|successive|consecutive|win|defeat|loss|draw)\b)"
+WORD_PLACE = re.compile(rf"(\b(?:to|are|is|sit|sits|remain|remains|stay|stays|up to|down to|from)\s+(?:the\s+)?)({'|'.join(WORD_ORD)})\b{NOT_A_PLACE}"
+                        rf"|\b({'|'.join(WORD_ORD)})\b(?=\s+(?:on|with)\s+\d+\b|-placed\b|\s+place\b)", re.I)
+# a place before 'on 14' / 'with 22 points' / '-placed', or after 'bottom-placed'
+PLACE_AFTER = re.compile(r"(?<![\w>])\d{1,2}(?:st|nd|rd|th)\b(?=\s+(?:on|with)\s+\d+\b|-placed\b|\s+place\b)|(?<=-placed )\d{1,2}(?:st|nd|rd|th)\b")
+
+
+def numerals(text):
+    """Table places in figures, one style everywhere (D, 6 Dec: 'seventh' and '15th' side by side): 'climbed to seventh on 22 points' -> 'climbed to 7th ...'.
+    Only where the word is a place in the table: 'first win', 'second yellow card' and 'the second half' stay words."""
+    def one(m):
+        if m.group(2):
+            return m.group(1) + WORD_ORD[m.group(2).lower()]
+        return WORD_ORD[m.group(3).lower()]
+    return WORD_PLACE.sub(one, text)
+
+
 def highlight(html):
     """A football paragraph's score and each team's NEW league position in gold (D, 2026-11-22: 'from fifth to eighth', only eighth is picked out; the old position and goal minutes stay plain).
-    Positions count after 'to', 'are', 'is' and the like, never after 'from' and never a goal minute ('the 51st')."""
+    Positions count after 'to', 'are', 'is' and the like, or before 'on 24 points' (D, 6 Dec: 'Brighton fourth on 24 points'), never after 'from' and never a goal minute
+    ('the 51st'). Places are written in figures first."""
+    html = numerals(html)
     html = SCORE.sub(r'<span class="hl">\1</span>', html)
-    return PLACE.sub(lambda m: f'{m.group(1)}<span class="hl">{m.group(2)}</span>', html)
+    html = PLACE.sub(lambda m: f'{m.group(1)}<span class="hl">{m.group(2)}</span>' if not m.group(1).lower().strip().endswith("from") else m.group(0), html)
+    return PLACE_AFTER.sub(lambda m: m.group(0) if html[:m.start()].endswith('class="hl">') else f'<span class="hl">{m.group(0)}</span>', html)
 
 
 def link(url, text):

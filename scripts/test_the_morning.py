@@ -29,7 +29,7 @@ data = {"team": {"recordSummary": "18-6", "standingSummary": "1st in Atlantic Di
 evs = morning.parse_events(data, "20")
 row = morning.team_line("76ers", evs, "18-6", "1st in Atlantic Division", DAY, NOW, NOW - morning.timedelta(hours=24))
 check("Your Teams: form dots oldest to newest (W L W L), the last result with our score first, the place, new since the last edition",
-      row["dots"] == "WLWL" and row["last"] == "18-6, 1st in Atlantic Division · L 98–107 at Atlanta Hawks (6 Dec)" and row["new"], row)
+      row["dots"] == "WLWL" and row["stand"] == "18–6 · 1st in Atlantic Division" and row["last"] == "L 98–107 at Atlanta Hawks (6 Dec)" and row["new"], row)
 check("the next game in Singapore time, 'tomorrow 8:30am'", row["next"] == "Next: v Boston Celtics, tomorrow 8:30am", row["next"])
 live = morning.parse_events({"events": [ev(7, "2026-12-05T23:30Z", "in", True, 50, 48)]}, "20")
 check("a game being played: 'Playing now v Atlanta Hawks, 50–48'", morning.team_line("76ers", live, "", "", DAY, NOW, NOW)["next"] == "Playing now v Atlanta Hawks, 50–48")
@@ -90,5 +90,13 @@ check("Your Teams: those that played or play today stay open, the rest behind on
 check("a quiet day shows every team, no tap", "details" not in morning.teams_html([dict(x, new=False, next="Next: Sat") for x in _rows]))
 _t = '<tr class="grp"><td colspan="7" data-full="Gukesh|Javokhir Sindarov">Gukesh 3½ – 5½ Sindarov</td></tr>'
 check("Running Stories: chess in full names from the table", morning.chess_line(_t).startswith("Chess: Javokhir Sindarov leads Gukesh 5½–3½"), morning.chess_line(_t))
+_std = {"children": [{"name": "Western Conference", "standings": {"entries": [{"team": {"id": 13}, "stats": [{"name": "playoffSeed", "value": 1.0}]}]}},
+                     {"name": "Eastern Conference", "standings": {"entries": [{"team": {"id": 20}, "stats": [{"name": "playoffSeed", "value": 3.0}]}]}}]}
+check("NBA rows: the conference place in words, not the division (D, 6 Dec)", morning.nba_conference(lambda u, p=None: _std) == {"13": "West 1st", "20": "East 3rd"})
+check("Your Teams: full names, the Bills in and the Steelers out", [t[0] for t in morning.TEAMS][2:] == ["Philadelphia 76ers", "San Antonio Spurs", "Los Angeles Lakers",
+      "Cleveland Cavaliers", "Boston Celtics", "Jacksonville Jaguars", "Buffalo Bills"])
+check("the opening: scores in gold, the page's bold names in bold (D, 6 Dec)",
+      morning.lede_html("Chelsea beat Liverpool 3–0; Spurs won 129–122.", {"f": {"html": "<strong>Chelsea</strong> <strong>Top Scorer:</strong>"}})
+      == '<strong>Chelsea</strong> beat Liverpool <span class="hl">3–0</span>; Spurs won <span class="hl">129–122</span>.')
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

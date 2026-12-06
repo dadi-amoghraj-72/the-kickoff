@@ -306,5 +306,9 @@ _h = _both["html"]
 check("race first, qualifying below: when both sessions of a weekend are in one edition the Race Results table comes before the Qualifying one",
       ">Race Results</th>" in _h and ">Qualifying Results</th>" in _h and _h.index(">Race Results</th>") < _h.index(">Qualifying Results</th>"), [_h.find(">Race Results</th>"), _h.find(">Qualifying Results</th>")])
 
+_q = [{"position": str(n), "Driver": {"givenName": "A", "familyName": f"D{n}", "code": f"D{n:02d}", "driverId": f"d{n}"}, "Q1": "1:30.0",
+       **({"Q2": "1:29.5"} if n <= 15 else {}), **({"Q3": "1:29.0"} if n <= 10 else {})} for n in range(1, 21)]
+_t = f1.qualifying_table(_q)
+check("qualifying: a line under the last Q3 driver and the last Q2 driver, none at the bottom (D, 6 Dec)", _t.count('qcut') == 2, _t.count("qcut"))
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

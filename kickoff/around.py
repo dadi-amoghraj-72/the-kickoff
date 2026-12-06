@@ -277,6 +277,8 @@ def line_html(text, link=None, source=None, split=False, lead=""):
         head, rest = text.split(": ", 1)
         body = f"<strong>{r.esc(head)}</strong>" + "".join(f"<br>{r.esc(part)}" for part in rest.split("; "))
         return f"<li>{body}{tail}</li>"
+    if lead == "World record":                         # a gold 'WR' (D, 6 Dec)
+        return f'<li><strong class="wr">WR</strong> {r.esc(text)}{tail}</li>'
     return f"<li>{f'<strong>{r.esc(lead)}:</strong> ' if lead else ''}{r.esc(text)}{tail}</li>"
 
 

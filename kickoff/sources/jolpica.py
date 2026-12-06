@@ -120,4 +120,10 @@ class Api:
         return int(self._call(f"drivers/{driver_id}/results/{position}.json?limit=1")["total"])
 
     def poles(self, driver_id):
-        return int(self._call(f"drivers/{driver_id}/qualifying/1.json?limit=1")["total"])
+        """Career poles. Jolpica's 'qualifying/1' filter also returns sessions the driver did not start first (Hadjar, 6 Dec 2026: 4 races, one of them a
+        pole), so each returned session is checked for position 1."""
+        d = self._call(f"drivers/{driver_id}/qualifying/1.json?limit=100")
+        races = d["RaceTable"]["Races"]
+        if int(d.get("total") or 0) > len(races):        # more than a hundred: no first pole to tell, the count is enough
+            return int(d["total"])
+        return sum(1 for x in races for q in x.get("QualifyingResults") or [] if q.get("position") == "1")

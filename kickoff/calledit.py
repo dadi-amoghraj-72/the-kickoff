@@ -108,5 +108,5 @@ def run(client, now, day, st, fetch=get_json):
     if today:
         body += '<p class="ci-h">Today\'s picks</p><ul class="called">' + "".join(f'<li>{r.esc(p["game"])}: <strong>{r.esc(p["pick"])}</strong></li>' for p in today) + "</ul>"
     body += f'<p class="muted ci-rec">Season record: {record[0]}–{record[1]}</p>'
-    html = f'<div class="callout"><span class="co-label">Called It?</span>{body}</div>'
+    html = f'<div class="callout"><span class="co-label">Our Picks</span>{body}</div>'
     return {"html": html, "state": {"picks": waiting + today, "record": record, "season": season}}

@@ -50,6 +50,7 @@ def code(abbr):
     return CODE_FIX.get(abbr, abbr)
 
 
+CUP_SHORT = {"Quarterfinals": "QF", "Semifinals": "SF"}
 NAME_FIX = {"LA Clippers": "Los Angeles Clippers"}   # ESPN calls only this team "LA"; every other team is City + nickname, so the Lakers' neighbour follows suit
 
 
@@ -277,16 +278,6 @@ def standout_html(text, marks):
     return out + (sep + r.esc(tail) if sep else "")
 
 
-SPECIAL = re.compile(r"triple-double|20-20|game-winner|blocks|steals", re.I)
-
-
-def repeats_game_line(text, marks, page):
-    """True when a standout only repeats the stat line already under the player's game (Flagg's 38 points under the Mavericks' game and again in
-    Standouts, 6 Dec 2026). A triple-double, a 20-20 game, a game-winner, blocks or steals still stand out on their own."""
-    name = text.split(" (")[0]
-    return bool(name) and re.sub(r"<[^>]+>", "", page).count(f"{name} (") > 0 and not SPECIAL.search(f"{text} {marks}")
-
-
 def standouts(players, games, boxes, limit=MAX_STANDOUTS):
     """The ranked standout lines, best first, and the hits as [(player id, game id)] for the auto-join count."""
     rows, hits = standouts_marked(players, games, boxes, limit)
@@ -416,7 +407,7 @@ def tag_text(g, many_days):
     if g["status"] == "live":
         bits.append("In progress" + (f" · {live_clock(g['detail'])}" if g.get("detail") else ""))
     if g["cup"]:
-        bits.append("NBA Cup" if g["cup"] == "Championship" else f"NBA Cup · {g['cup']}")
+        bits.append("NBA Cup final" if g["cup"] == "Championship" else f"NBA Cup · {CUP_SHORT.get(g['cup'], g['cup'])}")   # 'QF' as for tennis (D, 6 Dec)
     elif g["headline"]:
         bits.append(g["headline"].replace(" - ", " · "))
     return " · ".join(bits)
@@ -864,8 +855,7 @@ def run(now, day, st, source):
                 if note:
                     html += note
                     keep["closed"] = g0["season"]
-    rows = [(t, m) for t, m in rows if not repeats_game_line(t, m, html)]       # D, 2026-12-06: a line already under its game is not said again
-    if rows:
+    if rows:                                                                    # the night's best, even when also under its game (D, 6 Dec: Wembanyama's 40 was missing)
         html += "<h4>Standouts</h4>" + '<ul class="standouts">' + "".join(f"<li>{standout_html(t, m)}</li>" for t, m in rows) + "</ul>"
     cup_new = [g for g in new + live if g["cup"] == "Group Play"]
     stats["cup_new"] = len(cup_new)

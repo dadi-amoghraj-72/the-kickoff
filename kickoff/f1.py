@@ -136,7 +136,9 @@ def qualifying_table(rows, marked=()):
         return (_tight(r.table("Qualifying Results", [("P", True), ("Driver", False)], body, row_classes=["p1"] + [""] * (len(body) - 1)), (12, 88))
                 + '<p class="muted">Lap times were not published by the data source yet.</p>')
     body = [[x["position"], short_name(x["Driver"]) + star(x), *best_time(x)] for x in rows]
-    return _tight(r.table("Qualifying Results", [("P", True), ("Driver", False), ("Q", False), ("Time", True)], body, row_classes=["p1"] + [""] * (len(body) - 1)), (12, 44, 16, 28))   # pole in gold (D)
+    seg = [best_time(x)[0] for x in rows]
+    cls = [("p1 " if i == 0 else "") + ("qcut" if i + 1 < len(seg) and seg[i] != seg[i + 1] and seg[i + 1] else "") for i in range(len(seg))]   # a line after Q3 and after Q2 (D, 6 Dec)
+    return _tight(r.table("Qualifying Results", [("P", True), ("Driver", False), ("Q", False), ("Time", True)], body, row_classes=[c.strip() for c in cls]), (12, 44, 16, 28))   # pole in gold (D)
 
 
 def _plat(v):

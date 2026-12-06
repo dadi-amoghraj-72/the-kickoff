@@ -58,7 +58,7 @@ check("the ping: the date, the opening's first sentence, the headlines, D's team
 check("an edition without an opening keeps the old ping", telegram.build_message({"date": "2026-12-06", "headlines": ["a"]}).splitlines()[2] == "1. a")
 
 t = daily.trust_line({"editor": {"applied": [{"add": "x"}, {"add": "y"}, {"drop": "z"}], "rejected": [1]}, "claude": "normal"}, NOW, [], [])
-check("trust line: built time in Singapore, sources, the editor's counts, the check", t == "Built 8:00am · every source answered · the editor added 2 sentences and refused 1 of its own changes · every Claude sentence checked against the data", t)
+check("trust line: one short line, built time in Singapore, sources, the check (D, 6 Dec)", t == "Built 8:00am \u00b7 all sources answered \u00b7 every Claude sentence checked", t)
 check("a missing part is said", "2 parts missing" in daily.trust_line({"warnings": ["a"], "claude": "off"}, NOW, [], ["nba"]))
 page = render.render_edition({"date": "2026-12-06", "sections": [{"id": "x", "title": "X", "html": "<p>x</p>"}], "trust": "Built 7:01am"})
 check("the trust line is printed above the footer", '<p class="trust">Built 7:01am</p><footer>' in page)

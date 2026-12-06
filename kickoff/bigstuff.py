@@ -163,7 +163,12 @@ def gold_figures(text):
 
 
 def _list_gold(texts):
-    return '<ul class="standouts bigstuff">' + "".join(f"<li>{gold_figures(t)}</li>" for t in texts) + "</ul>"
+    return '<ul class="standouts bigstuff">' + "".join(f"<li>{wr_mark(gold_figures(t))}</li>" for t in texts) + "</ul>"
+
+
+def wr_mark(html):
+    """'World record: ' at the start of a line becomes a gold 'WR' (D, 6 Dec: the Olympic short form, clearly marked)."""
+    return re.sub(r"^World record: ", '<strong class="wr">WR</strong> ', html)
 
 
 def _list(texts):

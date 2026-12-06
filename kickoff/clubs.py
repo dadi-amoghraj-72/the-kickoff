@@ -51,3 +51,22 @@ def grid_name(team, bold=False):
     full = team.get("name") or team.get("short") or ""
     options = [x for x in (full, GRID_SHORT.get(full), team.get("short")) if x]
     return next((x for x in options if text_px(x, bold) <= GRID_PX), min(options, key=lambda x: text_px(x, bold)))
+
+
+# The names people use, put on the finished edition once (D, 6 Dec 2026: "no one calls it Internazionale"). The data and Claude keep ESPN's names,
+# so the fact checks still match; only what D reads changes. One plain table.
+READER_NAMES = {"Internazionale": "Inter Milan"}
+
+
+def reader_names(obj):
+    """The edition with READER_NAMES applied to every string in it."""
+    if isinstance(obj, str):
+        for a, b in READER_NAMES.items():
+            obj = obj.replace(a, b)
+        return obj
+    if isinstance(obj, list):
+        return [reader_names(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: reader_names(v) for k, v in obj.items()}
+    return obj
+

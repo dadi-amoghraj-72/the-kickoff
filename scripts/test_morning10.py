@@ -23,9 +23,12 @@ def check(name, ok, detail=""):
 
 # Highlights
 h = render.highlight("Chelsea dropped from fifth to eighth on 16. Leeds won 4–1. Solanke in the 51st. Eze scored in the 33rd minute. City are third on 22.")
-check("only the new position is picked out", '<span class="hl">eighth</span>' in h and ">fifth<" not in h and '<span class="hl">third</span>' in h, h)
+check("only the new position is picked out, places in figures (D, 6 Dec)", '<span class="hl">8th</span>' in h and ">5th<" not in h and "from 5th" in h and '<span class="hl">3rd</span>' in h, h)
 check("the score is picked out and a goal minute is not", '<span class="hl">4–1</span>' in h and ">51st<" not in h and ">33rd<" not in h, h)
-check("'from 11th to ninth' picks out ninth only", '<span class="hl">ninth</span>' in render.highlight("rose from 11th to ninth") and ">11th<" not in render.highlight("rose from 11th to ninth"))
+check("'from 11th to ninth' picks out 9th only", '<span class="hl">9th</span>' in render.highlight("rose from 11th to ninth") and ">11th<" not in render.highlight("rose from 11th to ninth"))
+check("places before 'on 14' and after 'bottom-placed' are picked out; 'first win' and 'the second half' stay words",
+      render.highlight("Nottingham Forest 15th on 14, Palace bottom-placed 20th on 8, his first win in the second half") ==
+      'Nottingham Forest <span class="hl">15th</span> on 14, Palace bottom-placed <span class="hl">20th</span> on 8, his first win in the second half')
 
 # Arsenal timeline
 game = {"home": {"id": "361", "name": "Newcastle United", "abbr": "NEW"}, "away": {"id": "359", "name": "Arsenal", "abbr": "ARS"},
