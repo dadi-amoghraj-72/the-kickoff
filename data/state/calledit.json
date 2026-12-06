@@ -1,33 +1,23 @@
 {
   "picks": [
     {
-      "date": "2026-12-06",
-      "game": "Arsenal at Tottenham Hotspur",
-      "id": "401879209",
-      "path": "soccer/eng.1",
-      "pick": "Arsenal",
-      "sport": "Premier League"
-    },
-    {
-      "date": "2026-12-06",
-      "game": "Jacksonville Jaguars at Chicago Bears",
-      "id": "401873100",
-      "path": "football/nfl",
-      "pick": "Chicago Bears",
-      "sport": "NFL"
-    },
-    {
-      "date": "2026-12-06",
-      "game": "Phoenix Suns at Houston Rockets",
-      "id": "401937096",
+      "date": "2026-12-07",
+      "fav": "Los Angeles Lakers",
+      "game": "Los Angeles Lakers at Oklahoma City Thunder",
+      "id": "401937101",
+      "kind": "underdog",
       "path": "basketball/nba",
-      "pick": "Houston Rockets",
-      "sport": "NBA"
+      "pick": "Oklahoma City Thunder",
+      "why": "Oklahoma City Thunder are at home, and their 11-11 record is far stronger than the other underdogs' marks, so they have the best chance."
     }
   ],
-  "record": [
+  "rivalry": [
     0,
     0
   ],
-  "season": "2026-27"
+  "season": "2026-27",
+  "underdog": [
+    0,
+    0
+  ]
 }

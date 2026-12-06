@@ -2,13 +2,19 @@
   "budget": {
     "budget": 10.0,
     "mode": "normal",
-    "pct": 0.054,
-    "spent": 0.5371
+    "pct": 0.083,
+    "spent": 0.8345
   },
-  "built": "2026-12-05T22:55:24Z",
+  "built": "2026-12-06T22:55:23Z",
   "claude": "normal",
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "failed": [],
-  "problems": [],
-  "warnings": []
+  "problems": [
+    "the morning: no opening (watch: \"World\" alone: write the full name, Chess World; watch: \"Gukesh\" alone: write the full name, Dec Gukesh; \"World\" alone: write the full name, Chess World)",
+    "the morning: no Stat Of The Night (me, Standouts Alperen; \"Phoenix\" alone: write the full name, Dec Phoenix; stat: \"Alperen\" alone: write the full name, Standouts Alperen; \"Phoenix\" alone: write the full name, Dec Phoenix; stat: \"Alperen\" alone: write the full name, Standouts Alperen; \"Phoenix\" alone: write the full name, Dec Phoenix)"
+  ],
+  "warnings": [
+    "Skipped: the morning: no opening (watch: \"World\" alone: write the full name, Chess World; watch: \"Gukesh\" alone: write the full name, Dec Gukesh; \"World\" alone: write the full name, Chess World)",
+    "Skipped: the morning: no Stat Of The Night (me, Standouts Alperen; \"Phoenix\" alone: write the full name, Dec Phoenix; stat: \"Alperen\" alone: write the full name, Standouts Alperen; \"Phoenix\" alone: write the full name, Dec Phoenix; stat: \"Alperen\" alone: write the full name, Standouts Alperen; \"Phoenix\" alone: write the full name, Dec Phoenix)"
+  ]
 }
