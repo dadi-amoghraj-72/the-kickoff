@@ -81,10 +81,21 @@ def _paragraphs(written, match_by_id):
     return out
 
 
+def story_line(f):
+    """What made a match, for The Morning Brief (D, 6 Dec: Villa's comeback and the Manchester United protests never reached the opening):
+    'Crystal Palace 3-3 Aston Villa: Aston Villa were 0-3 down and drew 3-3' or the match report's headline, and a red card. '' when nothing."""
+    bits = [x for x in (f.get("comeback"), (f.get("report") or {}).get("headline")) if x]
+    reds = [k for k in f.get("key_events") or [] if "Red Card" in k]
+    if reds:
+        bits.append(reds[0].split(": ", 1)[-1])
+    return f"{f['competition']}: {f['home']} {f['final_score']} {f['away']}: " + "; ".join(bits) if bits else ""
+
+
 def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
     """Build both sections. demo=True makes the FPL corner show everything it can, whatever the deadline. st: {"tables", "clean_sheets", "injuries", "fpl", "news_seen", "costs"} (copied, not changed).
     seasonal: kickoff.football_season.build or None: the Premier League's preview, closing note and awards, and the FA Cup and Champions League closing notes.
     Returns {"sections", "headlines", "new_state", "ledger", "problems", "stats"}."""
+    match_stories = []
     now = now or datetime.now(timezone.utc)
     st = copy.deepcopy(st or {})
     new = copy.deepcopy(st)
@@ -179,6 +190,7 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
             facts = [notes.match_facts(m, t, tbl, previous[lg], name, guard(f"{name} match report", espn.match_report, lg, m["id"]) if client else None)
                      for m, t in chosen]
             parts += write_notes_for(f"{name} notes", facts, {m["id"]: m for m, _ in chosen}, claude_only=True)
+            match_stories.extend(story_line(f) for f in facts if story_line(f))
         if tbl:
             html, entry = tables.one("Table", tbl, saved_tables.get(lg), day,
                                      leaders_fn=lambda lg=lg, tbl=tbl: guard(f"{leagues[lg]} leaders", leaders.league_block, lg,
@@ -358,5 +370,5 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
                 guard(f"{leagues[lg_]} players", cached_players, lg_, m["id"])
     match_of = {m["id"]: overview.label(m).replace("-", "\u2013") for m in [*cl_matches, *[x for lg_ in leagues for x in (results[lg_] or [])]]}
     young_players = [{**pl, "match": match_of.get(ev_)} for (lg_, ev_), pls in seen_players.items() for pl in pls]       # every player of the league and Champions League matches read above
-    return {"sections": sections, "headlines": unique, "new_state": new, "ledger": ledger, "problems": problems, "stats": stats,
+    return {"sections": sections, "headlines": unique, "new_state": new, "ledger": ledger, "problems": problems, "stats": stats, "stories": match_stories,
             "events": story_events, "news": big_news, "injuries": big_injuries, "young_in": {"soccer": young_players}}

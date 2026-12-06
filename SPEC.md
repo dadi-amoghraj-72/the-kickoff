@@ -129,6 +129,8 @@ The first section (rail icon: a newspaper), read in about a minute:
 
 **From the 6 Dec morning check's proposals:** Story Of The Day refuses a pick that is only a result already on the page (a result word and two of its names in our results). A match note gets a "comeback" fact when a side two or more goals down did not lose ("Internazionale were 1-3 down and drew 4-4"), and tells it first. A cricket final says so in Key Overnight Scores ("(WBBL final)").
 
+**6 Dec review, steps 1–2:** The Morning Brief (renamed) opens with what made the night: the football run hands up each match's story (a comeback, the report's headline, a red card) and a comeback, late drama or anything off the pitch outranks a plain big-club win; off-pitch events always get a mention. Scores in the opening are gold and the page's bold names are bold. Your Teams: full names (Bills in, Steelers out); a row is name and form, record and place (NBA: conference place, "East 3rd"), last game, next game. "Inter Milan" replaces ESPN's "Internazionale" on the finished edition (one table, clubs.READER_NAMES). WR in gold. NBA Cup rounds "QF"/"SF". Standouts keep the night's best even when under its game. Table places in figures, and picked out after "to/are/is" or before "on N points". Qualifying tables have a line after the last Q3 and Q2 driver; career poles are counted from P1 sessions only. The trust footer is one short line. Our Picks replaces Called It?. Every Morning Brief sentence also passes the full-name check.
+
 ## 5b. The editor (D, 2026-11-30: "when the final piece is generated, take a look and read it and make edits first")
 
 (`kickoff/editor.py`, `kickoff/wire.py`, the checklist `kickoff/editor_rules.md`)

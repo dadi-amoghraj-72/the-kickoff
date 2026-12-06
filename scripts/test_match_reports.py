@@ -38,5 +38,11 @@ check("the facts carry the report and the key events", f["report"]["headline"] a
 check("the brief says: the story from the report, never the scorers again, one sentence when there is nothing", "tell what turned the match" in notes.SYSTEM and "Do not list the scorers again" in notes.SYSTEM)
 check("copying six words in a row from the report is caught", notes.copied_run("Chelsea produced their best performance to beat Liverpool", [got["report"]["text"]]))
 
+from kickoff import football  # noqa: E402
+check("each match's story goes up to The Morning Brief: the comeback, the report's headline, a red card (D, 6 Dec)",
+      football.story_line({"competition": "Premier League", "home": "Crystal Palace", "away": "Aston Villa", "final_score": "3-3",
+                           "comeback": "Aston Villa were 0-3 down and drew 3-3", "report": {"headline": "Villa stun Palace"}})
+      == "Premier League: Crystal Palace 3-3 Aston Villa: Aston Villa were 0-3 down and drew 3-3; Villa stun Palace"
+      and football.story_line({"competition": "x", "home": "a", "away": "b", "final_score": "1-0"}) == "")
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

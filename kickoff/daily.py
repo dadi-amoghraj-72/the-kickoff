@@ -87,7 +87,8 @@ def real_adapters(client=None, env=None):
         out = football.run(day, client=client, st={n: st.get(n) or {} for n in FOOTBALL_STATE}, now=now, seasonal=football_season.build)
         return {"sections": out["sections"], "state": {n: out["new_state"][n] for n in FOOTBALL_STATE if n in out["new_state"]},
                 "headlines": out["headlines"], "problems": out["problems"], "stats": {**out["stats"], "claude_cost": out["ledger"].total()},
-                "events": out.get("events", []), "news": out.get("news", []), "injuries": out.get("injuries", []), "young_in": out.get("young_in", {})}
+                "events": out.get("events", []), "news": out.get("news", []), "injuries": out.get("injuries", []), "young_in": out.get("young_in", {}),
+                "stories": out.get("stories", [])}
 
     def cricket_go(now, day, st):
         get_matches = backup_matches(env)
@@ -154,7 +155,7 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
     """Run every adapter. Returns {"edition", "state", "problems", "failed", "stats"}.
     edition: the dict the site renders; state: the new state for every sport (a failed sport keeps its old state); failed: the adapters that raised."""
     content, new_state, problems, failed, headlines, stats = {}, copy.deepcopy(st), [], [], [], {}
-    events, news, injuries, young_in, warnings = [], [], [], {}, []
+    events, news, injuries, young_in, warnings, match_stories = [], [], [], {}, [], []
     for sid, title, go in adapters:
         try:
             got = go(now, day, st)
@@ -169,6 +170,7 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         new_state.update(got.get("state", {}))
         headlines += got.get("headlines", [])
         events += got.get("events", [])
+        match_stories += got.get("stories", [])
         news += got.get("news", [])
         injuries += got.get("injuries", [])
         for k_, v_ in (got.get("young_in") or {}).items():
@@ -220,7 +222,7 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         problems.append(f"big stuff ({type(e).__name__})")
     try:                                                         # The Morning (D, 2026-12-06): the opening, Your Teams, Running Stories, Stat Of The Night
         since = now - timedelta(hours=24)
-        mo = the_morning(content, now, day, since, client, st=st.get("calledit")) if the_morning else {"html": "", "opening": "", "stats": {"usage": {}}}
+        mo = the_morning(content, now, day, since, client, st=st.get("calledit"), stories=match_stories) if the_morning else {"html": "", "opening": "", "stats": {"usage": {}}}
         if mo["html"]:
             content["the-morning"] = {"title": "The Morning Brief", "html": mo["html"]}
         if mo.get("watch") and "on-today" in content:

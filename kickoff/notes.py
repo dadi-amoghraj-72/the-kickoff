@@ -37,7 +37,8 @@ Hard rules:
 - The scorers and their minutes are already printed above the note. When the facts include a "report" (the match report),
   tell what turned the match and why it matters, in your own words from the report; never copy six words in a row from it.
   When there are only "key_events", use those. Do not list the scorers again unless a goal itself is the story.
-- When the facts include a "comeback", that is the story: tell it first.
+- When the facts include a "comeback", that is the story: tell it first, with how far behind they were and the minute of the goal that completed
+  it (from "goals"). A goal from the 85th minute on that changed the result is told with its minute, and the report's sense of what it meant.
 - When there is no report and nothing notable in the key events, write one short sentence on what the result means
   (the table facts), nothing more.
 

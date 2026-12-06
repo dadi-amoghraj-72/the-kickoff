@@ -213,8 +213,11 @@ STYLE = ("British English, plain words, a keen fan's breakfast read. Full names 
          "Never say one event caused another unless the facts say so, and never add a count, a date or a 'that night' the facts do not state. "
          "Never name a news outlet or say 'reports'. Use only the facts given; if a fact is not given, leave it out.")
 OPEN_SYS = ("You write the opening of a daily sports digest read over breakfast in Singapore: what a friend would text about last night, in three or four "
-            "sentences, at most 80 words. Lead with what mattered most, then the reader's own teams if they played, then one thing still running or "
-            "coming today. Only results that are final; a game still being played has no result yet. On a Monday, sum up the weekend for the reader's teams. "
+            "sentences, at most 80 words. Lead with what mattered most, then the reader's own teams if they played, then one thing still running or coming "
+            "today. What mattered most is the story, not the biggest club: a comeback, a late equaliser or winner, a red card, or something off the pitch "
+            "(a protest, a delayed kick-off, a sacking) in 'match_stories' outranks a plain win by a big club. Something off the pitch is rare and always "
+            "gets a mention, even in a short clause. Say what happened in your own words. Only "
+            "results that are final; a game still being played has no result yet. On a Monday, sum up the weekend for the reader's teams. "
             "Then, separately in 'wry', one dry line (at most 20 words) about the night, never mocking a player or a team's misfortune; leave it empty "
             "unless something is honestly funny. " + STYLE)
 OPEN_SCHEMA = {"type": "object", "properties": {"opening": {"type": "string"}, "wry": {"type": "string"}}, "required": ["opening", "wry"], "additionalProperties": False}
@@ -247,6 +250,8 @@ def _ask(client, system, schema, facts, model, check_text, tries=3, extra=None):
         if ARITHMETIC.search(check_text(obj)):            # 6 Dec 2026 dry run: "40, one more than Cooper Flagg's 38" (two more); no sums or comparisons
             bad.append(f'"{ARITHMETIC.search(check_text(obj)).group(0)}": no comparisons or sums, only the numbers as given')
         bad += (extra(obj) if extra else [])
+        from kickoff import editor as editor_
+        bad += editor_.surname_only(check_text(obj), prompt)       # a person named in full in the facts is named in full (D's rule; 'Mbaye', 6 Dec)
         if not bad:
             return obj, usage, log
         log.append("; ".join(bad))
@@ -311,7 +316,7 @@ def lede_html(text, content):
 LEDE_SCORE = re.compile(r"(?<![\w:\u2013-])(\d{1,3}\u2013\d{1,3})(?![\w:\u2013-])")      # 3–0 and 129–122
 
 
-def build(content, now, day, since, client=None, fetch=get_json, tables=None, st=None):
+def build(content, now, day, since, client=None, fetch=get_json, tables=None, st=None, stories=None):
     """{"html", "opening", "stats"}. content: the sections built so far ({id: {"title", "html"}}). since: when the last edition was built (UTC).
     tables: {league name: rows}; fetched here when not given. Never raises."""
     stats = {"teams": 0, "running": 0, "opening": False, "stat": False, "usage": {"input": 0, "output": 0}, "log": []}
@@ -332,6 +337,8 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
     opening, stat, wry = "", "", ""
     if client is not None:
         facts = facts_for(content, rows, items)
+        if stories:
+            facts["match_stories"] = stories[:15]              # what made each match: a comeback, the report's headline, a red card
         got, u, log = _ask(client, OPEN_SYS, OPEN_SCHEMA, {**facts, "length": None}, settings.OVERVIEW_MODEL, lambda o: o["opening"])
         stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
         stats["log"] += [f"opening: {x}" for x in log]
