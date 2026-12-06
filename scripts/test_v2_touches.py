@@ -43,13 +43,23 @@ c = calledit.candidates(NOW, Fetch())
 check("candidates: games starting in the next 24 hours only, with records", [x["id"] for x in c] == ["9"] and c[0]["records"]["Boston Celtics"] == "10-5", c)
 check("outcome: right, a draw read from equal scores, not finished", calledit.outcome({"id": "1", "path": "basketball/nba", "pick": "Boston Celtics"}, Fetch()) is True
       and calledit.outcome({"id": "2", "path": "soccer/eng.1", "pick": "Draw"}, Fetch()) is True and calledit.outcome({"id": "3", "path": "x", "pick": "X"}, Fetch()) is None)
-st = {"season": "2026-27", "record": [3, 2], "picks": [{"id": "1", "path": "basketball/nba", "game": "Detroit Pistons at Boston Celtics", "pick": "Detroit Pistons", "date": "2026-12-05"},
-                                                      {"id": "3", "path": "x", "game": "Y at X", "pick": "X", "date": "2026-12-05"}]}
+st = {"season": "2026-27", "underdog": [3, 2], "rivalry": [1, 0],
+      "picks": [{"id": "1", "path": "basketball/nba", "kind": "underdog", "game": "Detroit Pistons at Boston Celtics", "pick": "Detroit Pistons", "fav": "Boston Celtics", "date": "2026-12-05"},
+                {"id": "3", "path": "x", "kind": "rivalry", "game": "Celtics v Lakers, Y at X", "pick": "X", "date": "2026-12-05"},
+                {"id": "4", "path": "x", "game": "old Called It? pick", "pick": "X", "date": "2026-12-05"}]}
 out = calledit.run(None, NOW, DAY, st, Fetch())
-check("yesterday's pick scored Wrong, the record moves to 3–3, the unfinished one waits for tomorrow",
-      "ci-no" in out["html"] and "Season record: 3–3" in out["html"] and out["state"]["record"] == [3, 3] and [p["id"] for p in out["state"]["picks"]] == ["3"], out)
-check("a new season starts the record again", calledit.run(None, NOW, date(2027, 8, 10), {"season": "2026-27", "record": [50, 40], "picks": []}, Fetch())["state"]["record"] == [0, 0])
+check("Our Picks: yesterday's underdog pick scored Wrong, its record 3 of 6; the unfinished rivalry pick waits; an old Called It? pick is dropped",
+      "ci-no" in out["html"] and "Underdog calls 3 of 6" in out["html"] and "Rivalry calls 1 of 1" in out["html"] and out["state"]["underdog"] == [3, 3]
+      and [p["id"] for p in out["state"]["picks"]] == ["3"] and "Our Picks" in out["html"], out)
+check("a new season starts the records again", calledit.run(None, NOW, date(2027, 8, 10), {"season": "2026-27", "underdog": [50, 40], "picks": []}, Fetch())["state"]["underdog"] == [0, 0])
 check("nothing to score and no client: no box", calledit.run(None, NOW, DAY, {}, Fetch())["html"] == "")
+check("the underdog is set by records: win share (NBA), points a game (football); no clear favourite, no underdog",
+      calledit.underdog_of({"path": "basketball/nba", "home": "H", "away": "A", "records": {"H": "17-5", "A": "10-11"}}) == ("A", "H")
+      and calledit.underdog_of({"path": "soccer/eng.1", "home": "H", "away": "A", "records": {"H": "5-4-4", "A": "9-3-1"}}) == ("H", "A")
+      and calledit.underdog_of({"path": "soccer/eng.1", "home": "H", "away": "A", "records": {"H": "5-1-7", "A": "4-2-7"}}) is None)
+from kickoff import rivals  # noqa: E402
+check("rivalries: the North London derby either way round; an ordinary game is none",
+      rivals.rivalry("Tottenham Hotspur", "Arsenal") == "North London derby" and rivals.rivalry("Arsenal", "Tottenham Hotspur") == "North London derby" and rivals.rivalry("Arsenal", "Fulham") is None)
 
 ed = {"date": "2026-12-06", "headlines": ["a", "b"], "opening": "Chelsea beat Liverpool 3–0. More here.", "your_teams": ["Spurs: W 129–122 at Dallas Mavericks (5 Dec)"]}
 msg = telegram.build_message(ed)

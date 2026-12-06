@@ -99,5 +99,17 @@ check("the opening: scores in gold, the page's bold names in bold (D, 6 Dec)",
       morning.lede_html("Chelsea beat Liverpool 3–0; Spurs won 129–122.", {"f": {"html": "<strong>Chelsea</strong> <strong>Top Scorer:</strong>"}})
       == '<strong>Chelsea</strong> beat Liverpool <span class="hl">3–0</span>; Spurs won <span class="hl">129–122</span>.')
 check("the brief never says 'your' before a team (D, 6 Dec)", "Never write 'your' before a team" in morning.OPEN_SYS and "Teams You Follow" in morning.teams_html(_rows))
+from datetime import datetime as _dt2, timezone as _tz2  # noqa: E402
+check("Running Stories: a run of five or more wins or defeats; four is not a story", morning.streak_line({"name": "Los Angeles Lakers", "results": "LWWWWWW"}) == "Los Angeles Lakers have won 6 in a row."
+      and morning.streak_line({"name": "X", "results": "WLLLL"}) == "")
+_der = {"home": "Tottenham Hotspur", "away": "Arsenal", "records": {}, "when": _dt2(2026, 12, 6, 16, 30, tzinfo=_tz2.utc)}
+_tb = {"Premier League": [{"team": "Arsenal", "rank": 1, "points": 30}, {"team": "Tottenham Hotspur", "rank": 10, "points": 19}]}
+check("a derby: both sides' places and points and the kick-off in Singapore time", morning.derby_line(_der, _tb, date(2026, 12, 6)) ==
+      "North London derby: Tottenham Hotspur (10th, 19 points) v Arsenal (1st, 30 points), tomorrow 12:30am.", morning.derby_line(_der, _tb, date(2026, 12, 6)))
+_far = {"Premier League": [{"team": "A", "rank": 1, "points": 30, "played": 10}, {"team": "B", "rank": 2, "points": 26, "played": 10}],
+        "La Liga": [{"team": "C", "rank": 1, "points": 30, "played": 10}, {"team": "D", "rank": 2, "points": 28, "played": 10}]}
+_h2, _it2 = morning.running("", _far)
+check("a title race only within three points (D: not 'who is top' every day)", len(_it2) == 1 and _it2[0].startswith("La Liga"), _it2)
+check("no running stories on a quiet day: nothing shown", morning.running("", {}) == ("", []))
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

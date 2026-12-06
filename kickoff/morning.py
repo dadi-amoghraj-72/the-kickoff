@@ -83,6 +83,7 @@ def team_line(name, events, record, standing, day, now, since):
     live = [e for e in events if e["state"] == "in"]
     future = [e for e in events if e["state"] == "pre" and e["when"] > now - timedelta(hours=1)]
     dots = "".join(e["result"] for e in past[-5:])
+    results = "".join(e["result"] for e in past)
     where = lambda e: ("v " if e["home"] else "at ") + e["opp"]  # noqa: E731
     last = ""
     if past:
@@ -99,7 +100,7 @@ def team_line(name, events, record, standing, day, now, since):
     weekend = [f"{e['result']} {e['us']}\u2013{e['them']} {where(e)}" for e in past if 0 < (day - sgt(e).date()).days <= 3 and sgt(e).weekday() in (5, 6, 0)]
     ahead = [f"{where(e)}, {when_sgt(e['when'], day)}" for e in future if 0 <= (sgt(e).date() - day).days <= 3]
     return {"name": name, "dots": dots, "stand": stand, "last": last, "next": nxt,
-            "new": bool(past) and past[-1]["when"] >= since, "weekend": weekend, "ahead": ahead}
+            "new": bool(past) and past[-1]["when"] >= since, "weekend": weekend, "ahead": ahead, "results": results}
 
 
 def nba_conference(fetch=get_json):
@@ -199,9 +200,82 @@ def league_line(name, rows):
     return f"{name}: {a['team']} top on {a['points']}, {WORDS.get(gap, str(gap))} clear of {b['team']}{played}."
 
 
-def running(around_html, tables):
-    """tables: {league name: rows from espn.get_table}. One line each, the chess first."""
-    items = [x for x in [chess_line(around_html)] + [league_line(n, tables.get(n)) for n, _ in LEAGUES] if x]
+RACE_GAP = 3                    # a title race is a running story only when the top two are this close (D, 6 Dec: not 'who is top' every day)
+STREAK = 5                      # a run of wins or defeats worth saying, for the teams D follows
+
+
+def streak_line(row):
+    """'Los Angeles Lakers have won 6 in a row.' from a team row's full results (row['results'], oldest first); '' when under STREAK."""
+    res = row.get("results") or ""
+    if not res:
+        return ""
+    last = res[-1]
+    n = len(res) - len(res.rstrip(last))
+    if n < STREAK or last not in "WL":
+        return ""
+    return f"{row['name']} have {'won' if last == 'W' else 'lost'} {n} in a row."
+
+
+def derby_line(c, tables, day):
+    """'North London derby: Tottenham Hotspur (10th, 19 points) v Arsenal (1st, 30 points), tomorrow 12:30am.' for a rivalry in the next 36 hours."""
+    from kickoff import rivals
+    name = rivals.rivalry(c["home"], c["away"])
+    if not name:
+        return ""
+    place = {}
+    for rows in (tables or {}).values():
+        for x in rows or []:
+            place[x["team"]] = f"{x['rank']}{'th' if 10 <= x['rank'] <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(x['rank'] % 10, 'th')}, {x['points']} points"
+    side = lambda t: f"{t} ({place[t]})" if t in place else (f"{t} ({c['records'][t]})" if c["records"].get(t) else t)  # noqa: E731
+    return f"{name}: {side(c['home'])} v {side(c['away'])}, {when_sgt(c['when'], day)}."
+
+
+CUP_ROUNDS = ["Quarterfinals", "Semifinals", "Championship"]
+
+
+def nba_cup_line(day, fetch=get_json):
+    """The NBA Cup's knockout in one line while it runs (early to mid December): who is through, and the next round once it is set. '' otherwise."""
+    if not (day.month == 12 and day.day <= 20):
+        return ""
+    games = []
+    for k in range(-5, 6):
+        d = day + timedelta(days=k)
+        try:
+            data = fetch(f"{SITE}/basketball/nba/scoreboard", {"dates": d.strftime("%Y%m%d")})
+        except Exception:
+            continue
+        for e in data.get("events", []):
+            c = e["competitions"][0]
+            note = " ".join(x.get("headline") or "" for x in c.get("notes") or [])
+            rnd = next((x for x in CUP_ROUNDS if f"NBA Cup - {x}" in note), None)
+            if rnd:
+                side = {x["homeAway"]: x for x in c["competitors"]}
+                games.append({"round": rnd, "state": c["status"]["type"]["state"], "when": _utc(e["date"]),
+                              "home": side["home"]["team"]["displayName"], "away": side["away"]["team"]["displayName"],
+                              "winner": next((x["team"]["displayName"] for x in c["competitors"] if x.get("winner")), None)})
+    if not games:
+        return ""
+    latest = max(games, key=lambda g: CUP_ROUNDS.index(g["round"]))["round"]
+    now_round = [g for g in games if g["round"] == latest]
+    if latest == "Championship" and now_round[0]["winner"]:
+        g = now_round[0]
+        return f"NBA Cup: {g['winner']} won the final against {g['away'] if g['winner'] == g['home'] else g['home']}."
+    todo = [g for g in now_round if g["state"] != "post"]
+    if latest != "Quarterfinals" and todo:
+        word = "final" if latest == "Championship" else "semi-finals"
+        return f"NBA Cup {word}: " + " and ".join(f"{g['away']} v {g['home']}" for g in todo) + f", {when_sgt(todo[0]['when'], day)}."
+    through = [g["winner"] for g in now_round if g["winner"]]
+    left = [f"{g['away']} v {g['home']} ({when_sgt(g['when'], day)})" for g in todo]
+    nxt = "the final" if latest == "Semifinals" else "the semi-finals"
+    out = f"NBA Cup: {', '.join(through[:-1]) + ' and ' + through[-1] if len(through) > 1 else through[0]} {'are' if len(through) > 1 else 'is'} through to {nxt}" if through else "NBA Cup"
+    return out + (f"; still to play: {'; '.join(left)}." if left else ".")
+
+
+def running(around_html, tables, rows=(), derbies=(), cup="", day=None):
+    """The stories still unfolding (D, 6 Dec: not 'who is top' every day): the chess match, the NBA Cup, a derby in the next 36 hours, a title race
+    within RACE_GAP points, a run of STREAK wins or defeats for a team D follows. A quiet day has fewer lines, or none."""
+    races = [league_line(n, tables.get(n)) for n, _ in LEAGUES if tables.get(n) and len(tables[n]) > 1 and tables[n][0]["points"] - tables[n][1]["points"] <= RACE_GAP]
+    items = [x for x in [chess_line(around_html), cup, *[derby_line(c, tables, day) for c in derbies], *races, *[streak_line(x) for x in rows]] if x]
     if not items:
         return "", []
     return '<h3>Running Stories</h3><ul class="standouts running">' + "".join(f"<li>{r.esc(i)}</li>" for i in items) + "</ul>", items
@@ -228,7 +302,7 @@ STAT_SYS = ("From the facts, pick ONE striking number from last night and write 
 STAT_SCHEMA = {"type": "object", "properties": {"big": {"type": "string"}, "line": {"type": "string"}}, "required": ["big", "line"], "additionalProperties": False}
 
 
-ARITHMETIC = re.compile(r"\b(?:more|fewer|less|higher|lower) than\b|\btwice\b|\bdouble\b|\bhalf\b|\bcombined\b|\bbetween them\b|\btotal of\b|%|\bper ?cent\b", re.I)
+ARITHMETIC = re.compile(r"\b(?:more|fewer|less|higher|lower) than\b|\btwice\b|\bdouble\b|\bhalf\b(?!-time)|\bcombined\b|\bbetween them\b|\btotal of\b|%|\bper ?cent\b", re.I)
 
 
 def plain(html):
@@ -319,10 +393,22 @@ def lede_html(text, content):
 LEDE_SCORE = re.compile(r"(?<![\w:\u2013-])(\d{1,3}\u2013\d{1,3})(?![\w:\u2013-])")      # 3–0 and 129–122
 
 
+def memo(fetch):
+    cache = {}
+
+    def get(url, params=None):
+        key = (url, tuple(sorted((params or {}).items())))
+        if key not in cache:
+            cache[key] = fetch(url, params) if params is not None else fetch(url)
+        return cache[key]
+    return get
+
+
 def build(content, now, day, since, client=None, fetch=get_json, tables=None, st=None, stories=None):
     """{"html", "opening", "stats"}. content: the sections built so far ({id: {"title", "html"}}). since: when the last edition was built (UTC).
     tables: {league name: rows}; fetched here when not given. Never raises."""
     stats = {"teams": 0, "running": 0, "opening": False, "stat": False, "usage": {"input": 0, "output": 0}, "log": []}
+    fetch = memo(fetch)                          # Running Stories and Our Picks read the same scoreboards: one fetch each per run
     try:
         rows = your_teams(now, day, since, fetch)
     except Exception:
@@ -335,7 +421,16 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
                 tables[name] = espn.get_table(lg)
             except Exception:
                 pass
-    run_html, items = running((content.get("other-sports") or {}).get("html", ""), tables)
+    try:
+        from kickoff import calledit, rivals
+        derbies = [c for c in calledit.candidates(now, fetch, hours=36) if rivals.rivalry(c["home"], c["away"])][:2]
+    except Exception:
+        derbies = []
+    try:
+        cup = nba_cup_line(day, fetch)
+    except Exception:
+        cup = ""
+    run_html, items = running((content.get("other-sports") or {}).get("html", ""), tables, rows, derbies, cup, day)
     stats.update(teams=len(rows), running=len(items))
     opening, stat, wry = "", "", ""
     if client is not None:
