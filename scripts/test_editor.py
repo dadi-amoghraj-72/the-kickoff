@@ -237,5 +237,10 @@ check("a comeback is a fact for the note: two or more down and not beaten (Inter
       notes7.comeback({"home": {"name": "Frosinone"}, "away": {"name": "Internazionale"}, "home_score": 4, "away_score": 4,
                        "goals": [_g("home"), _g("home"), _g("away"), _g("home"), _g("away"), _g("away"), _g("home"), _g("away")]}) == "Internazionale were 1-3 down and drew 4-4"
       and notes7.comeback({"home": {"name": "A"}, "away": {"name": "B"}, "home_score": 2, "away_score": 0, "goals": [_g("home"), _g("home")]}) is None)
+_gm = lambda s_, mi: {"side": s_, "minute": mi, "player": "x", "own_goal": False, "penalty": False}  # noqa: E731
+check("a comeback from a half-time deficit says so (D, 6 Dec: Palace led 3-0 at half-time)",
+      notes7.comeback({"home": {"name": "Aston Villa"}, "away": {"name": "Crystal Palace"}, "home_score": 3, "away_score": 3,
+                       "goals": [_gm("away", "10'"), _gm("away", "20'"), _gm("away", "45'+2'"), _gm("home", "60'"), _gm("home", "80'"), _gm("home", "90'+5'")]})
+      == "Aston Villa were 0-3 down at half-time and drew 3-3")
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

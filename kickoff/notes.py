@@ -120,10 +120,14 @@ def comeback(m):
     """'Internazionale were 1-4 down and drew 4-4' when a side two or more goals behind at some point did not lose (6 Dec 2026 check: Inter's
     comeback at Frosinone went untold). Goals are in match order; None when there was no such comeback."""
     score, worst = {"home": 0, "away": 0}, {"home": (0, None), "away": (0, None)}
+    half = None                                        # the score at half-time, from the goal minutes ('45'+2'' is still the first half)
     for g in m.get("goals") or []:
         side = g.get("side")
         if side not in score:
             return None
+        mins = re.match(r"\s*(\d+)", str(g.get("minute") or ""))
+        if half is None and mins and int(mins.group(1)) > 45:
+            half = dict(score)
         score[side] += 1
         for me, them in (("home", "away"), ("away", "home")):
             gap = score[them] - score[me]
@@ -136,7 +140,9 @@ def comeback(m):
         gap, at = worst[me]
         if gap >= 2 and final[me] >= final[them]:
             res = "won" if final[me] > final[them] else "drew"
-            return f"{m[me]['name']} were {at} down and {res} {final[me]}-{final[them]}"
+            ht = half if half is not None else dict(score)
+            at_ht = f" at half-time" if f"{ht[me]}-{ht[them]}" == at else ""          # D, 6 Dec: 'Palace led 3-0 at half-time' matters
+            return f"{m[me]['name']} were {at} down{at_ht} and {res} {final[me]}-{final[them]}"
     return None
 
 

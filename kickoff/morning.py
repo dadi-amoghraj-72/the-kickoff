@@ -163,7 +163,7 @@ def teams_html(rows):
         now_rows, rest = rows, []
     more = (f'<details class="ref"><summary>Your other teams ({len(rest)})</summary><ul class="yourteams">{"".join(li(x) for x in rest)}</ul></details>'
             if rest else "")               # D, 2026-12-06 live page: nine teams filled two phone screens; those that played or play today stay open
-    return f'<h3>Your Teams</h3><ul class="yourteams">{"".join(li(x) for x in now_rows)}</ul>{more}'
+    return f'<h3>Teams You Follow</h3><ul class="yourteams">{"".join(li(x) for x in now_rows)}</ul>{more}'
 
 
 # ---- Running Stories ---------------------------------------------------------------------------
@@ -213,13 +213,14 @@ STYLE = ("British English, plain words, a keen fan's breakfast read. Full names 
          "Never say one event caused another unless the facts say so, and never add a count, a date or a 'that night' the facts do not state. "
          "Never name a news outlet or say 'reports'. Use only the facts given; if a fact is not given, leave it out.")
 OPEN_SYS = ("You write the opening of a daily sports digest read over breakfast in Singapore: what a friend would text about last night, in three or four "
-            "sentences, at most 80 words. Lead with what mattered most, then the reader's own teams if they played, then one thing still running or coming "
+            "sentences, at most 80 words. Lead with what mattered most, then the teams the reader follows if they played, then one thing still running or coming "
             "today. What mattered most is the story, not the biggest club: a comeback, a late equaliser or winner, a red card, or something off the pitch "
             "(a protest, a delayed kick-off, a sacking) in 'match_stories' outranks a plain win by a big club. Something off the pitch is rare and always "
             "gets a mention, even in a short clause. Say what happened in your own words. Only "
-            "results that are final; a game still being played has no result yet. On a Monday, sum up the weekend for the reader's teams. "
+            "results that are final; a game still being played has no result yet. On a Monday, sum up the weekend for the teams the reader follows. "
             "Then, separately in 'wry', one dry line (at most 20 words) about the night, never mocking a player or a team's misfortune; leave it empty "
-            "unless something is honestly funny. " + STYLE)
+            "unless something is honestly funny. Never write 'your' before a team: the reader follows these teams but supports none of them "
+            "(D, 6 Dec: not 'your Boston Celtics'). When a comeback started from a half-time deficit, say so ('three down at half-time'). " + STYLE)
 OPEN_SCHEMA = {"type": "object", "properties": {"opening": {"type": "string"}, "wry": {"type": "string"}}, "required": ["opening", "wry"], "additionalProperties": False}
 STAT_SYS = ("From the facts, pick ONE striking number from last night and write one sentence (at most 30 words) that makes it land, e.g. "
             "'Tristan Stubbs and Lhuan-dre Pretorius made 260 of South Africa's 357.' The number must appear in the facts exactly as given (no sums, "
@@ -250,6 +251,8 @@ def _ask(client, system, schema, facts, model, check_text, tries=3, extra=None):
         if ARITHMETIC.search(check_text(obj)):            # 6 Dec 2026 dry run: "40, one more than Cooper Flagg's 38" (two more); no sums or comparisons
             bad.append(f'"{ARITHMETIC.search(check_text(obj)).group(0)}": no comparisons or sums, only the numbers as given')
         bad += (extra(obj) if extra else [])
+        if re.search(r"\b[Yy]our\s+(?:the\s+)?[A-Z]", check_text(obj)):        # D follows teams, supports none (6 Dec: 'your Boston Celtics')
+            bad.append("no 'your' before a team: the reader follows these teams, they are not 'theirs'")
         from kickoff import editor as editor_
         bad += editor_.surname_only(check_text(obj), prompt)       # a person named in full in the facts is named in full (D's rule; 'Mbaye', 6 Dec)
         if not bad:
@@ -264,8 +267,8 @@ def facts_for(content, team_rows, running_items):
     pick = lambda k, n: plain((content.get(k) or {}).get("html", ""))[:n]  # noqa: E731
     return {"big_stuff": pick("big-stuff", 2500), "football": pick("football", 1500), "cricket": pick("cricket", 1500), "nba": pick("nba", 1200),
             "nfl": pick("nfl", 800), "around": pick("other-sports", 1200), "on_today": pick("on-today", 800),
-            "your_teams_last_night": [f"{x['name']}: {x['last']}" for x in team_rows if x["new"]],
-            "your_teams_next": [f"{x['name']}: {x['next']}" for x in team_rows if x["next"] and ("today" in x["next"] or "Playing now" in x["next"])],
+            "followed_teams_last_night": [f"{x['name']}: {x['last']}" for x in team_rows if x["new"]],
+            "followed_teams_next": [f"{x['name']}: {x['next']}" for x in team_rows if x["next"] and ("today" in x["next"] or "Playing now" in x["next"])],
             "running": running_items}
 
 
@@ -376,7 +379,7 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
     if wd == 0:                                      # Monday: the weekend's results of D's teams (D, 2026-12-06)
         rows_w = [x for x in rows if x.get("weekend")]
         if rows_w:
-            special = '<h3>Your Teams\' Weekend</h3><ul class="standouts">' + "".join(f"<li><strong>{r.esc(x['name'])}:</strong> {r.esc('; '.join(x['weekend']))}</li>" for x in rows_w) + "</ul>"
+            special = '<h3>The Weekend, Teams You Follow</h3><ul class="standouts">' + "".join(f"<li><strong>{r.esc(x['name'])}:</strong> {r.esc('; '.join(x['weekend']))}</li>" for x in rows_w) + "</ul>"
     elif wd == 4:                                    # Friday: the weekend ahead for D's teams
         rows_a = [x for x in rows if x.get("ahead")]
         if rows_a:

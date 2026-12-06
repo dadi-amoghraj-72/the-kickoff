@@ -54,7 +54,7 @@ check("nothing to score and no client: no box", calledit.run(None, NOW, DAY, {},
 ed = {"date": "2026-12-06", "headlines": ["a", "b"], "opening": "Chelsea beat Liverpool 3–0. More here.", "your_teams": ["Spurs: W 129–122 at Dallas Mavericks (5 Dec)"]}
 msg = telegram.build_message(ed)
 check("the ping: the date, the opening's first sentence, the headlines, D's teams that played, the link",
-      msg.splitlines()[2] == "Chelsea beat Liverpool 3–0." and "1. a" in msg and "Your teams:" in msg and "• Spurs: W 129–122" in msg and msg.endswith("/editions/2026-12-06/"), msg)
+      msg.splitlines()[2] == "Chelsea beat Liverpool 3–0." and "1. a" in msg and "Teams you follow:" in msg and "• Spurs: W 129–122" in msg and msg.endswith("/editions/2026-12-06/"), msg)
 check("an edition without an opening keeps the old ping", telegram.build_message({"date": "2026-12-06", "headlines": ["a"]}).splitlines()[2] == "1. a")
 
 t = daily.trust_line({"editor": {"applied": [{"add": "x"}, {"add": "y"}, {"drop": "z"}], "rejected": [1]}, "claude": "normal"}, NOW, [], [])

@@ -98,5 +98,6 @@ check("Your Teams: full names, the Bills in and the Steelers out", [t[0] for t i
 check("the opening: scores in gold, the page's bold names in bold (D, 6 Dec)",
       morning.lede_html("Chelsea beat Liverpool 3–0; Spurs won 129–122.", {"f": {"html": "<strong>Chelsea</strong> <strong>Top Scorer:</strong>"}})
       == '<strong>Chelsea</strong> beat Liverpool <span class="hl">3–0</span>; Spurs won <span class="hl">129–122</span>.')
+check("the brief never says 'your' before a team (D, 6 Dec)", "Never write 'your' before a team" in morning.OPEN_SYS and "Teams You Follow" in morning.teams_html(_rows))
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
