@@ -1,8 +1,7 @@
 {
   "closed": [
     "2026-drivers",
-    "2026-constructors",
-    "2026-season"
+    "2026-constructors"
   ],
   "pending": {},
   "reported": [
@@ -12,7 +11,6 @@
     "2026-21-race",
     "2026-22-qualifying",
     "2026-22-race",
-    "2026-23-qualifying",
-    "2026-23-race"
+    "2026-23-qualifying"
   ]
 }
