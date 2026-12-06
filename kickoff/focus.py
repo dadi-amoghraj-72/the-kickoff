@@ -53,8 +53,8 @@ def form(games, team_id, upto=None):
             break
         run += 1
     last5 = results[-5:]
-    return {"last_five_record": f"{last5.count('W')} won, {last5.count('D')} drawn, {last5.count('L')} lost",
-            "unbeaten_run": run}
+    return {"last_five_record_all_competitions": f"{last5.count('W')} won, {last5.count('D')} drawn, {last5.count('L')} lost",
+            "unbeaten_run_all_competitions": run}        # all competitions, said so (7 Dec: "last five league matches" when one was the Champions League)
 
 
 def next_up(upcoming, team_id, today_utc, count=3):

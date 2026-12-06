@@ -97,7 +97,7 @@ def team_line(name, events, record, standing, day, now, since):
     elif future:
         nxt = f"Next: {where(future[0])}, {when_sgt(future[0]['when'], day)}"
     sgt = lambda e: e["when"].astimezone(SGT)  # noqa: E731
-    weekend = [f"{e['result']} {e['us']}\u2013{e['them']} {where(e)}" for e in past if 0 < (day - sgt(e).date()).days <= 3 and sgt(e).weekday() in (5, 6, 0)]
+    weekend = [f"{e['result']} {e['us']}\u2013{e['them']} {where(e)}" for e in past if 0 <= (day - sgt(e).date()).days <= 3 and sgt(e).weekday() in (5, 6, 0)]   # Monday morning's games are Sunday's (7 Dec: the derby and the Jaguars were missing)
     ahead = [f"{where(e)}, {when_sgt(e['when'], day)}" for e in future if 0 <= (sgt(e).date() - day).days <= 3]
     return {"name": name, "dots": dots, "stand": stand, "last": last, "next": nxt,
             "new": bool(past) and past[-1]["when"] >= since, "weekend": weekend, "ahead": ahead, "results": results}
@@ -307,12 +307,15 @@ STAT_SYS = ("From the facts, pick ONE striking number from last night and write 
 STAT_SCHEMA = {"type": "object", "properties": {"big": {"type": "string"}, "unit": {"type": "string"}, "line": {"type": "string"}}, "required": ["big", "unit", "line"], "additionalProperties": False}
 
 
-ARITHMETIC = re.compile(r"\b(?:more|fewer|less|higher|lower) than\b|\btwice\b|\bdouble\b|\bhalf\b(?!-time)|\bcombined\b|\bbetween them\b|\btotal of\b|%|\bper ?cent\b", re.I)
+# 'the second half', 'first-half stoppage time' and 'half-time' are match words, not sums (7 Dec: the opening was refused for "half")
+ARITHMETIC = re.compile(r"\b(?:more|fewer|less|higher|lower) than\b|\btwice\b|\bdouble\b|\bhalf (?:of|as)\b|\bhalved\b|\bcombined\b|\bbetween them\b|\btotal of\b|%|\bper ?cent\b", re.I)
 
 
 def plain(html):
     import html as _h
-    return re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", html or ""))).strip()
+    text = re.sub(r"</(?:p|li|h\d|td|tr|div|ul|table)>", " · ", html or "")      # blocks stay apart: '12 Dec' then 'Gukesh' is not a person 'Dec Gukesh' (7 Dec)
+    text = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
+    return re.sub(r"\s*·(?:\s*·)+", " ·", text).strip(" ·")
 
 
 def _ask(client, system, schema, facts, model, check_text, tries=3, extra=None, clubs=()):
@@ -333,7 +336,7 @@ def _ask(client, system, schema, facts, model, check_text, tries=3, extra=None, 
         if re.search(r"\b[Yy]our\s+(?:the\s+)?[A-Z]", check_text(obj)):        # D follows teams, supports none (6 Dec: 'your Boston Celtics')
             bad.append("no 'your' before a team: the reader follows these teams, they are not 'theirs'")
         from kickoff import editor as editor_
-        bad += editor_.surname_only(check_text(obj), prompt, clubs)  # clubs from the tables are not people ('Brentford', 6 Dec); a person named in full in the facts is named in full (D's rule; 'Mbaye', 6 Dec)
+        bad += editor_.surname_only(check_text(obj), json.dumps(facts, ensure_ascii=False), clubs)   # the facts, never a retry's own refusal text  # clubs from the tables are not people ('Brentford', 6 Dec); a person named in full in the facts is named in full (D's rule; 'Mbaye', 6 Dec)
         if not bad:
             return obj, usage, log
         log.append("; ".join(bad))

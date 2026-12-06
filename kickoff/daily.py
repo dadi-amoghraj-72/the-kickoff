@@ -239,7 +239,7 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         if mo["opening"]:
             edition_opening = mo["opening"]
         elif client is not None:                                 # never silent (D): the opening was refused or never came back
-            problems.append("the morning: no opening (" + ("; ".join(mo["stats"].get("log", [])[-2:]) or "no reason logged")[:200] + ")")
+            problems.append("the morning: no opening (" + ("; ".join(x for x in mo["stats"].get("log", []) if x.startswith("opening"))[-300:] or "no reason logged") + ")")   # its own reasons, not Watch Tonight's (7 Dec)
         if client is not None and not mo["stats"].get("stat"):     # nor Stat Of The Night (6 Dec: it vanished with no trace)
             problems.append("the morning: no Stat Of The Night (" + ("; ".join(x for x in mo["stats"].get("log", []) if x.startswith("stat"))[-300:] or "no reason logged") + ")")
     except Exception as e:

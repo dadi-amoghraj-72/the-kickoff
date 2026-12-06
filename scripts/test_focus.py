@@ -47,12 +47,12 @@ check("Champions League and cup games are included, not just the league",
 
 # ---- Form (worked out by hand from the real fixture list) ----
 fm = focus.form(games, "359")
-check("unbeaten run is 7 (since the 3-0 loss at Brighton on 19 Sep)", fm["unbeaten_run"] == 7, fm)
-check("last five: 3 won, 2 drawn, 0 lost", fm["last_five_record"] == "3 won, 2 drawn, 0 lost", fm)
+check("unbeaten run is 7 (since the 3-0 loss at Brighton on 19 Sep)", fm["unbeaten_run_all_competitions"] == 7, fm)
+check("last five: 3 won, 2 drawn, 0 lost", fm["last_five_record_all_competitions"] == "3 won, 2 drawn, 0 lost", fm)
 friendly_loss = {"id": "x", "kickoff": "2026-11-01T20:00Z", "competition": "2026 Club Friendly", "completed": True,
                  "home": {"id": "359"}, "away": {"id": "9"}, "home_score": 0, "away_score": 3}
-check("a lost friendly does not break the unbeaten run", focus.form(games + [friendly_loss], "359")["unbeaten_run"] == 7)
-check("form 'up to' an earlier game ignores later results", focus.form(games, "359", upto=games[7])["unbeaten_run"] < 7)
+check("a lost friendly does not break the unbeaten run", focus.form(games + [friendly_loss], "359")["unbeaten_run_all_competitions"] == 7)
+check("form 'up to' an earlier game ignores later results", focus.form(games, "359", upto=games[7])["unbeaten_run_all_competitions"] < 7)
 
 # ---- This edition's result ----
 tables = {}

@@ -84,6 +84,9 @@ evs = morning.parse_events({"events": [ev(1, "2026-12-05T12:00Z", "post", 100, 9
                                        ev(4, "2026-12-08T12:00Z", "pre")]}, "20")
 row = morning.team_line("76ers", evs, "", "", MON, datetime(2026, 12, 7, 0, 0, tzinfo=timezone.utc), NOW)
 check("Monday special: the weekend's results (Saturday and Sunday in Singapore), not Thursday's", row["weekend"] == ["W 100–90 v Atlanta Hawks", "L 90–100 v Atlanta Hawks"], row["weekend"])
+mon = morning.parse_events({"events": [ev(5, "2026-12-06T21:30Z", "post", 1, 1)]}, "20")
+check("Monday special: a game played on Monday morning in Singapore (Sunday in Europe or the US) is in the weekend box (7 Dec: the derby was missing)",
+      morning.team_line("Arsenal", mon, "", "", MON, datetime(2026, 12, 7, 0, 0, tzinfo=timezone.utc), NOW)["weekend"] == ["D 1–1 v Atlanta Hawks"])
 check("Friday special: the games in the next three days", row["ahead"] == ["v Atlanta Hawks, tomorrow 8pm"], row["ahead"])
 
 print(f"\n{sum(results)} of {len(results)} passed")

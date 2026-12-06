@@ -244,5 +244,29 @@ check("a comeback from a half-time deficit says so (D, 6 Dec: Palace led 3-0 at 
       == "Aston Villa were 0-3 down at half-time and drew 3-3")
 check("the editor never drops a table place, a drop with no real reason, or one its flags call a mistake (6 Dec dry run)",
       editor.TABLE_PLACE.search("United are 18th on 11 points.") and editor.MISTAKE.search("I listed e7 in drop by mistake; it should be kept") and "the-morning" in editor.KEEP_SECTIONS)
+import json  # noqa: E402
+from kickoff import morning as morning7  # noqa: E402
+_src7 = json.dumps({"nba": morning7.plain("<p>Sun 6 Dec</p><p>Phoenix (W11) Suns 110–121 Houston Rockets</p><h3>Standouts</h3><li>Alperen Sengun (HOU): 35 pts</li>"),
+                    "around": morning7.plain("<h3>Chess World Championship</h3><p>Geneva · 24 Nov – 12 Dec</p><p>Gukesh 4 – 6 Sindarov</p>")}, ensure_ascii=False)
+check("7 Dec: labels and dates next to a name are not first names (the opening, Stat and Watch Tonight were all refused)",
+      editor.surname_only("Alperen Sengun had 35 points as the Houston Rockets beat the Phoenix Suns.", _src7) == []
+      and editor.surname_only("Gukesh must win game 11 of the World Championship.", _src7) == []
+      and editor.surname_only("Sunderland's Trai Hume scored the penalty.", "But Trai Hume scored.") == [], _src7)
+check("7 Dec: a real surname alone is still caught, also before a full stop",
+      editor.surname_only("Sengun scored 35.", _src7) != [] and editor.surname_only("The penalty was scored by Mbaye. Lazio won.", "Ibrahim Mbaye scored. Lazio won.") != [])
+_P7 = {"Carnell Tate": ["Titans", "Tennessee"]}
+check("7 Dec: a second mention after the full name is fine; a surname alone is not",
+      editor.team_problems("The Titans' Carnell Tate scored on the opening play, and Tate had 174 yards by halftime.", _P7) == []
+      and editor.team_problems("Tate had 174 yards for the Titans.", _P7) != [])
+check("7 Dec: 'down to ten men' is a red card, not a table move", not any("table move" in x for x in notes7.check_note(
+      "Atlético Madrid, down to ten men, are fourth on 34 points.", {"home": "Atlético Madrid", "table": {"Atlético Madrid": {"position": 4, "points": 34}}})))
+check("7 Dec: 'second half' and 'first-half stoppage time' pass the sums guard; 'half of' and 'twice' do not",
+      bool(not morning7.ARITHMETIC.search("Newcastle went down to ten men in first-half stoppage time and lost it in the second half at half-time.")
+      and morning7.ARITHMETIC.search("he scored half of their points") and morning7.ARITHMETIC.search("twice as many")))
+from kickoff import football as football7  # noqa: E402
+_f7 = {"competition": "Premier League", "home": "Newcastle United", "away": "Sunderland", "final_score": "0-1", "key_events": ["45'+6' Red Card: Amar Dedic (Newcastle United)"],
+       "goals": [{"minute": "45'+5'", "scorer": "Trai Hume", "for": "Sunderland", "type": "penalty"}]}
+check("7 Dec: a match story names the scorers in full, so the opening can too", "goals by Trai Hume" in football7.story_line(_f7), football7.story_line(_f7))
+check("a match with nothing to tell still has no story line", football7.story_line({**_f7, "key_events": []}) == "")
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

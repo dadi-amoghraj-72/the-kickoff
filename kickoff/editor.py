@@ -289,6 +289,9 @@ def check_add(text, src, titles=""):
     return notes.check_note(plain, {"facts": src, "titles": titles})
 
 
+NOT_FIRST_NAMES = set("Jan Feb Mar Apr Jun Jul Aug Sep Sept Oct Nov Dec Mon Tue Wed Thu Fri Sat Sun But And The Then So Yet Or".split())   # '12 Dec Gukesh', 'But Trai Hume' (7 Dec)
+
+
 SUFFIX = re.compile(r"\s+(?:Jr\.?|Sr\.?|II|III|IV)$")
 
 
@@ -303,12 +306,12 @@ def surname_only(text, src, clubs=()):
     firsts, name = {}, r"[A-Z][a-zà-ÿ'’]+(?:-[A-Z][a-zà-ÿ'’]+)?"           # a name has small letters ('LEC Napoli' is a code and a club)
     skip = CLUB_WORDS | set(clubs)
     for f_, l_ in re.findall(rf"(?<![\w-])({name}) ({name})(?![\w-])", src or ""):
-        if l_ not in skip and f_ not in skip:
+        if l_ not in skip and f_ not in skip and f_ not in NOT_FIRST_NAMES:
             firsts.setdefault(l_, set()).add(f_)
     out = []
     for m in re.finditer(r"(?<![\w-])([A-Z][\wà-ÿ'’-]+)(?![\w-])", text):
         w = m.group(1).rstrip("'’s") if m.group(1).endswith(("'s", "’s")) else m.group(1)
-        if w not in firsts:
+        if w not in firsts or re.match(r" [A-ZÀ-ÞŠŞŽČĆ]", text[m.end():]):       # 'Trai Hume', 'Phoenix Suns', 'World Championship': the start of a longer name (7 Dec)
             continue
         before = text[:m.start()].rstrip().rsplit(" ", 1)[-1] if text[:m.start()].strip() else ""
         if before not in firsts[w] and not any(f"{f_} {w}" in text for f_ in firsts[w]):      # a second mention after the full name is fine
@@ -333,6 +336,8 @@ def team_problems(text, players):
             if not match:
                 if first or len(people) > 1:
                     continue                                     # another person of that surname, or one we cannot tell apart
+                if people[0][1] in text[:m.start()]:
+                    continue                                     # a second mention after the full name ('Carnell Tate ... and Tate had', 7 Dec)
                 out.append(f'"{last}" alone: write the full name, {people[0][1]}')
                 match = people
             full = match[0][0]

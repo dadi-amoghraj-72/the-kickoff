@@ -52,7 +52,7 @@ SCHEMA = {"type": "object", "properties": {"notes": {"type": "array", "items": {
 # Words that claim a table movement or continuity. They need a "position_before" in the facts to be true.
 MOVEMENT = re.compile(r"\b(stay(?:s|ed)?|remain(?:s|ed)?|climb(?:s|ed|ing)?|ris(?:e|es|en|ing)|rose|jump(?:s|ed)?|"
                       r"drop(?:s|ped)?|fall(?:s|en)?|fell|slip(?:s|ped)?|leapfrog\w*|overtak\w*|overtook|"
-                      r"(?:up|down) to|(?:up|down) from|unchanged|still|again)\b", re.I)
+                      r"(?:up|down) to(?! (?:ten|nine|eight|10|9|8) men)|(?:up|down) from|unchanged|still|again)\b", re.I)   # "down to ten men" is a red card, not a table move (7 Dec: Atlético v Betis lost its note)
 
 # A movement word only matters when the sentence is about the table or a position ("fell behind" is a match event).
 TABLE_TALK = re.compile(r"\b(table|position|positions|placed|ranked|ranking|top|bottom|points|first|second|third|fourth|fifth|"

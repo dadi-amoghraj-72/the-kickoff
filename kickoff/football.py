@@ -88,6 +88,9 @@ def story_line(f):
     reds = [k for k in f.get("key_events") or [] if "Red Card" in k]
     if reds:
         bits.append(reds[0].split(": ", 1)[-1])
+    scorers = list(dict.fromkeys(g["scorer"] for g in f.get("goals") or [] if g.get("scorer") and g["scorer"] != "Unknown"))
+    if bits and scorers:
+        bits.append("goals by " + ", ".join(scorers))    # full names, so the opening never says 'Hume' alone (7 Dec trial)
     return f"{f['competition']}: {f['home']} {f['final_score']} {f['away']}: " + "; ".join(bits) if bits else ""
 
 
