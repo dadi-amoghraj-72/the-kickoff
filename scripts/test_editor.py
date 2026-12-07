@@ -268,5 +268,21 @@ _f7 = {"competition": "Premier League", "home": "Newcastle United", "away": "Sun
        "goals": [{"minute": "45'+5'", "scorer": "Trai Hume", "for": "Sunderland", "type": "penalty"}]}
 check("7 Dec: a match story names the scorers in full, so the opening can too", "goals by Trai Hume" in football7.story_line(_f7), football7.story_line(_f7))
 check("a match with nothing to tell still has no story line", football7.story_line({**_f7, "key_events": []}) == "")
+# 8 Dec 2026
+check("8 Dec: a team nickname after a headline adjective is not a person ('Woeful Chargers')",
+      editor.surname_only("The Los Angeles Chargers fired Mike McDaniel.", "NFL: Woeful Chargers fire OC Mike McDaniel") == [])
+_P8 = {"Darnell Washington": ["Steelers", "Pittsburgh"], "Anthony Davis": ["Wizards", "Washington"]}
+check("8 Dec: a city that is also a surname ('led Washington') is the team, not Darnell Washington",
+      editor.team_problems("The Wizards' Anthony Davis led Washington to its first win.", _P8) == []
+      and editor.team_problems("Washington caught two passes for the Texans.", {"Darnell Washington": ["Steelers", "Pittsburgh"]}) != [])
+_secs8 = [{"id": "football", "html": '<h3>Serie A</h3><p data-e="e1">Venezia 2–1 Sassuolo</p>'},
+          {"id": "other-sports", "html": '<h3>Swimming</h3><p data-e="e2">Short-course World Championships, Beijing · day 8</p>'}]
+_w8 = {"e1": 0, "e2": 1}
+check("8 Dec: a football sentence is never put under the swimming line (no name of it in that section)",
+      editor._add([dict(x) for x in _secs8], _w8, {"where": "e2", "text": "Football: Sassuolo's Kieron Bowie was sent off in the 18th minute."}) is False)
+_s8 = [dict(x) for x in _secs8]
+check("8 Dec: under its own game it goes in, without the 'Football:' label",
+      editor._add(_s8, _w8, {"where": "e1", "text": "Football: Sassuolo's Kieron Bowie was sent off in the 18th minute."})
+      and "Sassuolo 2" not in _s8[0]["html"] and "Football:" not in _s8[0]["html"] and "Kieron Bowie" in _s8[0]["html"], _s8[0]["html"])
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

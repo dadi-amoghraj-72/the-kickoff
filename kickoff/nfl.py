@@ -548,7 +548,8 @@ def _plain(text):
 
 def plain_play(text):
     """ESPN's play shorthand in plain English (D, 2026-11-30): 'Myles Price 99 Yd Kickoff Return' -> 'Myles Price 99-yard kickoff return'."""
-    return re.sub(r"\b(\d+) Yd ((?:[A-Z][a-z]+ ?){1,3})", lambda m: f"{m.group(1)}-yard {m.group(2).strip().lower()}" + (" " if m.group(2).endswith(" ") else ""), text)
+    return re.sub(r"\b(\d+) Yd ((?:(?:rush|run|pass|kickoff|punt|return|interception|fumble|field|goal|reception|recovery|blocked|kick) ?)+)",
+                  lambda m: f"{m.group(1)}-yard {m.group(2).strip().lower()}" + (" " if m.group(2).endswith(" ") else ""), text, flags=re.I)   # 8 Dec: '91 Yd pass from Kedon Slovis' (lower-case 'pass')
 
 
 def game_highlights(games, boxes, limit=5):

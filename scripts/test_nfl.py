@@ -634,5 +634,7 @@ kh = nfl.key_games_html(KG, {"seeds": {"BUF": 2, "NE": 6}})
 check("Key Games html: a heading, kickoff in Singapore time (Sunday 1pm ET is Mon 2am SGT), the Jaguars in bold, no YTP", "<h4>Key Games</h4>" in kh and "Mon 2am SGT" in kh and "<strong>Team JAX</strong>" in kh and "YTP" not in kh, kh[:300])
 check("Monday's line: Sunday and Monday night in one sentence", nfl.still_to_play(KG[6:]) == '<p class="muted">Still to play: Sunday Night Football, Team GB at Team CHI (Mon 9:20am); Monday Night Football, Team MIA at Team NYJ (Tue 9:15am).</p>', nfl.still_to_play(KG[6:]))
 
+check("8 Dec: lower-case play words are plain English too", nfl.plain_play("Reggie Virgil 91 Yd pass from Kedon Slovis") == "Reggie Virgil 91-yard pass from Kedon Slovis"
+      and nfl.plain_play("Myles Price 99 Yd Kickoff Return") == "Myles Price 99-yard kickoff return", nfl.plain_play("Reggie Virgil 91 Yd pass from Kedon Slovis"))
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

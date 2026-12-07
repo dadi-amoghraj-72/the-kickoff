@@ -80,7 +80,7 @@ The first section (rail icon: a newspaper), read in about a minute:
 - **Running Stories:** the chess World Championship score (from our own match table) and each big league's leader and gap ("Arsenal top on 30, four clear of Manchester City"; games in hand).
 - **Stat Of The Night:** one number from the night in a **callout box** (solid gold border, faint gold tint; at most three boxes a day: Stat Of The Night, Watch Tonight, Called It?). The number must be in the facts as given.
 - **Watch Tonight:** a callout at the top of On Today: one of today's lines and why, checked the same way.
-- **Key Overnight Scores** are bare scorelines; the editor never adds a sentence there or in The Morning.
+- **Key Overnight Scores** are bare scorelines; the editor never adds a sentence there or in The Morning. An added sentence goes in the section of its own game: code refuses one none of whose names is in that section, and drops a leading "Football:" label (8 Dec).
 - **Context before results** (`kickoff/context.py`): swimming and athletics results of one event sit under one line. The first time the event appears, its Wikipedia summary (the page must name the city and the year; tense put right); after that "World Championships, Beijing · day 5 of 6". A swimmer's country is shown.
 
 ## 5. The Big Stuff and the Telegram ping

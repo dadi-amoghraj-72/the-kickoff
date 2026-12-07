@@ -168,5 +168,12 @@ check("a puck-and-stick icon is on the rail for the NHL section", "hockey: {" in
 crowd = [fixtures.fixture("football", "PL", f"Premier League: A{i} v B{i}", now + timedelta(hours=i + 1), 40 + i, True, "knockout") for i in range(4)]
 check("Don't Miss keeps the chess game even when four bigger games compete", any(f["sport"] == "chess" for f in ontoday.dont_miss(crowd + got)) and len(ontoday.dont_miss(crowd + got)) == 3)
 
+from kickoff import morning as morning8, notes as notes8  # noqa: E402
+check("8 Dec: trailing backticks after a bracket are cleaned, not refused", morning8.tidy("the 30–17 win.} ```") == "the 30–17 win.")
+check("8 Dec: 'came back from 15 points down to beat' is not a table move", not any("table move" in x for x in notes8.check_note(
+      "The Arizona Cardinals came back from 15 points down to beat the Philadelphia Eagles 39–38.", {"facts": "Arizona Cardinals 39 Philadelphia Eagles 38 15 points"})))
+check("8 Dec: 'down to fifth on 30 points' with no previous place is still a table move", any("table move" in x for x in notes8.check_note(
+      "Betis are down to fifth on 30 points.", {"facts": "Betis fifth 30 points"})))
+check("8 Dec: Watch Tonight is told to name people as the facts do", "never adding a name from memory" in morning8.WATCH_SYS)
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)

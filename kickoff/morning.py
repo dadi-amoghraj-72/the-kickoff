@@ -356,7 +356,7 @@ JUNK = re.compile(r"</?\w+\s*/?>|[{}\[\]]|\bplaceholder\b|\bundefined\b|\bNone\b
 
 def tidy(text):
     """A reply's text without stray tags, or brackets and quotes left at its ends."""
-    return re.sub(r"\s*</?\w+\s*/?>\s*", " ", text).strip().strip("{}[]\"").strip()
+    return re.sub(r"\s*</?\w+\s*/?>\s*", " ", text).strip().strip("{}[]\"`\n\t ").strip()     # 8 Dec: '30–17.} ```' cost a try
 
 
 def _ask(client, system, schema, facts, model, piece, tries=3, ctx=None):
@@ -394,7 +394,8 @@ def facts_for(content, team_rows, running_items):
 
 
 WATCH_SYS = ("From today's list (Singapore times), pick ONE event a keen fan should watch and say why in one sentence of at most 25 words, using only the "
-             "facts given (the tables and running stories say what is at stake). Copy the event exactly as listed into 'pick'. " + STYLE)
+             "facts given (the tables and running stories say what is at stake). Copy the event exactly as listed into 'pick'. Name every person exactly as "
+             "the facts name them, never adding a name from memory (8 Dec: 'Gukesh Dommaraju' three times, when the facts say 'Gukesh'). " + STYLE)
 WATCH_SCHEMA = {"type": "object", "properties": {"pick": {"type": "string"}, "why": {"type": "string"}}, "required": ["pick", "why"], "additionalProperties": False}
 
 

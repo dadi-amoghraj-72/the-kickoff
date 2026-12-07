@@ -217,6 +217,9 @@ def _add(sections, where, item):
     i = where.get(w)
     if i is None or sections[i].get("id") in ("big-stuff", "the-morning"):   # Key Overnight Scores are bare scorelines; The Morning tells the story (D, 2026-12-06)
         return False
+    text = SPORT_LABEL.sub("", text)                    # 'Football: ...' is a Major Events line; under a game it reads without the label
+    if not in_section(text, sections[i]["html"]):
+        return False
     h = sections[i]["html"]
     m = re.search(rf'<(li|p)[^>]*data-e="{w}"[^>]*>(.*?)</\1>', h, re.S)
     if not m:
@@ -242,6 +245,18 @@ def _add(sections, where, item):
         return True
     sections[i] = {**sections[i], "html": h[:m.end()] + f'<li class="ednote">{r.esc(text)}</li>' + h[m.end():]}
     return True
+
+
+SPORT_LABEL = re.compile(r"^[A-Z][A-Za-z ]{1,20}:\s+")
+NOT_NAMES = {"After", "When", "With", "From", "This", "That", "Their", "There", "Then", "Before", "While"}
+
+
+def in_section(text, section_html):
+    """A sentence goes in the section of its own game: at least one of its names (a capitalised word of four or more letters) is in that section.
+    8 Dec 2026: 'Sassuolo's Kieron Bowie was sent off' was put under the swimming line in Around The Sporting World."""
+    names = {re.sub(r"['’]s?$", "", w) for w in re.findall(r"[A-Z][\w'’-]{3,}", text)} - NOT_NAMES
+    page = _html.unescape(re.sub(r"<[^>]+>", " ", section_html))      # cells run together without a space ('Lecce1–2Atalanta')
+    return any(re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-])", page) for n in names)
 
 
 def _set_stars(sections, chosen):
@@ -298,6 +313,11 @@ SUFFIX = re.compile(r"\s+(?:Jr\.?|Sr\.?|II|III|IV)$")
 CLUB_WORDS = set("""United City Town Albion Hotspur Forest Villa Palace Rovers Wanderers Athletic Rangers County Madrid Munich Milan Rome Roma Leverkusen
 Dortmund Sociedad Vallecano Betis Bilbao Vigo Celta Saint-Germain Wednesday Argyle Orient Alexandra Park Lane Road Trafford Stadium Bridge Arena Cup League
 Premier Grand Prix Open Masters Championship Bay Kings Knights Sixers Thunder Clippers Lakers Spurs Mavericks Hawks Pistons Celtics Bears Steelers Jaguars""".split())
+US_TEAMS = set("""Cardinals Falcons Ravens Bills Panthers Bears Bengals Browns Cowboys Broncos Lions Packers Texans Colts Jaguars Chiefs Raiders Chargers Rams
+Dolphins Vikings Patriots Saints Giants Jets Eagles Steelers 49ers Seahawks Buccaneers Titans Commanders Hawks Celtics Nets Hornets Bulls Cavaliers Mavericks
+Nuggets Pistons Warriors Rockets Pacers Clippers Lakers Grizzlies Heat Bucks Timberwolves T-Wolves Pelicans Knicks Thunder Magic 76ers Sixers Suns Blazers
+Kings Spurs Raptors Jazz Wizards""".split())   # 8 Dec: 'Woeful Chargers' in a headline read as first name + surname; the opening then printed 'the Woeful Chargers'
+CLUB_WORDS |= US_TEAMS
 
 
 def surname_only(text, src, clubs=()):
@@ -325,6 +345,7 @@ def team_problems(text, players):
     ('Ray Allen' when the box score has Josh Allen) is someone else."""
     out = []
     by_last = {}
+    team_words = {w for ws in players.values() for w in ws}     # 'led Washington' is the Wizards' city, not Darnell Washington (8 Dec: a true sentence refused)
     for full in players:
         base = SUFFIX.sub("", full)
         if " " in base:
@@ -334,7 +355,7 @@ def team_problems(text, players):
             first = m.group(1).strip()
             match = [(f, b) for f, b in people if b.split(" ")[0] == first or b == f"{first} {last}".strip()]
             if not match:
-                if first or len(people) > 1:
+                if first or len(people) > 1 or last in team_words:
                     continue                                     # another person of that surname, or one we cannot tell apart
                 if people[0][1] in text[:m.start()]:
                     continue                                     # a second mention after the full name ('Carnell Tate ... and Tate had', 7 Dec)
@@ -420,7 +441,7 @@ def apply(edition, obj, sections, where, wire_items, cands):
         elif _add(sections, where, a):
             rec["applied"].append({"add": a["text"], "where": a["where"], "why": a.get("why", "")})
         else:
-            rec["rejected"].append({"add": a.get("text"), "why": f"no place {a.get('where')}"})
+            rec["rejected"].append({"add": a.get("text"), "why": f"no place {a.get('where')}, or none of its names is in that section"})
     return sections, rec
 
 
