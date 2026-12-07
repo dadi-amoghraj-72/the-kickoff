@@ -300,6 +300,9 @@ OPEN_SYS = ("You write the opening of a daily sports digest read over breakfast 
             "Then, separately in 'wry', one dry line (at most 20 words) about the night, never mocking a player or a team's misfortune; leave it empty "
             "unless something is honestly funny. Never write 'your' before a team: the reader follows these teams but supports none of them "
             "(D, 6 Dec: not 'your Boston Celtics'). When a comeback started from a half-time deficit, say so ('three down at half-time'). " + STYLE)
+OPEN_SYS += (" Name every person exactly as the facts name them: their full name when the facts give it, and only the surname when the facts give "
+             "only that; never add a first name from memory (7 Dec: 'Gabriel' and 'Mohammed' were refused and the edition went out without an opening). "
+             "Never say a team stays, climbs or drops in a table unless the facts give both places.")
 OPEN_SCHEMA = {"type": "object", "properties": {"opening": {"type": "string"}, "wry": {"type": "string"}}, "required": ["opening", "wry"], "additionalProperties": False}
 STAT_SYS = ("From the facts, pick ONE striking number from last night and write one sentence (at most 30 words) that makes it land, e.g. "
             "'Tristan Stubbs and Lhuan-dre Pretorius made 260 of South Africa's 357.' The number must appear in the facts exactly as given (no sums, "
@@ -448,7 +451,7 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
         facts = facts_for(content, rows, items)
         if stories:
             facts["match_stories"] = stories[:15]              # what made each match: a comeback, the report's headline, a red card
-        got, u, log = _ask(client, OPEN_SYS, OPEN_SCHEMA, {**facts, "length": None}, settings.OVERVIEW_MODEL, lambda o: o["opening"], clubs=club_words)
+        got, u, log = _ask(client, OPEN_SYS, OPEN_SCHEMA, {**facts, "length": None}, settings.OVERVIEW_MODEL, lambda o: o["opening"], tries=4, clubs=club_words)
         stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
         stats["log"] += [f"opening: {x}" for x in log]
         if got and got["opening"].strip():
