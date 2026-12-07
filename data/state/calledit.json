@@ -9,6 +9,16 @@
       "path": "basketball/nba",
       "pick": "Indiana Pacers",
       "why": "Indiana plays at home, which is the one edge the underdog has here, while Miami must travel for this game."
+    },
+    {
+      "date": "2026-12-08",
+      "fav": "Seattle Seahawks",
+      "game": "Dallas Cowboys at Seattle Seahawks",
+      "id": "401873108",
+      "kind": "underdog",
+      "path": "football/nfl",
+      "pick": "Dallas Cowboys",
+      "why": "Dallas is the underdog, but the NFL's single-game variance is high, and the Cowboys sit at 5-7 against Seattle's 6-5, so the Seahawks' edge is modest in a one-game sample."
     }
   ],
   "rivalry": [

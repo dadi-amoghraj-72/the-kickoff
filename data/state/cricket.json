@@ -1,420 +1,5 @@
 {
   "cards": {
-    "1988bf46-6ee2-4af0-88e5-559ae4b89a76": {
-      "innings": [
-        {
-          "batting": [
-            {
-              "b": 17,
-              "fours": 1,
-              "mark": "",
-              "name": "Katie Mack",
-              "out": "c †Jones b Day",
-              "r": 12,
-              "sixes": 0,
-              "sr": 70.58
-            },
-            {
-              "b": 15,
-              "fours": 1,
-              "mark": "(c) †",
-              "name": "Beth Mooney",
-              "out": "c †Jones b DR Gibson",
-              "r": 17,
-              "sixes": 0,
-              "sr": 113.33
-            },
-            {
-              "b": 13,
-              "fours": 2,
-              "mark": "",
-              "name": "Sophie Devine",
-              "out": "c Sutherland b Dean",
-              "r": 11,
-              "sixes": 0,
-              "sr": 84.61
-            },
-            {
-              "b": 5,
-              "fours": 2,
-              "mark": "",
-              "name": "Freya Kemp",
-              "out": "c †Jones b McKenna",
-              "r": 10,
-              "sixes": 0,
-              "sr": 200.0
-            },
-            {
-              "b": 4,
-              "fours": 0,
-              "mark": "",
-              "name": "Mikayla Hinkley",
-              "out": "lbw b Day",
-              "r": 3,
-              "sixes": 0,
-              "sr": 75.0
-            },
-            {
-              "b": 4,
-              "fours": 0,
-              "mark": "",
-              "name": "Chloe Piparo",
-              "out": "c †Jones b ML Gibson",
-              "r": 1,
-              "sixes": 0,
-              "sr": 25.0
-            },
-            {
-              "b": 6,
-              "fours": 0,
-              "mark": "",
-              "name": "Fatima Sana",
-              "out": "c Day b ML Gibson",
-              "r": 1,
-              "sixes": 0,
-              "sr": 16.66
-            },
-            {
-              "b": 17,
-              "fours": 2,
-              "mark": "",
-              "name": "Chloe Ainsworth",
-              "out": "b Dean",
-              "r": 16,
-              "sixes": 0,
-              "sr": 94.11
-            },
-            {
-              "b": 21,
-              "fours": 2,
-              "mark": "",
-              "name": "Alana King",
-              "out": "run out (Sutherland)",
-              "r": 18,
-              "sixes": 0,
-              "sr": 85.71
-            },
-            {
-              "b": 16,
-              "fours": 0,
-              "mark": "",
-              "name": "Lilly Mills",
-              "out": "not out",
-              "r": 13,
-              "sixes": 0,
-              "sr": 81.25
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Amy Edgar",
-              "out": "not out",
-              "r": 1,
-              "sixes": 0,
-              "sr": 50.0
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 6.0,
-              "m": 0,
-              "name": "Kim Garth",
-              "nb": 0,
-              "o": 3.0,
-              "r": 18,
-              "w": 0,
-              "wd": 2
-            },
-            {
-              "eco": 6.66,
-              "m": 0,
-              "name": "Annabel Sutherland",
-              "nb": 0,
-              "o": 3.0,
-              "r": 20,
-              "w": 0,
-              "wd": 1
-            },
-            {
-              "eco": 7.25,
-              "m": 0,
-              "name": "Charlie Dean",
-              "nb": 0,
-              "o": 4.0,
-              "r": 29,
-              "w": 2,
-              "wd": 0
-            },
-            {
-              "eco": 4.25,
-              "m": 0,
-              "name": "Sophie Day",
-              "nb": 0,
-              "o": 4.0,
-              "r": 17,
-              "w": 2,
-              "wd": 1
-            },
-            {
-              "eco": 9.0,
-              "m": 0,
-              "name": "Rhys McKenna",
-              "nb": 0,
-              "o": 2.0,
-              "r": 18,
-              "w": 1,
-              "wd": 1
-            },
-            {
-              "eco": 3.0,
-              "m": 0,
-              "name": "Dani Gibson",
-              "nb": 0,
-              "o": 1.0,
-              "r": 3,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 3.33,
-              "m": 0,
-              "name": "Maisy Gibson",
-              "nb": 0,
-              "o": 3.0,
-              "r": 10,
-              "w": 2,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "Melbourne Stars Women",
-          "dnb": [],
-          "extras": {
-            "lb": 4,
-            "pen": 5,
-            "total": 21,
-            "w": 12
-          },
-          "fow": "1-37 (Mack, 4.2), 2-55 (Mooney, 6.4), 3-70 (Kemp, 7.6), 4-70 (Devine, 8.2), 5-74 (Hinkley, 9.2), 6-75 (Sana, 10.2), 7-76 (Piparo, 10.6), 8-96 (Ainsworth, 15.2), 9-121 (King, 19.1)",
-          "label": "",
-          "overs": 20.0,
-          "runs": 124,
-          "team": "Perth Scorchers Women",
-          "wickets": 9
-        },
-        {
-          "batting": [
-            {
-              "b": 1,
-              "fours": 0,
-              "mark": "",
-              "name": "Rhys McKenna",
-              "out": "c †Mooney b Ainsworth",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 36,
-              "fours": 3,
-              "mark": "(c)",
-              "name": "Meg Lanning",
-              "out": "c Sana b Edgar",
-              "r": 41,
-              "sixes": 1,
-              "sr": 113.88
-            },
-            {
-              "b": 16,
-              "fours": 3,
-              "mark": "†",
-              "name": "Amy Jones",
-              "out": "c Ainsworth b Devine",
-              "r": 18,
-              "sixes": 0,
-              "sr": 112.5
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Annabel Sutherland",
-              "out": "c Ainsworth b Devine",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 4,
-              "fours": 0,
-              "mark": "",
-              "name": "Naomi Stalenberg",
-              "out": "c & b King",
-              "r": 1,
-              "sixes": 0,
-              "sr": 25.0
-            },
-            {
-              "b": 18,
-              "fours": 0,
-              "mark": "",
-              "name": "Charlie Dean",
-              "out": "st †Mooney b Devine",
-              "r": 13,
-              "sixes": 0,
-              "sr": 72.22
-            },
-            {
-              "b": 11,
-              "fours": 1,
-              "mark": "",
-              "name": "Dani Gibson",
-              "out": "c †Mooney b Devine",
-              "r": 8,
-              "sixes": 0,
-              "sr": 72.72
-            },
-            {
-              "b": 13,
-              "fours": 0,
-              "mark": "",
-              "name": "Georgia Prestwidge",
-              "out": "c Kemp b Mills",
-              "r": 13,
-              "sixes": 1,
-              "sr": 100.0
-            },
-            {
-              "b": 4,
-              "fours": 1,
-              "mark": "",
-              "name": "Kim Garth",
-              "out": "lbw b King",
-              "r": 6,
-              "sixes": 0,
-              "sr": 150.0
-            },
-            {
-              "b": 5,
-              "fours": 0,
-              "mark": "",
-              "name": "Maisy Gibson",
-              "out": "b King",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 0,
-              "fours": 0,
-              "mark": "",
-              "name": "Sophie Day",
-              "out": "not out",
-              "r": 0,
-              "sixes": 0,
-              "sr": null
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 5.0,
-              "m": 0,
-              "name": "Chloe Ainsworth",
-              "nb": 0,
-              "o": 3.0,
-              "r": 15,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 10.5,
-              "m": 0,
-              "name": "Fatima Sana",
-              "nb": 0,
-              "o": 2.0,
-              "r": 21,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 4.75,
-              "m": 0,
-              "name": "Sophie Devine",
-              "nb": 0,
-              "o": 4.0,
-              "r": 19,
-              "w": 4,
-              "wd": 2
-            },
-            {
-              "eco": 4.25,
-              "m": 1,
-              "name": "Alana King",
-              "nb": 0,
-              "o": 4.0,
-              "r": 17,
-              "w": 3,
-              "wd": 1
-            },
-            {
-              "eco": 6.66,
-              "m": 0,
-              "name": "Amy Edgar",
-              "nb": 1,
-              "o": 3.0,
-              "r": 20,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 5.53,
-              "m": 0,
-              "name": "Lilly Mills",
-              "nb": 0,
-              "o": 2.1,
-              "r": 12,
-              "w": 1,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "Perth Scorchers Women",
-          "dnb": [],
-          "extras": {
-            "lb": 5,
-            "nb": 1,
-            "total": 9,
-            "w": 3
-          },
-          "fow": "1-0 (McKenna, 0.1), 2-30 (Jones, 3.4), 3-30 (Sutherland, 3.6), 4-43 (Stalenberg, 6.3), 5-79 (Dean, 12.4), 6-79 (Lanning, 13.1), 7-102 (Gibson, 16.2), 8-109 (Garth, 17.1), 9-109 (Gibson, 17.6), 10-109 (Prestwidge, 18.1)",
-          "label": "",
-          "overs": 18.1,
-          "runs": 109,
-          "team": "Melbourne Stars Women",
-          "wickets": 10
-        }
-      ],
-      "potm": [
-        {
-          "name": "Sophie Devine",
-          "team": "Perth Scorchers Women"
-        }
-      ],
-      "standouts": [
-        {
-          "against": "Melbourne Stars Women",
-          "kind": "four-for",
-          "maidens": 0,
-          "match": "Melbourne Stars Women vs Perth Scorchers Women, 8th Match, Womens Big Bash League 2026",
-          "name": "Sophie Devine",
-          "overs": 4.0,
-          "result": "Perth Scorchers Women won by 15 runs",
-          "runs_conceded": 19,
-          "team": "Perth Scorchers Women",
-          "wickets": 4
-        }
-      ],
-      "status": "Scorchers won by 15 runs"
-    },
     "786781a5-0548-479e-b268-a87521ea2e36": {
       "innings": [
         {
@@ -3865,6 +3450,394 @@
         }
       ],
       "status": "South Africa won by 123 runs"
+    },
+    "espn-1525666": {
+      "innings": [
+        {
+          "batting": [
+            {
+              "b": 42,
+              "fours": 2,
+              "mark": "",
+              "name": "Najmul Hossain Shanto",
+              "out": "c Maharaj b Stubbs",
+              "r": 31,
+              "sixes": 1,
+              "sr": 73.8
+            },
+            {
+              "b": 111,
+              "fours": 8,
+              "mark": "",
+              "name": "Mohammad Naim",
+              "out": "c Brevis b Fortuin",
+              "r": 102,
+              "sixes": 3,
+              "sr": 91.89
+            },
+            {
+              "b": 7,
+              "fours": 0,
+              "mark": "(c)",
+              "name": "Litton Das",
+              "out": "c †de Kock b Stubbs",
+              "r": 5,
+              "sixes": 0,
+              "sr": 71.42
+            },
+            {
+              "b": 10,
+              "fours": 0,
+              "mark": "",
+              "name": "Towhid Hridoy",
+              "out": "c Brevis b Stubbs",
+              "r": 5,
+              "sixes": 0,
+              "sr": 50.0
+            },
+            {
+              "b": 14,
+              "fours": 0,
+              "mark": "",
+              "name": "Parvez Hossain Emon",
+              "out": "c Brevis b Maharaj",
+              "r": 6,
+              "sixes": 0,
+              "sr": 42.85
+            },
+            {
+              "b": 82,
+              "fours": 4,
+              "mark": "",
+              "name": "Jaker Ali",
+              "out": "run out (sub [C Bosch]/Qeshile)",
+              "r": 67,
+              "sixes": 2,
+              "sr": 81.7
+            },
+            {
+              "b": 19,
+              "fours": 1,
+              "mark": "",
+              "name": "Mehidy Hasan Miraz",
+              "out": " b Jansen",
+              "r": 18,
+              "sixes": 0,
+              "sr": 94.73
+            },
+            {
+              "b": 9,
+              "fours": 2,
+              "mark": "",
+              "name": "Taskin Ahmed",
+              "out": "c sub (C Bosch) b Maharaj",
+              "r": 17,
+              "sixes": 1,
+              "sr": 188.88
+            },
+            {
+              "b": 4,
+              "fours": 0,
+              "mark": "",
+              "name": "Khaled Ahmed",
+              "out": "not out",
+              "r": 8,
+              "sixes": 1,
+              "sr": 200.0
+            },
+            {
+              "b": 1,
+              "fours": 0,
+              "mark": "",
+              "name": "Tanvir Islam",
+              "out": "c Stubbs b Maharaj",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 1,
+              "fours": 0,
+              "mark": "",
+              "name": "Ripon Mondol",
+              "out": "not out",
+              "r": 1,
+              "sixes": 0,
+              "sr": 100.0
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 3.93,
+              "m": 1,
+              "name": "Lungi Ngidi",
+              "nb": 0,
+              "o": 5.2,
+              "r": 21,
+              "w": 0,
+              "wd": 1
+            },
+            {
+              "eco": 5.33,
+              "m": 1,
+              "name": "Duan Jansen",
+              "nb": 0,
+              "o": 9.0,
+              "r": 48,
+              "w": 1,
+              "wd": 4
+            },
+            {
+              "eco": 5.6,
+              "m": 0,
+              "name": "Tiaan van Vuuren",
+              "nb": 0,
+              "o": 7.4,
+              "r": 43,
+              "w": 0,
+              "wd": 1
+            },
+            {
+              "eco": 6.5,
+              "m": 0,
+              "name": "Tristan Stubbs",
+              "nb": 0,
+              "o": 8.0,
+              "r": 52,
+              "w": 3,
+              "wd": 1
+            },
+            {
+              "eco": 5.7,
+              "m": 1,
+              "name": "Keshav Maharaj",
+              "nb": 0,
+              "o": 10.0,
+              "r": 57,
+              "w": 3,
+              "wd": 1
+            },
+            {
+              "eco": 4.7,
+              "m": 0,
+              "name": "Bjorn Fortuin",
+              "nb": 0,
+              "o": 10.0,
+              "r": 47,
+              "w": 1,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "South Africa",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 3,
+            "nb": 0,
+            "total": 11,
+            "w": 8
+          },
+          "fow": "",
+          "label": "",
+          "overs": 50.0,
+          "runs": 271,
+          "team": "Bangladesh",
+          "wickets": 9
+        },
+        {
+          "batting": [
+            {
+              "b": 7,
+              "fours": 4,
+              "mark": "",
+              "name": "Jordan Hermann",
+              "out": "run out (Hridoy)",
+              "r": 16,
+              "sixes": 0,
+              "sr": 228.57
+            },
+            {
+              "b": 115,
+              "fours": 8,
+              "mark": "",
+              "name": "Sinethemba Qeshile",
+              "out": "c sub (Tanzid Hasan) b Mondol",
+              "r": 90,
+              "sixes": 1,
+              "sr": 78.26
+            },
+            {
+              "b": 12,
+              "fours": 0,
+              "mark": "",
+              "name": "Tony de Zorzi",
+              "out": "c Najmul Hossain Shanto b Ahmed",
+              "r": 2,
+              "sixes": 0,
+              "sr": 16.66
+            },
+            {
+              "b": 5,
+              "fours": 0,
+              "mark": "",
+              "name": "Dewald Brevis",
+              "out": "c †Litton Das b Mondol",
+              "r": 2,
+              "sixes": 0,
+              "sr": 40.0
+            },
+            {
+              "b": 60,
+              "fours": 4,
+              "mark": "",
+              "name": "Bjorn Fortuin",
+              "out": "c Mondol b Miraz",
+              "r": 40,
+              "sixes": 0,
+              "sr": 66.66
+            },
+            {
+              "b": 50,
+              "fours": 1,
+              "mark": "",
+              "name": "Tristan Stubbs",
+              "out": "c Miraz b Ahmed",
+              "r": 56,
+              "sixes": 3,
+              "sr": 112.0
+            },
+            {
+              "b": 1,
+              "fours": 0,
+              "mark": "",
+              "name": "Duan Jansen",
+              "out": "c Parvez Hossain Emon b Mondol",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 27,
+              "fours": 3,
+              "mark": "",
+              "name": "Tiaan van Vuuren",
+              "out": "not out",
+              "r": 31,
+              "sixes": 0,
+              "sr": 114.81
+            },
+            {
+              "b": 11,
+              "fours": 1,
+              "mark": "(c)",
+              "name": "Keshav Maharaj",
+              "out": "not out",
+              "r": 24,
+              "sixes": 2,
+              "sr": 218.18
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 6.79,
+              "m": 0,
+              "name": "Taskin Ahmed",
+              "nb": 0,
+              "o": 8.5,
+              "r": 60,
+              "w": 1,
+              "wd": 4
+            },
+            {
+              "eco": 4.3,
+              "m": 0,
+              "name": "Khaled Ahmed",
+              "nb": 0,
+              "o": 10.0,
+              "r": 43,
+              "w": 1,
+              "wd": 1
+            },
+            {
+              "eco": 5.2,
+              "m": 0,
+              "name": "Ripon Mondol",
+              "nb": 0,
+              "o": 10.0,
+              "r": 52,
+              "w": 3,
+              "wd": 4
+            },
+            {
+              "eco": 4.9,
+              "m": 0,
+              "name": "Tanvir Islam",
+              "nb": 0,
+              "o": 10.0,
+              "r": 49,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 7.55,
+              "m": 0,
+              "name": "Mehidy Hasan Miraz",
+              "nb": 0,
+              "o": 9.0,
+              "r": 68,
+              "w": 1,
+              "wd": 1
+            },
+            {
+              "eco": 6.0,
+              "m": 0,
+              "name": "Towhid Hridoy",
+              "nb": 0,
+              "o": 0.1,
+              "r": 1,
+              "w": 0,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "Bangladesh",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 3,
+            "nb": 0,
+            "total": 13,
+            "w": 10
+          },
+          "fow": "",
+          "label": "",
+          "overs": 48.0,
+          "runs": 274,
+          "team": "South Africa",
+          "wickets": 7
+        }
+      ],
+      "potm": [
+        {
+          "name": "Tristan Stubbs",
+          "team": "South Africa"
+        }
+      ],
+      "standouts": [
+        {
+          "against": "South Africa",
+          "balls": 111,
+          "fours": 8,
+          "kind": "century",
+          "match": "South Africa vs Bangladesh, 3rd ODI, Bangladesh tour of South Africa 2026/27",
+          "name": "Mohammad Naim",
+          "not_out": false,
+          "result": "South Africa won by 3 wkts (12b rem)",
+          "runs": 102,
+          "sixes": 3,
+          "team": "Bangladesh"
+        }
+      ],
+      "status": "South Africa won by 3 wkts (12b rem)"
     },
     "espn-1528703": {
       "innings": [
@@ -24281,6 +24254,7 @@
     "espn-1525665|Lhuan-dre Pretorius|bat100",
     "espn-1525665|Najmul Hossain Shanto|bat100",
     "espn-1525665|Tristan Stubbs|bat100",
+    "espn-1525666|Mohammad Naim|bat100",
     "espn-1528703|Mahli Beardman|5w",
     "espn-1528704|Tom Banton|bat100",
     "espn-1528705|Ben Duckett|bat100",
@@ -24361,6 +24335,7 @@
     "espn-1525663",
     "espn-1525664",
     "espn-1525665",
+    "espn-1525666",
     "espn-1528703",
     "espn-1528704",
     "espn-1528705",

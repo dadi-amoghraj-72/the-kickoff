@@ -11,6 +11,12 @@
   },
   "darts": {},
   "events": {
+    "swimming:Hugarian Junior Championships:Szeged:2026": {
+      "end": null,
+      "first": "2026-12-08",
+      "start": null,
+      "title": ""
+    },
     "swimming:World Championships:Beijing:2026": {
       "end": "2026-12-06",
       "first": "2026-12-06",
@@ -125,13 +131,17 @@
     "wr:swim:World record:short course:Women's 50m freestyle:22.57",
     "wr:swim:World record:short course:Women's 200m backstroke:1:56.85",
     "wr:swim:World record:short course:Women's 4 × 100m medley relay:3:37.97",
-    "https://www.straitstimes.com/sport/alpine-skiing-odermatt-beats-pinheiro-braathen-to-beaver-creek-giant-slalom-win-sets-swiss-record"
+    "https://www.straitstimes.com/sport/alpine-skiing-odermatt-beats-pinheiro-braathen-to-beaver-creek-giant-slalom-win-sets-swiss-record",
+    "chess:qfkdt8mn:table:2026-12-08",
+    "wr:swim:World junior record:short course:Boys' 50m freestyle:20.51",
+    "wr:swim:World junior record:short course:Boys' 800m freestyle:7:28.61"
   ],
   "stories": {
     "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNjc4LV85dlEydTIySm9CUkdQdTR0MGplWGJwcWZVZ1lNemNpeW41NTV5WDVIU2Y5Rnk5bTMtZEt1anVodU1GSFpwWnF2dzZ5QzI4QW56SHRlZHBNTEY5a3NmRDc4WTA4ckdEc0cyUjRkeTJfZUtQX3VJaDJGQ29SWlk0V1dQTVYzQmZRdFJmUGlidw?oc=5": "2026-12-07T00:04:06Z",
     "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcEwzNFgweGVfRWtqcldzSHMzWFBIVzA0bmRCQUM2OTFwdDdOY1l3OHE0VUNiLUM4em5Xc2NHaUtwNVVuUDVoYkJ1ZnVJZF9uUXh2alhnZlh0YjFKZl9WUHNnM0t2ZnI3X2NJeS0xeUpCTmJhaEtZQVJEUXJZby03bHY2TEpyVkdMdkhXSVN3cDRlcGZkOUxvbUJzQUV0VXhRSkVZdkJNeXVlc3ZDWTZVNmZjTnM0RkFz?oc=5": "2026-12-03T00:30:05Z",
     "https://sports.yahoo.com/wrestling/article/bronson-reeds-death-the-anger-over-wwes-response-and-the-complicated-road-forward-002132628.html": "2026-12-02T00:26:15Z",
     "https://www.bbc.co.uk/sport/mixed-martial-arts/articles/cq99ejkkm1y9o?at_medium=RSS&at_campaign=rss": "2026-12-05T22:55:24Z",
+    "https://www.theguardian.com/sport/2026/dec/07/pioneer-captain-record-breaker-heather-knight-retires-from-all-cricket": "2026-12-07T22:55:25Z",
     "https://www.thehindu.com/sport/world-chess-championsips-islombek-the-younger-sindarov-whose-sacrifice-paved-the-way-for-javokhir-to-succeed/article71778395.ece": "2026-12-05T00:30:07Z"
   },
   "told": [
