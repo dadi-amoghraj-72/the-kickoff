@@ -2,17 +2,13 @@
   "budget": {
     "budget": 10.0,
     "mode": "normal",
-    "pct": 0.123,
-    "spent": 1.2274
+    "pct": 0.151,
+    "spent": 1.5078
   },
-  "built": "2026-12-06T23:40:59Z",
+  "built": "2026-12-07T00:04:06Z",
   "claude": "normal",
   "date": "2026-12-07",
   "failed": [],
-  "problems": [
-    "the morning: no opening (opening: \"stay\" implies a table move, but no previous position was given; name Gabriel is not in the facts; name Mohammed is not in the facts; opening: name Gabriel is not in the facts; name Mohammed is not in the facts; opening: \"stay\" implies a table move, but no previous position was given)"
-  ],
-  "warnings": [
-    "Skipped: the morning: no opening (opening: \"stay\" implies a table move, but no previous position was given; name Gabriel is not in the facts; name Mohammed is not in the facts; opening: name Gabriel is not in the facts; name Mohammed is not in the facts; opening: \"stay\" implies a table move, but no previous position was given)"
-  ]
+  "problems": [],
+  "warnings": []
 }
