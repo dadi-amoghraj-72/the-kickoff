@@ -25,7 +25,7 @@ fresh_cache = {"cards": {}, "tables": {}, "series": {}, "ran": stamp(now - timed
 check("a good morning: nothing to say", health.check(good, now, True, fresh_cache) == [], health.check(good, now, True, fresh_cache))
 check("a sport whose source failed is named", health.check({**good, "failed": ["nba"], "problems": ["nba (HTTPError)"]}, now, True, fresh_cache)
       == ["NBA: could not be built today (its data source failed)"], health.check({**good, "failed": ["nba"], "problems": ["nba (HTTPError)"]}, now, True, fresh_cache))
-check("a skipped part is named once", health.check({**good, "problems": ["on today: nba"]}, now, True, fresh_cache) == ["Skipped: on today: nba"])
+check("a skipped part is named once", health.check({**good, "problems": ["on today: nba"]}, now, True, fresh_cache) == ["Missing today: on today: nba"])
 check("a missing cricket scorecard is not said twice (the cricket adapter says it)", health.check({**good, "problems": ["cricket: no scorecard for A v B"]}, now, True, fresh_cache) == [])
 check("Claude wanted but the month's budget is used up", health.check({**good, "client_used": False, "budget": {"mode": "plain"}}, now, True, fresh_cache)
       == ["Claude was off: plain notes today (this month's budget is used up)"])

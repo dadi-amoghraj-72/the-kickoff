@@ -201,19 +201,26 @@ def headlines(stories, limit=3):
     return [s["text"] for s in stories[:limit]]
 
 
+def ping_star(p):
+    """A Star as a headline: never short-course swimming (D, 6-7 Dec), and without the previous record or the meet ('; the previous record: ...')."""
+    if re.search(r"short.course", p["text"], re.I):
+        return None
+    return "Star Of The Night: " + re.split(r"; the previous record|\s\((?:World|European|Commonwealth)[^)]*\)\s*$", p["text"])[0]
+
+
 def fill_headlines(selected, stories, stars_, limit=3):
     """The Telegram ping's headlines can never be empty (D, 2026-11-05: a quiet Friday sent the date and a link): the key scores first, then the Stars Of The Night, then the best of
     the rest of the finished games even if they are below the bar (that is how the Heat's overtime game would have got there)."""
     out = [s["text"] for s in selected[:limit - 1]]                     # two team scores ...
-    top = next((p for p in stars_ if p.get("milestone")), None)         # ... then the best milestone Star (a hundred, 150+, ten in a match) in the third slot (D, 2026-11-06)
+    top = next((p for p in stars_ if p.get("milestone") and ping_star(p)), None)   # ... then the best milestone Star (a hundred, 150+, ten in a match) in the third slot (D, 2026-11-06)
     if top is not None:
-        out.append(f"Star Of The Night: {top['text']}")
+        out.append(ping_star(top))
     for s in selected[limit - 1:limit]:
         if len(out) < limit:
             out.append(s["text"])
     for p in stars_:
-        if len(out) < limit and f"Star Of The Night: {p['text']}" not in out:
-            out.append(f"Star Of The Night: {p['text']}")
+        if len(out) < limit and ping_star(p) and ping_star(p) not in out:
+            out.append(ping_star(p))
     for s in sorted((x for x in stories if x["text"] not in out), key=lambda x: (-x["score"], x["text"])):
         if len(out) < limit:
             out.append(s["text"])

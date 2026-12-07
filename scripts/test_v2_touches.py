@@ -89,5 +89,11 @@ check("Monday special: a game played on Monday morning in Singapore (Sunday in E
       morning.team_line("Arsenal", mon, "", "", MON, datetime(2026, 12, 7, 0, 0, tzinfo=timezone.utc), NOW)["weekend"] == ["D 1–1 v Atlanta Hawks"])
 check("Friday special: the games in the next three days", row["ahead"] == ["v Atlanta Hawks, tomorrow 8pm"], row["ahead"])
 
+from kickoff import health as _he, bigstuff as _bs7  # noqa: E402
+check("the message says what is missing in plain words, never the checker's reasons (D, 7 Dec)",
+      _he.plain_problem('the morning: no opening (watch: "World" alone: write the full name, Chess World)') == "Missing today: the opening")
+check("a short-course record is never the message's Star; a record's headline drops the previous record (D, 7 Dec)",
+      _bs7.ping_star({"text": "World record: Hubert Kós (Hungary), Men's 200m backstroke (short course), 1:44.40; the previous record: X"}) is None
+      and _bs7.ping_star({"text": "World record: A (B), Women's mile, 4:07.90; the previous record: C (Diamond League, Paris)"}) == "Star Of The Night: World record: A (B), Women's mile, 4:07.90")
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

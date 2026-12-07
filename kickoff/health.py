@@ -29,6 +29,16 @@ def newest_built(cache):
     return max(stamps) if stamps else None
 
 
+def plain_problem(p):
+    """'the morning: no opening (watch: "World" alone: ...)' -> 'Missing today: the opening'. The reasons are for the run log, not for D's phone."""
+    short = p.split(" (")[0]
+    part = short.split(": ", 1)[-1]
+    if part.startswith("no "):
+        what = part[3:]
+        return "Missing today: " + (what if what[:1].isupper() else f"the {what}")
+    return f"Missing today: {short}"
+
+
 def check(out, now, use_claude, cache=None):
     """Warnings for the edition (short lines, no '⚠': the message adds it). out: daily.run_day's result; cache: the Mac's cricket cache as loaded, or None to skip."""
     warn = []
@@ -37,7 +47,7 @@ def check(out, now, use_claude, cache=None):
     for p in out.get("problems") or []:
         if p.split(" (")[0] in (out.get("failed") or []) or p.startswith("cricket: no scorecard"):
             continue                                       # already said above, or by the cricket adapter
-        warn.append(f"Skipped: {p}")
+        warn.append(plain_problem(p))                     # D, 7 Dec: the checker's reasons pasted into the message; they stay in the run log and the edition
     mode = (out.get("budget") or {}).get("mode")
     if use_claude and not out.get("client_used"):
         warn.append("Claude was off: plain notes today" + (" (this month's budget is used up)" if mode == "plain" else " (no key)"))

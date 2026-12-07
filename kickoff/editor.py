@@ -422,7 +422,9 @@ def headlines_after(headlines, rec):
     out = list(headlines)
     stars = rec.get("stars")
     if stars:
-        out = [f"Star Of The Night: {stars[0]['text']}" if h.startswith("Star Of The Night:") else h for h in out]
+        from kickoff.bigstuff import ping_star
+        first = next((ping_star(x) for x in stars if ping_star(x)), None)
+        out = [h for h in ([first or "" if h.startswith("Star Of The Night:") else h for h in out]) if h]
     majors = [a["add"].rstrip(".") for a in rec["applied"] if a.get("where") == "major"]
     for m in majors[:1]:
         lead = 1 if out and out[0].startswith(("F1:", "Tennis:")) else 0
