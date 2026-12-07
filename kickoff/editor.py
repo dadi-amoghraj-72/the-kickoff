@@ -13,7 +13,7 @@ import json
 import re
 from pathlib import Path
 
-from . import bigstuff, notes, settings, wire
+from . import bigstuff, notes, record, settings, wire
 from .clubs import CLUBS
 from . import render as r
 
@@ -351,6 +351,11 @@ KEEP_WORDS = re.compile(r"\b(?:keep|kept|no issue|leave it|is fine)\b|\bnot (?:b
 NO_SUPPORT = re.compile(r"not (?:supported|in the (?:news)?wire|mentioned)|no support|unconfirmed|cannot be confirmed|nothing in the (?:news)?wire|not confirmed (?:as \w+ )?by the (?:news)?wire", re.I)   # D, 2026-12-01: a true IPL story was dropped for this
 
 
+def check_piece(text, src, ctx):
+    """Problems in a sentence the editor wants to add: every name and number in its sources, players with their own team, full names. Pure (replay)."""
+    return check_add(text, src, ctx.get("titles") or "") + team_problems(text, ctx.get("players") or {}) + surname_only(text, src, set(ctx.get("clubs") or ()))
+
+
 TABLE_PLACE = re.compile(r"\b\d{1,2}(?:st|nd|rd|th) on \d+ points?\b")
 MISTAKE = re.compile(r"\bby mistake\b|\bshould be kept\b|\bin error\b", re.I)
 
@@ -407,7 +412,9 @@ def apply(edition, obj, sections, where, wire_items, cands):
         src = source_text(sections, where, wire_items, a.get("sources") or [])
         for k in dict.fromkeys(where[x] for x in [a.get("where", "")] + list(a.get("sources") or []) if x in where):
             src += " " + _plain(sections[k]["html"])  # the names and numbers of the sections it goes in and cites (a scorecard's batters)
-        problems = check_add(a.get("text", ""), src, headings(sections)) + team_problems(a.get("text", ""), players) + surname_only(a.get("text", ""), src, clubs)
+        ctx = {"titles": headings(sections), "players": players, "clubs": sorted(clubs)}
+        problems = check_piece(a.get("text", ""), src, ctx)
+        record.add("editor_add", a.get("text", ""), src, ctx, problems)
         if problems:
             rec["rejected"].append({"add": a.get("text"), "where": a.get("where"), "sources": a.get("sources"), "why": "; ".join(problems)})
         elif _add(sections, where, a):

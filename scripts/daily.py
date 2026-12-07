@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from kickoff import cricketcache, daily, health, render, telegram  # noqa: E402
+from kickoff import cricketcache, daily, gate, health, record, render, telegram  # noqa: E402
 from kickoff import state as state_files  # noqa: E402
 from kickoff.envfile import load_env  # noqa: E402
 
@@ -58,6 +58,16 @@ if len(out["failed"]) == len(daily.real_adapters(None)):
 changed = daily.save_state(out["state"], before, state_dir)
 state_files.save("run_log", {"date": day.isoformat(), "built": ed["built"], "failed": out["failed"], "problems": out["problems"], "warnings": ed.get("warnings", []), "claude": ed["claude"],
                              "budget": out["budget"]}, state_dir)
+log_dir = data_dir.parent / "claude_log"                           # what Claude was given and wrote, for scripts/replay.py (kept 30 days)
+log_dir.mkdir(parents=True, exist_ok=True)
+(log_dir / f"{day.isoformat()}.json").write_text(json.dumps(record.take(), ensure_ascii=False) + "\n")
+for old in sorted(log_dir.glob("*.json"))[:-30]:
+    old.unlink()
+gate_lines = gate.check(ed)                                        # the last look before anything is published or sent (kickoff/gate.py)
+if gate_lines:
+    ed["warnings"] = list(dict.fromkeys(ed.get("warnings", []) + gate_lines))[:6]
+    (data_dir / f"{day.isoformat()}.json").write_text(json.dumps(ed, indent=2, ensure_ascii=False) + "\n")
+    print("Gate:", "; ".join(gate_lines), file=sys.stderr)
 dates = render.build_site(data_dir, docs_dir)
 
 b = out["budget"]

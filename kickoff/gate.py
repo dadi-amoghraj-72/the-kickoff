@@ -1,0 +1,41 @@
+"""The last look before an edition is published or sent (7 Dec 2026: the check used to run twenty minutes after the message went out).
+
+Code only, a few milliseconds: it reads the finished edition and returns plain lines for anything a reader would see as broken. The lines go into the
+message's ⚠ lines and the run log. Holes themselves are filled earlier by the plain fallbacks (kickoff/morning.py); this is the net under them."""
+import html as html_lib
+import re
+
+JUNK = re.compile(r"&lt;/?[a-z]+\s*/?&gt;|\bplaceholder\b|\bundefined\b|\bNaN\b|(?<![\w.])None(?![\w.])|[{}]")
+
+
+def text_of(html):
+    html = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", html or "")
+    return re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", html))).strip()
+
+
+def check(edition):
+    """Plain lines, empty on a good morning."""
+    out = []
+    secs = {s["id"]: s.get("html", "") for s in edition.get("sections") or []}
+    if list(secs) == ["quiet"]:
+        return out
+    brief, big, today = secs.get("the-morning", ""), secs.get("big-stuff", ""), secs.get("on-today", "")
+    if not brief:
+        out.append("Missing today: The Morning Brief")
+    else:
+        if 'class="lede"' not in brief:
+            out.append("Missing today: the opening")
+        if "Stars Of The Night" in big and 'class="sotn"' not in brief:
+            out.append("Missing today: Stat Of The Night")
+        if re.search(r"\b[Yy]our\s+(?:the\s+)?[A-Z]", text_of(brief).replace("Teams You Follow", "")):
+            out.append("Check today: The Morning Brief says 'your' before a team")
+    if "<li" in today.split("In The Week Ahead")[0] and "Watch Tonight" not in today:
+        out.append("Missing today: Watch Tonight")
+    for sid, html in secs.items():
+        raw = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", html)
+        m = JUNK.search(re.sub(r"<[^>]+>", " ", raw))
+        if m:
+            out.append(f"Check today: stray text ('{html_lib.unescape(m.group(0))}') in {sid}")
+        if len(text_of(html)) < 30:
+            out.append(f"Check today: the {sid} section is empty")
+    return out

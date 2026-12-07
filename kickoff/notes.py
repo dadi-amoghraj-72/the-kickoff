@@ -7,7 +7,7 @@ import json
 import re
 import sys
 
-from kickoff import settings
+from kickoff import record, settings
 from kickoff.clubs import ARSENAL_ID, CLUBS, is_big6, is_listed
 
 BIG_SIX_ORDER = ["382", "360", "364", "363", "367"]  # Arsenal has its own section
@@ -227,6 +227,14 @@ def copied_run(note, sources, n=6):
     return False
 
 
+def check_piece(note, f, ctx=None):
+    """Problems in a match note: the fact check, and no sentence copied from the match report. Pure, so scripts/replay.py can run it over saved days."""
+    problems = check_note(note, f)
+    if f.get("report") and copied_run(note, [f["report"]["text"], f["report"]["headline"]], n=REPORT_RUN):
+        problems.append(f"it copies {REPORT_RUN} or more words in a row from the match report: use your own words")
+    return problems
+
+
 def check_note(note, f):
     """Problems found in a note: any number or capitalised name that isn't in the facts. Empty list = OK."""
     vocab = _vocab(f)
@@ -333,9 +341,9 @@ def write_notes(client, facts_list):
         failed = []
         for f in pending:
             note = notes.get(f["id"])
-            problems = check_note(note, f) if note else ["no note returned"]
-            if note and f.get("report") and copied_run(note, [f["report"]["text"], f["report"]["headline"]], n=REPORT_RUN):
-                problems.append(f"it copies {REPORT_RUN} or more words in a row from the match report: use your own words")
+            problems = check_piece(note, f) if note else ["no note returned"]
+            if note:
+                record.add("note", note, f, {}, problems)
             if note and not problems:
                 result[f["id"]] = {"note": note.strip(), "source": "claude", "problems": []}
             else:

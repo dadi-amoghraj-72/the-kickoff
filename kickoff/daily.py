@@ -11,6 +11,7 @@ Adapters take the real data sources through `real_adapters()`; tests pass fake o
 import copy
 from zoneinfo import ZoneInfo
 import os
+import sys
 from datetime import datetime, timedelta, timezone
 
 from kickoff import clubs, f1blurb, f1grid
@@ -236,12 +237,12 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
             if mo.get(k_):
                 edition_extra[k_] = mo[k_]
         stats["morning"] = {**{k: v for k, v in mo["stats"].items() if k != "usage"}, "claude_usage": mo["stats"]["usage"]}
-        if mo["opening"]:
+        if mo["opening"] and mo["stats"].get("opening"):       # the message leads with Claude's opening only; a plain one would repeat the headlines under it
             edition_opening = mo["opening"]
-        elif client is not None:                                 # never silent (D): the opening was refused or never came back
-            problems.append("the morning: no opening (" + ("; ".join(x for x in mo["stats"].get("log", []) if x.startswith("opening"))[-300:] or "no reason logged") + ")")   # its own reasons, not Watch Tonight's (7 Dec)
-        if client is not None and not mo["stats"].get("stat"):     # nor Stat Of The Night (6 Dec: it vanished with no trace)
-            problems.append("the morning: no Stat Of The Night (" + ("; ".join(x for x in mo["stats"].get("log", []) if x.startswith("stat"))[-300:] or "no reason logged") + ")")
+        for what in mo["stats"].get("plain") or []:            # never a hole, never silent: code wrote it because Claude's was refused; the reasons go to the run log
+            problems.append(f"the morning: plain {what}")
+            tag = {"the opening": "opening", "Stat Of The Night": "stat", "Watch Tonight": "watch"}[what]
+            print(f"WARN  plain {what}: " + ("; ".join(x for x in mo["stats"].get("log", []) if x.startswith(tag)) or "no reason logged")[-800:], file=sys.stderr)
     except Exception as e:
         import traceback
         problems.append(f"the morning ({type(e).__name__}: {traceback.extract_tb(e.__traceback__)[-1].name}, line {traceback.extract_tb(e.__traceback__)[-1].lineno})")

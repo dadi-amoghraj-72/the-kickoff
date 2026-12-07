@@ -308,3 +308,12 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
   - a drop its own flags call a mistake.
 - **Name checks** in the opening and stat skip every club name in the league tables ("Brentford" was refused as a surname).
 - **A Morning Brief crash** now names its function and line, and the full traceback goes to the run log.
+
+## How Claude's writing is kept safe (7 Dec 2026, after an edition went out with no opening)
+- **Never a hole.** The opening, Stat Of The Night and Watch Tonight each have a plain version written by code (`morning.opening_plain`, `stat_plain`, `watch_plain`). Claude's version is tried up to four times; if every try is refused, or Claude is off, the plain one is shown. The message then says "Written by code today (Claude's was refused): the opening", and the reasons go to the run log only. The message leads with the opening only when Claude wrote it.
+- **One check per piece, recorded.** Each piece's check is one pure function, `check_piece(reply, facts, ctx)`, in `morning`, `notes`, `editor` and `calledit`. Every try is recorded (`kickoff/record.py`) and saved to `data/claude_log/<date>.json`: the reply, the facts and the verdict. 30 days are kept.
+- **Replay before going live.** `scripts/replay.py` runs today's checks over the saved days, free, and lists every sentence that was published and would now be refused. `scripts/run_all_tests.py` runs it (`test_replay.py`), so such a change cannot be committed. A rule that is meant to refuse them: `scripts/replay.py --accept`.
+- **The gate before sending** (`kickoff/gate.py`, run by `scripts/daily.py` before the site is built): a missing opening, stat or Watch Tonight, stray text ("}", "</br>", "placeholder"), an empty section, or "your" before a team becomes a plain ⚠ line in the message.
+- **One message a day.** A forced rebuild never sends a message (`daily.yml`). Before a forced rebuild, restore `data/state/` from the commit before that day's edition, except `costs.json` and `run_log.json`.
+- **A slip is fixed, not refused.** A trailing bracket or tag is cleaned off the reply before the check.
+- **Change rhythm.** New features go live on Wednesdays and Saturdays only, after the replay passes; other days are for fixes to things that broke. The page is "done" after seven mornings in a row with no ⚠ line and no fix needed.

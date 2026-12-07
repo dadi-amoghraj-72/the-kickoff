@@ -74,7 +74,7 @@ jobs:
       - name: Telegram ping
         # always(): even if the publish step failed (GitHub rejecting pushes), the edition built on this runner is still sent. The ping waits up to 15 minutes for the page to be
         # live; if it is not, it sends the digest as text and the whole page as an HTML file instead (kickoff/backup.py). It sends only today's edition, never an old one.
-        if: ${{ always() && steps.done.outputs.skip != 'true' && (github.event_name == 'schedule' || github.event.inputs.ping == 'true') }}
+        if: ${{ always() && steps.done.outputs.skip != 'true' && github.event.inputs.force != 'true' && (github.event_name == 'schedule' || github.event.inputs.ping == 'true') }}
         run: python scripts/send_ping.py --wait 900 ${{ github.event.inputs.date }}
       - name: Alert D if the run failed
         if: failure()

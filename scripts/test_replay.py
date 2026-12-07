@@ -1,0 +1,67 @@
+"""The replay gate (scripts/replay.py) and the pre-send gate (kickoff/gate.py), plus the plain fallbacks: never a hole."""
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+from kickoff import gate, morning, record  # noqa: E402
+import replay  # noqa: E402
+
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append(bool(ok))
+    print(f"{'PASS' if ok else 'FAIL'}  {name}" + ("" if ok else f"  -> {detail}"))
+
+
+# the real saved days: nothing published may now be refused
+lines = []
+check("replay of the saved days: no published sentence is refused by today's checks", replay.run(out=lines.append) == 0, "\n".join(lines[-12:]))
+
+# the mechanism, on a made-up day
+facts = {"football": "Ibrahim Mbaye scored for Aston Villa. Aston Villa 3–3 Crystal Palace"}
+record.add("opening", {"opening": "Ibrahim Mbaye scored as Aston Villa drew 3–3 with Crystal Palace.", "wry": ""}, facts, {"clubs": ["Aston", "Villa", "Crystal", "Palace"]}, [])
+record.add("opening", {"opening": "Erling Haaland scored 9.", "wry": ""}, facts, {"clubs": []}, [])          # recorded as accepted, but today's check refuses it
+body = record.take()
+with tempfile.TemporaryDirectory() as d:
+    (Path(d) / "2026-12-01.json").write_text(json.dumps(body))
+    got = []
+    n = replay.run(d, out=got.append)
+    check("a sentence that passed then and is refused now is a regression; a good one is not", n == 1 and "Haaland" in got[0], got)
+    check("--accept marks it as meant, and the replay then passes", replay.run(d, accept=True, out=got.append) == 0 and replay.run(d, out=got.append) == 0)
+check("the facts of a run are stored once", len(body["facts"]) == 1 and len(body["records"]) == 2)
+
+# never a hole: the plain versions
+content = {"big-stuff": {"html": "<h3>Key Overnight Scores</h3><ul><li>Tottenham Hotspur <span>1–1</span> Arsenal</li><li>Real Betis 6–5 Atlético Madrid</li></ul>"
+                                 "<h3>Stars Of The Night</h3><ul><li>WR Hubert Kós (Hungary), Men's 200m backstroke (short course), 1:44.40</li>"
+                                 "<li>Brock Purdy (SF): 308 passing yards, 4 TD v NYG</li></ul>"},
+           "on-today": {"html": "<h3>Don't Miss</h3><ul><li>8am NBA: Los Angeles Lakers at Oklahoma City Thunder</li></ul>"}}
+rows = [{"name": "Boston Celtics", "last": "W 117–103 at Detroit Pistons (6 Dec)", "new": True}, {"name": "Arsenal", "last": "D 1–1 at Tottenham Hotspur (7 Dec)", "new": True}]
+op = morning.opening_plain(content, rows, [])
+check("the plain opening: the night's first scores, the followed teams, what is on today",
+      op == "Real Betis 6–5 Atlético Madrid. Boston Celtics won 117–103 at Detroit Pistons; Arsenal drew 1–1 at Tottenham Hotspur. "
+            "Today: 8am NBA: Los Angeles Lakers at Oklahoma City Thunder.", op)
+check("the plain stat: the first Star with a figure, never short-course swimming", morning.stat_plain(content) == {"big": "308", "unit": "passing yards", "line": "Brock Purdy (SF): 308 passing yards, 4 TD v NYG"},
+      morning.stat_plain(content))
+check("the plain Watch Tonight: the day's first line", "Los Angeles Lakers at Oklahoma City Thunder" in morning.watch_plain(morning.today_items(content["on-today"]["html"])))
+check("a trailing bracket or tag is cleaned off, not refused", morning.tidy("Arsenal drew 1–1.</br>") == "Arsenal drew 1–1." and morning.tidy("He scored 35 points.}") == "He scored 35 points.")
+check("a reply with stray markup is refused", morning.check_piece({"opening": "Arsenal drew 1–1.</br>", "wry": ""}, {"x": "Arsenal drew 1–1"}, {"piece": "opening"}) != [])
+
+# the gate
+good = {"sections": [{"id": "the-morning", "html": '<p class="lede">Arsenal drew 1–1 at Tottenham Hotspur last night.</p><p class="sotn">308 yards</p>'},
+                     {"id": "big-stuff", "html": "<h3>Stars Of The Night</h3><ul><li>Brock Purdy (SF): 308 passing yards</li></ul>"},
+                     {"id": "on-today", "html": '<div class="callout">Watch Tonight</div><ul><li>8am NBA: Los Angeles Lakers at Oklahoma City Thunder</li></ul>'}]}
+check("the gate: a good edition says nothing", gate.check(good) == [], gate.check(good))
+bad = json.loads(json.dumps(good))
+bad["sections"][0]["html"] = '<p class="sotn">88th minute}&lt;/br&gt;</p>'
+bad["sections"][2]["html"] = "<ul><li>8am NBA: Los Angeles Lakers at Oklahoma City Thunder</li></ul>"
+g = gate.check(bad)
+check("the gate: a missing opening, a missing Watch Tonight and stray text are each named in plain words",
+      "Missing today: the opening" in g and "Missing today: Watch Tonight" in g and any(x.startswith("Check today: stray text") for x in g), g)
+
+print(f"\n{sum(results)} of {len(results)} passed")
+sys.exit(0 if all(results) else 1)

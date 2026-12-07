@@ -33,6 +33,8 @@ def plain_problem(p):
     """'the morning: no opening (watch: "World" alone: ...)' -> 'Missing today: the opening'. The reasons are for the run log, not for D's phone."""
     short = p.split(" (")[0]
     part = short.split(": ", 1)[-1]
+    if part.startswith("plain "):
+        return f"Written by code today (Claude's was refused): {part[6:]}"
     if part.startswith("no "):
         what = part[3:]
         return "Missing today: " + (what if what[:1].isupper() else f"the {what}")

@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from kickoff import notes, settings
+from kickoff import record
 from kickoff import render as r
 from kickoff.http import get_json
 
@@ -321,25 +322,60 @@ def plain(html):
     return re.sub(r"\s*·(?:\s*·)+", " ·", text).strip(" ·")
 
 
-def _ask(client, system, schema, facts, model, check_text, tries=3, extra=None, clubs=()):
-    """A Claude call whose text must pass the fact checker against the facts; up to three tries with the reasons. (object or None, usage, log)."""
+TEXT_OF = {"opening": lambda o: o["opening"], "stat": lambda o: f"{o['big']} {o['line']}", "watch": lambda o: o["why"]}
+
+
+def check_piece(obj, facts, ctx):
+    """Problems in one of The Morning Brief's Claude pieces (ctx["piece"]: opening, stat or watch). A pure function of the reply, the facts and ctx
+    ({"clubs": [...], "opening": "..."}), so scripts/replay.py can run it again over saved days. Empty list = OK."""
+    piece, text = ctx["piece"], TEXT_OF[ctx["piece"]](obj)
+    bad = notes.check_note(text, facts)
+    if re.search(r"\b(ESPN|BBC|Guardian|reports?|according to)\b", text):
+        bad.append("it names a source")
+    if ARITHMETIC.search(text):                               # 6 Dec 2026 dry run: "40, one more than Cooper Flagg's 38" (two more); no sums or comparisons
+        bad.append(f'"{ARITHMETIC.search(text).group(0)}": no comparisons or sums, only the numbers as given')
+    if piece == "stat":
+        opening = ctx.get("opening") or ""
+        if opening and re.search(rf"(?<![\d.]){re.escape(obj['big'].strip())}(?![\d.])", opening):      # D's rule 22: said once
+            bad.append(f"{obj['big']} is already in the opening: pick a different number from a different game")
+        if re.search(r"short.course|\(25 ?m\)", obj["line"], re.I):
+            bad.append("never short-course swimming (D does not follow it): pick another number")
+        if not re.fullmatch(r"\d[\d.,:]*", obj["big"].strip()) or re.search(r"\bminutes?\b", obj.get("unit") or "", re.I):
+            bad.append(f"'{obj['big']}' is not a statistic: the big number is a performance figure (points, runs, goals, yards, a time), digits only, never a minute or a place")
+    if re.search(r"\b[Yy]our\s+(?:the\s+)?[A-Z]", text):        # D follows teams, supports none (6 Dec: 'your Boston Celtics')
+        bad.append("no 'your' before a team: the reader follows these teams, they are not 'theirs'")
+    from kickoff import editor as editor_
+    bad += editor_.surname_only(text, json.dumps(facts, ensure_ascii=False), set(ctx.get("clubs") or ()))   # the facts, never a retry's own refusal text
+    if JUNK.search(text):
+        bad.append("stray markup or brackets in the text: plain words only")
+    return bad
+
+
+JUNK = re.compile(r"</?\w+\s*/?>|[{}\[\]]|\bplaceholder\b|\bundefined\b|\bNone\b")       # 6 Dec dry runs: a stray '}' and '</br>' reached the page
+
+
+def tidy(text):
+    """A reply's text without stray tags, or brackets and quotes left at its ends."""
+    return re.sub(r"\s*</?\w+\s*/?>\s*", " ", text).strip().strip("{}[]\"").strip()
+
+
+def _ask(client, system, schema, facts, model, piece, tries=3, ctx=None):
+    """A Claude call whose text must pass check_piece against the facts; up to `tries` tries with the reasons. Every try is recorded for replay
+    (kickoff/record.py). (object or None, usage, log)."""
     usage, log, prompt = {"input": 0, "output": 0}, [], json.dumps(facts, ensure_ascii=False)
+    ctx = {**(ctx or {}), "piece": piece}
     for _ in range(tries):
         obj, u = notes.call_json(client, system, schema, prompt, model=model)
         usage = {k: usage[k] + (u or {}).get(k, 0) for k in usage}
         if not obj:
             log.append("no reply")
             continue
-        bad = notes.check_note(check_text(obj), facts)
-        if re.search(r"\b(ESPN|BBC|Guardian|reports?|according to)\b", check_text(obj)):
-            bad.append("it names a source")
-        if ARITHMETIC.search(check_text(obj)):            # 6 Dec 2026 dry run: "40, one more than Cooper Flagg's 38" (two more); no sums or comparisons
-            bad.append(f'"{ARITHMETIC.search(check_text(obj)).group(0)}": no comparisons or sums, only the numbers as given')
-        bad += (extra(obj) if extra else [])
-        if re.search(r"\b[Yy]our\s+(?:the\s+)?[A-Z]", check_text(obj)):        # D follows teams, supports none (6 Dec: 'your Boston Celtics')
-            bad.append("no 'your' before a team: the reader follows these teams, they are not 'theirs'")
-        from kickoff import editor as editor_
-        bad += editor_.surname_only(check_text(obj), json.dumps(facts, ensure_ascii=False), clubs)   # the facts, never a retry's own refusal text  # clubs from the tables are not people ('Brentford', 6 Dec); a person named in full in the facts is named in full (D's rule; 'Mbaye', 6 Dec)
+        obj = {k: tidy(v) if isinstance(v, str) else v for k, v in obj.items()}     # a slip is fixed, not refused: a trailing '}' or '</br>' cost two tries (7 Dec)
+        try:
+            bad = check_piece(obj, facts, ctx)
+        except Exception as e:                                # a reply the check cannot read is a refused reply, never a crash (6 Dec: an IndexError took the whole Brief)
+            bad = [f"unreadable reply ({type(e).__name__})"]
+        record.add(piece, obj, facts, {k: v for k, v in ctx.items() if k != "piece"}, bad)
         if not bad:
             return obj, usage, log
         log.append("; ".join(bad))
@@ -371,14 +407,21 @@ def today_items(on_today_html):
 def watch_tonight(client, on_today_html, facts):
     """(callout html or '', usage, log). The pick must be one of today's lines; the reason passes the fact checker."""
     items = today_items(on_today_html)
-    if client is None or not items:
+    if not items:
         return "", {"input": 0, "output": 0}, []
+    if client is None:
+        return watch_plain(items), {"input": 0, "output": 0}, ["plain"]
     f = {"today": items, **facts, "length": None}
-    got, usage, log = _ask(client, WATCH_SYS, WATCH_SCHEMA, f, settings.CLAUDE_MODEL, lambda o: o["why"])
+    got, usage, log = _ask(client, WATCH_SYS, WATCH_SCHEMA, f, settings.CLAUDE_MODEL, "watch")
     if not got or got["pick"].strip() not in items:
-        return "", usage, log + (["the pick is not one of today's lines"] if got else [])
+        return watch_plain(items), usage, log + (["the pick is not one of today's lines"] if got else []) + ["plain"]
     body = f'<p class="watch"><strong>{r.esc(got["pick"].strip())}</strong><br>{r.esc(got["why"].strip())}</p>'
     return callout("Watch Tonight", body), usage, log
+
+
+def watch_plain(items):
+    """Watch Tonight written by code: the day's first line (Don't Miss leads On Today), with no reason. Never a hole (7 Dec)."""
+    return callout("Watch Tonight", f'<p class="watch"><strong>{r.esc(items[0])}</strong></p>') if items else ""
 
 
 def callout(label, body):
@@ -415,6 +458,49 @@ def memo(fetch):
     return get
 
 
+def _block(html, title):
+    """The plain lines under one <h3> title of a section."""
+    m = re.search(rf"<h3>{re.escape(title)}</h3>(.*?)(?=<h3>|$)", html or "", re.S)
+    return [plain(x) for x in re.findall(r"<li[^>]*>(.*?)</li>", m.group(1), re.S)] if m else []
+
+
+RESULT_WORD = {"W": "won", "L": "lost", "D": "drew"}
+
+
+def opening_plain(content, rows, items):
+    """The opening written by code when Claude's is refused or Claude is off: the night's first lines as the page has them, the followed teams that
+    played, what is on next. Plain, but never missing (7 Dec)."""
+    big = (content.get("big-stuff") or {}).get("html", "")
+    parts = []
+    mine = [x["name"] for x in rows if x.get("new")]                       # a followed team's game is told in its own sentence, not twice
+    top = [t for t in _block(big, "Major Events")[:1] + _block(big, "Key Overnight Scores") if not any(n in t for n in mine)][:2]
+    if top:
+        parts.append("; ".join(x.rstrip(".") for x in top) + ".")
+    played = []
+    for x in rows:
+        m = re.match(r"([WLD]) (\S+) (at|v) (.+?)(?: \(.*\))?$", x["last"].split(" · ")[-1]) if x.get("new") else None
+        if m:
+            played.append(f"{x['name']} {RESULT_WORD[m.group(1)]} {m.group(2)} {'at' if m.group(3) == 'at' else 'against'} {m.group(4)}")
+    if played:
+        parts.append("; ".join(played[:3]) + ".")
+    today = today_items((content.get("on-today") or {}).get("html", ""))
+    if today:
+        parts.append(f"Today: {today[0].rstrip('.')}.")
+    elif items:
+        parts.append(items[0])
+    return " ".join(parts)
+
+
+def stat_plain(content):
+    """Stat Of The Night written by code: the first Star Of The Night with a figure ('Brock Purdy (SF): 308 passing yards, 4 TD v NYG' -> 308, passing
+    yards). Never short-course swimming. None when no Star has one."""
+    for text in _block((content.get("big-stuff") or {}).get("html", ""), "Stars Of The Night"):
+        m = re.search(r": (\d[\d.,]*) ([a-z]+(?: [a-z]+)?)\b", text)
+        if m and not re.search(r"short.course", text, re.I):
+            return {"big": m.group(1), "unit": m.group(2), "line": text}
+    return None
+
+
 def build(content, now, day, since, client=None, fetch=get_json, tables=None, st=None, stories=None):
     """{"html", "opening", "stats"}. content: the sections built so far ({id: {"title", "html"}}). since: when the last edition was built (UTC).
     tables: {league name: rows}; fetched here when not given. Never raises."""
@@ -444,48 +530,58 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
     run_html, items = running((content.get("other-sports") or {}).get("html", ""), tables, rows, derbies, cup, day,
                               finals_today((content.get("on-today") or {}).get("html", "")))
     stats.update(teams=len(rows), running=len(items))
-    opening, stat, wry = "", "", ""
+    opening, stat, wry, watch, plain_used = "", "", "", "", []
+    facts = facts_for(content, rows, items)
+    if stories:
+        facts["match_stories"] = stories[:15]              # what made each match: a comeback, the report's headline, a red card
+    club_words = sorted({w for rows_ in (tables or {}).values() for x in rows_ or [] for w in re.findall(r"[A-Z][\w'’-]+", x.get("team", ""))}
+                        | {w for x in rows for w in re.findall(r"[A-Z][\w'’-]+", x["name"])})
+    got = stat_obj = None
     if client is not None:
-        club_words = {w for rows_ in (tables or {}).values() for x in rows_ or [] for w in re.findall(r"[A-Z][\w'’-]+", x.get("team", ""))}
-        club_words |= {w for x in rows for w in re.findall(r"[A-Z][\w'’-]+", x["name"])}
-        facts = facts_for(content, rows, items)
-        if stories:
-            facts["match_stories"] = stories[:15]              # what made each match: a comeback, the report's headline, a red card
-        got, u, log = _ask(client, OPEN_SYS, OPEN_SCHEMA, {**facts, "length": None}, settings.OVERVIEW_MODEL, lambda o: o["opening"], tries=4, clubs=club_words)
-        stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
-        stats["log"] += [f"opening: {x}" for x in log]
-        if got and got["opening"].strip():
-            opening = got["opening"].strip()
-            wry = (got.get("wry") or "").strip()
-            if wry and (notes.check_note(wry, facts) or ARITHMETIC.search(wry) or len(wry.split()) > 20):   # a wry line that fails is dropped alone
-                stats["log"].append(f"wry dropped: {wry}")
-                wry = ""
-            stats["opening"] = True
-        said = lambda o: ([f"{o['big']} is already in the opening: pick a different number from a different game"]  # noqa: E731
-                          if opening and re.search(rf"(?<![\d.]){re.escape(o['big'].strip())}(?![\d.])", opening) else [])      # D's rule 22: said once
-        said0 = said
-        said = lambda o: said0(o) + (["never short-course swimming (D does not follow it): pick another number"]  # noqa: E731
-                                     if re.search(r"short.course|\(25 ?m\)", o["line"], re.I) else []) + (
-            [f"'{o['big']}' is not a statistic: the big number is a performance figure (points, runs, goals, yards, a time), digits only, never a minute or a place"]
-            if not re.fullmatch(r"\d[\d.,:]*", o["big"].strip()) or re.search(r"\bminutes?\b", o.get("unit") or "", re.I) else [])
-        got, u, log = _ask(client, STAT_SYS, STAT_SCHEMA, {**facts, "already_in_the_opening": opening, "length": None}, settings.CLAUDE_MODEL,
-                           lambda o: f"{o['big']} {o['line']}", tries=4, extra=said, clubs=club_words)
-        stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
-        stats["log"] += [f"stat: {x}" for x in log]
-        if got and got["big"].strip() and got["big"].strip() in got["line"]:
-            got["line"] = re.sub(r"\s*</?\w+\s*/?>\s*", " ", got["line"]).strip().strip("{}[]\"'").strip()     # a stray '}' or '</br>' from the reply (6 Dec dry runs)
-            got["line"] = re.sub(r"(?<![\d.:-])(\d{1,3})-(\d{1,3})(?![\d.:-])", "\\1\u2013\\2", got["line"])   # '4-1' as the page writes it, '4–1'
-            unit = (got.get("unit") or "").strip()
-            unit = unit if unit and len(unit.split()) <= 2 and unit.lower() in got["line"].lower() else ""       # a unit the sentence itself uses, else none
-            stat = callout("Stat Of The Night", f'<p class="sotn"><span class="big">{r.esc(got["big"].strip())}'
-                           + (f'<span class="unit"> {r.esc(unit)}</span>' if unit else "") + f'</span> {r.esc(got["line"].strip())}</p>')
-            stats["stat"] = True
+        try:
+            got, u, log = _ask(client, OPEN_SYS, OPEN_SCHEMA, {**facts, "length": None}, settings.OVERVIEW_MODEL, "opening", tries=4, ctx={"clubs": club_words})
+            stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
+            stats["log"] += [f"opening: {x}" for x in log]
+        except Exception as e:
+            stats["log"].append(f"opening: failed ({type(e).__name__})")
+    if got and got["opening"].strip():
+        opening = got["opening"].strip()
+        wry = (got.get("wry") or "").strip()
+        if wry and (notes.check_note(wry, facts) or ARITHMETIC.search(wry) or JUNK.search(wry) or len(wry.split()) > 20):   # a wry line that fails is dropped alone
+            stats["log"].append(f"wry dropped: {wry}")
+            wry = ""
+        stats["opening"] = True
+    else:                                                  # never a hole (7 Dec: the page went out with no opening): code writes a plain one
+        opening = opening_plain(content, rows, items)
+        plain_used += ["the opening"] if opening else []
+    if client is not None:
+        try:
+            stat_obj, u, log = _ask(client, STAT_SYS, STAT_SCHEMA, {**facts, "already_in_the_opening": opening, "length": None}, settings.CLAUDE_MODEL,
+                                    "stat", tries=4, ctx={"clubs": club_words, "opening": opening})
+            stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
+            stats["log"] += [f"stat: {x}" for x in log]
+        except Exception as e:
+            stats["log"].append(f"stat: failed ({type(e).__name__})")
+    if stat_obj and stat_obj["big"].strip() and stat_obj["big"].strip() in stat_obj["line"]:
+        stats["stat"] = True
+    else:
+        stat_obj = stat_plain(content)
+        plain_used += ["Stat Of The Night"] if stat_obj else []
+    if stat_obj:
+        line = re.sub(r"(?<![\d.:-])(\d{1,3})-(\d{1,3})(?![\d.:-])", "\\1\u2013\\2", stat_obj["line"].strip())   # '4-1' as the page writes it, '4–1'
+        unit = (stat_obj.get("unit") or "").strip()
+        unit = unit if unit and len(unit.split()) <= 2 and unit.lower() in line.lower() else ""       # a unit the sentence itself uses, else none
+        stat = callout("Stat Of The Night", f'<p class="sotn"><span class="big">{r.esc(stat_obj["big"].strip())}'
+                       + (f'<span class="unit"> {r.esc(unit)}</span>' if unit else "") + f'</span> {r.esc(line)}</p>')
+    try:
         watch, u, log = watch_tonight(client, (content.get("on-today") or {}).get("html", ""), facts)
         stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
-        stats["log"] += [f"watch: {x}" for x in log]
-        stats["watch"] = bool(watch)
-    else:
-        watch = ""
+        stats["log"] += [f"watch: {x}" for x in log if x != "plain"]
+        plain_used += ["Watch Tonight"] if "plain" in log else []
+    except Exception as e:
+        stats["log"].append(f"watch: failed ({type(e).__name__})")
+    stats["watch"] = bool(watch)
+    stats["plain"] = plain_used if client is not None else []     # written by code because Claude's was refused (without Claude, everything is plain anyway)
     called, called_state = "", None
     try:
         from kickoff import calledit

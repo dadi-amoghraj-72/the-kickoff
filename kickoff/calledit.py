@@ -7,7 +7,7 @@ Rivalry Pick   a game between a pair in kickoff/rivals.py: Claude calls the winn
 State: {"picks": [{"id", "path", "kind", "game", "pick", "date"}], "underdog": [right, wrong], "rivalry": [right, wrong], "season": "2026-27"}."""
 from datetime import date, datetime, timedelta, timezone
 
-from kickoff import notes, rivals, settings
+from kickoff import notes, record, rivals, settings
 from kickoff import render as r
 from kickoff.http import get_json
 
@@ -98,6 +98,11 @@ def line_of(c):
     return f"{c['sport']}: {c['away']} ({c['records'].get(c['away']) or 'no record'}) at {c['home']} ({c['records'].get(c['home']) or 'no record'})"
 
 
+def check_piece(why, facts, ctx=None):
+    """Problems in the Underdog Pick's reason: only the names and numbers of the listed games. Pure (replay)."""
+    return notes.check_note(why, facts)
+
+
 def choose(client, cands):
     """[{"id", "path", "kind", "game", "pick", "why"}]: the Underdog Pick and, on a derby day, the Rivalry Pick. [] without a client."""
     if client is None or not cands:
@@ -112,7 +117,9 @@ def choose(client, cands):
             if 1 <= n <= len(dogs):
                 c, (dog, fav) = dogs[n - 1]
                 why = (obj.get("why") or "").strip()
-                bad = notes.check_note(why, {"text": listing}) if why else ["no reason given"]
+                bad = check_piece(why, {"text": listing}) if why else ["no reason given"]
+                if why:
+                    record.add("underdog", why, {"text": listing}, {}, bad)
                 if bad and _ < 1:
                     listing += f"\n(Your last reason broke a rule: {'; '.join(bad)}. Use only the records and home or away.)"
                     continue
