@@ -104,6 +104,8 @@ def _star(g, games, title, now):
     """The Stars line for a decisive classical game finished in the last 30 hours, or None."""
     if g["tb"] or g["result"] not in ("1-0", "0-1") or not g.get("finished_at") or now - _utc(g["finished_at"]) > timedelta(hours=30):
         return None
+    if any(x.get("finished_at") and x["finished_at"] > g["finished_at"] for x in games):
+        return None            # only the latest game (9 Dec: game 11's Star came back beside game 12's, inside the 30 hours, 'trails 5–6')
     win, lose = (g["white"], g["black"]) if g["result"] == "1-0" else (g["black"], g["white"])
     pts = {}
     for x in games:

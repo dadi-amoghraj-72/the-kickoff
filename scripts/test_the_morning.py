@@ -42,6 +42,12 @@ check("no rows, no block", morning.teams_html([]) == "")
 AROUND = ('<tr class="grp"><td colspan="7">Gukesh 4½ – 5½ Sindarov</td></tr><tr><td class="cm-no">10</td><td>x</td></tr>'
           '<tr><td class="cm-no">11</td><td class="cm-dt">06D</td><td class="cm-sc cm-next">8pm</td></tr>')
 check("chess: the leader named first with the score, first to 7½, the next game", morning.chess_line(AROUND) == "Chess: Sindarov leads Gukesh 5½–4½ (first to 7½); game 11 is at 8pm.", morning.chess_line(AROUND))
+from datetime import date as _date
+_a13 = AROUND.replace('cm-no">11</td><td class="cm-dt">06D', 'cm-no">13</td><td class="cm-dt">10D')
+check("chess: the next game's day is said (9 Dec: game 13 on the 10th read as tonight)", morning.chess_line(_a13, _date(2026, 12, 9)).endswith("game 13 is tomorrow at 8pm."), morning.chess_line(_a13, _date(2026, 12, 9)))
+check("chess: a game today says today", morning.chess_line(_a13, _date(2026, 12, 10)).endswith("game 13 is today at 8pm."), morning.chess_line(_a13, _date(2026, 12, 10)))
+check("chess: '10 Dec' dates and a game two days away give the weekday", morning.chess_line(_a13.replace("10D", "10 Dec"), _date(2026, 12, 8)).endswith("game 13 is Thu at 8pm."), morning.chess_line(_a13.replace("10D", "10 Dec"), _date(2026, 12, 8)))
+check("chess: across a month end", morning.chess_line(_a13.replace("10D", "01J"), _date(2026, 12, 31)).endswith("is tomorrow at 8pm."))
 check("chess level", "are level at 5–5" in morning.chess_line(AROUND.replace("4½ – 5½", "5 – 5")))
 T = [{"team": "Arsenal", "points": 30, "played": 13}, {"team": "Manchester City", "points": 26, "played": 13}]
 check("league: 'Arsenal top on 30, four clear of Manchester City.'", morning.league_line("Premier League", T) == "Premier League: Arsenal top on 30, four clear of Manchester City.")
@@ -111,5 +117,14 @@ _far = {"Premier League": [{"team": "A", "rank": 1, "points": 30, "played": 10},
 _h2, _it2 = morning.running("", _far)
 check("a title race only within three points (D: not 'who is top' every day)", len(_it2) == 1 and _it2[0].startswith("La Liga"), _it2)
 check("no running stories on a quiet day: nothing shown", morning.running("", {}) == ("", []))
+# NBA Cup line: two semis at different times each get their own time (9 Dec: 'today 8am' was shown for the 10:30am game too)
+def _cup_fetch(url, params):
+    if params.get("dates") != "20261208":
+        return {"events": []}
+    ev = lambda h, a, when: {"date": when, "competitions": [{"notes": [{"headline": "NBA Cup - Semifinals"}], "status": {"type": {"state": "pre"}},  # noqa: E731
+                             "competitors": [{"homeAway": "home", "team": {"displayName": h}}, {"homeAway": "away", "team": {"displayName": a}}]}]}
+    return {"events": [ev("Atlanta Hawks", "Boston Celtics", "2026-12-09T00:00Z"), ev("Memphis Grizzlies", "San Antonio Spurs", "2026-12-09T02:30Z")]}
+_cup = morning.nba_cup_line(_date(2026, 12, 9), _cup_fetch)
+check("NBA Cup: two semis at different times, each with its own time", _cup == "NBA Cup semi-finals: Boston Celtics v Atlanta Hawks (today 8am) and San Antonio Spurs v Memphis Grizzlies (today 10:30am).", _cup)
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

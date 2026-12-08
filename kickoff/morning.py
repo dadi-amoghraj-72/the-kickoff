@@ -170,8 +170,21 @@ def teams_html(rows):
 
 # ---- Running Stories ---------------------------------------------------------------------------
 
-def chess_line(around_html):
-    """'Chess: Javokhir Sindarov leads Gukesh 5½–4½ (first to 7½); game 11 tomorrow 8pm.' from the match table in Around The Sporting World (our own page)."""
+def _chess_day(cell, day):
+    """'today', 'tomorrow' or 'Fri' for the table's date cell ('10D' or '10 Dec') against the edition's day; '' when it cannot tell."""
+    m = re.match(r"\s*(\d{1,2})", cell or "")
+    if not m or day is None:
+        return ""
+    for k in range(0, 7):                              # the next game is never more than a few days away
+        d = day + timedelta(days=k)
+        if d.day == int(m.group(1)):
+            return "today" if k == 0 else "tomorrow" if k == 1 else f"{d:%a}"
+    return ""
+
+
+def chess_line(around_html, day=None):
+    """'Chess: Javokhir Sindarov leads Gukesh 5½–4½ (first to 7½); game 11 is tomorrow at 8pm.' from the match table in Around The Sporting World (our own page).
+    The day is said (9 Dec: game 13 was on the 10th, but 'game 13 is at 10pm' read as tonight in Running Stories and the opening)."""
     m = re.search(r'<tr class="grp"><td colspan="\d+"(?: data-full="([^"|]*)\|([^"]*)")?>([^<]+?) ([\d½]+) – ([\d½]+) ([^<]+?)</td>', around_html or "")
     if not m:
         return ""
@@ -183,8 +196,11 @@ def chess_line(around_html):
     else:
         (w, ws), (l_, ls) = sorted(((a, sa), (b, sb)), key=lambda x: -val(x[1]))
         lead = f"{w} leads {l_} {ws}–{ls}"
-    nxt = re.search(r'<td class="cm-no">(\d+)</td>(?:(?!</tr>).)*?<td class="cm-sc cm-next">([^<]+)</td>', around_html, re.S)
-    return f"Chess: {lead} (first to 7½)" + (f"; game {nxt.group(1)} is at {nxt.group(2)}." if nxt else ".")
+    nxt = re.search(r'<td class="cm-no">(\d+)</td>(?:<td class="cm-dt">([^<]*)</td>)?(?:(?!</tr>).)*?<td class="cm-sc cm-next">([^<]+)</td>', around_html, re.S)
+    if not nxt:
+        return f"Chess: {lead} (first to 7½)."
+    when = _chess_day(nxt.group(2), day)
+    return f"Chess: {lead} (first to 7½); game {nxt.group(1)} is {when + ' ' if when else ''}at {nxt.group(3)}."
 
 
 def league_line(name, rows):
@@ -264,7 +280,10 @@ def nba_cup_line(day, fetch=get_json):
     todo = [g for g in now_round if g["state"] != "post"]
     if latest != "Quarterfinals" and todo:
         word = "final" if latest == "Championship" else "semi-finals"
-        return f"NBA Cup {word}: " + " and ".join(f"{g['away']} v {g['home']}" for g in todo) + f", {when_sgt(todo[0]['when'], day)}."
+        times = {when_sgt(g["when"], day) for g in todo}
+        if len(times) == 1:
+            return f"NBA Cup {word}: " + " and ".join(f"{g['away']} v {g['home']}" for g in todo) + f", {times.pop()}."
+        return f"NBA Cup {word}: " + " and ".join(f"{g['away']} v {g['home']} ({when_sgt(g['when'], day)})" for g in todo) + "."   # 9 Dec: two semis, one time shown
     through = [g["winner"] for g in now_round if g["winner"]]
     left = [f"{g['away']} v {g['home']} ({when_sgt(g['when'], day)})" for g in todo]
     nxt = "the final" if latest == "Semifinals" else "the semi-finals"
@@ -281,7 +300,7 @@ def running(around_html, tables, rows=(), derbies=(), cup="", day=None, finals=(
     """The stories still unfolding (D, 6 Dec: not 'who is top' every day): the chess match, the NBA Cup, a derby in the next 36 hours, a title race
     within RACE_GAP points, a run of STREAK wins or defeats for a team D follows. A quiet day has fewer lines, or none."""
     races = [league_line(n, tables.get(n)) for n, _ in LEAGUES if tables.get(n) and len(tables[n]) > 1 and tables[n][0]["points"] - tables[n][1]["points"] <= RACE_GAP]
-    items = [x for x in [chess_line(around_html), cup, *finals, *[derby_line(c, tables, day) for c in derbies], *races, *[streak_line(x) for x in rows]] if x]
+    items = [x for x in [chess_line(around_html, day), cup, *finals, *[derby_line(c, tables, day) for c in derbies], *races, *[streak_line(x) for x in rows]] if x]
     if not items:
         return "", []
     return '<h3>Running Stories</h3><ul class="standouts running">' + "".join(f"<li>{r.esc(i)}</li>" for i in items) + "</ul>", items

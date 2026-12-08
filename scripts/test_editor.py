@@ -118,6 +118,10 @@ g5 = {"label": "5", "tb": False, "white": "Gukesh, D", "black": "Sindarov, Javok
 draws = [{"label": str(i), "tb": False, "white": "Gukesh, D", "black": "Sindarov, Javokhir", "result": "1/2-1/2", "finished_at": 1795618800000} for i in range(1, 5)]
 star = chess_live._star(g5, draws + [g5], "World Championship", datetime(2026, 11, 29, 23, 15, tzinfo=timezone.utc))
 check("chess: a decisive World Championship game is a Star", star and star["text"] == "Javokhir Sindarov: beat Gukesh in game 5 of the World Championship, leads 3–2", star)
+g6 = {**g5, "label": "6", "result": "1-0", "finished_at": g5["finished_at"] + 86400000}
+check("chess: an older decisive game is not a Star once a later game has finished (9 Dec: game 11 came back beside game 12)",
+      chess_live._star(g5, draws + [g5, g6], "World Championship", datetime(2026, 11, 30, 23, 15, tzinfo=timezone.utc)) is None
+      and chess_live._star(g6, draws + [g5, g6], "World Championship", datetime(2026, 11, 30, 23, 15, tzinfo=timezone.utc)) is not None)
 check("chess: a draw is not", chess_live._star(draws[0], draws, "World Championship", datetime(2026, 11, 25, tzinfo=timezone.utc)) is None)
 
 luka = {"PTS": 38, "REB": 7, "AST": 4, "STL": 1, "BLK": 2, "dnp": False, "id": "1", "pos": "G"}

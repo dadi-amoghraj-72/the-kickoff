@@ -423,12 +423,10 @@ def rank_tag(abbr, seeds):
     return ""
 
 
-CUP_NEUTRAL = ("Semifinals", "Championship")        # the Cup's last four play in Las Vegas; group games and quarter-finals are in home arenas
-
-
 def house(g):
-    """The home icon (D, 2026-11-30): the play-in, the playoffs and NBA Cup games played in a home arena; never a plain regular-season game or a neutral site."""
-    return not g["neutral"] and (g["phase"] in ("playin", "playoffs") or (bool(g["cup"]) and g["cup"] not in CUP_NEUTRAL))
+    """The home icon (D, 2026-11-30): the play-in, the playoffs and NBA Cup games played in a home arena; never a plain regular-season game or a neutral site.
+    ESPN's neutralSite decides where a Cup game is played (9 Dec 2026: the semi-finals were at State Farm Arena and FedExForum, not Las Vegas as code assumed)."""
+    return not g["neutral"] and (g["phase"] in ("playin", "playoffs") or bool(g["cup"]))
 
 
 NICK = {"Timberwolves": "T-Wolves", "Trail Blazers": "Blazers"}   # the two nicknames too long for the phone cell, as fans say them (D, 2026-11-30)

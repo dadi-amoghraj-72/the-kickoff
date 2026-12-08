@@ -238,9 +238,10 @@ pos = [t.index(x) for x in ("Lakers", "76ers", "Cavaliers", "Spurs", "Celtics", 
 check("the order: Lakers, 76ers, Cavaliers, Spurs, Celtics, then the rest", pos == sorted(pos), pos)
 check("regular season: no house icon anywhere (D, 2026-11-30: only the play-in, playoffs and Cup)", html.count('class="home"') == 0)
 _mk = lambda **k: {"neutral": False, "phase": "regular", "cup": None, **k}  # noqa: E731
-check("house rule: the play-in, playoffs, Cup group games and quarter-finals; not a plain regular-season game, the Cup's Las Vegas semis and final, or a neutral site",
+check("house rule: the play-in, playoffs and Cup games in a home arena; not a plain regular-season game or a neutral site (ESPN's flag, 9 Dec: the semis were in home arenas)",
       nba.house(_mk(phase="playin")) and nba.house(_mk(phase="playoffs")) and nba.house(_mk(cup="Group Play")) and nba.house(_mk(cup="Quarterfinals"))
-      and not nba.house(_mk()) and not nba.house(_mk(cup="Semifinals")) and not nba.house(_mk(cup="Championship")) and not nba.house(_mk(phase="playoffs", neutral=True)))
+      and nba.house(_mk(cup="Semifinals")) and not nba.house(_mk(cup="Semifinals", neutral=True)) and not nba.house(_mk(cup="Championship", neutral=True))
+      and not nba.house(_mk()) and not nba.house(_mk(phase="playoffs", neutral=True)))
 check("both US days get a label because the games span two dates; the Cup tag is not on regular games", "Sat 31 Oct" in t and "Sun 1 Nov" in t and "NBA Cup" not in games_part)
 check("a game's line is not cut off from its notes: every score row that has notes is followed straight by the notes row, and the separator is only after the notes",
       len(re.findall(r'<tr class="one"><td[^>]*>[^<]*(?:<[^>]+>[^<]*)*?</tr><tr class="note end">', games_part)) == 11 and games_part.count(' end"') == 11 and "one end" not in games_part, games_part.count(' end"'))
