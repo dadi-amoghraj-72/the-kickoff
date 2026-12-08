@@ -206,8 +206,8 @@
   },
   "418": {
     "news_added": "2026-12-05T19:00:06.023910Z",
-    "reported": true,
-    "status": "d"
+    "reported": false,
+    "status": "a"
   },
   "426": {
     "news_added": "2026-11-27T13:00:06.141043Z",
