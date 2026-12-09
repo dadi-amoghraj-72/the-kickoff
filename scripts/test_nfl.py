@@ -636,5 +636,13 @@ check("Monday's line: Sunday and Monday night in one sentence", nfl.still_to_pla
 
 check("8 Dec: lower-case play words are plain English too", nfl.plain_play("Reggie Virgil 91 Yd pass from Kedon Slovis") == "Reggie Virgil 91-yard pass from Kedon Slovis"
       and nfl.plain_play("Myles Price 99 Yd Kickoff Return") == "Myles Price 99-yard kickoff return", nfl.plain_play("Reggie Virgil 91 Yd pass from Kedon Slovis"))
+from kickoff.sources import espn_nfl as _en  # noqa: E402
+_ent = lambda a, w, l, cl="": {"team": {"abbreviation": a}, "stats": [{"name": "wins", "value": w}, {"name": "losses", "value": l}, {"name": "ties", "value": 0}, {"name": "clincher", "displayValue": cl}]}  # noqa: E731
+_std = {"children": [{"children": [{"name": "AFC East", "standings": {"entries": [_ent("MIA", 1, 11, "e"), _ent("BUF", 10, 2), _ent("NE", 7, 5), _ent("NYJ", 4, 8)]}},
+                                   {"name": "AFC North", "standings": {"entries": [_ent("PIT", 8, 4), _ent("CIN", 8, 4), _ent("CLE", 7, 5), _ent("BAL", 4, 8)]}}]}]}
+_en.by_record(_std)
+check("divisions best record first: an eliminated team ESPN lists at the top goes to the bottom; teams level keep ESPN's tiebreak (9 Dec)",
+      [e["team"]["abbreviation"] for e in _std["children"][0]["children"][0]["standings"]["entries"]] == ["BUF", "NE", "NYJ", "MIA"]
+      and [e["team"]["abbreviation"] for e in _std["children"][0]["children"][1]["standings"]["entries"]] == ["PIT", "CIN", "CLE", "BAL"])
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
