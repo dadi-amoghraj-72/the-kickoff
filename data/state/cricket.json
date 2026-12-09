@@ -1,375 +1,5 @@
 {
   "cards": {
-    "786781a5-0548-479e-b268-a87521ea2e36": {
-      "innings": [
-        {
-          "batting": [
-            {
-              "b": 6,
-              "fours": 1,
-              "mark": "",
-              "name": "Lizelle Lee",
-              "out": "lbw b Molineux",
-              "r": 6,
-              "sixes": 0,
-              "sr": 100
-            },
-            {
-              "b": 18,
-              "fours": 1,
-              "mark": "",
-              "name": "Chamari Athapaththu",
-              "out": "c Webb b Wareham",
-              "r": 9,
-              "sixes": 0,
-              "sr": 50
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Rachel Trenaman",
-              "out": "b Molineux",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0
-            },
-            {
-              "b": 43,
-              "fours": 10,
-              "mark": "",
-              "name": "Nicola Carey",
-              "out": "b Matthews",
-              "r": 62,
-              "sixes": 0,
-              "sr": 144.19
-            },
-            {
-              "b": 13,
-              "fours": 1,
-              "mark": "",
-              "name": "Heather Graham",
-              "out": "c Tryon b Molineux",
-              "r": 9,
-              "sixes": 0,
-              "sr": 69.23
-            },
-            {
-              "b": 16,
-              "fours": 1,
-              "mark": "",
-              "name": "Maddy Green",
-              "out": "lbw b Molineux",
-              "r": 17,
-              "sixes": 0,
-              "sr": 106.25
-            },
-            {
-              "b": 18,
-              "fours": 7,
-              "mark": "",
-              "name": "Chinelle Henry",
-              "out": "run out (Wareham/Faltum)",
-              "r": 36,
-              "sixes": 0,
-              "sr": 200
-            },
-            {
-              "b": 4,
-              "fours": 0,
-              "mark": "",
-              "name": "Hayley Silver-holmes",
-              "out": "not out",
-              "r": 2,
-              "sixes": 0,
-              "sr": 50
-            },
-            {
-              "b": 1,
-              "fours": 1,
-              "mark": "",
-              "name": "Lauren Smith",
-              "out": "not out",
-              "r": 4,
-              "sixes": 0,
-              "sr": 400
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 9,
-              "m": 0,
-              "name": "Tayla Vlaeminck",
-              "nb": 0,
-              "o": 3,
-              "r": 27,
-              "w": 0,
-              "wd": 2
-            },
-            {
-              "eco": 5.5,
-              "m": 0,
-              "name": "Sophie Molineux",
-              "nb": 0,
-              "o": 4,
-              "r": 22,
-              "w": 4,
-              "wd": 0
-            },
-            {
-              "eco": 9.8,
-              "m": 0,
-              "name": "Hayley Matthews",
-              "nb": 0,
-              "o": 4,
-              "r": 39,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 7.3,
-              "m": 0,
-              "name": "Milly Illingworth",
-              "nb": 1,
-              "o": 3,
-              "r": 22,
-              "w": 0,
-              "wd": 2
-            },
-            {
-              "eco": 5.8,
-              "m": 0,
-              "name": "Georgia Wareham",
-              "nb": 0,
-              "o": 4,
-              "r": 23,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 9,
-              "m": 0,
-              "name": "Chloe Tryon",
-              "nb": 0,
-              "o": 2,
-              "r": 18,
-              "w": 0,
-              "wd": 1
-            }
-          ],
-          "bowling_team": "Melbourne Renegades Women",
-          "dnb": [],
-          "extras": {
-            "b_lb": 3,
-            "nb": 1,
-            "total": 9,
-            "w": 5
-          },
-          "fow": "",
-          "label": "",
-          "overs": 20,
-          "runs": 154,
-          "team": "Hobart Hurricanes Women",
-          "wickets": 7
-        },
-        {
-          "batting": [
-            {
-              "b": 11,
-              "fours": 3,
-              "mark": "",
-              "name": "Olivia Porter",
-              "out": "b Graham",
-              "r": 14,
-              "sixes": 0,
-              "sr": 127.27
-            },
-            {
-              "b": 44,
-              "fours": 8,
-              "mark": "",
-              "name": "Hayley Matthews",
-              "out": "b Graham",
-              "r": 59,
-              "sixes": 0,
-              "sr": 134.09
-            },
-            {
-              "b": 25,
-              "fours": 3,
-              "mark": "",
-              "name": "Courtney Webb",
-              "out": "b Carey",
-              "r": 29,
-              "sixes": 0,
-              "sr": 116
-            },
-            {
-              "b": 4,
-              "fours": 1,
-              "mark": "",
-              "name": "Sophie Molineux",
-              "out": "c and b Strano",
-              "r": 6,
-              "sixes": 0,
-              "sr": 150
-            },
-            {
-              "b": 11,
-              "fours": 3,
-              "mark": "",
-              "name": "Georgia Wareham",
-              "out": "b Carey",
-              "r": 17,
-              "sixes": 0,
-              "sr": 154.55
-            },
-            {
-              "b": 11,
-              "fours": 0,
-              "mark": "",
-              "name": "Nicole Faltum",
-              "out": "not out",
-              "r": 9,
-              "sixes": 0,
-              "sr": 81.82
-            },
-            {
-              "b": 3,
-              "fours": 1,
-              "mark": "",
-              "name": "Chloe Tryon",
-              "out": "b Graham",
-              "r": 4,
-              "sixes": 0,
-              "sr": 133.33
-            },
-            {
-              "b": 11,
-              "fours": 2,
-              "mark": "",
-              "name": "Deandra Dottin",
-              "out": "not out",
-              "r": 15,
-              "sixes": 0,
-              "sr": 136.36
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 5.5,
-              "m": 0,
-              "name": "Molly Strano",
-              "nb": 0,
-              "o": 4,
-              "r": 22,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 7.8,
-              "m": 0,
-              "name": "Nicola Carey",
-              "nb": 1,
-              "o": 3.5,
-              "r": 30,
-              "w": 2,
-              "wd": 0
-            },
-            {
-              "eco": 14,
-              "m": 0,
-              "name": "Chinelle Henry",
-              "nb": 0,
-              "o": 1,
-              "r": 14,
-              "w": 0,
-              "wd": 1
-            },
-            {
-              "eco": 6,
-              "m": 0,
-              "name": "Heather Graham",
-              "nb": 0,
-              "o": 4,
-              "r": 24,
-              "w": 3,
-              "wd": 0
-            },
-            {
-              "eco": 8.3,
-              "m": 0,
-              "name": "Isabella Malgioglio",
-              "nb": 0,
-              "o": 3,
-              "r": 25,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 9.5,
-              "m": 0,
-              "name": "Lauren Smith",
-              "nb": 0,
-              "o": 2,
-              "r": 19,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 9,
-              "m": 0,
-              "name": "Hayley Silver-holmes",
-              "nb": 0,
-              "o": 1,
-              "r": 9,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 12,
-              "m": 0,
-              "name": "Chamari Athapaththu",
-              "nb": 0,
-              "o": 1,
-              "r": 12,
-              "w": 0,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "Hobart Hurricanes Women",
-          "dnb": [],
-          "extras": {
-            "b_lb": 0,
-            "nb": 1,
-            "total": 2,
-            "w": 1
-          },
-          "fow": "",
-          "label": "",
-          "overs": 19.5,
-          "runs": 155,
-          "team": "Melbourne Renegades Women",
-          "wickets": 6
-        }
-      ],
-      "potm": [],
-      "standouts": [
-        {
-          "against": "Hobart Hurricanes Women",
-          "kind": "four-for",
-          "maidens": 0,
-          "match": "Hobart Hurricanes Women vs Melbourne Renegades Women, 9th Match, Womens Big Bash League 2026",
-          "name": "Sophie Molineux",
-          "overs": 4,
-          "result": "Melbourne Renegades Women won by 4 wkts",
-          "runs_conceded": 22,
-          "team": "Melbourne Renegades Women",
-          "wickets": 4
-        }
-      ],
-      "status": "Melbourne Renegades Women won by 4 wkts"
-    },
     "936348e9-608f-4ca8-9cc5-5d3082ab0b90": {
       "innings": [
         {
@@ -23897,6 +23527,354 @@
       ],
       "status": "Zimbabwe won by 57 runs"
     },
+    "espn-1564608": {
+      "innings": [
+        {
+          "batting": [
+            {
+              "b": 9,
+              "fours": 1,
+              "mark": "",
+              "name": "Sadaf Shamas",
+              "out": "c Glasgow b Alleyne",
+              "r": 5,
+              "sixes": 0,
+              "sr": 55.55
+            },
+            {
+              "b": 32,
+              "fours": 5,
+              "mark": "",
+              "name": "Shawaal Zulfiqar",
+              "out": " b Dottin",
+              "r": 42,
+              "sixes": 1,
+              "sr": 131.25
+            },
+            {
+              "b": 36,
+              "fours": 4,
+              "mark": "",
+              "name": "Sidra Amin",
+              "out": " b Dottin",
+              "r": 35,
+              "sixes": 0,
+              "sr": 97.22
+            },
+            {
+              "b": 10,
+              "fours": 0,
+              "mark": "",
+              "name": "Ayesha Zafar",
+              "out": "c Ramharack b Dottin",
+              "r": 5,
+              "sixes": 0,
+              "sr": 50.0
+            },
+            {
+              "b": 19,
+              "fours": 3,
+              "mark": "(c)",
+              "name": "Fatima Sana",
+              "out": "not out",
+              "r": 26,
+              "sixes": 0,
+              "sr": 136.84
+            },
+            {
+              "b": 4,
+              "fours": 0,
+              "mark": "",
+              "name": "Muneeba Ali",
+              "out": "c & b Henry",
+              "r": 2,
+              "sixes": 0,
+              "sr": 50.0
+            },
+            {
+              "b": 2,
+              "fours": 0,
+              "mark": "",
+              "name": "Najiha Alvi",
+              "out": " b Henry",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 7,
+              "fours": 2,
+              "mark": "",
+              "name": "Tuba Hassan",
+              "out": "c Glasgow b Alleyne",
+              "r": 12,
+              "sixes": 0,
+              "sr": 171.42
+            },
+            {
+              "b": 1,
+              "fours": 0,
+              "mark": "",
+              "name": "Tasmia Rubab",
+              "out": "not out",
+              "r": 1,
+              "sixes": 0,
+              "sr": 100.0
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 5.0,
+              "m": 0,
+              "name": "Chinelle Henry",
+              "nb": 0,
+              "o": 3.0,
+              "r": 15,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 9.5,
+              "m": 0,
+              "name": "Karishma Ramharack",
+              "nb": 0,
+              "o": 2.0,
+              "r": 19,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 5.25,
+              "m": 0,
+              "name": "Aaliyah Alleyne",
+              "nb": 0,
+              "o": 4.0,
+              "r": 21,
+              "w": 2,
+              "wd": 2
+            },
+            {
+              "eco": 5.5,
+              "m": 0,
+              "name": "Deandra Dottin",
+              "nb": 0,
+              "o": 4.0,
+              "r": 22,
+              "w": 3,
+              "wd": 0
+            },
+            {
+              "eco": 9.5,
+              "m": 0,
+              "name": "Afy Fletcher",
+              "nb": 0,
+              "o": 2.0,
+              "r": 19,
+              "w": 0,
+              "wd": 2
+            },
+            {
+              "eco": 7.0,
+              "m": 0,
+              "name": "Stafanie Taylor",
+              "nb": 0,
+              "o": 1.0,
+              "r": 7,
+              "w": 0,
+              "wd": 1
+            },
+            {
+              "eco": 7.75,
+              "m": 0,
+              "name": "Jahzara Claxton",
+              "nb": 0,
+              "o": 4.0,
+              "r": 31,
+              "w": 0,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "West Indies Women",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 2,
+            "nb": 0,
+            "total": 7,
+            "w": 5
+          },
+          "fow": "",
+          "label": "",
+          "overs": 20.0,
+          "runs": 135,
+          "team": "Pakistan Women",
+          "wickets": 7
+        },
+        {
+          "batting": [
+            {
+              "b": 14,
+              "fours": 3,
+              "mark": "",
+              "name": "Eboni Brathwaite",
+              "out": " b Umm-e-Hani",
+              "r": 16,
+              "sixes": 0,
+              "sr": 114.28
+            },
+            {
+              "b": 50,
+              "fours": 9,
+              "mark": "",
+              "name": "Jahzara Claxton",
+              "out": "st †Najiha Alvi b Sandhu",
+              "r": 64,
+              "sixes": 1,
+              "sr": 128.0
+            },
+            {
+              "b": 3,
+              "fours": 0,
+              "mark": "",
+              "name": "Realeanna Grimmond",
+              "out": "c & b Umm-e-Hani",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 28,
+              "fours": 4,
+              "mark": "",
+              "name": "Shemaine Campbelle",
+              "out": "st †Najiha Alvi b Sandhu",
+              "r": 40,
+              "sixes": 1,
+              "sr": 142.85
+            },
+            {
+              "b": 7,
+              "fours": 0,
+              "mark": "",
+              "name": "Stafanie Taylor",
+              "out": "not out",
+              "r": 8,
+              "sixes": 0,
+              "sr": 114.28
+            },
+            {
+              "b": 2,
+              "fours": 0,
+              "mark": "(c)",
+              "name": "Chinelle Henry",
+              "out": "not out",
+              "r": 1,
+              "sixes": 0,
+              "sr": 50.0
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 6.5,
+              "m": 0,
+              "name": "Fatima Sana",
+              "nb": 0,
+              "o": 4.0,
+              "r": 26,
+              "w": 0,
+              "wd": 1
+            },
+            {
+              "eco": 12.0,
+              "m": 0,
+              "name": "Ayesha Zafar",
+              "nb": 0,
+              "o": 1.0,
+              "r": 12,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 7.33,
+              "m": 0,
+              "name": "Tasmia Rubab",
+              "nb": 0,
+              "o": 3.0,
+              "r": 22,
+              "w": 0,
+              "wd": 2
+            },
+            {
+              "eco": 4.66,
+              "m": 1,
+              "name": "Umm-e-Hani",
+              "nb": 0,
+              "o": 3.0,
+              "r": 14,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 7.5,
+              "m": 0,
+              "name": "Nashra Sandhu",
+              "nb": 0,
+              "o": 4.0,
+              "r": 30,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 13.38,
+              "m": 0,
+              "name": "Tuba Hassan",
+              "nb": 1,
+              "o": 2.1,
+              "r": 29,
+              "w": 0,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "Pakistan Women",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 3,
+            "nb": 1,
+            "total": 7,
+            "w": 3
+          },
+          "fow": "",
+          "label": "",
+          "overs": 17.1,
+          "runs": 136,
+          "team": "West Indies Women",
+          "wickets": 4
+        }
+      ],
+      "potm": [
+        {
+          "name": "Jahzara Claxton",
+          "team": "West Indies Women"
+        }
+      ],
+      "standouts": [
+        {
+          "against": "Pakistan Women",
+          "balls": 50,
+          "fours": 9,
+          "kind": "fifty",
+          "match": "West Indies Women vs Pakistan Women, 1st T20I, Pakistan Women tour of West Indies 2026/27",
+          "name": "Jahzara Claxton",
+          "not_out": false,
+          "result": "WI Women won by 6 wkts (17b rem)",
+          "runs": 64,
+          "sixes": 1,
+          "team": "West Indies Women"
+        }
+      ],
+      "status": "WI Women won by 6 wkts (17b rem)"
+    },
     "f6bfa913-6f79-4fd9-ab8a-fe0b4cf5a456": {
       "innings": [
         {
@@ -24261,6 +24239,7 @@
     "espn-1528708|Jamie Overton|5w",
     "espn-1528709|Mitchell Marsh|bat100",
     "espn-1528710|Mitchell Marsh|bat100",
+    "espn-1528711|Jack Clayton|bat100",
     "espn-1539440|Matt Henry|5w",
     "espn-1539440|Will Young|bat100",
     "espn-1539442|Glenn Phillips|bat100",
@@ -24386,13 +24365,16 @@
     "espn-1553296",
     "espn-1555123",
     "espn-1555124",
+    "espn-1564608",
     "f6bfa913-6f79-4fd9-ab8a-fe0b4cf5a456"
   ],
   "status": {
     "espn-1525662": "Bangladesh trail by 57 runs",
     "espn-1525663": "South Africa lead by 403 runs",
+    "espn-1528711": "Australia won toss & batted",
     "espn-1539442": "New Zealand trail by 213 runs",
     "espn-1539443": "India require 268 runs",
+    "espn-1543896": "SA Women won toss & batted",
     "espn-1550711": "Pakistan lead by 45 runs",
     "espn-1550712": "Sri Lanka lead by 82 runs",
     "espn-1553296": "West Indies lead by 315 runs",
@@ -24402,8 +24384,10 @@
   "test_done": {
     "espn-1525662": 4,
     "espn-1525663": 3,
+    "espn-1528711": 0,
     "espn-1539442": 3,
     "espn-1539443": 4,
+    "espn-1543896": 0,
     "espn-1550711": 3,
     "espn-1550712": 4,
     "espn-1553296": 4,
@@ -24483,6 +24467,30 @@
         },
         "runs": 184,
         "wkts": 10
+      }
+    ],
+    "espn-1528711": [
+      {
+        "bat": {
+          "Alex Carey": 9,
+          "Cameron Green": 59,
+          "Jack Clayton": 109,
+          "Josh Inglis": 14,
+          "Matt Renshaw": 25,
+          "Pat Cummins": 34,
+          "Steven Smith": 28,
+          "Travis Head": 3
+        },
+        "bowl": {
+          "Glenn Phillips": 0,
+          "Kyle Jamieson": 1,
+          "Matt Henry": 1,
+          "Nathan Smith": 1,
+          "Rachin Ravindra": 2,
+          "Will O’Rourke": 1
+        },
+        "runs": 294,
+        "wkts": 6
       }
     ],
     "espn-1539442": [
@@ -24644,13 +24652,42 @@
         "runs": 150,
         "wkts": 1
       }
+    ],
+    "espn-1543896": [
+      {
+        "bat": {
+          "Alexandra Candler": 41,
+          "Annerie Dercksen": 29,
+          "Caitlin Wyngaard": 13,
+          "Eliz-Mari Marx": 1,
+          "Karabo Meso": 10,
+          "Laura Wolvaardt": 23,
+          "Marizanne Kapp": 60,
+          "Nondumiso Shangase": 0,
+          "Nonkululeko Mlaba": 19,
+          "Oluhle Siyo": 14,
+          "Sune Luus": 51
+        },
+        "bowl": {
+          "Deepti Sharma": 2,
+          "Jintimani Kalita": 1,
+          "Kranti Gaud": 0,
+          "Sayali Satghare": 4,
+          "Shafali Verma": 0,
+          "Sneh Rana": 3
+        },
+        "runs": 276,
+        "wkts": 10
+      }
     ]
   },
   "test_sig": {
     "espn-1525662": "[{'inning': 'Bangladesh Inning 1', 'r': 400, 'w': 10, 'o': 101.2}, {'inning': 'South Africa Inning 1', 'r': 557, 'w': 10, 'o': 124.1}, {'inning': 'Bangladesh Inning 2', 'r': 168, 'w': 10, 'o': 55.3}, {'inning': 'South Africa Inning 2', 'r': 12, 'w': 1, 'o': 1.3}]",
     "espn-1525663": "[{'inning': 'Bangladesh Inning 1', 'r': 91, 'w': 10, 'o': 33.3}, {'inning': 'South Africa Inning 1', 'r': 494, 'w': 7, 'o': 115.0}, {'inning': 'Bangladesh Inning 2', 'r': 184, 'w': 10, 'o': 49.4}]",
+    "espn-1528711": "[{'inning': 'Australia Inning 1', 'r': 294, 'w': 6, 'o': 90.0}]",
     "espn-1539442": "[{'inning': 'New Zealand Inning 1', 'r': 368, 'w': 10, 'o': 121.0}, {'inning': 'India Inning 1', 'r': 720, 'w': 9, 'o': 166.0}, {'inning': 'New Zealand Inning 2', 'r': 239, 'w': 5, 'o': 120.0}]",
     "espn-1539443": "[{'inning': 'New Zealand Inning 1', 'r': 356, 'w': 10, 'o': 116.3}, {'inning': 'India Inning 1', 'r': 246, 'w': 10, 'o': 86.1}, {'inning': 'New Zealand Inning 2', 'r': 307, 'w': 5, 'o': 75.0}, {'inning': 'India Inning 2', 'r': 150, 'w': 1, 'o': 65.4}]",
+    "espn-1543896": "[{'inning': 'South Africa Women Inning 1', 'r': 276, 'w': 10, 'o': 98.5}]",
     "espn-1550711": "[{'inning': 'Pakistan Inning 1', 'r': 434, 'w': 9, 'o': 106.3}, {'inning': 'Sri Lanka Inning 1', 'r': 446, 'w': 10, 'o': 117.2}, {'inning': 'Pakistan Inning 2', 'r': 284, 'w': 8, 'o': 84.5}]",
     "espn-1550712": "[{'inning': 'Sri Lanka Inning 1', 'r': 98, 'w': 10, 'o': 35.3}, {'inning': 'Pakistan Inning 1', 'r': 325, 'w': 10, 'o': 87.5}, {'inning': 'Sri Lanka Inning 2', 'r': 316, 'w': 10, 'o': 95.0}, {'inning': 'Pakistan Inning 2', 'r': 90, 'w': 2, 'o': 13.0}]",
     "espn-1553296": "[{'inning': 'West Indies Inning 1', 'r': 356, 'w': 10, 'o': 106.4}, {'inning': 'Bangladesh Inning 1', 'r': 386, 'w': 9, 'o': 111.5}, {'inning': 'West Indies Inning 2', 'r': 398, 'w': 6, 'o': 93.0}, {'inning': 'Bangladesh Inning 2', 'r': 184, 'w': 4, 'o': 59.0}]",

@@ -1,16 +1,5 @@
 {
-  "picks": [
-    {
-      "date": "2026-12-09",
-      "fav": "San Antonio Spurs",
-      "game": "San Antonio Spurs at Memphis Grizzlies",
-      "id": "401937080",
-      "kind": "underdog",
-      "path": "basketball/nba",
-      "pick": "Memphis Grizzlies",
-      "why": "Memphis is the underdog but plays at home, and its 16-8 mark shows it wins often, which gives it a real chance against San Antonio."
-    }
-  ],
+  "picks": [],
   "rivalry": [
     0,
     0
@@ -18,6 +7,6 @@
   "season": "2026-27",
   "underdog": [
     1,
-    1
+    2
   ]
 }
