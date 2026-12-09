@@ -64,7 +64,7 @@ def candidates(now, fetch=get_json, hours=24):
                 side = {x["homeAway"]: x for x in c["competitors"]}
                 rec = lambda x: next((y.get("summary") for y in x.get("records") or [] if y.get("type") in ("total", "ytd") or y.get("name") in ("overall", "All Splits")), "")  # noqa: E731
                 out.append({"id": e["id"], "path": path, "sport": sport, "home": side["home"]["team"]["displayName"], "away": side["away"]["team"]["displayName"],
-                            "when": when, "records": {side[s]["team"]["displayName"]: rec(side[s]) for s in ("home", "away")}})
+                            "when": when, "records": {side[s]["team"]["displayName"]: rec(side[s]) for s in ("home", "away")}, "neutral": bool(c.get("neutralSite"))})
     return sorted({x["id"]: x for x in out}.values(), key=lambda x: x["when"])
 
 
@@ -95,7 +95,9 @@ def outcome(pick, fetch=get_json):
 
 
 def line_of(c):
-    return f"{c['sport']}: {c['away']} ({c['records'].get(c['away']) or 'no record'}) at {c['home']} ({c['records'].get(c['home']) or 'no record'})"
+    """'NBA: Spurs (20-5) at Celtics (16-8)'; on a neutral ground 'v' and 'at a neutral ground', so no home edge is claimed (10 Dec 2026: the NBA Cup final)."""
+    a, h = (f"{t} ({c['records'].get(t) or 'no record'})" for t in (c["away"], c["home"]))
+    return f"{c['sport']}: {a} v {h}, at a neutral ground" if c.get("neutral") else f"{c['sport']}: {a} at {h}"
 
 
 def check_piece(why, facts, ctx=None):

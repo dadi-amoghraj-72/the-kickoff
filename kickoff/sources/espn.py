@@ -278,7 +278,9 @@ def get_match_details(event_id, league="all"):
     goals, reds = [], []
     for d in comp.get("details", []):
         people = [p["athlete"]["displayName"] for p in d.get("participants", []) if p.get("athlete")]
-        minute = d["clock"]["displayValue"] + ((d.get("addedClock") or {}).get("displayValue") or "")
+        minute = d["clock"]["displayValue"]
+        if "+" not in minute:                           # ESPN now puts the added time in the clock ("45'+3'"); adding it again gave "45'+3'3" (10 Dec 2026)
+            minute += (d.get("addedClock") or {}).get("displayValue") or ""
         side = side_of.get((d.get("team") or {}).get("id"))
         if d.get("scoringPlay"):
             goals.append({"minute": minute, "player": people[0] if people else "Unknown", "side": side,

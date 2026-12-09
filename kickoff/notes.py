@@ -235,6 +235,35 @@ def check_piece(note, f, ctx=None):
     return problems
 
 
+SCORE = re.compile(r"(?<![\d.:/-])(\d{1,2})\s?[-\u2013]\s?(\d{1,2})(?![\d.:/-])")
+
+
+def scores_along_the_way(f):
+    """Every score the match passed through, as {(home, away)}, from the goals in order (each goal's "for" team), with the final score and any score
+    written anywhere in the facts (a report's '3-0 quarter-final', a shoot-out). Empty when the facts have no goals list (not a match)."""
+    if "goals" not in f or "final_score" not in f:
+        return set()
+    h = a = 0
+    seen = {(0, 0)}
+    for g in f.get("goals") or []:
+        if g.get("for") == f.get("home"):
+            h += 1
+        elif g.get("for") == f.get("away"):
+            a += 1
+        seen.add((h, a))
+    seen |= {(int(x), int(y)) for x, y in SCORE.findall(json.dumps(f, ensure_ascii=False))}
+    return seen
+
+
+def wrong_scores(note, f):
+    """Scores in a note the match never had, either way round (10 Dec 2026: 'Arsenal pulled back to 2-2 in the 38th minute'; it was 2-3, and every
+    number in the sentence was in the facts, so nothing caught it)."""
+    seen = scores_along_the_way(f)
+    if not seen:
+        return []
+    return [f"{x}-{y}" for x, y in SCORE.findall(note) if (int(x), int(y)) not in seen and (int(y), int(x)) not in seen]
+
+
 def check_note(note, f):
     """Problems found in a note: any number or capitalised name that isn't in the facts. Empty list = OK."""
     vocab = _vocab(f)
@@ -256,6 +285,8 @@ def check_note(note, f):
             if base[0].isupper() and base.lower() not in vocab and base.lower() not in ALLOWED_WORDS \
                     and not all(p.lower() in vocab for p in base.split("-")):
                 problems.append(f"name {base} is not in the facts")
+    for bad in wrong_scores(note, f):
+        problems.append(f"the score {bad} never happened in this match: use only the scores along the way")
     limit = LIMITS.get(f.get("length"))
     if limit and len(note.split()) > limit:
         problems.append(f"{len(note.split())} words, over the limit of {limit}")

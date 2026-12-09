@@ -52,5 +52,19 @@ check("table has 20 teams, rank 1 first", len(table) == 20 and table[0]["rank"] 
 check("table row fields", {"team", "played", "gd", "points", "zone"} <= set(table[0]), table[0].keys())
 check("points equal 3 x wins + draws", all(r["points"] == 3 * r["won"] + r["drawn"] for r in table[:5]), table[0])
 
+
+# 10 Dec 2026: ESPN now puts the added time in the clock ("45'+3'"), and adding addedClock again printed "Bellingham 45'+3'3"
+def _summary(clock, added):
+    return {"header": {"competitions": [{"competitors": [{"id": "1", "homeAway": "home", "team": {"abbreviation": "ARS"}}, {"id": "2", "homeAway": "away", "team": {"abbreviation": "RMA"}}],
+            "details": [{"clock": {"displayValue": clock}, "addedClock": {"displayValue": added}, "team": {"id": "2"}, "scoringPlay": True,
+                         "participants": [{"athlete": {"displayName": "Jude Bellingham"}}]}]}]}}
+_old = espn.get_json
+espn.get_json = lambda url, params=None, **kw: _summary("45'+3'", "3")
+g1 = espn.get_match_details("x")["goals"][0]["minute"]
+espn.get_json = lambda url, params=None, **kw: _summary("90'", "+4'")
+g2 = espn.get_match_details("x")["goals"][0]["minute"]
+espn.get_json = _old
+check("a stoppage-time minute is written once: \"45'+3'\", not \"45'+3'3\"; the old split form still joins", g1 == "45'+3'" and g2 == "90'+4'", (g1, g2))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

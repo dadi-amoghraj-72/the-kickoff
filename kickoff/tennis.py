@@ -296,6 +296,9 @@ def finals_matches_of(event):
 
 
 def finals_tour(event):
+    """'ATP Finals', 'WTA Finals' or 'Next Gen ATP Finals' (10 Dec 2026: the under-20s' event in Jeddah was shown as the ATP Finals)."""
+    if re.search(r"\bNext ?Gen\b", event["name"], re.I):
+        return "Next Gen ATP Finals"
     return "ATP Finals" if re.search(r"\bATP Finals\b", event["name"]) else "WTA Finals"
 
 
@@ -396,13 +399,14 @@ def finals_html(event, new, all_matches):
     """The ATP Finals or WTA Finals block for a morning: the new matches by stage (the latest first), with the group tables after any new group-stage match."""
     tour = finals_tour(event)
     html = f"<h3>{r.esc(tour)}</h3>" + dates_line(new)
-    draw = "mens-singles" if tour == "ATP Finals" else "womens-singles"
+    draw = "womens-singles" if tour == "WTA Finals" else "mens-singles"
     for stage in reversed(TOUR_ORDER):
         part = [m for m in new if m["stage"] == stage]
         if part:
             html += stage_table(draw, stage, part, title=f"{DRAW[draw]} · {TOUR_TITLE[stage]}", sets=3)
-    if any(m["stage"] == "G" for m in new):
-        html += "".join(group_table(tour, g) for g in finals_groups(all_matches))
+    groups = finals_groups(all_matches)
+    if any(m["stage"] == "G" for m in new) and len(groups) <= 2:       # after one round the pairs are not yet groups ('Group 3', 'Group 4' on 10 Dec 2026): tables from round two
+        html += "".join(group_table(tour, g) for g in groups)
     return html
 
 

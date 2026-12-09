@@ -63,5 +63,10 @@ g = gate.check(bad)
 check("the gate: a missing opening, a missing Watch Tonight and stray text are each named in plain words",
       "Missing today: the opening" in g and "Missing today: Watch Tonight" in g and any(x.startswith("Check today: stray text") for x in g), g)
 
+
+nostory = json.loads(json.dumps(good)); nostory["story"] = {"pool": 40, "picked": 0, "why": ["attempt 1: ..."]}
+check("the gate: no Story Of The Day is named (9-10 Dec 2026: none two mornings running, silently)",
+      "Missing today: Story Of The Day (every pick was refused)" in gate.check(nostory) and gate.check({**good, "story": {"pool": 40, "picked": 1}}) == [], gate.check(nostory))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

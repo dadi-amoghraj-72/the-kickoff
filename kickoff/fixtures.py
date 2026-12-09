@@ -228,7 +228,7 @@ def nba(src, now, end, weekday, mine_teams=(), tracked_teams=(), watch_stars=Fal
                 flags.add("live")
             if stage == "regular" and not (mine or watch_stars and flags - {"live"}):         # a plain regular-season game: D's five teams only (the stars' clashes only for Games to Watch)
                 continue
-            out.append(fixture("nba", "NBA", f"NBA: {a['name']} at {h['name']}" + (f" · {g['series']}" if g.get("series") else ""), now if live else g["date"],
+            out.append(fixture("nba", "NBA", f"NBA: {a['name']} {'v' if g.get('neutral') else 'at'} {h['name']}" + (f" · {g['series']}" if g.get("series") else ""), now if live else g["date"],
                                importance.story_score("nba", stage, mine, margin_bonus=6 if flags - {"live"} else 0, weekday=weekday), mine, stage, flags))
     return out
 

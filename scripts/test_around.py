@@ -272,5 +272,17 @@ secs = {s["id"]: s for s in ed["edition"]["sections"]}
 check("the edition puts the other sports under Around The Sporting World and saves their state", "around" in secs and "Other Sports" in secs["around"]["html"] and "around" in ed["state"], list(secs))
 check("around is one of the saved states", "around" in daily.STATE_NAMES)
 
+
+# 10 Dec 2026: two refused tries meant no Story Of The Day two mornings running; now as many tries as the opening, each recorded
+from kickoff import record as _record  # noqa: E402
+_record.take()
+bad_pick = {"picks": [{"n": 1, "text": "Mbappe scored 40 goals in 12 matches."}]}
+good_pick = {"picks": [{"n": 2, "text": "Tale 1 turns out to be a surprise."}]}
+around.notes.call_json = fake_claude([bad_pick, bad_pick, bad_pick, good_pick])
+got, _ = around.stories(object(), pool, NOW, set())
+log = _record.take()["records"]
+check("Story Of The Day: a fourth try can still give the story", len(got) == 1 and got[0]["link"] == "https://x/f1", got)
+check("Story Of The Day: every try is recorded for the next morning's check", [x["piece"] for x in log] == ["story"] * 4 and log[0]["problems"] and not log[-1]["problems"], log)
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

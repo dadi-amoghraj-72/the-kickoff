@@ -342,5 +342,18 @@ ao_html = tennis.event_html(AO, ao_finals, tennis.progress_of(MS["ao"]))
 expected = tennis.dates_line([{"date": datetime(d.year, d.month, d.day, 4, 0, tzinfo=timezone.utc)} for d in raw_final_dates])
 check("a Slam's block carries it too: the Australian Open's two finals (men's and women's), dated from the raw ESPN final dates in Singapore time, sit under the heading", ao_html.startswith("<h3>Australian Open</h3>" + expected) and expected.startswith('<p class="muted">') and len(raw_final_dates) >= 1, (ao_html[:160], raw_final_dates))
 
+
+# 10 Dec 2026: the Next Gen ATP Finals was headed "ATP Finals", and after round one its four pairs were tables "Group A, Group B, Group 3, Group 4"
+NG = {**ATPF, "name": "Next Gen ATP Finals"}
+used, round1 = set(), []
+for m in [m for m in am if m["stage"] == "G"]:
+    if m["winner"]["id"] not in used and m["loser"]["id"] not in used:
+        round1.append(m)
+        used |= {m["winner"]["id"], m["loser"]["id"]}
+ng = tennis.finals_html(NG, round1, round1)
+check("the Next Gen ATP Finals is called that, and its men's matches are shown", tennis.finals_tour(NG) == "Next Gen ATP Finals" and ng.startswith("<h3>Next Gen ATP Finals</h3>") and "Men" in ng, ng[:200])
+check("after one round (four separate pairs) no group tables are shown", len(round1) == 4 and "Group 3" not in ng and "Finals · Group" not in ng, ng[-300:])
+check("once the groups are known the tables come back", "Next Gen ATP Finals · Group A" in tennis.finals_html(NG, [m for m in am if m["stage"] == "G"][-1:], am))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

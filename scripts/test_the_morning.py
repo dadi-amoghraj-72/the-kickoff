@@ -126,5 +126,17 @@ def _cup_fetch(url, params):
     return {"events": [ev("Atlanta Hawks", "Boston Celtics", "2026-12-09T00:00Z"), ev("Memphis Grizzlies", "San Antonio Spurs", "2026-12-09T02:30Z")]}
 _cup = morning.nba_cup_line(_date(2026, 12, 9), _cup_fetch)
 check("NBA Cup: two semis at different times, each with its own time", _cup == "NBA Cup semi-finals: Boston Celtics v Atlanta Hawks (today 8am) and San Antonio Spurs v Memphis Grizzlies (today 10:30am).", _cup)
+
+# a neutral ground (10 Dec 2026: the NBA Cup final in Indianapolis read "Next: at Boston Celtics" for the Spurs)
+fin = ev(9, "2026-12-12T01:00Z", "pre", False, None, None, "Boston Celtics")
+fin["competitions"][0]["neutralSite"] = True
+nrow = morning.team_line("San Antonio Spurs", morning.parse_events({"events": [fin]}, "20"), "", "", DAY, NOW, NOW)
+check("a game on a neutral ground is 'v', never 'at', for both sides", nrow["next"].startswith("Next: v Boston Celtics"), nrow["next"])
+check("an ordinary away game is still 'at'", morning.team_line("x", morning.parse_events({"events": [ev(10, "2026-12-12T01:00Z", "pre", False, None, None, "Boston Celtics")]}, "20"), "", "", DAY, NOW, NOW)["next"].startswith("Next: at Boston Celtics"))
+from kickoff import calledit  # noqa: E402
+cup = {"sport": "NBA", "home": "Boston Celtics", "away": "San Antonio Spurs", "records": {"Boston Celtics": "16-8", "San Antonio Spurs": "20-5"}, "neutral": True}
+check("Our Picks: a neutral-ground game is described without a home side", calledit.line_of(cup) == "NBA: San Antonio Spurs (20-5) v Boston Celtics (16-8), at a neutral ground"
+      and calledit.line_of({**cup, "neutral": False}) == "NBA: San Antonio Spurs (20-5) at Boston Celtics (16-8)", calledit.line_of(cup))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

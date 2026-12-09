@@ -31,6 +31,8 @@ def check(edition):
             out.append("Check today: The Morning Brief says 'your' before a team")
     if "<li" in today.split("In The Week Ahead")[0] and "Watch Tonight" not in today:
         out.append("Missing today: Watch Tonight")
+    if (edition.get("story") or {}).get("picked") == 0 and "stories" not in secs:      # 9-10 Dec 2026: none two mornings running, and nobody was told
+        out.append("Missing today: Story Of The Day (every pick was refused)")
     for sid, html in secs.items():
         raw = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", html)
         m = JUNK.search(re.sub(r"<[^>]+>", " ", raw))

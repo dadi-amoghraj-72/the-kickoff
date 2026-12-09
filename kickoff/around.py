@@ -12,7 +12,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 
-from kickoff import athletics, badminton, chess_live, context, darts, golf, importance, majors, notes, rugbytables, rwc, settings
+from kickoff import athletics, badminton, chess_live, context, darts, golf, importance, majors, notes, record, rugbytables, rwc, settings
 from kickoff import ufc as ufc_mod
 from kickoff import ufcrank
 from kickoff import render as r
@@ -284,6 +284,7 @@ def line_html(text, link=None, source=None, split=False, lead=""):
 
 # ---- Stories ----------------------------------------------------------------------------------------
 
+STORY_TRIES = 4                                        # as many as the opening (9-10 Dec 2026: two tries refused, no Story Of The Day two mornings running)
 STORY_PER_SOURCE = 4                                   # D, 2026-12-01: no Story Of The Day for ten days; the 40 newest items were nearly all one US outlet
 NOT_A_STORY = re.compile(r"promo code|\bbet \$|betting|odds|sportsbook|fantasy|\bpicks?\b|predictions?|how to watch|live stream", re.I)
 
@@ -323,7 +324,7 @@ def stories(client, items, now, shown, log=None, page=""):
     prompt = "Items:\n" + listing
     usage = {"input": 0, "output": 0}
     out = []
-    for attempt in range(2):                           # one retry with the reasons, as for match notes (D, 2026-12-01: a good pick was lost to one word)
+    for attempt in range(STORY_TRIES):                 # retries with the reasons (D, 2026-12-01: a good pick was lost to one word)
         obj, u = notes.call_json(client, STORY_SYSTEM, STORY_SCHEMA, prompt, model=settings.NEWS_MODEL)
         usage = {k: usage[k] + (u or {}).get(k, 0) for k in usage}
         problems = []
@@ -337,6 +338,7 @@ def stories(client, items, now, shown, log=None, page=""):
                 bad.append("it is a result already on the page: pick a story, not a score")
             if OUTLET_TALK.search(x["text"]) or (p.get("source") and p["source"].lower() in x["text"].lower()):
                 bad.append("it names the outlet or the report: tell the story itself")      # D, 2026-12-06
+            record.add("story", x["text"], facts, {"n": x["n"]}, bad)      # kept in data/claude_log, so a refused story can be judged the next morning
             if not bad:
                 out.append({"text": x["text"].strip(), "link": p["link"], "source": p["source"]})
             else:

@@ -157,5 +157,24 @@ res, _ = notes.write_notes(Fake([reply({ids[0]: faithful(facts[0])}), reply({})]
 check("a match Claude skipped gets a plain note", res[ids[1]]["source"] == "plain" and res[ids[0]]["source"] == "claude")
 check("cost estimate uses the model's prices", abs(notes.cost({"input": 1_000_000, "output": 1_000_000}, "claude-opus-5-5") - 24.0) < 1e-9)
 
+
+# ---- the scores along the way (10 Dec 2026: "pulled back to 2-2 in the 38th minute"; it was 2-3) ----
+ars = {"home": "Arsenal", "away": "Real Madrid", "final_score": "2-4", "goals": [
+    {"minute": "2'", "scorer": "Kylian Mbappé", "for": "Real Madrid"}, {"minute": "4'", "scorer": "Yan Diomande", "for": "Real Madrid"},
+    {"minute": "13'", "scorer": "Martin Ødegaard", "for": "Arsenal"}, {"minute": "19'", "scorer": "Kylian Mbappé", "for": "Real Madrid"},
+    {"minute": "38'", "scorer": "Viktor Gyökeres", "for": "Arsenal"}, {"minute": "45'+3'", "scorer": "Jude Bellingham", "for": "Real Madrid"}],
+    "red_cards": [], "report": {"headline": "Real edge Arsenal", "text": "Rice scored twice in a 3-0 quarter-final win last season."}}
+check("a score the match never had is refused, though every number in it is in the facts (the 10 Dec Arsenal note)",
+      any("2-2" in p for p in notes.check_note("Arsenal were two goals down inside four minutes, pulled back to 2-2 in the 38th minute.", ars)))
+check("a score along the way passes, either way round, with a hyphen or a dash",
+      not any("never happened" in p for p in notes.check_note("Arsenal pulled back to 2-3 in the 38th minute, but Real Madrid led 4–2 at the end after leading 2-0.", ars)))
+check("a score written in the facts (the report's old 3-0) passes", not any("never happened" in p for p in notes.check_note("Real Madrid lost 3-0 there last season.", ars)))
+og = {"home": "Chelsea", "away": "Everton", "final_score": "1-1", "goals": [{"minute": "10'", "scorer": "James Tarkowski", "for": "Chelsea", "type": "own goal"},
+      {"minute": "80'", "scorer": "Iliman Ndiaye", "for": "Everton", "type": "goal"}], "red_cards": [], "shootout": "Everton won 4-3 on penalties"}
+check("an own goal counts for the side it was credited to, and a shoot-out score in the facts passes",
+      not any("never happened" in p for p in notes.check_note("Chelsea led 1-0 until the 80th minute, and Everton won the shoot-out 4-3.", og))
+      and any("never happened" in p for p in notes.check_note("Everton led 2-1 late on.", og)))
+check("a text with no goals list (a story) is not score-checked", notes.wrong_scores("They lost 9-0.", {"headline": "x", "blurb": "y"}) == [])
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

@@ -73,7 +73,7 @@ def parse_events(data, team_id):
             res = "D" if us == op else ("W" if us > op else "L")
             if me.get("winner") is True and us == op:
                 res = "W"                                   # won on penalties: a win for the form
-        out.append({"when": _utc(e["date"]), "state": state, "home": me.get("homeAway") == "home", "opp": them["team"].get("displayName", ""),
+        out.append({"when": _utc(e["date"]), "state": state, "home": me.get("homeAway") == "home", "neutral": bool(c.get("neutralSite")), "opp": them["team"].get("displayName", ""),
                     "us": us, "them": op, "result": res, "comp": (e.get("league") or {}).get("name") or "", "id": e["id"]})
     return sorted({x["id"]: x for x in out}.values(), key=lambda x: x["when"])
 
@@ -85,7 +85,7 @@ def team_line(name, events, record, standing, day, now, since):
     future = [e for e in events if e["state"] == "pre" and e["when"] > now - timedelta(hours=1)]
     dots = "".join(e["result"] for e in past[-5:])
     results = "".join(e["result"] for e in past)
-    where = lambda e: ("v " if e["home"] else "at ") + e["opp"]  # noqa: E731
+    where = lambda e: ("v " if e["home"] or e.get("neutral") else "at ") + e["opp"]  # noqa: E731  (a neutral ground is 'v' for both: 10 Dec 2026, the NBA Cup final in Indianapolis read 'at Boston Celtics')
     last = ""
     if past:
         e = past[-1]
