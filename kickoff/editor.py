@@ -312,7 +312,7 @@ SUFFIX = re.compile(r"\s+(?:Jr\.?|Sr\.?|II|III|IV)$")
 
 CLUB_WORDS = set("""United City Town Albion Hotspur Forest Villa Palace Rovers Wanderers Athletic Rangers County Madrid Munich Milan Rome Roma Leverkusen
 Dortmund Sociedad Vallecano Betis Bilbao Vigo Celta Saint-Germain Wednesday Argyle Orient Alexandra Park Lane Road Trafford Stadium Bridge Arena Cup League
-Premier Grand Prix Open Masters Championship Bay Kings Knights Sixers Thunder Clippers Lakers Spurs Mavericks Hawks Pistons Celtics Bears Steelers Jaguars""".split())
+Premier Grand Prix Open Masters Championship Test Bay Kings Knights Sixers Thunder Clippers Lakers Spurs Mavericks Hawks Pistons Celtics Bears Steelers Jaguars""".split())
 US_TEAMS = set("""Cardinals Falcons Ravens Bills Panthers Bears Bengals Browns Cowboys Broncos Lions Packers Texans Colts Jaguars Chiefs Raiders Chargers Rams
 Dolphins Vikings Patriots Saints Giants Jets Eagles Steelers 49ers Seahawks Buccaneers Titans Commanders Hawks Celtics Nets Hornets Bulls Cavaliers Mavericks
 Nuggets Pistons Warriors Rockets Pacers Clippers Lakers Grizzlies Heat Bucks Timberwolves T-Wolves Pelicans Knicks Thunder Magic 76ers Sixers Suns Blazers

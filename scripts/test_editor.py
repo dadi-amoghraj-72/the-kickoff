@@ -123,6 +123,17 @@ check("chess: an older decisive game is not a Star once a later game has finishe
       chess_live._star(g5, draws + [g5, g6], "World Championship", datetime(2026, 11, 30, 23, 15, tzinfo=timezone.utc)) is None
       and chess_live._star(g6, draws + [g5, g6], "World Championship", datetime(2026, 11, 30, 23, 15, tzinfo=timezone.utc)) is not None)
 check("chess: a draw is not", chess_live._star(draws[0], draws, "World Championship", datetime(2026, 11, 25, tzinfo=timezone.utc)) is None)
+_g = lambda n, r: {"label": str(n), "tb": False, "white": "Gukesh, D", "black": "Sindarov, Javokhir", "result": r, "finished_at": 1795618800000 + n * 86400000}  # noqa: E731
+_m = [_g(i, "0-1") for i in range(1, 7)] + [_g(i, "1/2-1/2") for i in range(7, 10)]
+_at = lambda g: datetime.fromtimestamp(g["finished_at"] / 1000 + 3600, tz=timezone.utc)  # noqa: E731
+_t = chess_live._star(_m[-1], _m, "World Championship", _at(_m[-1]))
+check("11 Dec: the draw that wins the match is a Star", _t and _t["text"] == "Javokhir Sindarov: drew game 9 to beat Gukesh 7½–1½ and win the World Championship", _t)
+check("11 Dec: the draw before it, short of 7½, is not", chess_live._star(_m[-2], _m[:-1], "World Championship", _at(_m[-2])) is None)
+_d = [_g(i, "1/2-1/2") for i in range(1, 5)]
+check("11 Dec: a draw that wins nothing is still not a Star", chess_live._star(_d[-1], _d, "World Championship", _at(_d[-1])) is None)
+_w = [_g(i, "0-1") for i in range(1, 7)] + [_g(7, "1/2-1/2"), _g(8, "0-1")]
+_t = chess_live._star(_w[-1], _w, "World Championship", _at(_w[-1]))
+check("11 Dec: a win that takes the match says so", _t and _t["text"].endswith("wins the match 7½–½"), _t)
 
 luka = {"PTS": 38, "REB": 7, "AST": 4, "STL": 1, "BLK": 2, "dnp": False, "id": "1", "pos": "G"}
 check("NBA: 35 points is a standout", nba.kinds_of(luka) == ["35-point game"] and "pts" in nba.marks_of(luka, nba.kinds_of(luka)), nba.kinds_of(luka))

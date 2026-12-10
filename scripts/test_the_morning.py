@@ -48,6 +48,13 @@ check("chess: the next game's day is said (9 Dec: game 13 on the 10th read as to
 check("chess: a game today says today", morning.chess_line(_a13, _date(2026, 12, 10)).endswith("game 13 is today at 8pm."), morning.chess_line(_a13, _date(2026, 12, 10)))
 check("chess: '10 Dec' dates and a game two days away give the weekday", morning.chess_line(_a13.replace("10D", "10 Dec"), _date(2026, 12, 8)).endswith("game 13 is Thu at 8pm."), morning.chess_line(_a13.replace("10D", "10 Dec"), _date(2026, 12, 8)))
 check("chess: across a month end", morning.chess_line(_a13.replace("10D", "01J"), _date(2026, 12, 31)).endswith("is tomorrow at 8pm."))
+_won = '<tr class="grp"><td colspan="7">Gukesh 5½ – 7½ Sindarov</td></tr><tr><td class="cm-no">13</td><td>x</td></tr>'
+check("11 Dec: a match won is told as won, not 'leads'", morning.chess_line(_won) == "Chess: Sindarov beat Gukesh 7½–5½ to win the match.", morning.chess_line(_won))
+check("11 Dec: 'None of the teams you follow played' is English, not stray code", not morning.JUNK.search("None of the teams you follow played.") and morning.JUNK.search("Next: None"))
+from kickoff import notes as _n11, editor as _e11  # noqa: E402
+check("11 Dec: 'unbeaten on 122' is fine when the facts give 122*", not any("unbeaten" in x for x in _n11.check_note("Harmanpreet Kaur is unbeaten on 122.", {"facts": "Harmanpreet Kaur 122* (190)"})))
+check("11 Dec: 'unbeaten' with no not-out score is still a history claim", any("unbeaten" in x for x in _n11.check_note("Lazio are unbeaten in 36 games.", {"facts": "Lazio 36"})))
+check("11 Dec: 'the first Test' is not a surname when the facts have 'Only Test'", _e11.surname_only("In the first Test, Australia lead.", "South Africa W v India W · Only Test · 1st Test") == [])
 check("chess level", "are level at 5–5" in morning.chess_line(AROUND.replace("4½ – 5½", "5 – 5")))
 T = [{"team": "Arsenal", "points": 30, "played": 13}, {"team": "Manchester City", "points": 26, "played": 13}]
 check("league: 'Arsenal top on 30, four clear of Manchester City.'", morning.league_line("Premier League", T) == "Premier League: Arsenal top on 30, four clear of Manchester City.")

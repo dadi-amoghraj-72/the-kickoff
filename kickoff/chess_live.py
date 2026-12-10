@@ -101,20 +101,29 @@ STAR_SCORE = 92        # a decisive World Championship game is a Star Of The Nig
 
 
 def _star(g, games, title, now):
-    """The Stars line for a decisive classical game finished in the last 30 hours, or None."""
-    if g["tb"] or g["result"] not in ("1-0", "0-1") or not g.get("finished_at") or now - _utc(g["finished_at"]) > timedelta(hours=30):
+    """The Stars line for a decisive classical game finished in the last 30 hours, or for the game that wins the match (a draw too), or None."""
+    if g["tb"] or g["result"] not in POINTS or not g.get("finished_at") or now - _utc(g["finished_at"]) > timedelta(hours=30):
         return None
     if any(x.get("finished_at") and x["finished_at"] > g["finished_at"] for x in games):
         return None            # only the latest game (9 Dec: game 11's Star came back beside game 12's, inside the 30 hours, 'trails 5–6')
-    win, lose = (g["white"], g["black"]) if g["result"] == "1-0" else (g["black"], g["white"])
     pts = {}
     for x in games:
-        if x["result"] and not x["tb"] and int(x["label"]) <= int(g["label"]):
+        if x["result"] in POINTS and not x["tb"] and int(x["label"]) <= int(g["label"]):
             a, b = POINTS[x["result"]]
             pts[short(x["white"])] = pts.get(short(x["white"]), 0) + a
             pts[short(x["black"])] = pts.get(short(x["black"]), 0) + b
+    if g["result"] not in ("1-0", "0-1"):
+        a, b = POINTS[g["result"]]
+        champ = g["white"] if pts.get(short(g["white"]), 0) >= WIN_POINTS > pts.get(short(g["white"]), 0) - a else \
+            g["black"] if pts.get(short(g["black"]), 0) >= WIN_POINTS > pts.get(short(g["black"]), 0) - b else None
+        if not champ:
+            return None        # a draw is a Star only when it wins the match (11 Dec: Sindarov took the title with a draw in game 13, and no Star)
+        other = g["black"] if champ == g["white"] else g["white"]
+        return {"kind": "perf", "sport": "chess", "score": STAR_SCORE, "mine": False, "milestone": True,
+                "text": f"{full(champ)}: drew game {g['label']} to beat {short(other)} {_points(pts[short(champ)])}\u2013{_points(pts.get(short(other), 0))} and win the {title}"}
+    win, lose = (g["white"], g["black"]) if g["result"] == "1-0" else (g["black"], g["white"])
     w, l_ = pts.get(short(win), 0), pts.get(short(lose), 0)
-    state = f"leads {_points(w)}\u2013{_points(l_)}" if w > l_ else (f"level at {_points(w)}\u2013{_points(l_)}" if w == l_ else f"trails {_points(w)}\u2013{_points(l_)}")
+    state = f"wins the match {_points(w)}\u2013{_points(l_)}" if w >= WIN_POINTS else f"leads {_points(w)}\u2013{_points(l_)}" if w > l_ else (f"level at {_points(w)}\u2013{_points(l_)}" if w == l_ else f"trails {_points(w)}\u2013{_points(l_)}")
     return {"kind": "perf", "sport": "chess", "text": f"{full(win)}: beat {short(lose)} in game {g['label']} of the {title}, {state}", "score": STAR_SCORE, "mine": False,
             "milestone": True}
 

@@ -264,6 +264,12 @@ def wrong_scores(note, f):
     return [f"{x}-{y}" for x, y in SCORE.findall(note) if (int(x), int(y)) not in seen and (int(y), int(x)) not in seen]
 
 
+def _not_out(note, f):
+    """A number in the note that the facts give as a not-out score ('122*' or '122 not out')."""
+    text = f if isinstance(f, str) else json.dumps(f, ensure_ascii=False)
+    return any(re.search(rf"(?<![\d.]){n}(?:\*| \(\d+\)\*| not out)", text) for n in re.findall(r"\d+", note))
+
+
 def check_note(note, f):
     """Problems found in a note: any number or capitalised name that isn't in the facts. Empty list = OK."""
     vocab = _vocab(f)
@@ -296,6 +302,8 @@ def check_note(note, f):
         problems.append(f'hype word "{HYPE.search(note).group(0)}"')
     for m in HISTORY.finditer(note):
         word = m.group(0).lower()
+        if word == "unbeaten" and _not_out(note, f):      # 11 Dec: 'unbeaten on 122' is cricket's not out (122*), a fact on the page
+            continue
         if not all(part in vocab for part in re.split(r"[\s-]+", word) if part != "ex"):
             problems.append(f'"{m.group(0)}" is a claim about history or form that is not in the facts')
     moved = any("position_before" in t for t in (f.get("table") or {}).values())

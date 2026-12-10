@@ -196,6 +196,8 @@ def chess_line(around_html, day=None):
     else:
         (w, ws), (l_, ls) = sorted(((a, sa), (b, sb)), key=lambda x: -val(x[1]))
         lead = f"{w} leads {l_} {ws}–{ls}"
+        if val(ws) >= 7.5:                 # 11 Dec: 'Sindarov leads Gukesh 7½–5½' the morning after he had won the title
+            return f"Chess: {w} beat {l_} {ws}–{ls} to win the match."
     nxt = re.search(r'<td class="cm-no">(\d+)</td>(?:<td class="cm-dt">([^<]*)</td>)?(?:(?!</tr>).)*?<td class="cm-sc cm-next">([^<]+)</td>', around_html, re.S)
     if not nxt:
         return f"Chess: {lead} (first to 7½)."
@@ -370,7 +372,7 @@ def check_piece(obj, facts, ctx):
     return bad
 
 
-JUNK = re.compile(r"</?\w+\s*/?>|[{}\[\]]|\bplaceholder\b|\bundefined\b|\bNone\b")       # 6 Dec dry runs: a stray '}' and '</br>' reached the page
+JUNK = re.compile(r"</?\w+\s*/?>|[{}\[\]]|\bplaceholder\b|\bundefined\b|\bNone\b(?! of\b)")       # 6 Dec dry runs: a stray '}' and '</br>' reached the page; 11 Dec: 'None of the teams you follow played' is English
 
 
 def tidy(text):
