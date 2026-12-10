@@ -1,5 +1,16 @@
 {
-  "picks": [],
+  "picks": [
+    {
+      "date": "2026-12-11",
+      "fav": "Minnesota Vikings",
+      "game": "Minnesota Vikings at New England Patriots",
+      "id": "401873109",
+      "kind": "underdog",
+      "path": "football/nfl",
+      "pick": "New England Patriots",
+      "why": "New England Patriots are at home with a winning 7-5 mark, so they have the best chance against a Minnesota Vikings side that is better at 9-3."
+    }
+  ],
   "rivalry": [
     0,
     0
