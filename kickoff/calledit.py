@@ -102,7 +102,7 @@ def line_of(c):
 
 def check_piece(why, facts, ctx=None):
     """Problems in the Underdog Pick's reason: only the names and numbers of the listed games. Pure (replay)."""
-    return notes.check_note(why, facts)
+    return [x for x in notes.check_note(why, facts) if not x.startswith('"record"')]   # the records are this piece's facts (refused 3 times, 7-11 Dec)
 
 
 def choose(client, cands):

@@ -52,7 +52,7 @@ SCHEMA = {"type": "object", "properties": {"notes": {"type": "array", "items": {
 # Words that claim a table movement or continuity. They need a "position_before" in the facts to be true.
 MOVEMENT = re.compile(r"\b(stay(?:s|ed)?|remain(?:s|ed)?|climb(?:s|ed|ing)?|ris(?:e|es|en|ing)|rose|jump(?:s|ed)?|"
                       r"drop(?:s|ped)?|fall(?:s|en)?|fell|slip(?:s|ped)?|leapfrog\w*|overtak\w*|overtook|"
-                      r"(?<!points )(?:up|down) to(?! (?:ten|nine|eight|10|9|8) men)|(?:up|down) from|unchanged|still|again)\b", re.I)   # "down to ten men" is a red card, not a table move (7 Dec: Atlético v Betis lost its note)
+                      r"(?<!points )(?:up|down) to(?! (?:ten|nine|eight|10|9|8) men)|(?:up|down) from|unchanged|again)\b", re.I)   # not "still": "trailed by 15 and still beat the Eagles" is no table move (11 Dec replay)   # "down to ten men" is a red card, not a table move (7 Dec: Atlético v Betis lost its note)
 
 # A movement word only matters when the sentence is about the table or a position ("fell behind" is a match event).
 TABLE_TALK = re.compile(r"\b(table|position|positions|placed|ranked|ranking|top|bottom|points|first|second|third|fourth|fifth|"
@@ -88,7 +88,7 @@ HISTORY = re.compile(r"\b(former(?:ly)?|ex-\w+|previous(?:ly)?|last (?:season|ye
 STARTERS_TITLE = {"The", "This", "That", "After", "Before", "With", "From", "When", "While", "Their", "There", "Here"}
 ALLOWED_WORDS = NICKNAMES | {"premier", "league", "champions", "europa", "conference", "cup", "monday", "tuesday", "wednesday",
                  "thursday", "friday", "saturday", "sunday", "british", "english", "spanish", "german", "french",
-                 "italian", "turkish", "uefa", "fa", "var"}
+                 "italian", "turkish", "uefa", "fa", "var", "east", "west", "north", "south"}   # "lead the East" (11 Dec)
 
 
 # ---- Choosing the matches ------------------------------------------------------------------
@@ -267,7 +267,7 @@ def wrong_scores(note, f):
 def _not_out(note, f):
     """A number in the note that the facts give as a not-out score ('122*' or '122 not out')."""
     text = f if isinstance(f, str) else json.dumps(f, ensure_ascii=False)
-    return any(re.search(rf"(?<![\d.]){n}(?:\*| \(\d+\)\*| not out)", text) for n in re.findall(r"\d+", note))
+    return any(re.search(rf"(?<![\d.]){n}(?:\*| \(\d+\)\*| not out)|not out\s*·\s*{n}(?![\d.])", text) for n in re.findall(r"\d+", note))  # also a scorecard row: Tanzid Hasan not out · 100 (11 Dec)
 
 
 def check_note(note, f):
@@ -302,6 +302,8 @@ def check_note(note, f):
         problems.append(f'hype word "{HYPE.search(note).group(0)}"')
     for m in HISTORY.finditer(note):
         word = m.group(0).lower()
+        if word.startswith("former") and re.search(r"\bex-\w|\bformer\b", json.dumps(f, ensure_ascii=False), re.I):
+            continue                                      # 10 Dec: the facts say "ex-Manchester United", the note says "formerly of"
         if word == "unbeaten" and _not_out(note, f):      # 11 Dec: 'unbeaten on 122' is cricket's not out (122*), a fact on the page
             continue
         if not all(part in vocab for part in re.split(r"[\s-]+", word) if part != "ex"):

@@ -118,6 +118,8 @@ ORDER = ["out", "suspended", "doubt", "returning"]
 def line(item):
     detail = item["detail"] or ("Back in contention" if item["kind"] == "returning" else "")
     chance = f" ({item['chance']}% chance of playing)" if item["kind"] == "doubt" and item["chance"] is not None else ""
+    if item["kind"] == "returning" and detail.lower().startswith("back"):
+        return f"<li><strong>{r.esc(item['name'])}</strong> ({r.esc(item['team'])}) <span class=\"muted\">{r.esc(detail)}</span>{chance}</li>"   # not "Back: Back in contention" (9 Dec)
     return (f"<li><strong>{r.esc(item['name'])}</strong> ({r.esc(item['team'])}) <span class=\"muted\">{LABEL[item['kind']]}</span>"
             f"{(': ' + r.esc(detail)) if detail else ''}{chance}</li>")
 

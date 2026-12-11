@@ -49,7 +49,7 @@ check("the plain stat: the first Star with a figure, never short-course swimming
       morning.stat_plain(content))
 check("the plain Watch Tonight: the day's first line", "Los Angeles Lakers at Oklahoma City Thunder" in morning.watch_plain(morning.today_items(content["on-today"]["html"])))
 check("a trailing bracket or tag is cleaned off, not refused", morning.tidy("Arsenal drew 1–1.</br>") == "Arsenal drew 1–1." and morning.tidy("He scored 35 points.}") == "He scored 35 points.")
-check("a reply with stray markup is refused", morning.check_piece({"opening": "Arsenal drew 1–1.</br>", "wry": ""}, {"x": "Arsenal drew 1–1"}, {"piece": "opening"}) != [])
+check("markup inside a reply is refused (trailing junk is cleaned off first)", morning.check_piece({"opening": "Arsenal drew {score} 1–1.", "wry": ""}, {"x": "Arsenal drew 1–1"}, {"piece": "opening"}) != [])
 
 # the gate
 good = {"sections": [{"id": "the-morning", "html": '<p class="lede">Arsenal drew 1–1 at Tottenham Hotspur last night.</p><p class="sotn">308 yards</p>'},
@@ -68,5 +68,10 @@ nostory = json.loads(json.dumps(good)); nostory["story"] = {"pool": 40, "picked"
 check("the gate: no Story Of The Day is named (9-10 Dec 2026: none two mornings running, silently)",
       "Missing today: Story Of The Day (every pick was refused)" in gate.check(nostory) and gate.check({**good, "story": {"pool": 40, "picked": 1}}) == [], gate.check(nostory))
 
+# the true catches: real refused replies from data/claude_log, kept for good (the log keeps 30 days). However a rule is narrowed, these stay refused.
+_fns = record.checks()
+for _c in json.loads((ROOT / "scripts" / "fixtures" / "true_catches.json").read_text()):
+    _now = _fns[_c["piece"]](_c["reply"], _c["facts"], {**_c["ctx"], "piece": _c["piece"]})
+    check(f"a true catch stays refused ({_c['day']} {_c['piece']}: {str(_c['reply'])[:60]}...)", _now, _c["why"])
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

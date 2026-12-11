@@ -95,5 +95,11 @@ check("the message says what is missing in plain words, never the checker's reas
 check("a short-course record is never the message's Star; a record's headline drops the previous record (D, 7 Dec)",
       _bs7.ping_star({"text": "World record: Hubert Kós (Hungary), Men's 200m backstroke (short course), 1:44.40; the previous record: X"}) is None
       and _bs7.ping_star({"text": "World record: A (B), Women's mile, 4:07.90; the previous record: C (Diamond League, Paris)"}) == "Star Of The Night: World record: A (B), Women's mile, 4:07.90")
+from kickoff import news as _nw, injuries as _inj  # noqa: E402
+check("a new contract is tagged Contract, a move is still Transfer (9 Dec: Declan Rice)",
+      ">Contract<" in _nw.item_html({"kind": "transfer_confirmed", "summary": "Declan Rice has put pen to paper on a fresh deal", "headline": "x", "link": "l", "source": "BBC"})
+      and ">Transfer<" in _nw.item_html({"kind": "transfer_confirmed", "summary": "Arsenal sign Joe Bloggs from Lyon", "headline": "x", "link": "l", "source": "BBC"}))
+check("a return reads 'Back in contention' once, not 'Back: Back in contention' (9 Dec)",
+      _inj.line({"kind": "returning", "detail": "", "name": "Harry Maguire", "team": "MUN", "chance": None}).count("Back") == 1)
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

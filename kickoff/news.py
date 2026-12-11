@@ -194,6 +194,7 @@ def apply_rules(cands, results):
     return shown
 
 
+CONTRACT = re.compile(r"\b(?:new|fresh|extended|improved|long-term) (?:deal|contract)\b|\bcontract extension\b|\bextends? (?:his|her|their) (?:deal|contract)\b|\bsigns? (?:a )?(?:new|fresh) (?:deal|contract)\b|\bput pen to paper\b", re.I)
 TAG = {"transfer_confirmed": "Transfer", "transfer_rumour": "Rumour", "manager_sacked": "Sacked", "manager_appointed": "Appointed",
        "injury": "Injury", "manager_news": "Manager", "milestone": "Milestone"}
 
@@ -273,7 +274,10 @@ def dedupe(items, text=lambda i: i.get("summary") or i.get("headline") or ""):
 def item_html(i):
     from kickoff import render as r
     text = r.esc(i["summary"]) if i["summary"] else r.esc(i["headline"])
-    return (f'<li><span class="tag">{TAG[i["kind"]]}</span> {text} '
+    tag = TAG[i["kind"]]
+    if tag == "Transfer" and CONTRACT.search(f'{i.get("summary") or ""} {i.get("headline") or ""}'):
+        tag = "Contract"                                   # 9 Dec: Declan Rice's new deal was tagged "Transfer"
+    return (f'<li><span class="tag">{tag}</span> {text} '
             f'<a href="{r.esc(i["link"])}" rel="noopener">{r.esc(i["source"])}</a></li>')
 
 

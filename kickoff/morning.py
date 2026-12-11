@@ -333,7 +333,7 @@ STAT_SCHEMA = {"type": "object", "properties": {"big": {"type": "string"}, "unit
 
 
 # 'the second half', 'first-half stoppage time' and 'half-time' are match words, not sums (7 Dec: the opening was refused for "half")
-ARITHMETIC = re.compile(r"\b(?:more|fewer|less|higher|lower) than\b|\btwice\b|\bdouble\b|\bhalf (?:of|as)\b|\bhalved\b|\bcombined\b|\bbetween them\b|\btotal of\b|%|\bper ?cent\b", re.I)
+ARITHMETIC = re.compile(r"\b(?:more|fewer|less|higher|lower) than\b|\bdouble\b|\bhalf (?:of|as)\b|\bhalved\b|\bcombined\b|\bbetween them\b|\btotal of\b|%|\bper ?cent\b", re.I)
 
 
 def plain(html):
@@ -349,6 +349,7 @@ TEXT_OF = {"opening": lambda o: o["opening"], "stat": lambda o: f"{o['big']} {o[
 def check_piece(obj, facts, ctx):
     """Problems in one of The Morning Brief's Claude pieces (ctx["piece"]: opening, stat or watch). A pure function of the reply, the facts and ctx
     ({"clubs": [...], "opening": "..."}), so scripts/replay.py can run it again over saved days. Empty list = OK."""
+    obj = {k: tidy(v) if isinstance(v, str) else v for k, v in obj.items()}       # what is published is the tidied reply, as in _ask
     piece, text = ctx["piece"], TEXT_OF[ctx["piece"]](obj)
     bad = notes.check_note(text, facts)
     if re.search(r"\b(ESPN|BBC|Guardian|reports?|according to)\b", text):

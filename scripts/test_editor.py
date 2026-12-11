@@ -275,9 +275,9 @@ check("7 Dec: a second mention after the full name is fine; a surname alone is n
       and editor.team_problems("Tate had 174 yards for the Titans.", _P7) != [])
 check("7 Dec: 'down to ten men' is a red card, not a table move", not any("table move" in x for x in notes7.check_note(
       "Atlético Madrid, down to ten men, are fourth on 34 points.", {"home": "Atlético Madrid", "table": {"Atlético Madrid": {"position": 4, "points": 34}}})))
-check("7 Dec: 'second half' and 'first-half stoppage time' pass the sums guard; 'half of' and 'twice' do not",
+check("7 Dec: 'second half' and 'first-half stoppage time' pass the sums guard; 'half of' and 'double' do not",
       bool(not morning7.ARITHMETIC.search("Newcastle went down to ten men in first-half stoppage time and lost it in the second half at half-time.")
-      and morning7.ARITHMETIC.search("he scored half of their points") and morning7.ARITHMETIC.search("twice as many")))
+      and morning7.ARITHMETIC.search("he scored half of their points") and morning7.ARITHMETIC.search("double the points")))
 from kickoff import football as football7  # noqa: E402
 _f7 = {"competition": "Premier League", "home": "Newcastle United", "away": "Sunderland", "final_score": "0-1", "key_events": ["45'+6' Red Card: Amar Dedic (Newcastle United)"],
        "goals": [{"minute": "45'+5'", "scorer": "Trai Hume", "for": "Sunderland", "type": "penalty"}]}

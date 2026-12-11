@@ -91,7 +91,7 @@ check("raw minute symbols are rejected", any("minute symbols" in p for p in note
       and any("minute symbols" in p for p in notes.check_note("Adli scored in 90+4 minutes.", big)))
 check("written-out minutes are fine", not any("minute symbols" in p for p in notes.check_note("Grimaldo scored in the 36th minute.", big)))
 check("hype words are rejected", any("hype word" in p for p in notes.check_note("Barcelona thrashed Alavés 6-1.", big)))
-check("'still' implies continuity and needs a previous position", any("implies" in p for p in notes.check_note("Milan are still fifth.", big)))
+check("'remain' implies continuity and needs a previous position; 'still' alone does not (11 Dec: 'trailed by 15 and still beat')", any("implies" in p for p in notes.check_note("Milan remain fifth.", big)) and not any("implies" in p for p in notes.check_note("Milan trailed and still won on points.", big)))
 check("'now' is just a time word and is allowed", not any("implies" in p for p in notes.check_note("Arsenal are now top of the table.", big)))
 check("plain fallback note has the score and scorers", notes.plain_note(f).startswith("Chelsea 2-0 Manchester United.") and scorer in notes.plain_note(f))
 

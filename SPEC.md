@@ -317,3 +317,14 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 - **One message a day.** A forced rebuild never sends a message (`daily.yml`). Before a forced rebuild, restore `data/state/` from the commit before that day's edition, except `costs.json` and `run_log.json`.
 - **A slip is fixed, not refused.** A trailing bracket or tag is cleaned off the reply before the check.
 - **Change rhythm.** New features first appear in the Thursday and Saturday editions only (merged on Wednesday and Friday evenings, after the replay passes). D, 7 Dec: light papers, and never back to back, so a day in between shows the effect of a change. Median words over 2 Nov to 7 Dec: Friday 1,896, Thursday 2,310, Saturday 2,507, Tuesday 3,006, Wednesday 3,158, Sunday 3,332, Monday 4,140. Other days are for fixes to things that broke. The page is "done" after seven mornings in a row with no ⚠ line and no fix needed.
+- **Narrowed rules, from the log** (11 Dec 2026, change 4 as built). Over 7–11 Dec, two-thirds of all refusals were false alarms from six word rules, so those rules were narrowed instead of rebuilding the fact sheet:
+  - "still" is not a table move;
+  - "twice" is not a sum;
+  - East, West, North and South are not names;
+  - "formerly" passes when the facts say "ex-" or "former";
+  - "unbeaten" passes for a scorecard's not-out row;
+  - "record" passes in the Underdog Pick's reason.
+
+  The true catches stay refused for good: `scripts/fixtures/true_catches.json`, checked by `test_replay.py`. They include an invented "fourth draw in a row", "Perth or wherever the first Test is", meta text ("X's name is not given, so:"), "stunning", a made-up running score, and a number already in the opening.
+
+  Loosening a rule can only show as RECOVERED in the replay, so every recovered line is read by hand before merging.
