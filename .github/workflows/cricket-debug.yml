@@ -11,8 +11,8 @@ jobs:
     env:
       CRICKET_DATA_API_KEY: ${{ secrets.CRICKET_DATA_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.15"
       - run: python scripts/cricket_debug.py

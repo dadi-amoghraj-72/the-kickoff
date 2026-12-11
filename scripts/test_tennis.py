@@ -355,5 +355,6 @@ check("the Next Gen ATP Finals is called that, and its men's matches are shown",
 check("after one round (four separate pairs) no group tables are shown", len(round1) == 4 and "Group 3" not in ng and "Finals · Group" not in ng, ng[-300:])
 check("once the groups are known the tables come back", "Next Gen ATP Finals · Group A" in tennis.finals_html(NG, [m for m in am if m["stage"] == "G"][-1:], am))
 
+check("the Next Gen ATP Finals are left out (D, 11 Dec)", tennis.NEXT_GEN.search("Next Gen ATP Finals 2026") and not tennis.NEXT_GEN.search("Nitto ATP Finals"))
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

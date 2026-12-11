@@ -295,6 +295,9 @@ def finals_matches_of(event):
     return out
 
 
+NEXT_GEN = re.compile(r"\bNext ?Gen\b", re.I)
+
+
 def finals_tour(event):
     """'ATP Finals', 'WTA Finals' or 'Next Gen ATP Finals' (10 Dec 2026: the under-20s' event in Jeddah was shown as the ATP Finals)."""
     if re.search(r"\bNext ?Gen\b", event["name"], re.I):
@@ -449,6 +452,7 @@ def run(now, st, source, fetch_news=None):
         finals = source.finals_events(now) if hasattr(source, "finals_events") else []
     except Exception:
         finals, stats["failed"] = [], stats["failed"] + 1
+    finals = [e for e in finals if not NEXT_GEN.search(e.get("name", ""))]     # D, 11 Dec: not the Next Gen ATP Finals (an under-20 event)
     for e in sorted(finals, key=lambda e: e["date"]):
         matches = finals_matches_of(e)
         new = pick_finals(matches, now, reported)

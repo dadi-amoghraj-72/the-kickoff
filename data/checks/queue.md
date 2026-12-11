@@ -7,12 +7,13 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 2. **Key Overnight Scores on light days:** a listed club (Manchester United, Aston Villa…), a team D follows, or a Cup semi-final outranks a plain Champions League group game (9 Dec: Villarreal 4–2 Sabah was shown instead of Man Utd 1–1 Leipzig; 10 Dec: Lens–Bodø/Glimt beat Celtics–Hawks).
 3. **An editor sentence aimed at a Key Overnight Score goes under that game in its own section**, instead of being refused (true sentences lost on 8, 9 and 10 Dec).
 
+4. **Arsenal big-game preview** (D said yes, 11 Dec). Before Arsenal's league games against a top-six side or a rival, and all their Champions League knockout games: a short block in the Arsenal section on the morning of the game (or the morning before, if the game is before 7am SGT). It gives both sides' place and points, their last five results, the kick-off in SGT, and one Claude sentence on what is at stake (checked like every note). Plain without Claude. First real test: Manchester United at Arsenal, Mon 21 Dec 12:30am SGT, so the preview runs in the 20 Dec edition.
+5. **Reading-time cap** (D said yes, 11 Dec). Measure the "min read" of the last 30 editions after item 1 lands; set the cap at about today's median. The gate names any edition over the cap in the run log (not in the message), and the morning check proposes what to cut. No automatic cutting.
+
 ## Waiting for D
-- A preview for Arsenal's big games (the Real Madrid game on 10 Dec had none). A new block: D to say yes.
-- GitHub actions bump (Node 20 warning, open since 6 Dec).
-- Next Gen ATP Finals: keep or drop.
-- Reading-time budget: a cap on the page (something out when something goes in).
+(nothing)
 
 ## Done
+- 11 Dec: GitHub actions bumped (checkout@v5, setup-python@v6); Next Gen ATP Finals left out (D said no); the saved log keeps no article text.
 - 11 Dec, 2ad5a7b: change 4 (narrowed false-alarm rules, true catches kept as tests); Contract tag; "Back in contention" once.
 - 7 Dec, 6dd197a: plain fallbacks, replay log, gate, silent rebuilds.

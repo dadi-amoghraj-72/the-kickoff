@@ -11,10 +11,27 @@ import json
 _LOG = []
 
 
+def word_bag(text):
+    """Article text reduced to its words, sorted and once each: the name and number checks still work on replay, and no readable article text is
+    kept (the repo is public; D, 11 Dec, left the choice to me). Only the copy check is lost for that text."""
+    import re
+    return "\n".join(sorted(set(re.findall(r"[\w'’.-]+", text or ""))))   # one word a line: no two words read as a first name and a surname
+
+
+def redact(piece, facts):
+    """The facts as saved: a match report's text, and an editor sentence's sources (ESPN's reports and headlines), as word bags."""
+    if piece == "editor_add" and isinstance(facts, str):
+        return word_bag(facts)
+    if piece == "note" and isinstance(facts, dict) and isinstance(facts.get("report"), dict):
+        return {**facts, "report": {**facts["report"], "text": word_bag(facts["report"].get("text"))}}
+    return facts
+
+
 def add(piece, reply, facts, ctx, problems):
     """reply: the object or text checked. facts: what it was checked against. ctx: anything else the check reads (JSON-able)."""
     try:
-        _LOG.append(json.loads(json.dumps({"piece": piece, "reply": reply, "facts": facts, "ctx": ctx or {}, "problems": list(problems)}, ensure_ascii=False, default=list)))
+        _LOG.append(json.loads(json.dumps({"piece": piece, "reply": reply, "facts": redact(piece, facts), "ctx": ctx or {}, "problems": list(problems)},
+                                          ensure_ascii=False, default=list)))
     except Exception:
         pass                                             # recording never breaks a run
 
