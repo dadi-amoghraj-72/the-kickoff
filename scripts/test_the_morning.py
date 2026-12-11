@@ -60,7 +60,7 @@ T = [{"team": "Arsenal", "points": 30, "played": 13}, {"team": "Manchester City"
 check("league: 'Arsenal top on 30, four clear of Manchester City.'", morning.league_line("Premier League", T) == "Premier League: Arsenal top on 30, four clear of Manchester City.")
 check("league with a game in hand, either way round", "(Manchester City have a game in hand)" in morning.league_line("X", [dict(T[0], played=14), T[1]])
       and "(Arsenal have two games in hand)" in morning.league_line("X", [T[0], dict(T[1], played=15)]))
-check("arithmetic is refused: 'one more than', 'double', '%'; 'scoring twice' is two goals (11 Dec)", all(morning.ARITHMETIC.search(t) for t in ("40, one more than Flagg's 38", "double the points", "73% of the runs")) and not morning.ARITHMETIC.search("Victor Wembanyama scored 40.") and not morning.ARITHMETIC.search("David Jurásek scoring twice"))
+check("arithmetic is refused: 'one more than', 'double', '%'; 'scoring twice' is two goals (11 Dec)", all(morning.ARITHMETIC.search(t) for t in ("40, one more than Flagg's 38", "double the points", "73% of the runs", "twice as many points as Flagg")) and not morning.ARITHMETIC.search("Victor Wembanyama scored 40.") and not morning.ARITHMETIC.search("David Jurásek scoring twice"))
 check("level on points", "level on 30 points" in morning.league_line("X", [T[0], dict(T[1], points=30)]))
 check("when: today / tomorrow / weekday / far date", [morning.when_sgt(datetime(2026, 12, d, 12, 30, tzinfo=timezone.utc), DAY) for d in (6, 7, 9, 20)] == ["today 8:30pm", "tomorrow 8:30pm", "Wed 8:30pm", "Sun 20 Dec 8:30pm"])
 check("callout: the label in the box", morning.callout("Stat Of The Night", "<p>x</p>").startswith('<div class="callout"><span class="co-label">Stat Of The Night</span>'))
