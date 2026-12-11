@@ -264,6 +264,40 @@ def wrong_scores(note, f):
     return [f"{x}-{y}" for x, y in SCORE.findall(note) if (int(x), int(y)) not in seen and (int(y), int(x)) not in seen]
 
 
+COUNT = {"twice": 2, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+BURST = re.compile(r"(?<![-\u2013\d])\b(twice|two|three|four|five|six|\d+)(?:\s+(?:times|goals))?\s+(?:in|within)\s+(?:the\s+space\s+of\s+)?(\w+)\s+minutes\b", re.I)
+SPAN = re.compile(r"\bfrom the (\d+)(?:st|nd|rd|th) to the (\d+)(?:st|nd|rd|th) minute", re.I)
+
+
+def _goal_minutes(f):
+    """{team: [minutes]} from the facts' goals ('45'+3'' counts as 45)."""
+    out = {}
+    for g in f.get("goals") or []:
+        m = re.match(r"\s*(\d+)", str(g.get("minute") or ""))
+        if m:
+            out.setdefault(g.get("for"), []).append(int(m.group(1)))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def wrong_bursts(note, f):
+    """'three times in five minutes' needs one team with that many goals that close together; 'from the 65th to the 69th minute' needs both minutes
+    to be goals by one team (12 Dec 2026: Arsenal Women scored at 60, 67 and 69; the 65th was Everton's, and the note said 'three times in five minutes,
+    from the 65th to the 69th minute')."""
+    if "goals" not in f:
+        return []
+    mins = _goal_minutes(f)
+    out = []
+    for n, k in BURST.findall(note):
+        n = COUNT.get(n.lower()) or (int(n) if n.isdigit() else 0)
+        k = COUNT.get(k.lower()) or (int(k) if k.isdigit() else None)
+        if n >= 2 and k is not None and not any(v[i + n - 1] - v[i] <= k for v in mins.values() for i in range(len(v) - n + 1)):
+            out.append(f"no team scored {n} goals within {k} minutes: check the goal minutes and who scored them")
+    for x, y in SPAN.findall(note):
+        if not any(int(x) in v and int(y) in v for v in mins.values()):
+            out.append(f"the {x}th and {y}th minutes are not goals by the same team")
+    return out
+
+
 def _not_out(note, f):
     """A number in the note that the facts give as a not-out score ('122*' or '122 not out')."""
     text = f if isinstance(f, str) else json.dumps(f, ensure_ascii=False)
@@ -293,6 +327,7 @@ def check_note(note, f):
                 problems.append(f"name {base} is not in the facts")
     for bad in wrong_scores(note, f):
         problems.append(f"the score {bad} never happened in this match: use only the scores along the way")
+    problems += wrong_bursts(note, f)
     limit = LIMITS.get(f.get("length"))
     if limit and len(note.split()) > limit:
         problems.append(f"{len(note.split())} words, over the limit of {limit}")

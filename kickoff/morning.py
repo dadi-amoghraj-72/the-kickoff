@@ -20,12 +20,13 @@ from kickoff.http import get_json
 SGT = ZoneInfo("Asia/Singapore")
 SITE = "https://site.api.espn.com/apis/site/v2/sports"
 # (name shown, sport path, ESPN team id, schedule league) in D's order: Arsenal first, then the women, the NBA teams, the NFL teams
-TEAMS = [("Arsenal", "soccer", "359", "all"), ("Arsenal Women", "soccer", "19973", "eng.w.1"),     # full names (D's rule; 6 Dec review)
+TEAMS = [("Arsenal", "soccer", "359", "all"), ("Arsenal Women", "soccer", "19973", "all"),     # full names (D's rule; 6 Dec review)
          ("Philadelphia 76ers", "basketball/nba", "20", None), ("San Antonio Spurs", "basketball/nba", "24", None),
          ("Los Angeles Lakers", "basketball/nba", "13", None), ("Cleveland Cavaliers", "basketball/nba", "5", None), ("Boston Celtics", "basketball/nba", "2", None),
          ("Jacksonville Jaguars", "football/nfl", "30", None), ("Buffalo Bills", "football/nfl", "2", None)]      # Steelers out, Bills in (D, 6 Dec)
 NBA_STANDINGS = "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
 STANDING_LEAGUE = {"359": "eng.1"}                 # Arsenal's all-competitions list has no table place: the league's own list gives it
+# Arsenal Women read every competition too (12 Dec 2026: "Next: at Charlton" while the Champions League game at Inter came first)
 LEAGUES = [("Premier League", "eng.1"), ("La Liga", "esp.1"), ("Serie A", "ita.1"), ("Bundesliga", "ger.1"), ("Ligue 1", "fra.1")]
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 

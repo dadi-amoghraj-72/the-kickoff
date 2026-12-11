@@ -11,7 +11,9 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 5. **Reading-time cap** (D said yes, 11 Dec). Measure the "min read" of the last 30 editions after item 1 lands; set the cap at about today's median. The gate names any edition over the cap in the run log (not in the message), and the morning check proposes what to cut. No automatic cutting.
 
 ## Waiting for D
-(nothing)
+- (12 Dec) **Story Of The Day from a headline alone** is padded to two sentences ("The streak is over, which marks a notable moment"). Leave headline-only items out of the pool, or allow them one sentence?
+- (12 Dec) **The footer's "all sources answered"** ignores a failed news feed (Chess.com 403). Say "1 feed failed", or leave it?
+- (12 Dec) **On Today labels the NBA Cup final** as a final, so Watch Tonight needn't explain it.
 
 ## Done
 - 11 Dec: GitHub actions bumped (checkout@v5, setup-python@v6); Next Gen ATP Finals left out (D said no); the saved log keeps no article text.

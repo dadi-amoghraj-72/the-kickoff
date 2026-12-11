@@ -176,5 +176,15 @@ check("an own goal counts for the side it was credited to, and a shoot-out score
       and any("never happened" in p for p in notes.check_note("Everton led 2-1 late on.", og)))
 check("a text with no goals list (a story) is not score-checked", notes.wrong_scores("They lost 9-0.", {"headline": "x", "blurb": "y"}) == [])
 
+eve = {"home": "Everton", "away": "Arsenal", "final_score": "1-4", "goals": [{"minute": "11'", "scorer": "Taylor Hinds", "for": "Arsenal", "type": "goal"},
+       {"minute": "60'", "scorer": "Alessia Russo", "for": "Arsenal", "type": "goal"}, {"minute": "65'", "scorer": "Hikaru Kitagawa", "for": "Everton", "type": "goal"},
+       {"minute": "67'", "scorer": "Alessia Russo", "for": "Arsenal", "type": "goal"}, {"minute": "69'", "scorer": "Caitlin Foord", "for": "Arsenal", "type": "goal"}], "red_cards": []}
+check("a burst of goals is checked against the goal minutes (12 Dec: 'three times in five minutes, from the 65th to the 69th'; the 65th was Everton's)",
+      len(notes.wrong_bursts("Arsenal scored three times in five minutes, from the 65th to the 69th minute of play.", eve)) == 2)
+check("a true burst passes: three in nine minutes from the 60th to the 69th, twice in two minutes, and a score such as 2-2 in five minutes is no count",
+      notes.wrong_bursts("Arsenal scored three times in nine minutes, from the 60th to the 69th minute, twice in two minutes.", eve) == []
+      and notes.wrong_bursts("It went 2-2 in five minutes.", eve) == [])
+check("a burst in a text with no goals list (a story) is not checked", notes.wrong_bursts("They scored three times in five minutes.", {"headline": "x"}) == [])
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

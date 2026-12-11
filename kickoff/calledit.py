@@ -5,6 +5,7 @@ Underdog Pick  the underdog is set by code, never by Claude: the side with the w
                with a clear favourite count. Claude chooses which underdog has the best chance and says why in one sentence, checked against the facts.
 Rivalry Pick   a game between a pair in kickoff/rivals.py: Claude calls the winner (or a draw in football).
 State: {"picks": [{"id", "path", "kind", "game", "pick", "date"}], "underdog": [right, wrong], "rivalry": [right, wrong], "season": "2026-27"}."""
+import re
 from datetime import date, datetime, timedelta, timezone
 
 from kickoff import notes, record, rivals, settings
@@ -100,9 +101,16 @@ def line_of(c):
     return f"{c['sport']}: {a} v {h}, at a neutral ground" if c.get("neutral") else f"{c['sport']}: {a} at {h}"
 
 
+SPLIT_RECORD = re.compile(r"\b\d+-\d+(?:-\d+)?\)?\s+(?:at home|away|on the road)\b|\b(?:home|away|road)\s+record\b", re.I)
+
+
 def check_piece(why, facts, ctx=None):
-    """Problems in the Underdog Pick's reason: only the names and numbers of the listed games. Pure (replay)."""
-    return [x for x in notes.check_note(why, facts) if not x.startswith('"record"')]   # the records are this piece's facts (refused 3 times, 7-11 Dec)
+    """Problems in the Underdog Pick's reason: only the names and numbers of the listed games. Pure (replay).
+    The records are season records, never home or away ones (12 Dec 2026: 'Dortmund being clearly better at 8-3-1 at home'; 8-3-1 is their season)."""
+    problems = [x for x in notes.check_note(why, facts) if not x.startswith('"record"')]   # the records are this piece's facts (refused 3 times, 7-11 Dec)
+    if SPLIT_RECORD.search(why):
+        problems.append("the records are whole-season records, not home or away records: say 'at home' apart from the record")
+    return problems
 
 
 def choose(client, cands):

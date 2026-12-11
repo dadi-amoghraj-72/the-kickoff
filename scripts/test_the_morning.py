@@ -145,5 +145,12 @@ cup = {"sport": "NBA", "home": "Boston Celtics", "away": "San Antonio Spurs", "r
 check("Our Picks: a neutral-ground game is described without a home side", calledit.line_of(cup) == "NBA: San Antonio Spurs (20-5) v Boston Celtics (16-8), at a neutral ground"
       and calledit.line_of({**cup, "neutral": False}) == "NBA: San Antonio Spurs (20-5) at Boston Celtics (16-8)", calledit.line_of(cup))
 
+dog = {"text": "3. Bundesliga: FC Augsburg (5-3-4) at Borussia Dortmund (8-3-1); underdog: FC Augsburg"}
+check("Our Picks: a season record is never called a home or away record (12 Dec: 'clearly better at 8-3-1 at home')",
+      any("whole-season" in p for p in calledit.check_piece("Despite Dortmund being clearly better at 8-3-1 at home, Augsburg has real winning strength.", dog))
+      and not any("whole-season" in p for p in calledit.check_piece("FC Augsburg (5-3-4) has a winning record, even away at Borussia Dortmund (8-3-1).", dog)))
+check("Teams You Follow: Arsenal Women read every competition, so a Champions League game can be Next (12 Dec: 'Next: at Charlton' with Inter first)",
+      dict((t[0], t[3]) for t in morning.TEAMS)["Arsenal Women"] == "all")
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
