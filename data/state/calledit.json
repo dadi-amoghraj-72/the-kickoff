@@ -1,14 +1,14 @@
 {
   "picks": [
     {
-      "date": "2026-12-11",
-      "fav": "Minnesota Vikings",
-      "game": "Minnesota Vikings at New England Patriots",
-      "id": "401873109",
+      "date": "2026-12-12",
+      "fav": "Borussia Dortmund",
+      "game": "FC Augsburg at Borussia Dortmund",
+      "id": "401884709",
       "kind": "underdog",
-      "path": "football/nfl",
-      "pick": "New England Patriots",
-      "why": "New England Patriots are at home with a winning 7-5 mark, so they have the best chance against a Minnesota Vikings side that is better at 9-3."
+      "path": "soccer/ger.1",
+      "pick": "FC Augsburg",
+      "why": "FC Augsburg (5-3-4) has a winning record, so despite Dortmund being clearly better at 8-3-1 at home, Augsburg has real winning strength."
     }
   ],
   "rivalry": [
@@ -18,6 +18,6 @@
   "season": "2026-27",
   "underdog": [
     1,
-    2
+    3
   ]
 }

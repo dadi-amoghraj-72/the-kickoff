@@ -62,6 +62,29 @@
         "Eriksen",
         "Tottenham"
       ]
+    },
+    {
+      "at": "2026-12-11T22:55:29.538846+00:00",
+      "club": "Tottenham",
+      "kind": "milestone",
+      "names": [
+        "Former",
+        "France",
+        "Hugo",
+        "Lloris",
+        "Spurs"
+      ]
+    },
+    {
+      "at": "2026-12-11T22:55:29.538846+00:00",
+      "club": "Arsenal",
+      "kind": "injury",
+      "names": [
+        "Arteta",
+        "Bukayo",
+        "Mikel",
+        "Saka"
+      ]
     }
   ]
 }

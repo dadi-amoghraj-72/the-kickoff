@@ -9,7 +9,14 @@
       "seen": []
     }
   },
-  "darts": {},
+  "darts": {
+    "seen": [
+      "darts:2027:1",
+      "darts:2027:2",
+      "darts:2027:3",
+      "darts:2027:4"
+    ]
+  },
   "events": {
     "swimming:Hugarian Junior Championships:Szeged:2026": {
       "end": null,
@@ -139,9 +146,12 @@
     "chess:qfkdt8mn:table:2026-12-09",
     "chess:qfkdt8mn:table:2026-12-10",
     "chess:qfkdt8mn:table:2026-12-11",
-    "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUFgxaDMzNGVvblM1X2Etd2RhdC1rci1wZmFUY3hveHN1b1F3OUJSb2hmcHdJR1RZR1hUTG9EakM2dnByMGZYT2tWWGZmRENtT3VIamJNQjNVRFZKcGNteW42Q2JsR29WZDJCS25WdVJ0QkdkQ0pCMkNsUkt5dFVsMmdvZEpYSTh4ZTVCNVpUZGVDR3BkcVRrMmk3X2RaZ3dOa1Z6WTJOWlZlbGJJ?oc=5"
+    "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUFgxaDMzNGVvblM1X2Etd2RhdC1rci1wZmFUY3hveHN1b1F3OUJSb2hmcHdJR1RZR1hUTG9EakM2dnByMGZYT2tWWGZmRENtT3VIamJNQjNVRFZKcGNteW42Q2JsR29WZDJCS25WdVJ0QkdkQ0pCMkNsUkt5dFVsMmdvZEpYSTh4ZTVCNVpUZGVDR3BkcVRrMmk3X2RaZ3dOa1Z6WTJOWlZlbGJJ?oc=5",
+    "chess:qfkdt8mn:table:2026-12-12",
+    "https://www.bbc.co.uk/sport/darts/articles/c3qj51jk1dx4o?at_medium=RSS&at_campaign=rss"
   ],
   "stories": {
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbm1FS21lYTNicDU1NXViSEhIdXpwUnpac2pqczZDN3B6TTVtOWhDcWFUWE5VeldjODJub01lXzdWT0NuUzlmbUJ5LTBVcm85MEttSG01aU5WQ3hEa2hrTDVWZXJ3WFUwMWlvU3k3Yk9HSV9Benc1SFlJM01USUJlRmg2c0lGbm9B?oc=5": "2026-12-11T22:55:29Z",
     "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNjc4LV85dlEydTIySm9CUkdQdTR0MGplWGJwcWZVZ1lNemNpeW41NTV5WDVIU2Y5Rnk5bTMtZEt1anVodU1GSFpwWnF2dzZ5QzI4QW56SHRlZHBNTEY5a3NmRDc4WTA4ckdEc0cyUjRkeTJfZUtQX3VJaDJGQ29SWlk0V1dQTVYzQmZRdFJmUGlidw?oc=5": "2026-12-07T00:04:06Z",
     "https://www.bbc.co.uk/sport/mixed-martial-arts/articles/cq99ejkkm1y9o?at_medium=RSS&at_campaign=rss": "2026-12-05T22:55:24Z",
     "https://www.theguardian.com/sport/2026/dec/07/pioneer-captain-record-breaker-heather-knight-retires-from-all-cricket": "2026-12-07T22:55:25Z",
@@ -160,6 +170,10 @@
     {
       "at": "2026-12-10T22:55:36Z",
       "text": "Javokhir Sindarov beat Gukesh Dommaraju in the world chess championship match, taking the title away from the reigning champion."
+    },
+    {
+      "at": "2026-12-11T22:55:29Z",
+      "text": "Luke Littler began his defence of the PDC World Championship title by beating Christian Kist 3-0 in the opening match he played."
     }
   ],
   "ufc": {

@@ -2,17 +2,13 @@
   "budget": {
     "budget": 10.0,
     "mode": "normal",
-    "pct": 0.259,
-    "spent": 2.5916
+    "pct": 0.286,
+    "spent": 2.8594
   },
-  "built": "2026-12-10T22:55:36Z",
+  "built": "2026-12-11T22:55:29Z",
   "claude": "normal",
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "failed": [],
-  "problems": [
-    "the morning: plain the opening"
-  ],
-  "warnings": [
-    "Written by code today (Claude's was refused): the opening"
-  ]
+  "problems": [],
+  "warnings": []
 }
