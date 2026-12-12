@@ -1,14 +1,22 @@
 {
   "picks": [
     {
-      "date": "2026-12-12",
-      "fav": "Borussia Dortmund",
-      "game": "FC Augsburg at Borussia Dortmund",
-      "id": "401884709",
+      "date": "2026-12-13",
+      "fav": "Miami Heat",
+      "game": "New York Knicks at Miami Heat",
+      "id": "401910094",
       "kind": "underdog",
-      "path": "soccer/ger.1",
-      "pick": "FC Augsburg",
-      "why": "FC Augsburg (5-3-4) has a winning record, so despite Dortmund being clearly better at 8-3-1 at home, Augsburg has real winning strength."
+      "path": "basketball/nba",
+      "pick": "New York Knicks",
+      "why": "The Knicks (13-11) have a winning record and face a Heat team (15-8) that is better, so they have a real chance of an upset even on the road."
+    },
+    {
+      "date": "2026-12-13",
+      "game": "Derby della Capitale, AS Roma at Lazio",
+      "id": "401875007",
+      "kind": "rivalry",
+      "path": "soccer/ita.1",
+      "pick": "Lazio"
     }
   ],
   "rivalry": [
@@ -18,6 +26,6 @@
   "season": "2026-27",
   "underdog": [
     1,
-    3
+    4
   ]
 }

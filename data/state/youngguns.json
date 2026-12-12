@@ -3555,6 +3555,11 @@
       "dob": "1995-12-02",
       "years": null
     },
+    "soccer:202429": {
+      "age": 27,
+      "dob": "1999-08-24",
+      "years": null
+    },
     "soccer:202717": {
       "age": 30,
       "dob": "1996-08-07",
@@ -4025,6 +4030,11 @@
       "dob": "2002-11-06",
       "years": null
     },
+    "soccer:238527": {
+      "age": 29,
+      "dob": "1997-03-16",
+      "years": null
+    },
     "soccer:238886": {
       "age": 29,
       "dob": "1997-09-28",
@@ -4098,6 +4108,11 @@
     "soccer:240623": {
       "age": 30,
       "dob": "1996-10-05",
+      "years": null
+    },
+    "soccer:240912": {
+      "age": 28,
+      "dob": "1998-11-19",
       "years": null
     },
     "soccer:241187": {
@@ -4183,6 +4198,11 @@
     "soccer:246532": {
       "age": 27,
       "dob": "1999-08-03",
+      "years": null
+    },
+    "soccer:248276": {
+      "age": 22,
+      "dob": "2004-08-09",
       "years": null
     },
     "soccer:248676": {
@@ -4308,6 +4328,11 @@
     "soccer:255344": {
       "age": 27,
       "dob": "1999-06-17",
+      "years": null
+    },
+    "soccer:255355": {
+      "age": 28,
+      "dob": "1998-07-28",
       "years": null
     },
     "soccer:255850": {
@@ -4475,6 +4500,11 @@
       "dob": "2000-06-01",
       "years": null
     },
+    "soccer:261616": {
+      "age": 26,
+      "dob": "2000-01-19",
+      "years": null
+    },
     "soccer:262071": {
       "age": 27,
       "dob": "1999-08-02",
@@ -4618,6 +4648,11 @@
     "soccer:268782": {
       "age": 25,
       "dob": "2001-02-24",
+      "years": null
+    },
+    "soccer:268951": {
+      "age": 28,
+      "dob": "1998-01-09",
       "years": null
     },
     "soccer:269136": {
@@ -4883,6 +4918,11 @@
     "soccer:283941": {
       "age": 24,
       "dob": "2001-12-27",
+      "years": null
+    },
+    "soccer:284212": {
+      "age": 27,
+      "dob": "1999-03-13",
       "years": null
     },
     "soccer:284490": {
@@ -5180,6 +5220,11 @@
       "dob": "2001-03-10",
       "years": null
     },
+    "soccer:296395": {
+      "age": 24,
+      "dob": "2002-05-06",
+      "years": null
+    },
     "soccer:296410": {
       "age": 23,
       "dob": "2003-02-26",
@@ -5450,6 +5495,11 @@
       "dob": "1998-10-21",
       "years": null
     },
+    "soccer:306928": {
+      "age": 28,
+      "dob": "1998-01-21",
+      "years": null
+    },
     "soccer:306991": {
       "age": 24,
       "dob": "2002-12-06",
@@ -5623,6 +5673,11 @@
     "soccer:312757": {
       "age": 25,
       "dob": "2001-10-22",
+      "years": null
+    },
+    "soccer:314388": {
+      "age": 26,
+      "dob": "2000-11-05",
       "years": null
     },
     "soccer:314790": {
@@ -5850,6 +5905,11 @@
       "dob": "2002-03-11",
       "years": null
     },
+    "soccer:324269": {
+      "age": 22,
+      "dob": "2004-10-29",
+      "years": null
+    },
     "soccer:324323": {
       "age": 28,
       "dob": "1998-09-25",
@@ -5883,6 +5943,11 @@
     "soccer:328463": {
       "age": 22,
       "dob": "2004-05-28",
+      "years": null
+    },
+    "soccer:329484": {
+      "age": 22,
+      "dob": "2004-03-31",
       "years": null
     },
     "soccer:330041": {
@@ -5938,6 +6003,11 @@
     "soccer:333419": {
       "age": 22,
       "dob": "2004-02-06",
+      "years": null
+    },
+    "soccer:333837": {
+      "age": 22,
+      "dob": "2004-01-17",
       "years": null
     },
     "soccer:334163": {
@@ -6080,6 +6150,11 @@
       "dob": "2003-10-21",
       "years": null
     },
+    "soccer:342136": {
+      "age": 23,
+      "dob": "2003-08-18",
+      "years": null
+    },
     "soccer:342837": {
       "age": 22,
       "dob": "2004-01-16",
@@ -6125,6 +6200,11 @@
       "dob": "2002-02-18",
       "years": null
     },
+    "soccer:347018": {
+      "age": 23,
+      "dob": "2003-05-22",
+      "years": null
+    },
     "soccer:347359": {
       "age": 24,
       "dob": "2002-10-04",
@@ -6168,6 +6248,11 @@
     "soccer:355359": {
       "age": 19,
       "dob": "2007-03-15",
+      "years": null
+    },
+    "soccer:355369": {
+      "age": 21,
+      "dob": "2005-11-11",
       "years": null
     },
     "soccer:355870": {
@@ -6248,6 +6333,11 @@
     "soccer:359420": {
       "age": 21,
       "dob": "2005-09-21",
+      "years": null
+    },
+    "soccer:359651": {
+      "age": 21,
+      "dob": "2005-02-03",
       "years": null
     },
     "soccer:359754": {
@@ -6418,6 +6508,11 @@
     "soccer:371500": {
       "age": 19,
       "dob": "2007-01-17",
+      "years": null
+    },
+    "soccer:371557": {
+      "age": 20,
+      "dob": "2006-06-07",
       "years": null
     },
     "soccer:371608": {
@@ -6710,6 +6805,11 @@
       "dob": "2003-06-11",
       "years": null
     },
+    "soccer:403419": {
+      "age": 19,
+      "dob": "2007-07-23",
+      "years": null
+    },
     "soccer:403578": {
       "age": 18,
       "dob": "2008-01-12",
@@ -6718,6 +6818,11 @@
     "soccer:403842": {
       "age": 18,
       "dob": "2008-02-29",
+      "years": null
+    },
+    "soccer:406374": {
+      "age": 22,
+      "dob": "2004-11-11",
       "years": null
     },
     "soccer:406466": {
@@ -6743,6 +6848,11 @@
     "soccer:409371": {
       "age": 19,
       "dob": "2007-08-17",
+      "years": null
+    },
+    "soccer:409383": {
+      "age": 18,
+      "dob": "2008-09-01",
       "years": null
     },
     "soccer:410093": {
@@ -6857,7 +6967,8 @@
         "2026-11-29",
         "2026-11-30",
         "2026-12-04",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-13"
       ],
       "name": "Dylan Harper",
       "sport": "nba",
@@ -7456,7 +7567,8 @@
     "soccer:365332": {
       "days": [
         "2026-11-21",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-13"
       ],
       "name": "Mikey Moore",
       "sport": "soccer",
@@ -7495,6 +7607,14 @@
       "name": "Kouakou Gadou",
       "sport": "soccer",
       "team": "DOR"
+    },
+    "soccer:371557": {
+      "days": [
+        "2026-12-13"
+      ],
+      "name": "Ismail Bouneb",
+      "sport": "soccer",
+      "team": "HAC"
     },
     "soccer:371608": {
       "days": [
@@ -7558,7 +7678,8 @@
     },
     "soccer:379180": {
       "days": [
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-13"
       ],
       "name": "Francis-Ikechukwu Onyeka",
       "sport": "soccer",
@@ -7577,7 +7698,8 @@
       "days": [
         "2026-11-09",
         "2026-11-21",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-13"
       ],
       "name": "Said El Mala",
       "sport": "soccer",
@@ -7611,7 +7733,8 @@
     },
     "soccer:386466": {
       "days": [
-        "2026-11-29"
+        "2026-11-29",
+        "2026-12-13"
       ],
       "name": "Deniz Zeitler",
       "sport": "soccer",
@@ -7766,6 +7889,14 @@
       "sport": "soccer",
       "team": "LYON"
     },
+    "soccer:403419": {
+      "days": [
+        "2026-12-13"
+      ],
+      "name": "Quentin Ndjantou",
+      "sport": "soccer",
+      "team": "PSG"
+    },
     "soccer:403578": {
       "days": [
         "2026-11-29"
@@ -7785,7 +7916,8 @@
     "soccer:408539": {
       "days": [
         "2026-11-28",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-13"
       ],
       "name": "Wael Mohya",
       "sport": "soccer",
@@ -7807,6 +7939,14 @@
       "name": "Emanuele Lulli",
       "sport": "soccer",
       "team": "ROMA"
+    },
+    "soccer:409383": {
+      "days": [
+        "2026-12-13"
+      ],
+      "name": "Nacho Pérez",
+      "sport": "soccer",
+      "team": "LEV"
     },
     "soccer:411276": {
       "days": [

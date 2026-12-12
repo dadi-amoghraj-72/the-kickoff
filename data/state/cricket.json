@@ -1,2110 +1,5 @@
 {
   "cards": {
-    "espn-1525662": {
-      "innings": [
-        {
-          "batting": [
-            {
-              "b": 1,
-              "fours": 0,
-              "mark": "",
-              "name": "Mahfijul Islam",
-              "out": "c Jansen b Rabada",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 108,
-              "fours": 12,
-              "mark": "",
-              "name": "Tanzid Hasan",
-              "out": " b Rabada",
-              "r": 67,
-              "sixes": 0,
-              "sr": 62.03
-            },
-            {
-              "b": 7,
-              "fours": 0,
-              "mark": "",
-              "name": "Mominul Haque",
-              "out": "c †Rickelton b Rabada",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 23,
-              "fours": 2,
-              "mark": "(c)",
-              "name": "Najmul Hossain Shanto",
-              "out": " b Rabada",
-              "r": 12,
-              "sixes": 0,
-              "sr": 52.17
-            },
-            {
-              "b": 227,
-              "fours": 14,
-              "mark": "",
-              "name": "Towhid Hridoy",
-              "out": "lbw b Jansen",
-              "r": 137,
-              "sixes": 1,
-              "sr": 60.35
-            },
-            {
-              "b": 1,
-              "fours": 0,
-              "mark": "",
-              "name": "Mushfiqur Rahim",
-              "out": "c Harmer b Rabada",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 179,
-              "fours": 14,
-              "mark": "",
-              "name": "Litton Das",
-              "out": "c Mulder b Paterson",
-              "r": 120,
-              "sixes": 1,
-              "sr": 67.03
-            },
-            {
-              "b": 16,
-              "fours": 2,
-              "mark": "",
-              "name": "Mehidy Hasan Miraz",
-              "out": "c Mulder b Paterson",
-              "r": 10,
-              "sixes": 0,
-              "sr": 62.5
-            },
-            {
-              "b": 24,
-              "fours": 3,
-              "mark": "",
-              "name": "Hasan Mahmud",
-              "out": "c †Rickelton b Paterson",
-              "r": 16,
-              "sixes": 0,
-              "sr": 66.66
-            },
-            {
-              "b": 16,
-              "fours": 2,
-              "mark": "",
-              "name": "Taskin Ahmed",
-              "out": "c Mulder b Paterson",
-              "r": 17,
-              "sixes": 1,
-              "sr": 106.25
-            },
-            {
-              "b": 7,
-              "fours": 0,
-              "mark": "",
-              "name": "Ebadot Hossain",
-              "out": "not out",
-              "r": 1,
-              "sixes": 0,
-              "sr": 14.28
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 3.18,
-              "m": 4,
-              "name": "Kagiso Rabada",
-              "nb": 0,
-              "o": 22.0,
-              "r": 70,
-              "w": 5,
-              "wd": 1
-            },
-            {
-              "eco": 3.32,
-              "m": 3,
-              "name": "Marco Jansen",
-              "nb": 0,
-              "o": 25.0,
-              "r": 83,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 4.11,
-              "m": 7,
-              "name": "Dane Paterson",
-              "nb": 1,
-              "o": 22.2,
-              "r": 92,
-              "w": 4,
-              "wd": 0
-            },
-            {
-              "eco": 3.53,
-              "m": 0,
-              "name": "Wiaan Mulder",
-              "nb": 0,
-              "o": 15.0,
-              "r": 53,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 5.18,
-              "m": 0,
-              "name": "Simon Harmer",
-              "nb": 0,
-              "o": 16.0,
-              "r": 83,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 1.0,
-              "m": 0,
-              "name": "Aiden Markram",
-              "nb": 0,
-              "o": 1.0,
-              "r": 1,
-              "w": 0,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "South Africa",
-          "declared": false,
-          "dnb": [],
-          "extras": {
-            "b_lb": 18,
-            "nb": 1,
-            "total": 20,
-            "w": 1
-          },
-          "fow": "",
-          "label": "1st innings",
-          "overs": 101.2,
-          "runs": 400,
-          "team": "Bangladesh",
-          "wickets": 10
-        },
-        {
-          "batting": [
-            {
-              "b": 8,
-              "fours": 1,
-              "mark": "",
-              "name": "Aiden Markram",
-              "out": "c †Litton Das b Mahmud",
-              "r": 4,
-              "sixes": 0,
-              "sr": 50.0
-            },
-            {
-              "b": 164,
-              "fours": 21,
-              "mark": "",
-              "name": "Marques Ackerman",
-              "out": "c Ahmed b Mahmud",
-              "r": 157,
-              "sixes": 1,
-              "sr": 95.73
-            },
-            {
-              "b": 129,
-              "fours": 12,
-              "mark": "",
-              "name": "Zubayr Hamza",
-              "out": "c †Litton Das b Haque",
-              "r": 83,
-              "sixes": 0,
-              "sr": 64.34
-            },
-            {
-              "b": 138,
-              "fours": 3,
-              "mark": "(c)",
-              "name": "Temba Bavuma",
-              "out": "not out",
-              "r": 68,
-              "sixes": 0,
-              "sr": 49.27
-            },
-            {
-              "b": 17,
-              "fours": 0,
-              "mark": "",
-              "name": "Matthew Breetzke",
-              "out": "c †Litton Das b Mahmud",
-              "r": 2,
-              "sixes": 0,
-              "sr": 11.76
-            },
-            {
-              "b": 165,
-              "fours": 13,
-              "mark": "",
-              "name": "Ryan Rickelton",
-              "out": "st †Litton Das b Miraz",
-              "r": 102,
-              "sixes": 0,
-              "sr": 61.81
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Wiaan Mulder",
-              "out": "c †Litton Das b Ahmed",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 8,
-              "fours": 1,
-              "mark": "",
-              "name": "Marco Jansen",
-              "out": "c †Litton Das b Ahmed",
-              "r": 8,
-              "sixes": 0,
-              "sr": 100.0
-            },
-            {
-              "b": 4,
-              "fours": 0,
-              "mark": "",
-              "name": "Simon Harmer",
-              "out": "c †Litton Das b Mahmud",
-              "r": 1,
-              "sixes": 0,
-              "sr": 25.0
-            },
-            {
-              "b": 93,
-              "fours": 10,
-              "mark": "",
-              "name": "Kagiso Rabada",
-              "out": "st †Litton Das b Miraz",
-              "r": 72,
-              "sixes": 2,
-              "sr": 77.41
-            },
-            {
-              "b": 27,
-              "fours": 2,
-              "mark": "",
-              "name": "Dane Paterson",
-              "out": "c Mahmud b Hossain",
-              "r": 29,
-              "sixes": 2,
-              "sr": 107.4
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 4.42,
-              "m": 4,
-              "name": "Taskin Ahmed",
-              "nb": 4,
-              "o": 28.0,
-              "r": 124,
-              "w": 2,
-              "wd": 1
-            },
-            {
-              "eco": 3.84,
-              "m": 3,
-              "name": "Hasan Mahmud",
-              "nb": 3,
-              "o": 30.4,
-              "r": 118,
-              "w": 4,
-              "wd": 0
-            },
-            {
-              "eco": 4.23,
-              "m": 2,
-              "name": "Ebadot Hossain",
-              "nb": 3,
-              "o": 14.1,
-              "r": 60,
-              "w": 1,
-              "wd": 1
-            },
-            {
-              "eco": 4.66,
-              "m": 4,
-              "name": "Mehidy Hasan Miraz",
-              "nb": 0,
-              "o": 35.2,
-              "r": 165,
-              "w": 2,
-              "wd": 1
-            },
-            {
-              "eco": 4.5,
-              "m": 1,
-              "name": "Mominul Haque",
-              "nb": 0,
-              "o": 16.0,
-              "r": 72,
-              "w": 1,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "Bangladesh",
-          "declared": false,
-          "dnb": [],
-          "extras": {
-            "b_lb": 18,
-            "nb": 10,
-            "total": 31,
-            "w": 3
-          },
-          "fow": "",
-          "label": "1st innings",
-          "overs": 124.1,
-          "runs": 557,
-          "team": "South Africa",
-          "wickets": 10
-        },
-        {
-          "batting": [
-            {
-              "b": 21,
-              "fours": 1,
-              "mark": "",
-              "name": "Tanzid Hasan",
-              "out": "c †Rickelton b Jansen",
-              "r": 4,
-              "sixes": 0,
-              "sr": 19.04
-            },
-            {
-              "b": 92,
-              "fours": 4,
-              "mark": "",
-              "name": "Mahfijul Islam",
-              "out": " b Harmer",
-              "r": 32,
-              "sixes": 1,
-              "sr": 34.78
-            },
-            {
-              "b": 3,
-              "fours": 0,
-              "mark": "",
-              "name": "Mominul Haque",
-              "out": " b Rabada",
-              "r": 1,
-              "sixes": 0,
-              "sr": 33.33
-            },
-            {
-              "b": 42,
-              "fours": 2,
-              "mark": "(c)",
-              "name": "Najmul Hossain Shanto",
-              "out": "c Markram b Harmer",
-              "r": 11,
-              "sixes": 0,
-              "sr": 26.19
-            },
-            {
-              "b": 23,
-              "fours": 3,
-              "mark": "",
-              "name": "Towhid Hridoy",
-              "out": "c †Rickelton b Rabada",
-              "r": 23,
-              "sixes": 0,
-              "sr": 100.0
-            },
-            {
-              "b": 62,
-              "fours": 4,
-              "mark": "",
-              "name": "Mushfiqur Rahim",
-              "out": "c sub (C Bosch) b Harmer",
-              "r": 22,
-              "sixes": 0,
-              "sr": 35.48
-            },
-            {
-              "b": 38,
-              "fours": 6,
-              "mark": "",
-              "name": "Litton Das",
-              "out": " b Rabada",
-              "r": 39,
-              "sixes": 0,
-              "sr": 102.63
-            },
-            {
-              "b": 31,
-              "fours": 2,
-              "mark": "",
-              "name": "Mehidy Hasan Miraz",
-              "out": "st †Rickelton b Harmer",
-              "r": 15,
-              "sixes": 0,
-              "sr": 48.38
-            },
-            {
-              "b": 20,
-              "fours": 0,
-              "mark": "",
-              "name": "Hasan Mahmud",
-              "out": "c sub (C Bosch) b Harmer",
-              "r": 4,
-              "sixes": 0,
-              "sr": 20.0
-            },
-            {
-              "b": 6,
-              "fours": 0,
-              "mark": "",
-              "name": "Taskin Ahmed",
-              "out": "not out",
-              "r": 2,
-              "sixes": 0,
-              "sr": 33.33
-            },
-            {
-              "b": 1,
-              "fours": 0,
-              "mark": "",
-              "name": "Ebadot Hossain",
-              "out": "c Breetzke b Harmer",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 3.0,
-              "m": 5,
-              "name": "Kagiso Rabada",
-              "nb": 0,
-              "o": 16.0,
-              "r": 48,
-              "w": 3,
-              "wd": 0
-            },
-            {
-              "eco": 3.0,
-              "m": 2,
-              "name": "Marco Jansen",
-              "nb": 0,
-              "o": 10.0,
-              "r": 30,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 1.63,
-              "m": 2,
-              "name": "Dane Paterson",
-              "nb": 0,
-              "o": 11.0,
-              "r": 18,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 1.8,
-              "m": 2,
-              "name": "Wiaan Mulder",
-              "nb": 3,
-              "o": 5.0,
-              "r": 9,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 4.08,
-              "m": 1,
-              "name": "Simon Harmer",
-              "nb": 3,
-              "o": 12.3,
-              "r": 51,
-              "w": 6,
-              "wd": 0
-            },
-            {
-              "eco": 3.0,
-              "m": 0,
-              "name": "Aiden Markram",
-              "nb": 0,
-              "o": 1.0,
-              "r": 3,
-              "w": 0,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "South Africa",
-          "declared": false,
-          "dnb": [],
-          "extras": {
-            "b_lb": 9,
-            "nb": 6,
-            "total": 15,
-            "w": 0
-          },
-          "fow": "",
-          "label": "2nd innings",
-          "overs": 55.3,
-          "runs": 168,
-          "team": "Bangladesh",
-          "wickets": 10
-        },
-        {
-          "batting": [
-            {
-              "b": 9,
-              "fours": 0,
-              "mark": "",
-              "name": "Aiden Markram",
-              "out": "not out",
-              "r": 8,
-              "sixes": 1,
-              "sr": 88.88
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Marques Ackerman",
-              "out": "c Najmul Hossain Shanto b Miraz",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 0,
-              "fours": 0,
-              "mark": "",
-              "name": "Zubayr Hamza",
-              "out": "not out",
-              "r": 0,
-              "sixes": 0,
-              "sr": null
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 1.0,
-              "m": 0,
-              "name": "Mehidy Hasan Miraz",
-              "nb": 0,
-              "o": 1.0,
-              "r": 1,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 18.0,
-              "m": 0,
-              "name": "Ebadot Hossain",
-              "nb": 2,
-              "o": 0.3,
-              "r": 9,
-              "w": 0,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "Bangladesh",
-          "declared": false,
-          "dnb": [],
-          "extras": {
-            "b_lb": 2,
-            "nb": 2,
-            "total": 4,
-            "w": 0
-          },
-          "fow": "",
-          "label": "2nd innings",
-          "overs": 1.3,
-          "runs": 12,
-          "team": "South Africa",
-          "wickets": 1
-        }
-      ],
-      "potm": [
-        {
-          "name": "Kagiso Rabada",
-          "team": "South Africa"
-        }
-      ],
-      "standouts": [
-        {
-          "against": "South Africa",
-          "balls": 227,
-          "fours": 14,
-          "kind": "century",
-          "match": "South Africa vs Bangladesh, 1st Test, Bangladesh tour of South Africa 2026/27",
-          "name": "Towhid Hridoy",
-          "not_out": false,
-          "result": "South Africa won by 9 wkts",
-          "runs": 137,
-          "sixes": 1,
-          "team": "Bangladesh"
-        },
-        {
-          "against": "South Africa",
-          "balls": 179,
-          "fours": 14,
-          "kind": "century",
-          "match": "South Africa vs Bangladesh, 1st Test, Bangladesh tour of South Africa 2026/27",
-          "name": "Litton Das",
-          "not_out": false,
-          "result": "South Africa won by 9 wkts",
-          "runs": 120,
-          "sixes": 1,
-          "team": "Bangladesh"
-        },
-        {
-          "against": "Bangladesh",
-          "economy": 3.18,
-          "kind": "five-for",
-          "maidens": 4,
-          "match": "South Africa vs Bangladesh, 1st Test, Bangladesh tour of South Africa 2026/27",
-          "name": "Kagiso Rabada",
-          "overs": 22.0,
-          "result": "South Africa won by 9 wkts",
-          "runs_conceded": 70,
-          "team": "South Africa",
-          "wickets": 5
-        },
-        {
-          "against": "Bangladesh",
-          "balls": 164,
-          "fours": 21,
-          "kind": "century",
-          "match": "South Africa vs Bangladesh, 1st Test, Bangladesh tour of South Africa 2026/27",
-          "name": "Marques Ackerman",
-          "not_out": false,
-          "result": "South Africa won by 9 wkts",
-          "runs": 157,
-          "sixes": 1,
-          "team": "South Africa"
-        },
-        {
-          "against": "Bangladesh",
-          "balls": 165,
-          "fours": 13,
-          "kind": "century",
-          "match": "South Africa vs Bangladesh, 1st Test, Bangladesh tour of South Africa 2026/27",
-          "name": "Ryan Rickelton",
-          "not_out": false,
-          "result": "South Africa won by 9 wkts",
-          "runs": 102,
-          "sixes": 0,
-          "team": "South Africa"
-        },
-        {
-          "against": "Bangladesh",
-          "economy": 4.08,
-          "kind": "five-for",
-          "maidens": 1,
-          "match": "South Africa vs Bangladesh, 1st Test, Bangladesh tour of South Africa 2026/27",
-          "name": "Simon Harmer",
-          "overs": 12.3,
-          "result": "South Africa won by 9 wkts",
-          "runs_conceded": 51,
-          "team": "South Africa",
-          "wickets": 6
-        }
-      ],
-      "status": "South Africa won by 9 wkts"
-    },
-    "espn-1525663": {
-      "innings": [
-        {
-          "batting": [
-            {
-              "b": 9,
-              "fours": 0,
-              "mark": "",
-              "name": "Tanzid Hasan",
-              "out": "c Mulder b Jansen",
-              "r": 3,
-              "sixes": 0,
-              "sr": 33.33
-            },
-            {
-              "b": 40,
-              "fours": 4,
-              "mark": "",
-              "name": "Mahfijul Islam",
-              "out": " b Nortje",
-              "r": 23,
-              "sixes": 0,
-              "sr": 57.5
-            },
-            {
-              "b": 51,
-              "fours": 2,
-              "mark": "",
-              "name": "Mominul Haque",
-              "out": " b Mulder",
-              "r": 18,
-              "sixes": 0,
-              "sr": 35.29
-            },
-            {
-              "b": 2,
-              "fours": 1,
-              "mark": "(c)",
-              "name": "Najmul Hossain Shanto",
-              "out": " b Nortje",
-              "r": 4,
-              "sixes": 0,
-              "sr": 200.0
-            },
-            {
-              "b": 42,
-              "fours": 2,
-              "mark": "",
-              "name": "Towhid Hridoy",
-              "out": "c Markram b Harmer",
-              "r": 19,
-              "sixes": 1,
-              "sr": 45.23
-            },
-            {
-              "b": 16,
-              "fours": 1,
-              "mark": "",
-              "name": "Litton Das",
-              "out": "c Zubayr Hamza b Jansen",
-              "r": 8,
-              "sixes": 0,
-              "sr": 50.0
-            },
-            {
-              "b": 20,
-              "fours": 0,
-              "mark": "",
-              "name": "Jaker Ali",
-              "out": "lbw b Rabada",
-              "r": 1,
-              "sixes": 0,
-              "sr": 5.0
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Shoriful Islam",
-              "out": "c Ackerman b Rabada",
-              "r": 2,
-              "sixes": 0,
-              "sr": 100.0
-            },
-            {
-              "b": 10,
-              "fours": 0,
-              "mark": "",
-              "name": "Taskin Ahmed",
-              "out": "c Jansen b Rabada",
-              "r": 2,
-              "sixes": 0,
-              "sr": 20.0
-            },
-            {
-              "b": 4,
-              "fours": 0,
-              "mark": "",
-              "name": "Khaled Ahmed",
-              "out": "c Harmer b Jansen",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 5,
-              "fours": 0,
-              "mark": "",
-              "name": "Ebadot Hossain",
-              "out": "not out",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 2.55,
-              "m": 4,
-              "name": "Kagiso Rabada",
-              "nb": 0,
-              "o": 9.0,
-              "r": 23,
-              "w": 3,
-              "wd": 1
-            },
-            {
-              "eco": 1.61,
-              "m": 4,
-              "name": "Marco Jansen",
-              "nb": 0,
-              "o": 10.3,
-              "r": 17,
-              "w": 3,
-              "wd": 1
-            },
-            {
-              "eco": 1.66,
-              "m": 3,
-              "name": "Anrich Nortje",
-              "nb": 0,
-              "o": 6.0,
-              "r": 10,
-              "w": 2,
-              "wd": 0
-            },
-            {
-              "eco": 2.5,
-              "m": 0,
-              "name": "Wiaan Mulder",
-              "nb": 0,
-              "o": 6.0,
-              "r": 15,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 8.5,
-              "m": 0,
-              "name": "Simon Harmer",
-              "nb": 0,
-              "o": 2.0,
-              "r": 17,
-              "w": 1,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "South Africa",
-          "declared": false,
-          "dnb": [],
-          "extras": {
-            "b_lb": 9,
-            "nb": 0,
-            "total": 11,
-            "w": 2
-          },
-          "fow": "",
-          "label": "1st innings",
-          "overs": 33.3,
-          "runs": 91,
-          "team": "Bangladesh",
-          "wickets": 10
-        },
-        {
-          "batting": [
-            {
-              "b": 23,
-              "fours": 5,
-              "mark": "(c)",
-              "name": "Aiden Markram",
-              "out": "c †Litton Das b Hossain",
-              "r": 21,
-              "sixes": 0,
-              "sr": 91.3
-            },
-            {
-              "b": 138,
-              "fours": 23,
-              "mark": "",
-              "name": "Marques Ackerman",
-              "out": "lbw b Islam",
-              "r": 150,
-              "sixes": 4,
-              "sr": 108.69
-            },
-            {
-              "b": 61,
-              "fours": 3,
-              "mark": "",
-              "name": "Zubayr Hamza",
-              "out": "c Mahfijul Islam b Ahmed",
-              "r": 27,
-              "sixes": 0,
-              "sr": 44.26
-            },
-            {
-              "b": 137,
-              "fours": 7,
-              "mark": "",
-              "name": "Tony de Zorzi",
-              "out": "c †Jaker Ali b Ahmed",
-              "r": 66,
-              "sixes": 0,
-              "sr": 48.17
-            },
-            {
-              "b": 39,
-              "fours": 4,
-              "mark": "",
-              "name": "Matthew Breetzke",
-              "out": "c Jaker Ali b Ahmed",
-              "r": 20,
-              "sixes": 0,
-              "sr": 51.28
-            },
-            {
-              "b": 24,
-              "fours": 3,
-              "mark": "",
-              "name": "Ryan Rickelton",
-              "out": "c Jaker Ali b Islam",
-              "r": 20,
-              "sixes": 0,
-              "sr": 83.33
-            },
-            {
-              "b": 178,
-              "fours": 12,
-              "mark": "",
-              "name": "Wiaan Mulder",
-              "out": "c †Jaker Ali b Hridoy",
-              "r": 100,
-              "sixes": 2,
-              "sr": 56.17
-            },
-            {
-              "b": 91,
-              "fours": 6,
-              "mark": "",
-              "name": "Marco Jansen",
-              "out": "not out",
-              "r": 67,
-              "sixes": 1,
-              "sr": 73.62
-            },
-            {
-              "b": 1,
-              "fours": 0,
-              "mark": "",
-              "name": "Simon Harmer",
-              "out": "not out",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 3.38,
-              "m": 2,
-              "name": "Taskin Ahmed",
-              "nb": 1,
-              "o": 18.0,
-              "r": 61,
-              "w": 1,
-              "wd": 1
-            },
-            {
-              "eco": 4.52,
-              "m": 3,
-              "name": "Shoriful Islam",
-              "nb": 1,
-              "o": 21.0,
-              "r": 95,
-              "w": 2,
-              "wd": 2
-            },
-            {
-              "eco": 4.19,
-              "m": 4,
-              "name": "Khaled Ahmed",
-              "nb": 0,
-              "o": 21.0,
-              "r": 88,
-              "w": 2,
-              "wd": 1
-            },
-            {
-              "eco": 4.68,
-              "m": 3,
-              "name": "Ebadot Hossain",
-              "nb": 0,
-              "o": 19.0,
-              "r": 89,
-              "w": 1,
-              "wd": 1
-            },
-            {
-              "eco": 20.0,
-              "m": 0,
-              "name": "Najmul Hossain Shanto",
-              "nb": 0,
-              "o": 1.0,
-              "r": 20,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 4.0,
-              "m": 0,
-              "name": "Mominul Haque",
-              "nb": 0,
-              "o": 23.0,
-              "r": 92,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 3.75,
-              "m": 1,
-              "name": "Towhid Hridoy",
-              "nb": 0,
-              "o": 12.0,
-              "r": 45,
-              "w": 1,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "Bangladesh",
-          "declared": true,
-          "dnb": [],
-          "extras": {
-            "b_lb": 16,
-            "nb": 2,
-            "total": 23,
-            "w": 5
-          },
-          "fow": "",
-          "label": "1st innings",
-          "overs": 115.0,
-          "runs": 494,
-          "team": "South Africa",
-          "wickets": 7
-        },
-        {
-          "batting": [
-            {
-              "b": 48,
-              "fours": 4,
-              "mark": "",
-              "name": "Tanzid Hasan",
-              "out": "c †Rickelton b Mulder",
-              "r": 29,
-              "sixes": 0,
-              "sr": 60.41
-            },
-            {
-              "b": 62,
-              "fours": 7,
-              "mark": "",
-              "name": "Mahfijul Islam",
-              "out": "lbw b Jansen",
-              "r": 38,
-              "sixes": 0,
-              "sr": 61.29
-            },
-            {
-              "b": 5,
-              "fours": 0,
-              "mark": "",
-              "name": "Mominul Haque",
-              "out": "c †Rickelton b Mulder",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 101,
-              "fours": 5,
-              "mark": "(c)",
-              "name": "Najmul Hossain Shanto",
-              "out": "c †Rickelton b Mulder",
-              "r": 34,
-              "sixes": 0,
-              "sr": 33.66
-            },
-            {
-              "b": 33,
-              "fours": 7,
-              "mark": "",
-              "name": "Towhid Hridoy",
-              "out": "c Zubayr Hamza b Rabada",
-              "r": 41,
-              "sixes": 1,
-              "sr": 124.24
-            },
-            {
-              "b": 25,
-              "fours": 2,
-              "mark": "",
-              "name": "Litton Das",
-              "out": " b Mulder",
-              "r": 15,
-              "sixes": 0,
-              "sr": 60.0
-            },
-            {
-              "b": 3,
-              "fours": 0,
-              "mark": "",
-              "name": "Jaker Ali",
-              "out": " b Mulder",
-              "r": 2,
-              "sixes": 0,
-              "sr": 66.66
-            },
-            {
-              "b": 1,
-              "fours": 0,
-              "mark": "",
-              "name": "Shoriful Islam",
-              "out": " b Mulder",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 7,
-              "fours": 2,
-              "mark": "",
-              "name": "Taskin Ahmed",
-              "out": " b Mulder",
-              "r": 10,
-              "sixes": 0,
-              "sr": 142.85
-            },
-            {
-              "b": 9,
-              "fours": 1,
-              "mark": "",
-              "name": "Khaled Ahmed",
-              "out": "c Mulder b Jansen",
-              "r": 5,
-              "sixes": 0,
-              "sr": 55.55
-            },
-            {
-              "b": 4,
-              "fours": 0,
-              "mark": "",
-              "name": "Ebadot Hossain",
-              "out": "not out",
-              "r": 2,
-              "sixes": 0,
-              "sr": 50.0
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 3.36,
-              "m": 3,
-              "name": "Kagiso Rabada",
-              "nb": 0,
-              "o": 11.0,
-              "r": 37,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 4.5,
-              "m": 1,
-              "name": "Marco Jansen",
-              "nb": 0,
-              "o": 10.4,
-              "r": 48,
-              "w": 2,
-              "wd": 1
-            },
-            {
-              "eco": 4.2,
-              "m": 2,
-              "name": "Anrich Nortje",
-              "nb": 0,
-              "o": 10.0,
-              "r": 42,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 2.81,
-              "m": 3,
-              "name": "Wiaan Mulder",
-              "nb": 0,
-              "o": 11.0,
-              "r": 31,
-              "w": 7,
-              "wd": 0
-            },
-            {
-              "eco": 2.71,
-              "m": 1,
-              "name": "Simon Harmer",
-              "nb": 0,
-              "o": 7.0,
-              "r": 19,
-              "w": 0,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "South Africa",
-          "declared": false,
-          "dnb": [],
-          "extras": {
-            "b_lb": 7,
-            "nb": 0,
-            "total": 8,
-            "w": 1
-          },
-          "fow": "",
-          "label": "2nd innings",
-          "overs": 49.4,
-          "runs": 184,
-          "team": "Bangladesh",
-          "wickets": 10
-        }
-      ],
-      "potm": [
-        {
-          "name": "Wiaan Mulder",
-          "team": "South Africa"
-        }
-      ],
-      "standouts": [
-        {
-          "against": "Bangladesh",
-          "balls": 138,
-          "fours": 23,
-          "kind": "century",
-          "match": "South Africa vs Bangladesh, 2nd Test, Bangladesh tour of South Africa 2026/27",
-          "name": "Marques Ackerman",
-          "not_out": false,
-          "result": "South Africa won by an inns &amp; 219 runs",
-          "runs": 150,
-          "sixes": 4,
-          "team": "South Africa"
-        },
-        {
-          "against": "Bangladesh",
-          "balls": 178,
-          "fours": 12,
-          "kind": "century",
-          "match": "South Africa vs Bangladesh, 2nd Test, Bangladesh tour of South Africa 2026/27",
-          "name": "Wiaan Mulder",
-          "not_out": false,
-          "result": "South Africa won by an inns &amp; 219 runs",
-          "runs": 100,
-          "sixes": 2,
-          "team": "South Africa"
-        },
-        {
-          "against": "Bangladesh",
-          "economy": 2.82,
-          "kind": "five-for",
-          "maidens": 3,
-          "match": "South Africa vs Bangladesh, 2nd Test, Bangladesh tour of South Africa 2026/27",
-          "name": "Wiaan Mulder",
-          "overs": 11.0,
-          "result": "South Africa won by an inns &amp; 219 runs",
-          "runs_conceded": 31,
-          "team": "South Africa",
-          "wickets": 7
-        }
-      ],
-      "status": "South Africa won by an inns &amp; 219 runs"
-    },
-    "espn-1525664": {
-      "innings": [
-        {
-          "batting": [
-            {
-              "b": 14,
-              "fours": 0,
-              "mark": "",
-              "name": "Tanzid Hasan",
-              "out": " b Jansen",
-              "r": 11,
-              "sixes": 0,
-              "sr": 78.57
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Najmul Hossain Shanto",
-              "out": "lbw b Jansen",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 17,
-              "fours": 3,
-              "mark": "(c)",
-              "name": "Litton Das",
-              "out": "c Brevis b Ngidi",
-              "r": 18,
-              "sixes": 0,
-              "sr": 105.88
-            },
-            {
-              "b": 87,
-              "fours": 8,
-              "mark": "",
-              "name": "Towhid Hridoy",
-              "out": "c Pretorius b Maharaj",
-              "r": 68,
-              "sixes": 0,
-              "sr": 78.16
-            },
-            {
-              "b": 69,
-              "fours": 3,
-              "mark": "",
-              "name": "Parvez Hossain Emon",
-              "out": "lbw b Stubbs",
-              "r": 43,
-              "sixes": 1,
-              "sr": 62.31
-            },
-            {
-              "b": 45,
-              "fours": 2,
-              "mark": "",
-              "name": "Yasir Ali",
-              "out": "run out (Ngidi)",
-              "r": 46,
-              "sixes": 1,
-              "sr": 102.22
-            },
-            {
-              "b": 55,
-              "fours": 4,
-              "mark": "",
-              "name": "Mehidy Hasan Miraz",
-              "out": "c de Zorzi b Jansen",
-              "r": 46,
-              "sixes": 0,
-              "sr": 83.63
-            },
-            {
-              "b": 4,
-              "fours": 0,
-              "mark": "",
-              "name": "Taskin Ahmed",
-              "out": "c Stubbs b Jansen",
-              "r": 3,
-              "sixes": 0,
-              "sr": 75.0
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Shoriful Islam",
-              "out": "c Jansen b Ngidi",
-              "r": 1,
-              "sixes": 0,
-              "sr": 50.0
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Tanvir Islam",
-              "out": "run out (Pretorius/Ngidi)",
-              "r": 1,
-              "sixes": 0,
-              "sr": 50.0
-            },
-            {
-              "b": 0,
-              "fours": 0,
-              "mark": "",
-              "name": "Mustafizur Rahman",
-              "out": "not out",
-              "r": 0,
-              "sixes": 0,
-              "sr": null
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 5.4,
-              "m": 0,
-              "name": "Lungi Ngidi",
-              "nb": 0,
-              "o": 10.0,
-              "r": 54,
-              "w": 2,
-              "wd": 1
-            },
-            {
-              "eco": 4.73,
-              "m": 0,
-              "name": "Duan Jansen",
-              "nb": 0,
-              "o": 9.3,
-              "r": 45,
-              "w": 4,
-              "wd": 3
-            },
-            {
-              "eco": 4.3,
-              "m": 0,
-              "name": "Bjorn Fortuin",
-              "nb": 0,
-              "o": 10.0,
-              "r": 43,
-              "w": 0,
-              "wd": 1
-            },
-            {
-              "eco": 8.5,
-              "m": 0,
-              "name": "Corbin Bosch",
-              "nb": 0,
-              "o": 4.0,
-              "r": 34,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 4.1,
-              "m": 1,
-              "name": "Keshav Maharaj",
-              "nb": 0,
-              "o": 10.0,
-              "r": 41,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 4.16,
-              "m": 0,
-              "name": "Tristan Stubbs",
-              "nb": 0,
-              "o": 6.0,
-              "r": 25,
-              "w": 1,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "South Africa",
-          "declared": false,
-          "dnb": [],
-          "extras": {
-            "b_lb": 3,
-            "nb": 0,
-            "total": 8,
-            "w": 5
-          },
-          "fow": "",
-          "label": "",
-          "overs": 49.3,
-          "runs": 245,
-          "team": "Bangladesh",
-          "wickets": 10
-        },
-        {
-          "batting": [
-            {
-              "b": 37,
-              "fours": 10,
-              "mark": "",
-              "name": "Lhuan-dre Pretorius",
-              "out": "c Yasir Ali b Rahman",
-              "r": 57,
-              "sixes": 1,
-              "sr": 154.05
-            },
-            {
-              "b": 48,
-              "fours": 5,
-              "mark": "",
-              "name": "Quinton de Kock",
-              "out": "c Islam b Miraz",
-              "r": 70,
-              "sixes": 6,
-              "sr": 145.83
-            },
-            {
-              "b": 73,
-              "fours": 6,
-              "mark": "",
-              "name": "Tony de Zorzi",
-              "out": "not out",
-              "r": 65,
-              "sixes": 1,
-              "sr": 89.04
-            },
-            {
-              "b": 29,
-              "fours": 1,
-              "mark": "",
-              "name": "Sinethemba Qeshile",
-              "out": " b Islam",
-              "r": 18,
-              "sixes": 0,
-              "sr": 62.06
-            },
-            {
-              "b": 12,
-              "fours": 1,
-              "mark": "",
-              "name": "Dewald Brevis",
-              "out": " b Islam",
-              "r": 10,
-              "sixes": 0,
-              "sr": 83.33
-            },
-            {
-              "b": 24,
-              "fours": 1,
-              "mark": "",
-              "name": "Tristan Stubbs",
-              "out": "not out",
-              "r": 21,
-              "sixes": 1,
-              "sr": 87.5
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 7.28,
-              "m": 0,
-              "name": "Shoriful Islam",
-              "nb": 0,
-              "o": 7.0,
-              "r": 51,
-              "w": 0,
-              "wd": 2
-            },
-            {
-              "eco": 9.25,
-              "m": 0,
-              "name": "Taskin Ahmed",
-              "nb": 2,
-              "o": 4.0,
-              "r": 37,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 6.71,
-              "m": 0,
-              "name": "Mehidy Hasan Miraz",
-              "nb": 0,
-              "o": 9.5,
-              "r": 66,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 6.83,
-              "m": 0,
-              "name": "Mustafizur Rahman",
-              "nb": 0,
-              "o": 6.0,
-              "r": 41,
-              "w": 1,
-              "wd": 2
-            },
-            {
-              "eco": 16.0,
-              "m": 0,
-              "name": "Towhid Hridoy",
-              "nb": 0,
-              "o": 1.0,
-              "r": 16,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 4.0,
-              "m": 0,
-              "name": "Tanvir Islam",
-              "nb": 0,
-              "o": 9.0,
-              "r": 36,
-              "w": 2,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "Bangladesh",
-          "declared": false,
-          "dnb": [],
-          "extras": {
-            "b_lb": 2,
-            "nb": 2,
-            "total": 8,
-            "w": 4
-          },
-          "fow": "",
-          "label": "",
-          "overs": 36.5,
-          "runs": 249,
-          "team": "South Africa",
-          "wickets": 4
-        }
-      ],
-      "potm": [
-        {
-          "name": "Duan Jansen",
-          "team": "South Africa"
-        }
-      ],
-      "standouts": [
-        {
-          "against": "Bangladesh",
-          "economy": 4.74,
-          "kind": "economy",
-          "maidens": 0,
-          "match": "South Africa vs Bangladesh, 1st ODI, Bangladesh tour of South Africa 2026/27",
-          "name": "Duan Jansen",
-          "overs": 9.3,
-          "result": "South Africa won by 6 wkts (79b rem)",
-          "runs_conceded": 45,
-          "team": "South Africa",
-          "wickets": 4
-        }
-      ],
-      "status": "South Africa won by 6 wkts (79b rem)"
-    },
-    "espn-1525665": {
-      "innings": [
-        {
-          "batting": [
-            {
-              "b": 9,
-              "fours": 1,
-              "mark": "",
-              "name": "Jordan Hermann",
-              "out": "c †Litton Das b Rahman",
-              "r": 7,
-              "sixes": 0,
-              "sr": 77.77
-            },
-            {
-              "b": 15,
-              "fours": 3,
-              "mark": "",
-              "name": "Quinton de Kock",
-              "out": " b Rahman",
-              "r": 27,
-              "sixes": 2,
-              "sr": 180.0
-            },
-            {
-              "b": 13,
-              "fours": 5,
-              "mark": "",
-              "name": "Sinethemba Qeshile",
-              "out": "c †Litton Das b Ahmed",
-              "r": 20,
-              "sixes": 0,
-              "sr": 153.84
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Dewald Brevis",
-              "out": "c Najmul Hossain Shanto b Rahman",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 114,
-              "fours": 12,
-              "mark": "",
-              "name": "Lhuan-dre Pretorius",
-              "out": " b Islam",
-              "r": 124,
-              "sixes": 3,
-              "sr": 108.77
-            },
-            {
-              "b": 131,
-              "fours": 6,
-              "mark": "",
-              "name": "Tristan Stubbs",
-              "out": "run out (Tanzid Hasan/†Litton Das)",
-              "r": 136,
-              "sixes": 6,
-              "sr": 103.81
-            },
-            {
-              "b": 9,
-              "fours": 1,
-              "mark": "",
-              "name": "Corbin Bosch",
-              "out": "c Ahmed b Islam",
-              "r": 10,
-              "sixes": 0,
-              "sr": 111.11
-            },
-            {
-              "b": 6,
-              "fours": 0,
-              "mark": "",
-              "name": "Nqobani Mokoena",
-              "out": "c Islam b Rahman",
-              "r": 12,
-              "sixes": 2,
-              "sr": 200.0
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Bjorn Fortuin",
-              "out": "not out",
-              "r": 2,
-              "sixes": 0,
-              "sr": 100.0
-            },
-            {
-              "b": 1,
-              "fours": 0,
-              "mark": "(c)",
-              "name": "Keshav Maharaj",
-              "out": "not out",
-              "r": 2,
-              "sixes": 0,
-              "sr": 200.0
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 8.76,
-              "m": 0,
-              "name": "Shoriful Islam",
-              "nb": 0,
-              "o": 4.2,
-              "r": 38,
-              "w": 0,
-              "wd": 2
-            },
-            {
-              "eco": 9.4,
-              "m": 0,
-              "name": "Mustafizur Rahman",
-              "nb": 2,
-              "o": 10.0,
-              "r": 94,
-              "w": 4,
-              "wd": 3
-            },
-            {
-              "eco": 6.9,
-              "m": 1,
-              "name": "Khaled Ahmed",
-              "nb": 0,
-              "o": 10.0,
-              "r": 69,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 5.7,
-              "m": 0,
-              "name": "Mehidy Hasan Miraz",
-              "nb": 0,
-              "o": 10.0,
-              "r": 57,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 6.0,
-              "m": 0,
-              "name": "Tanvir Islam",
-              "nb": 0,
-              "o": 10.0,
-              "r": 60,
-              "w": 2,
-              "wd": 3
-            },
-            {
-              "eco": 5.82,
-              "m": 0,
-              "name": "Towhid Hridoy",
-              "nb": 0,
-              "o": 5.4,
-              "r": 33,
-              "w": 0,
-              "wd": 1
-            }
-          ],
-          "bowling_team": "Bangladesh",
-          "declared": false,
-          "dnb": [],
-          "extras": {
-            "b_lb": 6,
-            "nb": 2,
-            "total": 17,
-            "w": 9
-          },
-          "fow": "",
-          "label": "",
-          "overs": 50.0,
-          "runs": 357,
-          "team": "South Africa",
-          "wickets": 8
-        },
-        {
-          "batting": [
-            {
-              "b": 14,
-              "fours": 2,
-              "mark": "",
-              "name": "Tanzid Hasan",
-              "out": "c †de Kock b Nortje",
-              "r": 23,
-              "sixes": 2,
-              "sr": 164.28
-            },
-            {
-              "b": 106,
-              "fours": 8,
-              "mark": "",
-              "name": "Najmul Hossain Shanto",
-              "out": " b Nortje",
-              "r": 113,
-              "sixes": 6,
-              "sr": 106.6
-            },
-            {
-              "b": 16,
-              "fours": 0,
-              "mark": "(c)",
-              "name": "Litton Das",
-              "out": "c †de Kock b Mokoena",
-              "r": 8,
-              "sixes": 1,
-              "sr": 50.0
-            },
-            {
-              "b": 7,
-              "fours": 1,
-              "mark": "",
-              "name": "Towhid Hridoy",
-              "out": "c Pretorius b Mokoena",
-              "r": 4,
-              "sixes": 0,
-              "sr": 57.14
-            },
-            {
-              "b": 4,
-              "fours": 0,
-              "mark": "",
-              "name": "Parvez Hossain Emon",
-              "out": "c Brevis b Mokoena",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 39,
-              "fours": 4,
-              "mark": "",
-              "name": "Yasir Ali",
-              "out": "c Qeshile b Bosch",
-              "r": 39,
-              "sixes": 2,
-              "sr": 100.0
-            },
-            {
-              "b": 39,
-              "fours": 2,
-              "mark": "",
-              "name": "Mehidy Hasan Miraz",
-              "out": "lbw b Fortuin",
-              "r": 34,
-              "sixes": 1,
-              "sr": 87.17
-            },
-            {
-              "b": 10,
-              "fours": 0,
-              "mark": "",
-              "name": "Tanvir Islam",
-              "out": "c †de Kock b Bosch",
-              "r": 2,
-              "sixes": 0,
-              "sr": 20.0
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Khaled Ahmed",
-              "out": " b Nortje",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Mustafizur Rahman",
-              "out": "not out",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 4.42,
-              "m": 0,
-              "name": "Anrich Nortje",
-              "nb": 0,
-              "o": 7.0,
-              "r": 31,
-              "w": 3,
-              "wd": 3
-            },
-            {
-              "eco": 6.14,
-              "m": 2,
-              "name": "Nqobani Mokoena",
-              "nb": 1,
-              "o": 7.0,
-              "r": 43,
-              "w": 3,
-              "wd": 0
-            },
-            {
-              "eco": 5.88,
-              "m": 0,
-              "name": "Corbin Bosch",
-              "nb": 0,
-              "o": 8.4,
-              "r": 51,
-              "w": 2,
-              "wd": 0
-            },
-            {
-              "eco": 6.16,
-              "m": 0,
-              "name": "Keshav Maharaj",
-              "nb": 0,
-              "o": 6.0,
-              "r": 37,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 6.57,
-              "m": 0,
-              "name": "Bjorn Fortuin",
-              "nb": 0,
-              "o": 7.0,
-              "r": 46,
-              "w": 1,
-              "wd": 1
-            },
-            {
-              "eco": 5.5,
-              "m": 0,
-              "name": "Tristan Stubbs",
-              "nb": 0,
-              "o": 4.0,
-              "r": 22,
-              "w": 0,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "South Africa",
-          "declared": false,
-          "dnb": [],
-          "extras": {
-            "b_lb": 6,
-            "nb": 1,
-            "total": 11,
-            "w": 4
-          },
-          "fow": "",
-          "label": "",
-          "overs": 39.4,
-          "runs": 234,
-          "team": "Bangladesh",
-          "wickets": 10
-        }
-      ],
-      "potm": [
-        {
-          "name": "Tristan Stubbs",
-          "team": "South Africa"
-        }
-      ],
-      "standouts": [
-        {
-          "against": "Bangladesh",
-          "balls": 114,
-          "fours": 12,
-          "kind": "century",
-          "match": "South Africa vs Bangladesh, 2nd ODI, Bangladesh tour of South Africa 2026/27",
-          "name": "Lhuan-dre Pretorius",
-          "not_out": false,
-          "result": "South Africa won by 123 runs",
-          "runs": 124,
-          "sixes": 3,
-          "team": "South Africa"
-        },
-        {
-          "against": "Bangladesh",
-          "balls": 131,
-          "fours": 6,
-          "kind": "century",
-          "match": "South Africa vs Bangladesh, 2nd ODI, Bangladesh tour of South Africa 2026/27",
-          "name": "Tristan Stubbs",
-          "not_out": false,
-          "result": "South Africa won by 123 runs",
-          "runs": 136,
-          "sixes": 6,
-          "team": "South Africa"
-        },
-        {
-          "against": "South Africa",
-          "balls": 106,
-          "fours": 8,
-          "kind": "century",
-          "match": "South Africa vs Bangladesh, 2nd ODI, Bangladesh tour of South Africa 2026/27",
-          "name": "Najmul Hossain Shanto",
-          "not_out": false,
-          "result": "South Africa won by 123 runs",
-          "runs": 113,
-          "sixes": 6,
-          "team": "Bangladesh"
-        },
-        {
-          "against": "Bangladesh",
-          "economy": 4.43,
-          "kind": "economy",
-          "maidens": 0,
-          "match": "South Africa vs Bangladesh, 2nd ODI, Bangladesh tour of South Africa 2026/27",
-          "name": "Anrich Nortje",
-          "overs": 7.0,
-          "result": "South Africa won by 123 runs",
-          "runs_conceded": 31,
-          "team": "South Africa",
-          "wickets": 3
-        }
-      ],
-      "status": "South Africa won by 123 runs"
-    },
     "espn-1525666": {
       "innings": [
         {
@@ -2819,6 +714,171 @@
         }
       ],
       "status": "South Africa won by 7 wkts (3b rem)"
+    },
+    "espn-1525668": {
+      "innings": [
+        {
+          "batting": [
+            {
+              "b": 10,
+              "fours": 0,
+              "mark": "",
+              "name": "Jordan Hermann",
+              "out": "run out (Saif Hassan/†Litton Das)",
+              "r": 14,
+              "sixes": 1,
+              "sr": 140.0
+            },
+            {
+              "b": 7,
+              "fours": 1,
+              "mark": "",
+              "name": "Sinethemba Qeshile",
+              "out": "c Shamim Hossain b Ahmed",
+              "r": 12,
+              "sixes": 1,
+              "sr": 171.42
+            },
+            {
+              "b": 9,
+              "fours": 2,
+              "mark": "",
+              "name": "Connor Esterhuizen",
+              "out": "c Hossain b Ahmed",
+              "r": 9,
+              "sixes": 0,
+              "sr": 100.0
+            },
+            {
+              "b": 42,
+              "fours": 4,
+              "mark": "",
+              "name": "Dewald Brevis",
+              "out": "not out",
+              "r": 66,
+              "sixes": 5,
+              "sr": 157.14
+            },
+            {
+              "b": 2,
+              "fours": 0,
+              "mark": "",
+              "name": "Tristan Stubbs",
+              "out": " b Rahman",
+              "r": 1,
+              "sixes": 0,
+              "sr": 50.0
+            },
+            {
+              "b": 50,
+              "fours": 7,
+              "mark": "",
+              "name": "Donovan Ferreira",
+              "out": "not out",
+              "r": 100,
+              "sixes": 8,
+              "sr": 200.0
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 5.0,
+              "m": 1,
+              "name": "Nasum Ahmed",
+              "nb": 0,
+              "o": 4.0,
+              "r": 20,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 16.0,
+              "m": 0,
+              "name": "Taskin Ahmed",
+              "nb": 0,
+              "o": 4.0,
+              "r": 64,
+              "w": 0,
+              "wd": 2
+            },
+            {
+              "eco": 13.25,
+              "m": 0,
+              "name": "Ripon Mondol",
+              "nb": 0,
+              "o": 4.0,
+              "r": 53,
+              "w": 0,
+              "wd": 2
+            },
+            {
+              "eco": 12.25,
+              "m": 0,
+              "name": "Mustafizur Rahman",
+              "nb": 0,
+              "o": 4.0,
+              "r": 49,
+              "w": 1,
+              "wd": 1
+            },
+            {
+              "eco": 6.5,
+              "m": 0,
+              "name": "Rishad Hossain",
+              "nb": 0,
+              "o": 4.0,
+              "r": 26,
+              "w": 0,
+              "wd": 1
+            }
+          ],
+          "bowling_team": "Bangladesh",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 7,
+            "nb": 0,
+            "total": 13,
+            "w": 6
+          },
+          "fow": "",
+          "label": "",
+          "overs": 20.0,
+          "runs": 215,
+          "team": "South Africa",
+          "wickets": 4
+        }
+      ],
+      "potm": [],
+      "standouts": [
+        {
+          "against": "Bangladesh",
+          "balls": 42,
+          "fours": 4,
+          "kind": "fifty",
+          "match": "South Africa vs Bangladesh, 2nd T20I, Bangladesh tour of South Africa 2026/27",
+          "name": "Dewald Brevis",
+          "not_out": true,
+          "result": "No result",
+          "runs": 66,
+          "sixes": 5,
+          "team": "South Africa"
+        },
+        {
+          "against": "Bangladesh",
+          "balls": 50,
+          "fours": 7,
+          "kind": "century",
+          "match": "South Africa vs Bangladesh, 2nd T20I, Bangladesh tour of South Africa 2026/27",
+          "name": "Donovan Ferreira",
+          "not_out": true,
+          "result": "No result",
+          "runs": 100,
+          "sixes": 8,
+          "team": "South Africa"
+        }
+      ],
+      "status": "No result"
     },
     "espn-1528703": {
       "innings": [
@@ -8728,6 +6788,1077 @@
         }
       ],
       "status": "NZ Women won by 64 runs (DLS)"
+    },
+    "espn-1539522": {
+      "innings": [
+        {
+          "batting": [
+            {
+              "b": 27,
+              "fours": 6,
+              "mark": "(c)",
+              "name": "Melie Kerr",
+              "out": "c Biswas b Khan",
+              "r": 35,
+              "sixes": 0,
+              "sr": 129.62
+            },
+            {
+              "b": 36,
+              "fours": 4,
+              "mark": "",
+              "name": "Georgia Plimmer",
+              "out": "c Moni b Ashima",
+              "r": 47,
+              "sixes": 2,
+              "sr": 130.55
+            },
+            {
+              "b": 13,
+              "fours": 1,
+              "mark": "",
+              "name": "Izzy Sharp",
+              "out": "c Khan b Moni",
+              "r": 11,
+              "sixes": 0,
+              "sr": 84.61
+            },
+            {
+              "b": 26,
+              "fours": 5,
+              "mark": "",
+              "name": "Maddy Green",
+              "out": "not out",
+              "r": 54,
+              "sixes": 2,
+              "sr": 207.69
+            },
+            {
+              "b": 18,
+              "fours": 1,
+              "mark": "",
+              "name": "Brooke Halliday",
+              "out": "not out",
+              "r": 21,
+              "sixes": 0,
+              "sr": 116.66
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 7.25,
+              "m": 0,
+              "name": "Sanjida Akter Meghla",
+              "nb": 0,
+              "o": 4.0,
+              "r": 29,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 10.5,
+              "m": 0,
+              "name": "Disha Biswas",
+              "nb": 0,
+              "o": 2.0,
+              "r": 21,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 11.33,
+              "m": 0,
+              "name": "Rabeya Khan",
+              "nb": 0,
+              "o": 3.0,
+              "r": 34,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 9.75,
+              "m": 0,
+              "name": "Ritu Moni",
+              "nb": 0,
+              "o": 4.0,
+              "r": 39,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 7.0,
+              "m": 0,
+              "name": "Nahida Akter",
+              "nb": 0,
+              "o": 4.0,
+              "r": 28,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 5.66,
+              "m": 0,
+              "name": "Afia Ashima",
+              "nb": 0,
+              "o": 3.0,
+              "r": 17,
+              "w": 1,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "Bangladesh Women",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 1,
+            "nb": 0,
+            "total": 1,
+            "w": 0
+          },
+          "fow": "",
+          "label": "",
+          "overs": 20.0,
+          "runs": 169,
+          "team": "New Zealand Women",
+          "wickets": 3
+        },
+        {
+          "batting": [
+            {
+              "b": 8,
+              "fours": 2,
+              "mark": "",
+              "name": "Dilara Akter",
+              "out": "c Plimmer b Patel",
+              "r": 8,
+              "sixes": 0,
+              "sr": 100.0
+            },
+            {
+              "b": 4,
+              "fours": 0,
+              "mark": "",
+              "name": "Juairiya Ferdous",
+              "out": "c & b JM Kerr",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 21,
+              "fours": 0,
+              "mark": "",
+              "name": "Shathi Rani",
+              "out": "run out (Sharp/†Inglis)",
+              "r": 8,
+              "sixes": 0,
+              "sr": 38.09
+            },
+            {
+              "b": 24,
+              "fours": 2,
+              "mark": "",
+              "name": "Nigar Sultana",
+              "out": "lbw b Mair",
+              "r": 22,
+              "sixes": 0,
+              "sr": 91.66
+            },
+            {
+              "b": 6,
+              "fours": 0,
+              "mark": "",
+              "name": "Sobhana Mostary",
+              "out": "c †Inglis b JM Kerr",
+              "r": 3,
+              "sixes": 0,
+              "sr": 50.0
+            },
+            {
+              "b": 26,
+              "fours": 3,
+              "mark": "",
+              "name": "Afia Ashima",
+              "out": "not out",
+              "r": 25,
+              "sixes": 0,
+              "sr": 96.15
+            },
+            {
+              "b": 14,
+              "fours": 1,
+              "mark": "",
+              "name": "Ritu Moni",
+              "out": "c Devonshire b Patel",
+              "r": 11,
+              "sixes": 0,
+              "sr": 78.57
+            },
+            {
+              "b": 16,
+              "fours": 2,
+              "mark": "",
+              "name": "Rabeya Khan",
+              "out": "c AC Kerr b Mair",
+              "r": 21,
+              "sixes": 1,
+              "sr": 131.25
+            },
+            {
+              "b": 1,
+              "fours": 0,
+              "mark": "(c)",
+              "name": "Nahida Akter",
+              "out": "not out",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 6.0,
+              "m": 0,
+              "name": "Bree Illing",
+              "nb": 0,
+              "o": 4.0,
+              "r": 24,
+              "w": 0,
+              "wd": 1
+            },
+            {
+              "eco": 3.5,
+              "m": 1,
+              "name": "Jess Kerr",
+              "nb": 0,
+              "o": 4.0,
+              "r": 14,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 5.25,
+              "m": 0,
+              "name": "Nensi Patel",
+              "nb": 0,
+              "o": 4.0,
+              "r": 21,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 4.75,
+              "m": 0,
+              "name": "Rosemary Mair",
+              "nb": 0,
+              "o": 4.0,
+              "r": 19,
+              "w": 2,
+              "wd": 2
+            },
+            {
+              "eco": 6.25,
+              "m": 0,
+              "name": "Melie Kerr",
+              "nb": 0,
+              "o": 4.0,
+              "r": 25,
+              "w": 0,
+              "wd": 1
+            }
+          ],
+          "bowling_team": "New Zealand Women",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 2,
+            "nb": 0,
+            "total": 6,
+            "w": 4
+          },
+          "fow": "",
+          "label": "",
+          "overs": 20.0,
+          "runs": 104,
+          "team": "Bangladesh Women",
+          "wickets": 7
+        }
+      ],
+      "potm": [
+        {
+          "name": "Maddy Green",
+          "team": "New Zealand Women"
+        }
+      ],
+      "standouts": [
+        {
+          "against": "Bangladesh Women",
+          "balls": 26,
+          "fours": 5,
+          "kind": "quick innings",
+          "match": "New Zealand Women vs Bangladesh Women, 2nd T20I, Bangladesh Women tour of New Zealand 2026/27",
+          "name": "Maddy Green",
+          "not_out": true,
+          "result": "NZ Women won by 65 runs",
+          "runs": 54,
+          "sixes": 2,
+          "team": "New Zealand Women"
+        }
+      ],
+      "status": "NZ Women won by 65 runs"
+    },
+    "espn-1543896": {
+      "innings": [
+        {
+          "batting": [
+            {
+              "b": 32,
+              "fours": 5,
+              "mark": "(c)",
+              "name": "Laura Wolvaardt",
+              "out": "c Sharma b Rana",
+              "r": 23,
+              "sixes": 0,
+              "sr": 71.87
+            },
+            {
+              "b": 102,
+              "fours": 7,
+              "mark": "",
+              "name": "Alexandra Candler",
+              "out": "lbw b Satghare",
+              "r": 41,
+              "sixes": 0,
+              "sr": 40.19
+            },
+            {
+              "b": 2,
+              "fours": 0,
+              "mark": "",
+              "name": "Nondumiso Shangase",
+              "out": "c Verma b Rana",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 120,
+              "fours": 6,
+              "mark": "",
+              "name": "Sune Luus",
+              "out": "c Verma b Sharma",
+              "r": 51,
+              "sixes": 0,
+              "sr": 42.5
+            },
+            {
+              "b": 133,
+              "fours": 7,
+              "mark": "",
+              "name": "Marizanne Kapp",
+              "out": "c Gaud b Satghare",
+              "r": 60,
+              "sixes": 1,
+              "sr": 45.11
+            },
+            {
+              "b": 90,
+              "fours": 2,
+              "mark": "",
+              "name": "Annerie Dercksen",
+              "out": "lbw b Kalita",
+              "r": 29,
+              "sixes": 1,
+              "sr": 32.22
+            },
+            {
+              "b": 24,
+              "fours": 2,
+              "mark": "",
+              "name": "Karabo Meso",
+              "out": " b Satghare",
+              "r": 10,
+              "sixes": 0,
+              "sr": 41.66
+            },
+            {
+              "b": 12,
+              "fours": 0,
+              "mark": "",
+              "name": "Eliz-Mari Marx",
+              "out": "c & b Satghare",
+              "r": 1,
+              "sixes": 0,
+              "sr": 8.33
+            },
+            {
+              "b": 16,
+              "fours": 1,
+              "mark": "",
+              "name": "Caitlin Wyngaard",
+              "out": " b Rana",
+              "r": 13,
+              "sixes": 0,
+              "sr": 81.25
+            },
+            {
+              "b": 31,
+              "fours": 1,
+              "mark": "",
+              "name": "Oluhle Siyo",
+              "out": "not out",
+              "r": 14,
+              "sixes": 0,
+              "sr": 45.16
+            },
+            {
+              "b": 32,
+              "fours": 1,
+              "mark": "",
+              "name": "Nonkululeko Mlaba",
+              "out": "c Ghosh b Sharma",
+              "r": 19,
+              "sixes": 0,
+              "sr": 59.37
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 2.88,
+              "m": 4,
+              "name": "Sayali Satghare",
+              "nb": 0,
+              "o": 18.0,
+              "r": 52,
+              "w": 4,
+              "wd": 0
+            },
+            {
+              "eco": 2.78,
+              "m": 3,
+              "name": "Kranti Gaud",
+              "nb": 0,
+              "o": 19.0,
+              "r": 53,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 2.58,
+              "m": 6,
+              "name": "Sneh Rana",
+              "nb": 0,
+              "o": 29.0,
+              "r": 75,
+              "w": 3,
+              "wd": 0
+            },
+            {
+              "eco": 2.57,
+              "m": 3,
+              "name": "Jintimani Kalita",
+              "nb": 1,
+              "o": 14.0,
+              "r": 36,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 2.57,
+              "m": 5,
+              "name": "Deepti Sharma",
+              "nb": 0,
+              "o": 17.5,
+              "r": 46,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 0.0,
+              "m": 1,
+              "name": "Shafali Verma",
+              "nb": 0,
+              "o": 1.0,
+              "r": 0,
+              "w": 0,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "India Women",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 14,
+            "nb": 1,
+            "total": 15,
+            "w": 0
+          },
+          "fow": "",
+          "label": "1st innings",
+          "overs": 98.5,
+          "runs": 276,
+          "team": "South Africa Women",
+          "wickets": 10
+        },
+        {
+          "batting": [
+            {
+              "b": 145,
+              "fours": 15,
+              "mark": "(c)",
+              "name": "Smriti Mandhana",
+              "out": " b Luus",
+              "r": 95,
+              "sixes": 0,
+              "sr": 65.51
+            },
+            {
+              "b": 12,
+              "fours": 1,
+              "mark": "",
+              "name": "Shafali Verma",
+              "out": "lbw b Kapp",
+              "r": 7,
+              "sixes": 0,
+              "sr": 58.33
+            },
+            {
+              "b": 80,
+              "fours": 7,
+              "mark": "",
+              "name": "Yastika Bhatia",
+              "out": "lbw b Wyngaard",
+              "r": 46,
+              "sixes": 0,
+              "sr": 57.5
+            },
+            {
+              "b": 12,
+              "fours": 0,
+              "mark": "",
+              "name": "Jemimah Rodrigues",
+              "out": "c †Meso b Wyngaard",
+              "r": 1,
+              "sixes": 0,
+              "sr": 8.33
+            },
+            {
+              "b": 209,
+              "fours": 16,
+              "mark": "",
+              "name": "Harmanpreet Kaur",
+              "out": "lbw b Wyngaard",
+              "r": 131,
+              "sixes": 1,
+              "sr": 62.67
+            },
+            {
+              "b": 13,
+              "fours": 0,
+              "mark": "",
+              "name": "Deepti Sharma",
+              "out": "lbw b Wyngaard",
+              "r": 5,
+              "sixes": 0,
+              "sr": 38.46
+            },
+            {
+              "b": 110,
+              "fours": 15,
+              "mark": "",
+              "name": "Richa Ghosh",
+              "out": "c Wolvaardt b Dercksen",
+              "r": 88,
+              "sixes": 0,
+              "sr": 80.0
+            },
+            {
+              "b": 13,
+              "fours": 0,
+              "mark": "",
+              "name": "Sneh Rana",
+              "out": "lbw b Wyngaard",
+              "r": 3,
+              "sixes": 0,
+              "sr": 23.07
+            },
+            {
+              "b": 66,
+              "fours": 6,
+              "mark": "",
+              "name": "Sayali Satghare",
+              "out": "not out",
+              "r": 35,
+              "sixes": 0,
+              "sr": 53.03
+            },
+            {
+              "b": 40,
+              "fours": 3,
+              "mark": "",
+              "name": "Jintimani Kalita",
+              "out": "c Wolvaardt b Luus",
+              "r": 20,
+              "sixes": 0,
+              "sr": 50.0
+            },
+            {
+              "b": 5,
+              "fours": 0,
+              "mark": "",
+              "name": "Kranti Gaud",
+              "out": "st †Meso b Mlaba",
+              "r": 2,
+              "sixes": 0,
+              "sr": 40.0
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 2.25,
+              "m": 4,
+              "name": "Marizanne Kapp",
+              "nb": 0,
+              "o": 16.0,
+              "r": 36,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 2.7,
+              "m": 1,
+              "name": "Eliz-Mari Marx",
+              "nb": 0,
+              "o": 5.1,
+              "r": 14,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 3.08,
+              "m": 7,
+              "name": "Caitlin Wyngaard",
+              "nb": 1,
+              "o": 25.0,
+              "r": 77,
+              "w": 5,
+              "wd": 0
+            },
+            {
+              "eco": 4.7,
+              "m": 1,
+              "name": "Oluhle Siyo",
+              "nb": 2,
+              "o": 10.5,
+              "r": 51,
+              "w": 0,
+              "wd": 1
+            },
+            {
+              "eco": 4.0,
+              "m": 2,
+              "name": "Nonkululeko Mlaba",
+              "nb": 0,
+              "o": 28.0,
+              "r": 112,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 5.66,
+              "m": 1,
+              "name": "Annerie Dercksen",
+              "nb": 0,
+              "o": 9.0,
+              "r": 51,
+              "w": 1,
+              "wd": 2
+            },
+            {
+              "eco": 4.42,
+              "m": 1,
+              "name": "Alexandra Candler",
+              "nb": 0,
+              "o": 7.0,
+              "r": 31,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 4.09,
+              "m": 0,
+              "name": "Sune Luus",
+              "nb": 0,
+              "o": 11.0,
+              "r": 45,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 4.4,
+              "m": 1,
+              "name": "Nondumiso Shangase",
+              "nb": 0,
+              "o": 5.0,
+              "r": 22,
+              "w": 0,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "South Africa Women",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 18,
+            "nb": 3,
+            "total": 24,
+            "w": 3
+          },
+          "fow": "",
+          "label": "1st innings",
+          "overs": 117.0,
+          "runs": 457,
+          "team": "India Women",
+          "wickets": 10
+        },
+        {
+          "batting": [
+            {
+              "b": 140,
+              "fours": 13,
+              "mark": "(c)",
+              "name": "Laura Wolvaardt",
+              "out": "c †Bhatia b Sharma",
+              "r": 70,
+              "sixes": 0,
+              "sr": 50.0
+            },
+            {
+              "b": 145,
+              "fours": 6,
+              "mark": "",
+              "name": "Alexandra Candler",
+              "out": "c sub (NSS Sharma) b Rana",
+              "r": 54,
+              "sixes": 0,
+              "sr": 37.24
+            },
+            {
+              "b": 121,
+              "fours": 5,
+              "mark": "",
+              "name": "Nondumiso Shangase",
+              "out": "lbw b Gaud",
+              "r": 37,
+              "sixes": 0,
+              "sr": 30.57
+            },
+            {
+              "b": 167,
+              "fours": 9,
+              "mark": "",
+              "name": "Sune Luus",
+              "out": "lbw b Kalita",
+              "r": 71,
+              "sixes": 0,
+              "sr": 42.51
+            },
+            {
+              "b": 34,
+              "fours": 3,
+              "mark": "",
+              "name": "Marizanne Kapp",
+              "out": "lbw b Satghare",
+              "r": 20,
+              "sixes": 0,
+              "sr": 58.82
+            },
+            {
+              "b": 161,
+              "fours": 4,
+              "mark": "",
+              "name": "Annerie Dercksen",
+              "out": "lbw b Sharma",
+              "r": 60,
+              "sixes": 1,
+              "sr": 37.26
+            },
+            {
+              "b": 75,
+              "fours": 5,
+              "mark": "",
+              "name": "Karabo Meso",
+              "out": "not out",
+              "r": 34,
+              "sixes": 0,
+              "sr": 45.33
+            },
+            {
+              "b": 11,
+              "fours": 0,
+              "mark": "",
+              "name": "Caitlin Wyngaard",
+              "out": "not out",
+              "r": 2,
+              "sixes": 0,
+              "sr": 18.18
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 2.48,
+              "m": 9,
+              "name": "Sneh Rana",
+              "nb": 1,
+              "o": 45.0,
+              "r": 112,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 4.06,
+              "m": 1,
+              "name": "Kranti Gaud",
+              "nb": 0,
+              "o": 15.0,
+              "r": 61,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 2.38,
+              "m": 3,
+              "name": "Sayali Satghare",
+              "nb": 0,
+              "o": 21.0,
+              "r": 50,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 2.72,
+              "m": 5,
+              "name": "Jintimani Kalita",
+              "nb": 1,
+              "o": 18.0,
+              "r": 49,
+              "w": 1,
+              "wd": 1
+            },
+            {
+              "eco": 1.65,
+              "m": 12,
+              "name": "Deepti Sharma",
+              "nb": 0,
+              "o": 41.0,
+              "r": 68,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 5.5,
+              "m": 0,
+              "name": "Shafali Verma",
+              "nb": 0,
+              "o": 2.0,
+              "r": 11,
+              "w": 0,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "India Women",
+          "declared": true,
+          "dnb": [],
+          "extras": {
+            "b_lb": 7,
+            "nb": 2,
+            "total": 10,
+            "w": 1
+          },
+          "fow": "",
+          "label": "2nd innings",
+          "overs": 142.0,
+          "runs": 358,
+          "team": "South Africa Women",
+          "wickets": 6
+        },
+        {
+          "batting": [
+            {
+              "b": 36,
+              "fours": 3,
+              "mark": "(c)",
+              "name": "Smriti Mandhana",
+              "out": "c & b Mlaba",
+              "r": 34,
+              "sixes": 1,
+              "sr": 94.44
+            },
+            {
+              "b": 7,
+              "fours": 0,
+              "mark": "",
+              "name": "Shafali Verma",
+              "out": "c †Meso b Kapp",
+              "r": 8,
+              "sixes": 0,
+              "sr": 114.28
+            },
+            {
+              "b": 32,
+              "fours": 4,
+              "mark": "",
+              "name": "Yastika Bhatia",
+              "out": "c Dercksen b Wyngaard",
+              "r": 27,
+              "sixes": 1,
+              "sr": 84.37
+            },
+            {
+              "b": 9,
+              "fours": 2,
+              "mark": "",
+              "name": "Richa Ghosh",
+              "out": "c Siyo b Mlaba",
+              "r": 10,
+              "sixes": 0,
+              "sr": 111.11
+            },
+            {
+              "b": 2,
+              "fours": 0,
+              "mark": "",
+              "name": "Jemimah Rodrigues",
+              "out": "c †Meso b Siyo",
+              "r": 1,
+              "sixes": 0,
+              "sr": 50.0
+            },
+            {
+              "b": 40,
+              "fours": 1,
+              "mark": "",
+              "name": "Harmanpreet Kaur",
+              "out": "not out",
+              "r": 11,
+              "sixes": 0,
+              "sr": 27.5
+            },
+            {
+              "b": 12,
+              "fours": 0,
+              "mark": "",
+              "name": "Deepti Sharma",
+              "out": "c Candler b Mlaba",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 27,
+              "fours": 2,
+              "mark": "",
+              "name": "Sneh Rana",
+              "out": "not out",
+              "r": 10,
+              "sixes": 0,
+              "sr": 37.03
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 5.4,
+              "m": 1,
+              "name": "Marizanne Kapp",
+              "nb": 0,
+              "o": 5.0,
+              "r": 27,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 3.5,
+              "m": 1,
+              "name": "Caitlin Wyngaard",
+              "nb": 0,
+              "o": 10.0,
+              "r": 35,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 4.8,
+              "m": 0,
+              "name": "Oluhle Siyo",
+              "nb": 0,
+              "o": 5.0,
+              "r": 24,
+              "w": 1,
+              "wd": 1
+            },
+            {
+              "eco": 2.13,
+              "m": 3,
+              "name": "Nonkululeko Mlaba",
+              "nb": 0,
+              "o": 7.3,
+              "r": 16,
+              "w": 3,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "South Africa Women",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 1,
+            "nb": 0,
+            "total": 2,
+            "w": 1
+          },
+          "fow": "",
+          "label": "2nd innings",
+          "overs": 27.3,
+          "runs": 103,
+          "team": "India Women",
+          "wickets": 6
+        }
+      ],
+      "potm": [
+        {
+          "name": "Harmanpreet Kaur",
+          "team": "India Women"
+        }
+      ],
+      "standouts": [
+        {
+          "against": "South Africa Women",
+          "balls": 209,
+          "fours": 16,
+          "kind": "century",
+          "match": "South Africa Women vs India Women, Only Test, India Women tour of South Africa 2026/27",
+          "name": "Harmanpreet Kaur",
+          "not_out": false,
+          "result": "Match drawn",
+          "runs": 131,
+          "sixes": 1,
+          "team": "India Women"
+        },
+        {
+          "against": "India Women",
+          "economy": 3.08,
+          "kind": "five-for",
+          "maidens": 7,
+          "match": "South Africa Women vs India Women, Only Test, India Women tour of South Africa 2026/27",
+          "name": "Caitlin Wyngaard",
+          "overs": 25.0,
+          "result": "Match drawn",
+          "runs_conceded": 77,
+          "team": "South Africa Women",
+          "wickets": 5
+        }
+      ],
+      "status": "Match drawn"
     },
     "espn-1543956": {
       "innings": [
@@ -19789,6 +18920,367 @@
       ],
       "status": "Sixers won by 1 wkt (1b rem)"
     },
+    "espn-1545498": {
+      "innings": [
+        {
+          "batting": [
+            {
+              "b": 3,
+              "fours": 0,
+              "mark": "",
+              "name": "Josh Brown",
+              "out": "c †Curtis b Connolly",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 8,
+              "fours": 1,
+              "mark": "",
+              "name": "Jake Fraser-McGurk",
+              "out": " b Agar",
+              "r": 8,
+              "sixes": 0,
+              "sr": 100.0
+            },
+            {
+              "b": 13,
+              "fours": 1,
+              "mark": "",
+              "name": "Chris Lynn",
+              "out": "c Harrison b Morris",
+              "r": 8,
+              "sixes": 0,
+              "sr": 61.53
+            },
+            {
+              "b": 17,
+              "fours": 3,
+              "mark": "",
+              "name": "Jonny Bairstow",
+              "out": " b Agar",
+              "r": 19,
+              "sixes": 0,
+              "sr": 111.76
+            },
+            {
+              "b": 39,
+              "fours": 3,
+              "mark": "",
+              "name": "Michael Bracewell",
+              "out": " b Morris",
+              "r": 63,
+              "sixes": 5,
+              "sr": 161.53
+            },
+            {
+              "b": 27,
+              "fours": 4,
+              "mark": "(c)",
+              "name": "Will Sutherland",
+              "out": " b Richardson",
+              "r": 40,
+              "sixes": 2,
+              "sr": 148.14
+            },
+            {
+              "b": 12,
+              "fours": 0,
+              "mark": "",
+              "name": "Ben Manenti",
+              "out": "not out",
+              "r": 15,
+              "sixes": 1,
+              "sr": 125.0
+            },
+            {
+              "b": 1,
+              "fours": 0,
+              "mark": "",
+              "name": "Tom Rogers",
+              "out": "not out",
+              "r": 1,
+              "sixes": 0,
+              "sr": 100.0
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 6.33,
+              "m": 1,
+              "name": "Cooper Connolly",
+              "nb": 0,
+              "o": 3.0,
+              "r": 19,
+              "w": 1,
+              "wd": 1
+            },
+            {
+              "eco": 8.25,
+              "m": 0,
+              "name": "Jhye Richardson",
+              "nb": 0,
+              "o": 4.0,
+              "r": 33,
+              "w": 1,
+              "wd": 1
+            },
+            {
+              "eco": 6.0,
+              "m": 0,
+              "name": "Lance Morris",
+              "nb": 0,
+              "o": 4.0,
+              "r": 24,
+              "w": 2,
+              "wd": 1
+            },
+            {
+              "eco": 9.66,
+              "m": 0,
+              "name": "Ashton Agar",
+              "nb": 0,
+              "o": 3.0,
+              "r": 29,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 6.25,
+              "m": 0,
+              "name": "Calvin Harrison",
+              "nb": 0,
+              "o": 4.0,
+              "r": 25,
+              "w": 0,
+              "wd": 1
+            },
+            {
+              "eco": 16.5,
+              "m": 0,
+              "name": "Aaron Hardie",
+              "nb": 0,
+              "o": 2.0,
+              "r": 33,
+              "w": 0,
+              "wd": 1
+            }
+          ],
+          "bowling_team": "Perth Scorchers",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 4,
+            "nb": 0,
+            "total": 9,
+            "w": 5
+          },
+          "fow": "",
+          "label": "",
+          "overs": 20.0,
+          "runs": 163,
+          "team": "Melbourne Renegades",
+          "wickets": 6
+        },
+        {
+          "batting": [
+            {
+              "b": 6,
+              "fours": 2,
+              "mark": "",
+              "name": "Mitchell Marsh",
+              "out": "c Manenti b Rogers",
+              "r": 15,
+              "sixes": 1,
+              "sr": 250.0
+            },
+            {
+              "b": 1,
+              "fours": 0,
+              "mark": "",
+              "name": "Aneurin Donald",
+              "out": "c Dixon b Stow",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 8,
+              "fours": 0,
+              "mark": "",
+              "name": "Cooper Connolly",
+              "out": "c Sutherland b Doggett",
+              "r": 7,
+              "sixes": 1,
+              "sr": 87.5
+            },
+            {
+              "b": 3,
+              "fours": 0,
+              "mark": "",
+              "name": "Zak Crawley",
+              "out": "c Stow b Rogers",
+              "r": 1,
+              "sixes": 0,
+              "sr": 33.33
+            },
+            {
+              "b": 23,
+              "fours": 4,
+              "mark": "",
+              "name": "Aaron Hardie",
+              "out": "c Sutherland b Hennig",
+              "r": 33,
+              "sixes": 1,
+              "sr": 143.47
+            },
+            {
+              "b": 35,
+              "fours": 5,
+              "mark": "(c)",
+              "name": "Ashton Turner",
+              "out": "not out",
+              "r": 63,
+              "sixes": 4,
+              "sr": 180.0
+            },
+            {
+              "b": 8,
+              "fours": 1,
+              "mark": "",
+              "name": "Ashton Agar",
+              "out": " b Doggett",
+              "r": 7,
+              "sixes": 0,
+              "sr": 87.5
+            },
+            {
+              "b": 21,
+              "fours": 3,
+              "mark": "",
+              "name": "Will Malajczuk",
+              "out": "not out",
+              "r": 31,
+              "sixes": 0,
+              "sr": 147.61
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 8.0,
+              "m": 0,
+              "name": "Callum Stow",
+              "nb": 0,
+              "o": 3.0,
+              "r": 24,
+              "w": 1,
+              "wd": 3
+            },
+            {
+              "eco": 7.42,
+              "m": 0,
+              "name": "Tom Rogers",
+              "nb": 0,
+              "o": 3.3,
+              "r": 26,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 8.0,
+              "m": 0,
+              "name": "Brendan Doggett",
+              "nb": 0,
+              "o": 4.0,
+              "r": 32,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 9.66,
+              "m": 0,
+              "name": "Michael Bracewell",
+              "nb": 0,
+              "o": 3.0,
+              "r": 29,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 14.0,
+              "m": 0,
+              "name": "Matt Hennig",
+              "nb": 0,
+              "o": 3.0,
+              "r": 42,
+              "w": 1,
+              "wd": 1
+            },
+            {
+              "eco": 9.0,
+              "m": 0,
+              "name": "Ben Manenti",
+              "nb": 0,
+              "o": 1.0,
+              "r": 9,
+              "w": 0,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "Melbourne Renegades",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 3,
+            "nb": 0,
+            "total": 7,
+            "w": 4
+          },
+          "fow": "",
+          "label": "",
+          "overs": 17.3,
+          "runs": 164,
+          "team": "Perth Scorchers",
+          "wickets": 6
+        }
+      ],
+      "potm": [
+        {
+          "name": "Ashton Turner",
+          "team": "Perth Scorchers"
+        }
+      ],
+      "standouts": [
+        {
+          "against": "Perth Scorchers",
+          "balls": 39,
+          "fours": 3,
+          "kind": "fifty",
+          "match": "Melbourne Renegades vs Perth Scorchers, 1st Match, Big Bash League",
+          "name": "Michael Bracewell",
+          "not_out": false,
+          "result": "Scorchers won by 4 wkts (15b rem)",
+          "runs": 63,
+          "sixes": 5,
+          "team": "Melbourne Renegades"
+        },
+        {
+          "against": "Melbourne Renegades",
+          "balls": 35,
+          "fours": 5,
+          "kind": "quick innings",
+          "match": "Melbourne Renegades vs Perth Scorchers, 1st Match, Big Bash League",
+          "name": "Ashton Turner",
+          "not_out": true,
+          "result": "Scorchers won by 4 wkts (15b rem)",
+          "runs": 63,
+          "sixes": 4,
+          "team": "Perth Scorchers"
+        }
+      ],
+      "status": "Scorchers won by 4 wkts (15b rem)"
+    },
     "espn-1550711": {
       "innings": [
         {
@@ -24343,6 +23835,7 @@
     "espn-1525667|Jordan Hermann|qi82",
     "espn-1525667|Parvez Hossain Emon|qi32",
     "espn-1525667|Tanzid Hasan|bat100",
+    "espn-1525668|Donovan Ferreira|bat100",
     "espn-1528703|Mahli Beardman|5w",
     "espn-1528704|Tom Banton|bat100",
     "espn-1528705|Ben Duckett|bat100",
@@ -24351,6 +23844,7 @@
     "espn-1528710|Mitchell Marsh|bat100",
     "espn-1528711|Henry Nicholls|bat100",
     "espn-1528711|Jack Clayton|bat100",
+    "espn-1528711|Tom Blundell|bat100",
     "espn-1539440|Matt Henry|5w",
     "espn-1539440|Will Young|bat100",
     "espn-1539442|Glenn Phillips|bat100",
@@ -24360,6 +23854,7 @@
     "espn-1539442|Rishabh Pant|bat100",
     "espn-1539443|Akash Deep|5w",
     "espn-1539443|Rachin Ravindra|bat100",
+    "espn-1539522|Maddy Green|qi54",
     "espn-1543896|Caitlin Wyngaard|5w",
     "espn-1543896|Harmanpreet Kaur|bat100",
     "espn-1543958|Ashleigh Gardner|ff64",
@@ -24380,6 +23875,7 @@
     "espn-1543985|Annie O'Neil|qi60",
     "espn-1543985|Beth Mooney|bat100",
     "espn-1543985|Grace Harris|qi56",
+    "espn-1545498|Ashton Turner|qi63",
     "espn-1550711|Dhananjaya de Silva|bat100",
     "espn-1550711|Dhananjaya de Silva|bat150",
     "espn-1550711|Kusal Mendis|bat100",
@@ -24407,6 +23903,16 @@
     "espn-1555124|Naseer Khan Maroofkhil|bat100"
   ],
   "positions": {
+    "BBL": {
+      "Adelaide Strikers": 3,
+      "Brisbane Heat": 4,
+      "Hobart Hurricanes": 5,
+      "Melbourne Renegades": 2,
+      "Melbourne Stars": 6,
+      "Perth Scorchers": 1,
+      "Sydney Sixers": 7,
+      "Sydney Thunder": 8
+    },
     "WBBL": {
       "Adelaide Strikers Women": 5,
       "Brisbane Heat Women": 4,
@@ -24429,6 +23935,7 @@
     "espn-1525665",
     "espn-1525666",
     "espn-1525667",
+    "espn-1525668",
     "espn-1528703",
     "espn-1528704",
     "espn-1528705",
@@ -24444,6 +23951,8 @@
     "espn-1539442",
     "espn-1539443",
     "espn-1539521",
+    "espn-1539522",
+    "espn-1543896",
     "espn-1543956",
     "espn-1543957",
     "espn-1543958",
@@ -24475,6 +23984,7 @@
     "espn-1543984",
     "espn-1543985",
     "espn-1543986",
+    "espn-1545498",
     "espn-1550711",
     "espn-1550712",
     "espn-1553296",
@@ -24487,7 +23997,7 @@
   "status": {
     "espn-1525662": "Bangladesh trail by 57 runs",
     "espn-1525663": "South Africa lead by 403 runs",
-    "espn-1528711": "New Zealand lead by 4 runs",
+    "espn-1528711": "Australia lead by 84 runs",
     "espn-1539442": "New Zealand trail by 213 runs",
     "espn-1539443": "India require 268 runs",
     "espn-1543896": "SA Women trail by 22 runs",
@@ -24500,10 +24010,10 @@
   "test_done": {
     "espn-1525662": 4,
     "espn-1525663": 3,
-    "espn-1528711": 1,
+    "espn-1528711": 2,
     "espn-1539442": 3,
     "espn-1539443": 4,
-    "espn-1543896": 2,
+    "espn-1543896": 4,
     "espn-1550711": 3,
     "espn-1550712": 4,
     "espn-1553296": 4,
@@ -24617,9 +24127,11 @@
           "Devon Conway": 68,
           "Glenn Phillips": 79,
           "Henry Nicholls": 125,
-          "Nathan Smith": 0,
+          "Kyle Jamieson": 10,
+          "Matt Henry": 0,
+          "Nathan Smith": 38,
           "Rachin Ravindra": 12,
-          "Tom Blundell": 58,
+          "Tom Blundell": 100,
           "Tom Latham": 2,
           "Will O’Rourke": 3
         },
@@ -24628,12 +24140,31 @@
           "Corey Rocchiccioli": 4,
           "Matt Renshaw": 0,
           "Mitchell Starc": 2,
-          "Pat Cummins": 0,
-          "Scott Boland": 1,
+          "Pat Cummins": 2,
+          "Scott Boland": 2,
           "Travis Head": 0
         },
-        "runs": 383,
-        "wkts": 7
+        "runs": 480,
+        "wkts": 10
+      },
+      {
+        "bat": {
+          "Cameron Green": 19,
+          "Jack Clayton": 65,
+          "Josh Inglis": 6,
+          "Matt Renshaw": 15,
+          "Steven Smith": 44,
+          "Travis Head": 24
+        },
+        "bowl": {
+          "Glenn Phillips": 0,
+          "Kyle Jamieson": 1,
+          "Nathan Smith": 0,
+          "Rachin Ravindra": 0,
+          "Will O’Rourke": 3
+        },
+        "runs": 185,
+        "wkts": 4
       }
     ],
     "espn-1539442": [
@@ -24853,30 +24384,54 @@
       {
         "bat": {
           "Alexandra Candler": 54,
+          "Annerie Dercksen": 60,
+          "Caitlin Wyngaard": 2,
+          "Karabo Meso": 34,
           "Laura Wolvaardt": 70,
-          "Nondumiso Shangase": 19,
-          "Sune Luus": 12
+          "Marizanne Kapp": 20,
+          "Nondumiso Shangase": 37,
+          "Sune Luus": 71
         },
         "bowl": {
-          "Deepti Sharma": 1,
-          "Jintimani Kalita": 0,
-          "Kranti Gaud": 0,
-          "Sayali Satghare": 0,
+          "Deepti Sharma": 2,
+          "Jintimani Kalita": 1,
+          "Kranti Gaud": 1,
+          "Sayali Satghare": 1,
           "Shafali Verma": 0,
           "Sneh Rana": 1
         },
-        "runs": 159,
-        "wkts": 2
+        "runs": 358,
+        "wkts": 6
+      },
+      {
+        "bat": {
+          "Deepti Sharma": 0,
+          "Harmanpreet Kaur": 11,
+          "Jemimah Rodrigues": 1,
+          "Richa Ghosh": 10,
+          "Shafali Verma": 8,
+          "Smriti Mandhana": 34,
+          "Sneh Rana": 10,
+          "Yastika Bhatia": 27
+        },
+        "bowl": {
+          "Caitlin Wyngaard": 1,
+          "Marizanne Kapp": 1,
+          "Nonkululeko Mlaba": 3,
+          "Oluhle Siyo": 1
+        },
+        "runs": 103,
+        "wkts": 6
       }
     ]
   },
   "test_sig": {
     "espn-1525662": "[{'inning': 'Bangladesh Inning 1', 'r': 400, 'w': 10, 'o': 101.2}, {'inning': 'South Africa Inning 1', 'r': 557, 'w': 10, 'o': 124.1}, {'inning': 'Bangladesh Inning 2', 'r': 168, 'w': 10, 'o': 55.3}, {'inning': 'South Africa Inning 2', 'r': 12, 'w': 1, 'o': 1.3}]",
     "espn-1525663": "[{'inning': 'Bangladesh Inning 1', 'r': 91, 'w': 10, 'o': 33.3}, {'inning': 'South Africa Inning 1', 'r': 494, 'w': 7, 'o': 115.0}, {'inning': 'Bangladesh Inning 2', 'r': 184, 'w': 10, 'o': 49.4}]",
-    "espn-1528711": "[{'inning': 'Australia Inning 1', 'r': 379, 'w': 10, 'o': 112.5}, {'inning': 'New Zealand Inning 1', 'r': 383, 'w': 7, 'o': 144.0}]",
+    "espn-1528711": "[{'inning': 'Australia Inning 1', 'r': 379, 'w': 10, 'o': 112.5}, {'inning': 'New Zealand Inning 1', 'r': 480, 'w': 10, 'o': 168.2}, {'inning': 'Australia Inning 2', 'r': 185, 'w': 4, 'o': 63.0}]",
     "espn-1539442": "[{'inning': 'New Zealand Inning 1', 'r': 368, 'w': 10, 'o': 121.0}, {'inning': 'India Inning 1', 'r': 720, 'w': 9, 'o': 166.0}, {'inning': 'New Zealand Inning 2', 'r': 239, 'w': 5, 'o': 120.0}]",
     "espn-1539443": "[{'inning': 'New Zealand Inning 1', 'r': 356, 'w': 10, 'o': 116.3}, {'inning': 'India Inning 1', 'r': 246, 'w': 10, 'o': 86.1}, {'inning': 'New Zealand Inning 2', 'r': 307, 'w': 5, 'o': 75.0}, {'inning': 'India Inning 2', 'r': 150, 'w': 1, 'o': 65.4}]",
-    "espn-1543896": "[{'inning': 'South Africa Women Inning 1', 'r': 276, 'w': 10, 'o': 98.5}, {'inning': 'India Women Inning 1', 'r': 457, 'w': 10, 'o': 117.0}, {'inning': 'South Africa Women Inning 2', 'r': 159, 'w': 2, 'o': 72.0}]",
+    "espn-1543896": "[{'inning': 'South Africa Women Inning 1', 'r': 276, 'w': 10, 'o': 98.5}, {'inning': 'India Women Inning 1', 'r': 457, 'w': 10, 'o': 117.0}, {'inning': 'South Africa Women Inning 2', 'r': 358, 'w': 6, 'o': 142.0}, {'inning': 'India Women Inning 2', 'r': 103, 'w': 6, 'o': 27.3}]",
     "espn-1550711": "[{'inning': 'Pakistan Inning 1', 'r': 434, 'w': 9, 'o': 106.3}, {'inning': 'Sri Lanka Inning 1', 'r': 446, 'w': 10, 'o': 117.2}, {'inning': 'Pakistan Inning 2', 'r': 284, 'w': 8, 'o': 84.5}]",
     "espn-1550712": "[{'inning': 'Sri Lanka Inning 1', 'r': 98, 'w': 10, 'o': 35.3}, {'inning': 'Pakistan Inning 1', 'r': 325, 'w': 10, 'o': 87.5}, {'inning': 'Sri Lanka Inning 2', 'r': 316, 'w': 10, 'o': 95.0}, {'inning': 'Pakistan Inning 2', 'r': 90, 'w': 2, 'o': 13.0}]",
     "espn-1553296": "[{'inning': 'West Indies Inning 1', 'r': 356, 'w': 10, 'o': 106.4}, {'inning': 'Bangladesh Inning 1', 'r': 386, 'w': 9, 'o': 111.5}, {'inning': 'West Indies Inning 2', 'r': 398, 'w': 6, 'o': 93.0}, {'inning': 'Bangladesh Inning 2', 'r': 184, 'w': 4, 'o': 59.0}]",
