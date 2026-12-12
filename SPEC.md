@@ -332,3 +332,14 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 - **The Next Gen ATP Finals are left out** (D, 11 Dec).
 - **Badminton: the World Tour Finals' group stage** (12 Dec 2026). The group results tables are read too, not only the knockout brackets. A group game shows the morning after it's played, by the usual rule: Indian or Southeast Asian players, or the top three singles seeds.
 - **NBA Cup games are named** (12 Dec 2026). On Today reads "NBA: Spurs v Celtics · NBA Cup final" (or semi-final, quarter-final). The Running Story matches ESPN's round label with or without a dash: the final's label is "NBA Cup Championship", the semis' "NBA Cup - Semifinals". Before this the final was never seen as the final.
+
+## Read before sending (12 Dec 2026, D: "you read it first for bugs, then as a reader, make edits, then send it to me")
+- **6:15am:** the Mac starts GitHub's build with `hold=true`. The page is published, but no message is sent.
+- **About 6:30:** the morning check runs two passes:
+  1. Every sentence checked against the data.
+  2. The whole page read as a reader, against yesterday's paper and what's on in sport today.
+
+  A real error is fixed in code, with a test. Then the paper is rebuilt silently, at most once (state restored first), and the check reads it again. Then the check sends the message (`scripts/trigger.py --send`), with one "Checked before sending: …" line if it corrected something.
+- **7:30:** if nothing has gone out, the Mac sends the page as built (`com.thekickoff.sendcheck`).
+- **GitHub's own daily timer** (it fires late) builds if nothing is built and sends if nothing was sent.
+- **One message a day:** whichever path sends first writes `data/sent/<date>`. Every path checks it, and forced rebuilds never send.

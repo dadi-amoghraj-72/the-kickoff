@@ -3,7 +3,7 @@ Telegram only when one did not. Silent on a good morning. No Claude, no cost.
 
   - the cricket backup (6:40am): data/cricket_cache.json carries a "ran" stamp written on every run; it must be from today (Singapore date);
   - the watchdog (8:30am, may wait up to 45 minutes for a late GitHub run): preview/watchdog.log must have a "result:" line for today;
-  - the 6:55am start (D, 2026-12-06): preview/trigger.log must have a "result:" line for today that is not "failed";
+  - the 6:15am start and the 7:30 send check (D, 2026-12-06; 12 Dec): preview/trigger.log must have a "result:" line for today that is not "failed";
   - each job's last exit, as macOS (launchd) recorded it, must be 0.
 Why: from 26 to 29 Nov 2026 both jobs failed every morning (iCloud had moved the project's files off the Mac) and nobody knew for days.
 
@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 SGT = ZoneInfo("Asia/Singapore")
-JOBS = {"cricket": "com.thekickoff.cricket", "watchdog": "com.thekickoff.watchdog", "6:55 start": "com.thekickoff.trigger"}
+JOBS = {"cricket": "com.thekickoff.cricket", "watchdog": "com.thekickoff.watchdog", "6:15 start": "com.thekickoff.trigger", "7:30 send check": "com.thekickoff.sendcheck"}
 
 
 def problems(today, cache, watchdog_log, exits, trigger_log=None):
@@ -44,7 +44,7 @@ def problems(today, cache, watchdog_log, exits, trigger_log=None):
         if not mine:
             out.append("The 6:55am start did not run this morning")
         elif "failed" in mine[-1]:
-            out.append("The 6:55am start failed: " + mine[-1].split("result:", 1)[1].strip()[:120])
+            out.append("The 6:15am start or 7:30 send failed: " + mine[-1].split("result:", 1)[1].strip()[:120])
     for job, ex in exits.items():
         if ex and ex.strip() not in ("0", "(never exited)"):
             out.append(f"macOS says the {job} job last ended with an error ({ex.strip()[:60]})")

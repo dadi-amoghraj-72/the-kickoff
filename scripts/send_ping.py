@@ -38,6 +38,9 @@ if wait is not None and not args and edition["date"] != today:
     sys.exit(f"The newest edition is {edition['date']}, not today ({today}): nothing sent.")
 
 message = build_message(edition)
+if os.environ.get("KICKOFF_NOTE", "").strip():                 # the morning check's one line on what it corrected (D, 12 Dec 2026); the link stays the last line
+    lines = message.splitlines()
+    message = "\n".join(lines[:-1] + [os.environ["KICKOFF_NOTE"].strip()[:200], lines[-1]])
 if "--dry-run" in argv:
     print("DRY RUN, nothing sent. The message would be:\n")
     print(message)

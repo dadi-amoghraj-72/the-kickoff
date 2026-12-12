@@ -1,5 +1,7 @@
 # The Kickoff daily run.
-# Started at 6:55am SGT by the Mac (scripts/trigger.py, D 2026-12-06); this cron is the backup.
+# Read before sending (D, 12 Dec 2026): the Mac starts the build at 6:15am SGT with hold=true (published, not sent). The 6:25 morning check reads the page,
+# fixes and rebuilds if needed, then sends it (scripts/trigger.py --send, a run with ping=true). If nothing has gone out by 7:30, the Mac sends it as built.
+# This cron is the last backup: it builds if nothing is built, and sends if nothing was sent. data/sent/<date> marks a sent day, so there is never a second message.
 # LIVE since 8 November 2026 (D's go after the three test mornings): every day at 6:55am Singapore time (cron "55 22 * * *" is 22:55 UTC the day before; D, 2026-11-22: GitHub starts it 30-45 minutes late, so it lands about 7:30-7:45, never after 8).
 # A scheduled run uses Claude and sends the ping on its own; a manual run (Actions tab > Run workflow) does so only when its boxes are set to true.
 name: Daily edition
@@ -24,6 +26,14 @@ on:
         description: "Send the Telegram ping (true or false)"
         required: false
         default: "false"
+      hold:
+        description: "Build and publish, but do not send yet (the morning check reads it first)"
+        required: false
+        default: "false"
+      note:
+        description: "One line added to the message (what the morning check corrected)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -53,7 +63,8 @@ jobs:
         id: done
         run: |
           D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(TZ=Asia/Singapore date +%F)
-          if [ -f "data/editions/$D.json" ] && [ "${{ github.event.inputs.force }}" != "true" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "The edition for $D is already built: nothing to do."; fi
+          if [ -f "data/editions/$D.json" ] && [ "${{ github.event.inputs.force }}" != "true" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "The edition for $D is already built: nothing to build."; fi
+          if [ -f "data/sent/$D" ]; then echo "sent=true" >> "$GITHUB_OUTPUT"; echo "The edition for $D was already sent."; fi
       - run: pip install -r requirements.txt
         if: steps.done.outputs.skip != 'true'
       - name: Build the edition
@@ -74,8 +85,16 @@ jobs:
       - name: Telegram ping
         # always(): even if the publish step failed (GitHub rejecting pushes), the edition built on this runner is still sent. The ping waits up to 15 minutes for the page to be
         # live; if it is not, it sends the digest as text and the whole page as an HTML file instead (kickoff/backup.py). It sends only today's edition, never an old one.
-        if: ${{ always() && steps.done.outputs.skip != 'true' && github.event.inputs.force != 'true' && (github.event_name == 'schedule' || github.event.inputs.ping == 'true') }}
-        run: python scripts/send_ping.py --wait 900 ${{ github.event.inputs.date }}
+        # Sends once a day (data/sent/<date>), never on a forced rebuild and never on a held build.
+        if: ${{ always() && steps.done.outputs.sent != 'true' && github.event.inputs.force != 'true' && github.event.inputs.hold != 'true' && (github.event_name == 'schedule' || github.event.inputs.ping == 'true') }}
+        env:
+          KICKOFF_NOTE: ${{ github.event.inputs.note }}
+        run: |
+          python scripts/send_ping.py --wait 900 ${{ github.event.inputs.date }}
+          D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(TZ=Asia/Singapore date +%F)
+          mkdir -p data/sent && date -u +%FT%TZ > "data/sent/$D"
+          git config user.name "the-kickoff-bot"; git config user.email "the-kickoff-bot@users.noreply.github.com"
+          git add data/sent && git commit -m "Sent $D" && (git push || (git pull --rebase && git push))
       - name: Alert D if the run failed
         if: failure()
         run: python scripts/alert.py
