@@ -208,6 +208,11 @@ def internationals(src, now, end, weekday):
     return out
 
 
+def cup_tag(cup):
+    """' · NBA Cup final' / ' · NBA Cup semi-final' / ' · NBA Cup quarter-final' (12 Dec 2026: the final was listed as a plain 'NBA: Spurs v Celtics' three times)."""
+    return {"Championship": " · NBA Cup final", "Semifinals": " · NBA Cup semi-final", "Quarterfinals": " · NBA Cup quarter-final"}.get(cup or "", "")
+
+
 def nba(src, now, end, weekday, mine_teams=(), tracked_teams=(), watch_stars=False):
     out = []
     for d in _days(now, end, ET):
@@ -228,7 +233,7 @@ def nba(src, now, end, weekday, mine_teams=(), tracked_teams=(), watch_stars=Fal
                 flags.add("live")
             if stage == "regular" and not (mine or watch_stars and flags - {"live"}):         # a plain regular-season game: D's five teams only (the stars' clashes only for Games to Watch)
                 continue
-            out.append(fixture("nba", "NBA", f"NBA: {a['name']} {'v' if g.get('neutral') else 'at'} {h['name']}" + (f" · {g['series']}" if g.get("series") else ""), now if live else g["date"],
+            out.append(fixture("nba", "NBA", f"NBA: {a['name']} {'v' if g.get('neutral') else 'at'} {h['name']}" + (f" · {g['series']}" if g.get("series") else "") + cup_tag(g.get("cup")), now if live else g["date"],
                                importance.story_score("nba", stage, mine, margin_bonus=6 if flags - {"live"} else 0, weekday=weekday), mine, stage, flags))
     return out
 

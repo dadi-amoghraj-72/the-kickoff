@@ -267,7 +267,7 @@ def nba_cup_line(day, fetch=get_json):
         for e in data.get("events", []):
             c = e["competitions"][0]
             note = " ".join(x.get("headline") or "" for x in c.get("notes") or [])
-            rnd = next((x for x in CUP_ROUNDS if f"NBA Cup - {x}" in note), None)
+            rnd = next((x for x in CUP_ROUNDS if re.search(rf"NBA Cup\W+{x}", note)), None)   # 12 Dec 2026: 'NBA Cup - Semifinals' but 'NBA Cup Championship' (no dash), so the final was never seen
             if rnd:
                 side = {x["homeAway"]: x for x in c["competitors"]}
                 games.append({"round": rnd, "state": c["status"]["type"]["state"], "when": _utc(e["date"]),

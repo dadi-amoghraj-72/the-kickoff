@@ -64,5 +64,13 @@ _wf = lambda u, p=None: ({"pages": [{"key": "2026_World_Aquatics_Swimming_Champi
 _g = _cx.group(_lis, "swimming", date(2026, 12, 3), {}, _wf)[0]
 check("short-course swimming: no introduction, just 'Short-course ..., day 3 of 6' over its records (D, 6 Dec)",
       "intro" not in _g and "Short-course World Championships, Beijing · day 3 of 6" in _g, _g)
+# 12 Dec 2026: the NBA Cup final was a plain "NBA: Spurs v Celtics" in On Today, and Running Stories never saw it (ESPN: "NBA Cup Championship", no dash)
+from kickoff import fixtures as _fx  # noqa: E402
+check("an NBA Cup game is named in On Today: '· NBA Cup final'", _fx.cup_tag("Championship") == " · NBA Cup final" and _fx.cup_tag(None) == "")
+from datetime import date as _dd  # noqa: E402
+_cupfeed = {"events": [{"date": "2026-12-12T01:00Z", "competitions": [{"notes": [{"headline": "NBA Cup Championship"}], "status": {"type": {"state": "pre"}},
+            "competitors": [{"homeAway": "home", "team": {"displayName": "Boston Celtics"}}, {"homeAway": "away", "team": {"displayName": "San Antonio Spurs"}}]}]}]}
+_line = _mo.nba_cup_line(_dd(2026, 12, 12), fetch=lambda url, params: _cupfeed if params["dates"] == "20261211" else {"events": []})
+check("the NBA Cup final is seen as the final: 'NBA Cup final: San Antonio Spurs v Boston Celtics, 9am.'", _line.startswith("NBA Cup final: San Antonio Spurs v Boston Celtics"), _line)
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
