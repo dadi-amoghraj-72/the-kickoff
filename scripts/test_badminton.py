@@ -171,5 +171,35 @@ _i = {**_m, "b": {"names": ["L Sen"], "flag": "IND"}}
 check("a smaller event only when an Indian or Southeast Asian player is in the final", bd.title_stories("Japan Open", "BWF World Tour Super 750", "Men's singles", [_m]) == [] and len(bd.title_stories("Japan Open", "BWF World Tour Super 750", "Men's singles", [_i])) == 1)
 check("the India Open and the Singapore Open count whoever plays; early rounds never", len(bd.title_stories("India Open", "BWF World Tour Super 750", "Men's singles", [_m])) == 1 and len(bd.title_stories("Singapore Open", None, "Men's doubles", [_m])) == 1 and bd.title_stories("India Open", None, "Men's singles", [{**_m, "round": "Round of 16"}]) == [])
 
+# 12 Dec 2026: the World Tour Finals' group stage was never read (only knockout brackets were); the layout of Wikipedia's group results table
+_grp = """== Men's singles ==
+=== Seeds ===
+#{{flagicon|DEN}} [[Anders Antonsen]]
+=== Group B ===
+{| class="wikitable"
+! Date
+|-
+|-
+| rowspan="2" | 10 Dec
+| style="text-align:right"  | [[Anders Antonsen]] {{flagicon|DEN}}
+| style="text-align:center" | 1–'''2'''
+| style="text-align:left"   | '''{{flagicon|IND}} [[Lakshya Sen]]'''
+| '''21'''–18
+| 19–'''21'''
+| 15–'''21'''
+|-
+| style="text-align:right"  | [[Kunlavut Vitidsarn]] {{flagicon|THA}}
+| style="text-align:center" | '''2'''–0
+| style="text-align:left"   | {{flagicon|FRA}} [[Alex Lanier]]
+| '''21'''–16
+| '''21'''–19
+|
+|}
+"""
+_gm = bd.parse(_grp)["Men's singles"]["matches"]
+check("the Finals' group games are read: Lakshya Sen def. Anders Antonsen in three games (12 Dec)",
+      len(_gm) == 2 and bd.line(_gm[0]) == "Lakshya Sen (IND) def. Anders Antonsen (DEN) [1] 18–21, 21–19, 21–15", [bd.line(m) for m in _gm])
+from datetime import date as _d  # noqa: E402
+check("a group game shows the morning after it, not two days later", bd.recent(_gm[0], _d(2026, 12, 11)) and not bd.recent(_gm[0], _d(2026, 12, 12)))
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

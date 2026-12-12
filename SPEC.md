@@ -330,3 +330,4 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
   Loosening a rule can only show as RECOVERED in the replay, so every recovered line is read by hand before merging.
 - **The saved log keeps no article text** (the repo is public). A match report's text, and the sources of an editor sentence, are saved as their words: sorted, once each, one per line. Replay still checks names and numbers. It loses only the copy check for that text.
 - **The Next Gen ATP Finals are left out** (D, 11 Dec).
+- **Badminton: the World Tour Finals' group stage** (12 Dec 2026). The group results tables are read too, not only the knockout brackets. A group game shows the morning after it's played, by the usual rule: Indian or Southeast Asian players, or the top three singles seeds.

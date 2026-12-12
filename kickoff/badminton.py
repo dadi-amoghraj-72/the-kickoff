@@ -23,8 +23,8 @@ SPOT = {"IND": "India", "SGP": "Singapore", "MAS": "Malaysia", "INA": "Indonesia
 DISCIPLINES = ("Men's singles", "Women's singles", "Men's doubles", "Women's doubles", "Mixed doubles")
 SINGLES = ("Men's singles", "Women's singles")
 LATE = ("Semi-finals", "Final")
-ROUND_ORDER = ["Round of 64", "Round of 32", "Round of 16", "Quarter-finals", "Semi-finals", "Final"]
-SHORT = {"Round of 64": "R64", "Round of 32": "R32", "Round of 16": "R16", "Quarter-finals": "QF", "Semi-finals": "SF", "Final": "Final"}     # shown in titles (D, 2026-11-05)
+ROUND_ORDER = ["Group stage", "Round of 64", "Round of 32", "Round of 16", "Quarter-finals", "Semi-finals", "Final"]
+SHORT = {"Group stage": "Groups", "Round of 64": "R64", "Round of 32": "R32", "Round of 16": "R16", "Quarter-finals": "QF", "Semi-finals": "SF", "Final": "Final"}     # shown in titles (D, 2026-11-05)
 TITLE = {d: d[:-7] + "Singles" if d.endswith("singles") else d[:-7] + "Doubles" for d in DISCIPLINES}                                   # "Men's Singles", shown in titles
 NOTICE_DAYS = 7
 # (event name, titles to try ({y} = the year), months it can be on (with a margin)): Wikipedia's draw page of each event
@@ -108,6 +108,31 @@ def matches_of(block):
     return out
 
 
+def group_matches(sec):
+    """The World Tour Finals' group games (12 Dec 2026: four days of the Finals, Lakshya Sen 3-0 in Group B, and nothing shown, because only knockout brackets
+    were read). Each '=== Group X ===' has a results table: a date cell, then rows of player 1 | sets | player 2 | game scores. Round 'Group stage', with "day"."""
+    out = []
+    for g in re.finditer(r"(?m)^=== Group (\w) ===(.*?)(?=^===? |\Z)", sec, re.S):
+        day = None
+        for row in re.split(r"\n\|-[^\n]*", g.group(2)):
+            cells = [c.strip() for c in re.findall(r"(?m)^\|(?![-}])(.*)$", row)]
+            cells = [re.sub(r'^(?:rowspan="\d+"|style="[^"]*")\s*\|\s*', "", c).strip() for c in cells]
+            if cells and re.fullmatch(r"\d{1,2} [A-Z][a-z]{2}", cells[0]):
+                day, cells = cells[0], cells[1:]
+            if len(cells) < 4 or not re.search(r"\d\D+\d", re.sub(r"'", "", cells[1])) or "[[" not in cells[0] + cells[2]:
+                continue
+            a, b = side(cells[0]), side(cells[2])
+            games = []
+            for c in cells[3:6]:
+                m = re.fullmatch(r"(\d+)\D+(\d+)", re.sub(r"[' ]", "", c))
+                if m:
+                    games.append((int(m.group(1)), int(m.group(2))))
+            wa, wb = sum(x > y for x, y in games), sum(y > x for x, y in games)
+            if a["names"] and b["names"] and games and max(wa, wb) >= 2:
+                out.append({"round": "Group stage", "group": g.group(1), "day": day, "a": a, "b": b, "games": games, "winner": "a" if wa > wb else "b", "retired": False})
+    return out
+
+
 def parse(w):
     """{discipline: {"seeds": [(name, flag)] in seed order, "matches": [...]}} from a whole event page. Only the five disciplines' sections are read."""
     out = {}
@@ -129,6 +154,7 @@ def parse(w):
                 if key not in seen:
                     seen.add(key)
                     matches.append(m)
+        matches += group_matches(sec)
         seed_of = {name: i for i, (name, _) in enumerate(seeds, 1)}          # the Seeds list is in seed order (1, 2, 3 ...)
         for m in matches:
             for k in ("a", "b"):
@@ -235,6 +261,21 @@ def event_html(name, new_matches, tops, notice=None):
 
 # ---- The run ----------------------------------------------------------------------------------------------
 
+def recent(m, today):
+    """A group game is news on the morning after it (its day in the event's time, a few hours behind or ahead of SGT); an older one is not shown."""
+    if not m.get("day"):
+        return True
+    from datetime import date
+    d, mon = m["day"].split()
+    try:
+        played = date(today.year, next(n for k, n in MONTHS.items() if k.startswith(mon.lower()[:3])), int(d))
+    except (StopIteration, ValueError):
+        return True
+    if played > today + timedelta(days=200):
+        played = played.replace(year=today.year - 1)
+    return timedelta(0) <= today - played <= timedelta(days=1)
+
+
 def span(box_dates, year):
     """(start, end) dates from an infobox date text, or (None, None)."""
     end = majors.end_date(box_dates, year)
@@ -308,7 +349,7 @@ def run(wiki, today, state, fails=None):
                     parsed = parse(text)
                     tops = top_seeds(parsed)
                     for d, info in parsed.items():
-                        fresh = [m for m in info["matches"] if mid(m) not in mine["seen"] and (m["round"] in LATE or interesting(m, d, tops))]
+                        fresh = [m for m in info["matches"] if mid(m) not in mine["seen"] and (m["round"] in LATE or interesting(m, d, tops)) and recent(m, today)]
                         if fresh:
                             new[d] = fresh
                             stories += title_stories(name, level_of(text), d, fresh)
