@@ -101,5 +101,7 @@ check("a new contract is tagged Contract, a move is still Transfer (9 Dec: Decla
       and ">Transfer<" in _nw.item_html({"kind": "transfer_confirmed", "summary": "Arsenal sign Joe Bloggs from Lyon", "headline": "x", "link": "l", "source": "BBC"}))
 check("a return reads 'Back in contention' once, not 'Back: Back in contention' (9 Dec)",
       _inj.line({"kind": "returning", "detail": "", "name": "Harry Maguire", "team": "MUN", "chance": None}).count("Back") == 1)
+from kickoff import around as _ar  # noqa: E402
+check("a story's outlet is named in English letters (12 Dec: '조선일보')", _ar.outlet("조선일보") == "Chosun Ilbo" and _ar.outlet("BBC Sport") == "BBC Sport" and _ar.outlet("毎日新聞") == "Source")
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

@@ -289,6 +289,14 @@ STORY_PER_SOURCE = 4                                   # D, 2026-12-01: no Story
 NOT_A_STORY = re.compile(r"promo code|\bbet \$|betting|odds|sportsbook|fantasy|\bpicks?\b|predictions?|how to watch|live stream", re.I)
 
 
+OUTLETS = {"조선일보": "Chosun Ilbo", "중앙일보": "JoongAng Ilbo", "한겨레": "Hankyoreh", "연합뉴스": "Yonhap"}
+
+
+def outlet(source):
+    """The outlet's name as an English reader knows it (12 Dec 2026: the Story Of The Day's link read '조선일보'). An unknown name not in Latin letters reads 'Source'."""
+    return OUTLETS.get(source) or (source if english(source) else "Source")
+
+
 def story_pool(items, now, shown):
     """Up to STORY_POOL items of the last 48 hours, at most STORY_PER_SOURCE from one outlet, outlets taken in turn (newest first within each), betting and
     tipping items left out."""
@@ -340,7 +348,7 @@ def stories(client, items, now, shown, log=None, page=""):
                 bad.append("it names the outlet or the report: tell the story itself")      # D, 2026-12-06
             record.add("story", x["text"], facts, {"n": x["n"]}, bad)      # kept in data/claude_log, so a refused story can be judged the next morning
             if not bad:
-                out.append({"text": x["text"].strip(), "link": p["link"], "source": p["source"]})
+                out.append({"text": x["text"].strip(), "link": p["link"], "source": outlet(p["source"])})
             else:
                 problems.append(f"Item {x['n']}: " + "; ".join(bad))
         if not out:
