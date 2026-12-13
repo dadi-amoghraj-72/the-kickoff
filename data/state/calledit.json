@@ -1,31 +1,23 @@
 {
   "picks": [
     {
-      "date": "2026-12-13",
-      "fav": "Miami Heat",
-      "game": "New York Knicks at Miami Heat",
-      "id": "401910094",
+      "date": "2026-12-14",
+      "fav": "Buffalo Bills",
+      "game": "Buffalo Bills at Green Bay Packers",
+      "id": "401873122",
       "kind": "underdog",
-      "path": "basketball/nba",
-      "pick": "New York Knicks",
-      "why": "The Knicks (13-11) have a winning record and face a Heat team (15-8) that is better, so they have a real chance of an upset even on the road."
-    },
-    {
-      "date": "2026-12-13",
-      "game": "Derby della Capitale, AS Roma at Lazio",
-      "id": "401875007",
-      "kind": "rivalry",
-      "path": "soccer/ita.1",
-      "pick": "Lazio"
+      "path": "football/nfl",
+      "pick": "Green Bay Packers",
+      "why": "Green Bay Packers are 7-5 with a winning record and host the game at home, which gives them the best real chance against Buffalo's 10-2 side."
     }
   ],
   "rivalry": [
-    0,
+    1,
     0
   ],
   "season": "2026-27",
   "underdog": [
     1,
-    4
+    5
   ]
 }
