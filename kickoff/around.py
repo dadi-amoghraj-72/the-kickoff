@@ -122,7 +122,7 @@ SCHEMA = {"type": "object", "properties": {"items": {"type": "array", "items": {
 STORY_SYSTEM = """You pick the Story Of The Day for The Kickoff, a personal daily sports digest read by one fan in Singapore, from a numbered list of headlines and blurbs.
 Pick the ONE story a keen sports fan would most want to tell a friend about: a human-interest story, a surprise, a record, a feature or big non-routine news from any sport.
 Skip match reports and results (the digest already has them), previews, routine transfer talk, gossip and anything you are unsure about. Write TWO or THREE sentences
-(at most 60 words) in your own words from the headline and blurb only, adding nothing from memory and never copying a run of more than five words. No hype, no emojis.
+(at most 60 words) in your own words from the headline and blurb only (every name, place and capitalised word must be in that headline or blurb; the fact checker refuses any other), adding nothing from memory and never copying a run of more than five words. No hype, no emojis.
 Never name or mention the outlet, the report or the headline ("The Athletic reports", "according to"): tell the story itself (D, 2026-12-06).
 Return the item's number and the text. If nothing is genuinely interesting, return no pick."""
 OUTLET_TALK = re.compile(r"\b(The Athletic|ESPN|BBC|Guardian|Sky Sports|Reuters|AP|headlines?|according to|reportedly|reports? (?:say|says|said|that)|is reported)\b", re.I)
@@ -331,7 +331,7 @@ def stories(client, items, now, shown, log=None, page=""):
     listing = "\n".join(f"{n}. [{p['source']}] {p['title']} — {p['text']}" for n, p in enumerate(pool, 1))
     prompt = "Items:\n" + listing
     usage = {"input": 0, "output": 0}
-    out = []
+    out, first = [], None
     for attempt in range(STORY_TRIES):                 # retries with the reasons (D, 2026-12-01: a good pick was lost to one word)
         obj, u = notes.call_json(client, STORY_SYSTEM, STORY_SCHEMA, prompt, model=settings.NEWS_MODEL)
         usage = {k: usage[k] + (u or {}).get(k, 0) for k in usage}
@@ -340,7 +340,9 @@ def stories(client, items, now, shown, log=None, page=""):
             if not (1 <= x.get("n", 0) <= len(pool)):
                 continue
             p = pool[x["n"] - 1]
-            facts = {"headline": p["title"], "blurb": p["text"], "clubs": [], "source": p["source"], "length": notes.TIERS["standard"][0]}
+            first = first or p
+            facts = {"headline": p["title"], "blurb": p["text"], "clubs": [], "source": p["source"], "length": notes.TIERS["standard"][0],
+                     "page": page}          # 14 Dec: "James Wade" was refused, though Greaves beat him on our own darts table; a name on the page is checked data
             bad = notes.check_note(x["text"], facts) + (["it copies a run of six or more words from the item"] if notes.copied_run(x["text"], [p["title"], p["text"]]) else [])
             if page and already_a_result(x["text"], page):
                 bad.append("it is a result already on the page: pick a story, not a score")
@@ -357,6 +359,9 @@ def stories(client, items, now, shown, log=None, page=""):
             break
         prompt = ("Items:\n" + listing + "\n\nYour last pick was rejected by the fact checker: " + " | ".join(problems)
                   + "\nPick again (the same item or another), using only words the headline and blurb back up, in your own words.")
+    if not out and first:                              # 14 Dec (D: "how can it say there is no story of the day?"): every try refused, so the first pick's own headline, linked
+        log.append("plain: the first pick's headline")
+        out = [{"text": first["title"].strip(), "link": first["link"], "source": outlet(first["source"])}]
     return out[:1], usage                              # D, 2026-11-22: one Story Of The Day (it was three to five, and it appeared once in two weeks)
 
 

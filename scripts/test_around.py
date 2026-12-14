@@ -167,7 +167,13 @@ check("Story Of The Day: no pick means no story", around.stories(object(), pool,
 check("stories: a link shown in the last week is not offered again", around.story_pool(pool, NOW, {"https://x/f0", "https://x/f1"}) == pool[2:])
 check("stories: without Claude there are none", around.stories(None, pool, NOW, set())[0] == [])
 around.notes.call_json = fake_claude([{"picks": [{"n": 1, "text": "Mbappe scored 40 goals in 12 matches."}] * 3}])
-check("stories: a text with invented figures is rejected", around.stories(object(), pool, NOW, set())[0] == [])
+_g = around.stories(object(), pool, NOW, set())[0]
+check("stories: a text with invented figures is never published; when every try is refused the first pick's own headline is shown, linked (14 Dec: no Story Of The Day)",
+      len(_g) == 1 and _g[0]["text"] == pool[0]["title"] and "40" not in _g[0]["text"] and _g[0]["link"] == "https://x/f0", _g)
+_gp = [item("Brilliant Beau Greaves becomes second woman to win a match at the world darts championship", "Greaves made history on Saturday.", hours=4, link="https://x/bg")]
+around.notes.call_json = fake_claude([{"picks": [{"n": 1, "text": "Beau Greaves, up against James Wade, made history as only the second woman ever to take a game at that event."}]}])
+_g2 = around.stories(object(), _gp, NOW, set(), page="Seed Out: J. Wade [8] lost 0-3 to Beau Greaves. James Wade")[0]
+check("stories: a name on today's page counts as checked (14 Dec: 'James Wade' was refused)", len(_g2) == 1 and "James Wade" in _g2[0]["text"], _g2)
 
 # ---- the whole block -------------------------------------------------------------------------------------
 around.notes.call_json = real_call
