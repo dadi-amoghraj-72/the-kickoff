@@ -17,6 +17,8 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 11. **Games still live at 6:15** (14 Dec: three NBA games "In progress", and the opening said "Celtics lead Nets 101–92 in the fourth quarter", stale by the time D reads). Since the build moved to 6:15, more games are live. The opening skips live scores (it may say "were playing at 6am"); Yesterday's Games keeps them. (Watch Tonight no longer picks a game under way: fixed 14 Dec.)
 
 ## Waiting for D
+- (15 Dec) **Running Stories drop a past result after two editions.** The Celtics' NBA Cup final win (13 Dec) was still a running story on 15 Dec and was retold in Watch Tonight.
+- (15 Dec) **Watch Tonight prefers a followed team's Monday Night Football** over a regular-season NBA game (it picked Wizards at Celtics over Steelers at Jaguars).
 - (12 Dec) **Story Of The Day from a headline alone** is padded to two sentences ("The streak is over, which marks a notable moment"). Leave headline-only items out of the pool, or allow them one sentence?
 - (12 Dec) **The footer's "all sources answered"** ignores a failed news feed (Chess.com 403). Say "1 feed failed", or leave it?
 - (12 Dec) **On Today labels the NBA Cup final** as a final, so Watch Tonight needn't explain it.

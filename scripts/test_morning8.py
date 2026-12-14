@@ -48,6 +48,11 @@ check("Saka's injury told once is not told again", news.fresh([saka2], t2, day(8
 check("Odegaard's injury at the same club is a different story ('Christmas' is not a name)", news.fresh([ode], t2, day(8))[0] == [ode])
 plain = {**poch2, "kind": "manager_news", "summary": None, "headline": "Pochettino arrives at Manchester United"}
 check("a run without Claude ('Manager' tag) does not repeat a told appointment", news.fresh([plain], told, day(5))[0] == [])
+kane1 = item("England", "milestone", "England captain Harry Kane has overtaken Peter Shilton's record for most international appearances by an England player.", "k1")
+kane2 = item("Bayern Munich", "milestone", "Bayern Munich striker Harry Kane has passed Peter Shilton's England men's appearance record.", "k2")
+_, tk = news.fresh([kane1], [], day(7))
+check("15 Dec: Kane passing Shilton, filed under another club the next day, is not told again", news.fresh([kane2], tk, day(8))[0] == [], tk)
+check("one shared player at another club is still a new story", news.fresh([item("Real Madrid", "injury", "Real Madrid's Bukayo Saka is out.", "s3")], t2, day(8))[0] != [])
 check("the memory is saved every day (news_told)", "news_told" in daily.FOOTBALL_STATE and "news_told" in daily.STATE_NAMES)
 
 # 1. Other sports: two names in common is the same story

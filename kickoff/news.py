@@ -247,10 +247,12 @@ def story_names(text, club=""):
 def already_told(i, told):
     """True when the last TOLD_DAYS already had this story: the same club and the same kind, and for a manager that is enough (a new manager is one story,
     however many articles follow); for a transfer, an injury or a record, also a shared name (Saka's injury twice; Saka's and Odegaard's are two stories).
+    The same kind with three or more names in common is the same story whatever club it was filed under (Harry Kane's record: England one day, Bayern Munich the next).
     A different kind (a sacking, then an appointment) is new. A run without Claude ('manager_news', which cannot tell the two apart) repeats neither."""
     names = story_names(f"{i.get('summary') or ''} {i.get('headline') or ''}", i.get("club"))
     same = lambda t: t["kind"] == i["kind"] or (i["kind"] == "manager_news" and t["kind"] in MANAGER_KINDS)  # noqa: E731
-    return any(t["club"] == i.get("club") and same(t) and (i["kind"] in MANAGER_KINDS or names & set(t["names"])) for t in told)
+    return any(same(t) and ((t["club"] == i.get("club") and (i["kind"] in MANAGER_KINDS or names & set(t["names"])))
+                            or len(names & set(t["names"])) >= 3) for t in told)   # 15 Dec: Kane passing Shilton came back filed under Bayern, not England
 
 
 def fresh(shown, told, now):
