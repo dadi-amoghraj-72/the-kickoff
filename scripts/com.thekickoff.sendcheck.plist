@@ -9,6 +9,7 @@
 		<string>/Users/dadiamoghraj/Code/the-kickoff/.venv/bin/python</string>
 		<string>/Users/dadiamoghraj/Code/the-kickoff/scripts/trigger.py</string>
 		<string>--send</string>
+		<string>--fallback</string>
 	</array>
 	<key>StandardErrorPath</key>
 	<string>/Users/dadiamoghraj/Code/the-kickoff/preview/sendcheck.launchd.log</string>

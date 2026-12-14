@@ -567,7 +567,7 @@ def game_highlights(games, boxes, limit=5):
         plays = box.get("plays") or []
         if lo == 0:
             items.append((3.0, f"Shutout: {win['short']} blanked {lose['short']} {hi}\u20130."))
-        if hi - lo >= BLOWOUT:
+        elif hi - lo >= BLOWOUT:                     # 14 Dec: a shutout that is also a blowout was listed twice ('Colts 27–0')
             items.append((2 + (hi - lo) / 100, f"Blowout: {win['short']} beat {lose['short']} {hi}\u2013{lo}."))
         comeback = winning_kick = None
         if plays:

@@ -430,7 +430,7 @@ def today_items(on_today_html):
 
 def watch_tonight(client, on_today_html, facts):
     """(callout html or '', usage, log). The pick must be one of today's lines; the reason passes the fact checker."""
-    items = today_items(on_today_html)
+    items = [x for x in today_items(on_today_html) if not x.startswith("Under way")]   # 14 Dec: a game in its 4th quarter at 6:15 is over before D reads
     if not items:
         return "", {"input": 0, "output": 0}, []
     if client is None:

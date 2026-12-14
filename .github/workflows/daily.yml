@@ -88,7 +88,7 @@ jobs:
         # Sends once a day (data/sent/<date>), never on a forced rebuild and never on a held build.
         if: ${{ always() && steps.done.outputs.sent != 'true' && github.event.inputs.force != 'true' && github.event.inputs.hold != 'true' && (github.event_name == 'schedule' || github.event.inputs.ping == 'true') }}
         env:
-          KICKOFF_NOTE: ${{ github.event.inputs.note }}
+          KICKOFF_NOTE: ${{ github.event_name == 'schedule' && 'Not checked before sending: the GitHub backup timer sent it.' || github.event.inputs.note }}
         run: |
           python scripts/send_ping.py --wait 900 ${{ github.event.inputs.date }}
           D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(TZ=Asia/Singapore date +%F)

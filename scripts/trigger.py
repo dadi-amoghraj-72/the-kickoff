@@ -82,6 +82,9 @@ def send(day):
         log("result: send skipped, today is not built yet (GitHub's own run will build and send)")
         return 0
     note = sys.argv[sys.argv.index("--note") + 1] if "--note" in sys.argv else ""
+    if "--fallback" in sys.argv and not note:
+        # The 7:30 Mac send: the morning check did not send, so it did not read the page. Say so in the message (D, 14 Dec: failures must be loud).
+        note = "Not checked before sending: the morning check did not run today."
     if "--dry-run" in sys.argv:
         log("result: would send (dry run)")
         return 0

@@ -517,6 +517,9 @@ check("independent: the stat figures of the Offence line are in gold, from a sep
 burrow = next(a for t in TBOX[next(e["id"] for e in TSB["events"] if "CIN" in [c["team"]["abbreviation"] for c in e["competitions"][0]["competitors"]] and "TEN" in [c["team"]["abbreviation"] for c in e["competitions"][0]["competitors"]])]["players"] for cat in t["statistics"] if cat["name"] == "passing" for a in cat["athletes"] if a["athlete"]["displayName"].endswith("Burrow"))
 check("independent: the raw box has Burrow at 38/48 for 462 yards", burrow["stats"][0] == "38/48" and burrow["stats"][1] == "462", burrow["stats"][:2])
 check("gold_numbers: numbers before the result are wrapped; a team code or hyphenated score is not", nfl.gold_numbers("A. B (X): 3 sacks, 2/4 attempts in the 27-10 win over PHI") == 'A. B (X): <span class="n">3</span> sacks, <span class="n">2/4</span> attempts in the 27-10 win over PHI')
+colts = {"id": "x27", "status": "final", "ot": False, "home": {"id": "21", "score": 0, "short": "Eagles"}, "away": {"id": "11", "score": 27, "short": "Colts"}}
+both = [t for _, t in nfl.game_highlights([colts], {}, limit=99)]
+check("14 Dec: a 27-0 shutout that is also a blowout is listed once, as the shutout", both == ["Shutout: Colts blanked Eagles 27\u20130."], both)
 hl_g = nfl._list(["Blowout: X won 30-3 over Y"])
 check("highlights get the bullet style but no gold numbers", '<span class="t"><strong>Blowout:</strong> X won 30-3 over Y' in hl_g and 'class="n"' not in hl_g)
 R0 = nfl.ranks_of(TSTD)

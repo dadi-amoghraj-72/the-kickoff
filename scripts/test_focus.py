@@ -52,7 +52,10 @@ check("last five: 3 won, 2 drawn, 0 lost", fm["last_five_record_all_competitions
 friendly_loss = {"id": "x", "kickoff": "2026-11-01T20:00Z", "competition": "2026 Club Friendly", "completed": True,
                  "home": {"id": "359"}, "away": {"id": "9"}, "home_score": 0, "away_score": 3}
 check("a lost friendly does not break the unbeaten run", focus.form(games + [friendly_loss], "359")["unbeaten_run_all_competitions"] == 7)
-check("form 'up to' an earlier game ignores later results", focus.form(games, "359", upto=games[7])["unbeaten_run_all_competitions"] < 7)
+check("form 'up to' an earlier game ignores later results", focus.form(games, "359", upto=games[7]).get("unbeaten_run_all_competitions", 0) < 7)
+_w = {"id": "w", "kickoff": "2026-12-13T15:00Z", "competition": "English Premier League", "completed": True, "home": {"id": "359"}, "away": {"id": "9"}, "home_score": 4, "away_score": 1}
+_l = {**_w, "id": "l", "kickoff": "2026-12-10T20:00Z", "home_score": 2, "away_score": 4}
+check("14 Dec: a run of one is not given as an unbeaten run ('unbeaten in one' was printed)", "unbeaten_run_all_competitions" not in focus.form([_l, _w], "359"))
 
 # ---- This edition's result ----
 tables = {}

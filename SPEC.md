@@ -343,3 +343,10 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 - **7:30:** if nothing has gone out, the Mac sends the page as built (`com.thekickoff.sendcheck`).
 - **GitHub's own daily timer** (it fires late) builds if nothing is built and sends if nothing was sent.
 - **One message a day:** whichever path sends first writes `data/sent/<date>`. Every path checks it, and forced rebuilds never send.
+
+## Fixes from the 13 and 14 Dec reviews (14 Dec 2026)
+- **Games in hand are said only as the facts say them** (13 Dec: Watch Tonight said Manchester City "have played a game fewer" when Arsenal had the game in hand). The checker refuses "a game fewer", "played more" and the like, and a "<team> have a game in hand" must name the team the facts name. Kept as a true catch.
+- **Watch Tonight never picks a game under way at build time** (14 Dec: Celtics at Nets in the 4th quarter; over before D read it).
+- **An NFL shutout that is also a blowout is listed once**, as the shutout (14 Dec: "Colts 27–0" twice).
+- **An unbeaten run under three is not given to Claude** (14 Dec: "unbeaten in one").
+- **An unchecked send says so in the message.** The 7:30 Mac send adds "Not checked before sending: the morning check did not run today."; GitHub's backup timer adds "Not checked before sending: the GitHub backup timer sent it." (13 and 14 Dec: the morning check never ran because the Claude app thought the Mac was offline, and both papers went out unread with no word to D.)

@@ -152,5 +152,18 @@ check("Our Picks: a season record is never called a home or away record (12 Dec:
 check("Teams You Follow: Arsenal Women read every competition, so a Champions League game can be Next (12 Dec: 'Next: at Charlton' with Inter first)",
       dict((t[0], t[3]) for t in morning.TEAMS)["Arsenal Women"] == "all")
 
+
+uw = '<li>Under way NBA: Boston Celtics at Brooklyn Nets</li><li>8am NBA: Los Angeles Clippers at San Antonio Spurs</li>'
+got = morning.watch_tonight(None, uw, {})[0]
+check("14 Dec: Watch Tonight never picks a game already under way at build time (it is over before D reads)", "Clippers" in got and "Celtics" not in got, got)
+
+from kickoff import notes as _n14  # noqa: E402
+_f14 = {"race": "Premier League: Arsenal top on 31, three clear of Manchester City (Arsenal have a game in hand)."}
+check("13 Dec: games in hand only as the facts say them: 'City, who have played a game fewer' and 'City, who have a game in hand' are refused; 'Arsenal have a game in hand' passes",
+      _n14.wrong_games_in_hand("Arsenal top on 31, three clear of Manchester City, who have played a game fewer.", _f14)
+      and _n14.wrong_games_in_hand("Arsenal top on 31, three clear of Manchester City, who have a game in hand.", _f14)
+      and not _n14.wrong_games_in_hand("Arsenal top on 31, three clear of Manchester City, and Arsenal have a game in hand.", _f14))
+
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

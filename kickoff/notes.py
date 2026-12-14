@@ -304,6 +304,23 @@ def _not_out(note, f):
     return any(re.search(rf"(?<![\d.]){n}(?:\*| \(\d+\)\*| not out)|not out\s*·\s*{n}(?![\d.])", text) for n in re.findall(r"\d+", note))  # also a scorecard row: Tanzid Hasan not out · 100 (11 Dec)
 
 
+GAMES_PLAYED = re.compile(r"\b(?:a|one|two|three|four|\d+) games? (?:fewer|more|less)\b|\bplayed (?:fewer|more|less)\b|\b(?:fewer|more) games\b", re.I)
+IN_HAND = re.compile(r"([A-Z][\w.'’-]*(?: [A-Z][\w.'’-]*)*),? (?:who )?(?:have|has|with) (?:a|one|two|three|four|\d+) games? in hand")
+
+
+def wrong_games_in_hand(note, f):
+    """13 Dec: 'Manchester City, who have played a game fewer' when Arsenal had the game in hand. Games played are said only as the facts say them:
+    '<team> have a game in hand', naming the team the facts name; 'a game fewer' or 'played more' is refused."""
+    out, src = [], json.dumps(f, ensure_ascii=False)
+    if GAMES_PLAYED.search(note):
+        out.append(f'"{GAMES_PLAYED.search(note).group(0)}": say games played only as the facts do ("<team> have a game in hand")')
+    for m in IN_HAND.finditer(note):
+        team = m.group(1).split()[-1]
+        if not re.search(rf"{re.escape(team)}\w* have (?:a game|\w+ games) in hand", src):
+            out.append(f"the facts do not say {m.group(1)} have a game in hand")
+    return out
+
+
 def check_note(note, f):
     """Problems found in a note: any number or capitalised name that isn't in the facts. Empty list = OK."""
     vocab = _vocab(f)
@@ -328,6 +345,7 @@ def check_note(note, f):
     for bad in wrong_scores(note, f):
         problems.append(f"the score {bad} never happened in this match: use only the scores along the way")
     problems += wrong_bursts(note, f)
+    problems += wrong_games_in_hand(note, f)
     limit = LIMITS.get(f.get("length"))
     if limit and len(note.split()) > limit:
         problems.append(f"{len(note.split())} words, over the limit of {limit}")
