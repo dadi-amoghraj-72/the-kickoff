@@ -1,14 +1,14 @@
 {
   "picks": [
     {
-      "date": "2026-12-14",
-      "fav": "Buffalo Bills",
-      "game": "Buffalo Bills at Green Bay Packers",
-      "id": "401873122",
+      "date": "2026-12-15",
+      "fav": "Philadelphia 76ers",
+      "game": "Philadelphia 76ers at Orlando Magic",
+      "id": "401910106",
       "kind": "underdog",
-      "path": "football/nfl",
-      "pick": "Green Bay Packers",
-      "why": "Green Bay Packers are 7-5 with a winning record and host the game at home, which gives them the best real chance against Buffalo's 10-2 side."
+      "path": "basketball/nba",
+      "pick": "Orlando Magic",
+      "why": "Orlando is 12-11 and plays at home against Philadelphia (18-8), and the Magic's near-even record and home court give them the best shot among the underdogs."
     }
   ],
   "rivalry": [
@@ -18,6 +18,6 @@
   "season": "2026-27",
   "underdog": [
     1,
-    5
+    6
   ]
 }

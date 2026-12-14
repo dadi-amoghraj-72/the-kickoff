@@ -15,9 +15,9 @@
     "status": "a"
   },
   "112": {
-    "news_added": "2026-09-30T16:00:09.552205Z",
+    "news_added": "2026-12-14T20:30:05.420710Z",
     "reported": false,
-    "status": "a"
+    "status": "d"
   },
   "113": {
     "news_added": "2026-10-25T17:30:09.883815Z",
@@ -255,9 +255,9 @@
     "status": "a"
   },
   "455": {
-    "news_added": "2026-11-21T16:30:05.729405Z",
+    "news_added": "2026-12-14T20:30:05.733564Z",
     "reported": false,
-    "status": "a"
+    "status": "d"
   },
   "481": {
     "news_added": "2026-12-02T21:30:06.372340Z",
@@ -269,6 +269,11 @@
     "reported": false,
     "status": "a"
   },
+  "502": {
+    "news_added": "2026-10-19T22:30:08.861525Z",
+    "reported": false,
+    "status": "a"
+  },
   "503": {
     "news_added": "2026-08-21T15:00:07.610517Z",
     "reported": false,
@@ -276,6 +281,11 @@
   },
   "504": {
     "news_added": "2026-11-29T15:30:06.190202Z",
+    "reported": false,
+    "status": "a"
+  },
+  "522": {
+    "news_added": null,
     "reported": false,
     "status": "a"
   },
