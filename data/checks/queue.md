@@ -2,10 +2,9 @@
 
 Agreed changes, built on change days only: **Wednesday and Friday** (first seen in the Thursday and Saturday editions). The 7:15 morning check builds the top items on those mornings. Each item: replay passes, every RECOVERED line read, tests, SPEC, merge. When an item is done, move it to "Done" with its commit.
 
-## Next (Wednesday 16 Dec)
-1. **One home per item** (D's rule "an item appears once"; 9 Dec: Sindarov's game 12 was told 5 times, Scottie Barnes's 54 points 4 times, Celtics at Hawks 8am 5 times). Each fact gets one home plus at most one mention: the opening may name it; Stars Of The Night does not repeat Stat Of The Night; NBA Standouts do not repeat Stars; Running Stories drops a game already in Teams You Follow with the same time. Measure: words on the 9 Dec page before and after. **Across days too** (12 Dec): a result the previous edition already reported is not news again. Sindarov's title was reported on 11 Dec, but on 12 Dec it was the opening's lead, a Star Of The Night ("drew game 13", played 10 Dec), a Running Story and a full 13-game table again. The opening and Stars skip a result already in yesterday's edition; Running Stories and the chess block show a finished match for one morning only.
+## Next (Friday 18 Dec)
+1. **One home per item** (16 Dec: one slice is done: Story Of The Day refuses a person already told in the last week, cae7611. The rest is still to build.) (D's rule "an item appears once"; 9 Dec: Sindarov's game 12 was told 5 times, Scottie Barnes's 54 points 4 times, Celtics at Hawks 8am 5 times). Each fact gets one home plus at most one mention: the opening may name it; Stars Of The Night does not repeat Stat Of The Night; NBA Standouts do not repeat Stars; Running Stories drops a game already in Teams You Follow with the same time. Measure: words on the 9 Dec page before and after. **Across days too** (12 Dec): a result the previous edition already reported is not news again. Sindarov's title was reported on 11 Dec, but on 12 Dec it was the opening's lead, a Star Of The Night ("drew game 13", played 10 Dec), a Running Story and a full 13-game table again. The opening and Stars skip a result already in yesterday's edition; Running Stories and the chess block show a finished match for one morning only.
 2. **Key Overnight Scores on light days:** a listed club (Manchester United, Aston Villa…), a team D follows, or a Cup semi-final outranks a plain Champions League group game (9 Dec: Villarreal 4–2 Sabah was shown instead of Man Utd 1–1 Leipzig; 10 Dec: Lens–Bodø/Glimt beat Celtics–Hawks; 12 Dec: the Cavaliers' 139–89 loss at the Heat, a followed team and the night's biggest margin, was left out while the Lakers' and 76ers' games were in).
-3. **An editor sentence aimed at a Key Overnight Score goes under that game in its own section**, instead of being refused (true sentences lost on 8, 9 and 10 Dec).
 
 4. **Arsenal big-game preview** (D said yes, 11 Dec). Before Arsenal's league games against a top-six side or a rival, and all their Champions League knockout games: a short block in the Arsenal section on the morning of the game (or the morning before, if the game is before 7am SGT). It gives both sides' place and points, their last five results, the kick-off in SGT, and one Claude sentence on what is at stake (checked like every note). Plain without Claude. First real test: Manchester United at Arsenal, Mon 21 Dec 12:30am SGT, so the preview runs in the 20 Dec edition.
 5. **Reading-time cap** (D said yes, 11 Dec). Measure the "min read" of the last 30 editions after item 1 lands; set the cap at about today's median. The gate names any edition over the cap in the run log (not in the message), and the morning check proposes what to cut. No automatic cutting.
@@ -17,6 +16,8 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 11. **Games still live at 6:15** (14 Dec: three NBA games "In progress", and the opening said "Celtics lead Nets 101–92 in the fourth quarter", stale by the time D reads). Since the build moved to 6:15, more games are live. The opening skips live scores (it may say "were playing at 6am"); Yesterday's Games keeps them. (Watch Tonight no longer picks a game under way: fixed 14 Dec.)
 
 ## Waiting for D
+- (16 Dec) **Watch Tonight on a day with two followed teams playing at 9am** picked a Thursday 4am League Cup tie (Liverpool v Bournemouth) over Spurs at Cavaliers and India v Sri Lanka. Prefer a game with a followed team, or a cricket game India plays, inside the next 24 hours?
+- (16 Dec) **The NFL Monday night game** has no place for a story sentence (two-row table), so the Jaguars' sentence is still refused after queue item 3.
 - (15 Dec) **Running Stories drop a past result after two editions.** The Celtics' NBA Cup final win (13 Dec) was still a running story on 15 Dec and was retold in Watch Tonight.
 - (15 Dec) **Watch Tonight prefers a followed team's Monday Night Football** over a regular-season NBA game (it picked Wizards at Celtics over Steelers at Jaguars).
 - (12 Dec) **Story Of The Day from a headline alone** is padded to two sentences ("The streak is over, which marks a notable moment"). Leave headline-only items out of the pool, or allow them one sentence?
@@ -24,6 +25,7 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 - (12 Dec) **On Today labels the NBA Cup final** as a final, so Watch Tonight needn't explain it.
 
 ## Done
+- 16 Dec, bd44259: item 3, a sentence aimed at a Key Overnight Score goes under that game in its own section (football grid, NBA game note row).
 - 11 Dec: GitHub actions bumped (checkout@v5, setup-python@v6); Next Gen ATP Finals left out (D said no); the saved log keeps no article text.
 - 11 Dec, 2ad5a7b: change 4 (narrowed false-alarm rules, true catches kept as tests); Contract tag; "Back in contention" once.
 - 7 Dec, 6dd197a: plain fallbacks, replay log, gate, silent rebuilds.
