@@ -290,5 +290,19 @@ log = _record.take()["records"]
 check("Story Of The Day: a fourth try can still give the story", len(got) == 1 and got[0]["link"] == "https://x/f1", got)
 check("Story Of The Day: every try is recorded for the next morning's check", [x["piece"] for x in log] == ["story"] * 4 and log[0]["problems"] and not log[-1]["problems"], log)
 
+# 16 Dec 2026: four tries all repeated "out in the first round of" from the blurb and were never told which words; the retry now names them
+_mpool = [item("Messi wins a third MVP award", "Inter Miami flamed out in the first round of this season's playoffs.", hours=4, link="https://x/messi")]
+_prompts = []
+def _copying(client, system, schema, content, model=None):
+    _prompts.append(content)
+    if len(_prompts) == 1:
+        return {"picks": [{"n": 1, "text": "Messi won a third MVP award though Inter Miami went out in the first round of the playoffs."}]}, {"input": 1, "output": 1}
+    return {"picks": [{"n": 1, "text": "Messi won a third MVP award though Inter Miami lost their opening playoff series."}]}, {"input": 1, "output": 1}
+around.notes.call_json = _copying
+got, _ = around.stories(object(), _mpool, NOW, set())
+_record.take()
+check("Story Of The Day: a refused copy names the copied words in the retry", len(_prompts) == 2 and '"out in the first round of"' in _prompts[1], _prompts[-1:])
+check("Story Of The Day: the reworded try is used, not the headline", got and got[0]["text"].endswith("opening playoff series."), got)
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

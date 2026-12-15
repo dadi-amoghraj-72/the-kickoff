@@ -351,3 +351,8 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 - **An unbeaten run under three is not given to Claude** (14 Dec: "unbeaten in one").
 - **An unchecked send says so in the message.** The 7:30 Mac send adds "Not checked before sending: the morning check did not run today."; GitHub's backup timer adds "Not checked before sending: the GitHub backup timer sent it." (13 and 14 Dec: the morning check never ran because the Claude app thought the Mac was offline, and both papers went out unread with no word to D.)
 - **Story Of The Day is never empty when Claude picked one** (14 Dec, D: "how can it say there is no story of the day?"). All four tries were refused for one true detail each ("James Wade", "Alexandra Palace", "Geneva"). Now a name on today's page counts as checked, the prompt says every name must be in the item, and if every try is still refused the first pick's own headline is shown with its link. Only "no Claude" or "Claude picked nothing" leaves it out.
+
+## 16 Dec 2026: the midnight edition
+- GitHub started the 6:55am backup timer 17 hours late, at 00:20 Singapore time, and it built and sent 16 Dec's edition at midnight. Now a timer run outside 6am to noon Singapore time builds and sends nothing, and leaves a warning on the run.
+- The midnight build was undone (its edition record and state restored; the page and the sent marker kept), so the 6:15 Mac build makes the morning edition at the same link, with no second message.
+- Story Of The Day: when a write-up repeats six words from the item, the retry names those words. On 16 Dec all four tries said "out in the first round of" and were never told which words, so only the headline ran.

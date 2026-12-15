@@ -65,6 +65,13 @@ jobs:
           D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(TZ=Asia/Singapore date +%F)
           if [ -f "data/editions/$D.json" ] && [ "${{ github.event.inputs.force }}" != "true" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "The edition for $D is already built: nothing to build."; fi
           if [ -f "data/sent/$D" ]; then echo "sent=true" >> "$GITHUB_OUTPUT"; echo "The edition for $D was already sent."; fi
+          # 16 Dec: GitHub started the 6:55am timer 17 hours late, at 00:20 Singapore time, and it built and sent 16 Dec's edition at midnight.
+          # A timer run outside 6am-noon Singapore time does nothing at all.
+          H=$(TZ=Asia/Singapore date +%-H)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$H" -lt 6 ] || [ "$H" -ge 12 ]; }; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "sent=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::GitHub started the timer at ${H}h Singapore time, outside 6am-noon: nothing built or sent."
+          fi
       - run: pip install -r requirements.txt
         if: steps.done.outputs.skip != 'true'
       - name: Build the edition

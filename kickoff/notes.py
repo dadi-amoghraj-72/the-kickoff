@@ -216,15 +216,21 @@ def _vocab(value, words=None):
 REPORT_RUN = 9                  # a match report: nine words in a row is a copied sentence; six caught plain phrases ("in the fifth minute of stoppage time")
 
 
-def copied_run(note, sources, n=6):
-    """True if the note repeats a run of n or more words from any of the source texts (no copied article text)."""
+def copied_words(note, sources, n=6):
+    """The first run of n words the note repeats from any of the source texts, or "" (no copied article text)."""
     note_words = re.findall(r"[a-z0-9']+", note.lower())
     for source in sources:
         theirs = re.findall(r"[a-z0-9']+", (source or "").lower())
         grams = {tuple(theirs[i:i + n]) for i in range(len(theirs) - n + 1)}
-        if any(tuple(note_words[i:i + n]) in grams for i in range(len(note_words) - n + 1)):
-            return True
-    return False
+        for i in range(len(note_words) - n + 1):
+            if tuple(note_words[i:i + n]) in grams:
+                return " ".join(note_words[i:i + n])
+    return ""
+
+
+def copied_run(note, sources, n=6):
+    """True if the note repeats a run of n or more words from any of the source texts."""
+    return bool(copied_words(note, sources, n))
 
 
 def check_piece(note, f, ctx=None):

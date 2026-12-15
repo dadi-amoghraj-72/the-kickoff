@@ -343,7 +343,9 @@ def stories(client, items, now, shown, log=None, page=""):
             first = first or p
             facts = {"headline": p["title"], "blurb": p["text"], "clubs": [], "source": p["source"], "length": notes.TIERS["standard"][0],
                      "page": page}          # 14 Dec: "James Wade" was refused, though Greaves beat him on our own darts table; a name on the page is checked data
-            bad = notes.check_note(x["text"], facts) + (["it copies a run of six or more words from the item"] if notes.copied_run(x["text"], [p["title"], p["text"]]) else [])
+            run = notes.copied_words(x["text"], [p["title"], p["text"]])
+            # 16 Dec: four tries all said "out in the first round of", refused each time without being told which words, so the story was lost
+            bad = notes.check_note(x["text"], facts) + ([f'it copies the words "{run}" from the item: say that part differently'] if run else [])
             if page and already_a_result(x["text"], page):
                 bad.append("it is a result already on the page: pick a story, not a score")
             if OUTLET_TALK.search(x["text"]) or (p.get("source") and p["source"].lower() in x["text"].lower()):
