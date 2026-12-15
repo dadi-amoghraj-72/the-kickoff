@@ -88,7 +88,8 @@ jobs:
           git config user.name "the-kickoff-bot"
           git config user.email "the-kickoff-bot@users.noreply.github.com"
           git add data docs
-          if git diff --cached --quiet; then echo "Nothing new to publish"; else git commit -m "Edition $(TZ=Asia/Singapore date +%F)" && git push; fi
+          # 16 Dec 2026: the Mac's cricket cache commit landed mid-run and the rebuild's push was rejected; pull and push again
+          if git diff --cached --quiet; then echo "Nothing new to publish"; else git commit -m "Edition $(TZ=Asia/Singapore date +%F)" && (git push || (git pull --rebase && git push)); fi
       - name: Telegram ping
         # always(): even if the publish step failed (GitHub rejecting pushes), the edition built on this runner is still sent. The ping waits up to 15 minutes for the page to be
         # live; if it is not, it sends the digest as text and the whole page as an HTML file instead (kickoff/backup.py). It sends only today's edition, never an old one.

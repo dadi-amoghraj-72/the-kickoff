@@ -101,7 +101,12 @@ def draft_table(league, my_entry_id, gw):
 
 def top_scorers(live, by_id, n=5):
     best = sorted(live.items(), key=lambda kv: (-kv[1], by_id[kv[0]]["web_name"]))[:n]
-    return [[i + 1, by_id[pid]["name"], by_id[pid]["team"], pts] for i, (pid, pts) in enumerate(best)]
+    return [[i + 1, top_name(by_id[pid]), by_id[pid]["team"], pts] for i, (pid, pts) in enumerate(best)]
+
+
+def top_name(p):
+    """The full name, unless it is a long legal name: then the name FPL shows (16 Dec 2026: 'Alysson Edward Franco da Rocha dos Santos' for Alysson)."""
+    return p.get("web_name") or p["name"] if len(p["name"].split()) > 3 else p["name"]
 
 
 WINDOW = 3         # gameweeks the averages cover
