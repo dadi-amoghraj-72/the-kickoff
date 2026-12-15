@@ -299,5 +299,26 @@ _s8 = [dict(x) for x in _secs8]
 check("8 Dec: under its own game it goes in, without the 'Football:' label",
       editor._add(_s8, _w8, {"where": "e1", "text": "Football: Sassuolo's Kieron Bowie was sent off in the 18th minute."})
       and "Sassuolo 2" not in _s8[0]["html"] and "Football:" not in _s8[0]["html"] and "Kieron Bowie" in _s8[0]["html"], _s8[0]["html"])
+print("\nQueue item 3 (16 Dec 2026): a sentence aimed at a Key Overnight Score goes under that game in its own section")
+_ks = [{"id": "big-stuff", "title": "The Big Stuff", "html": '<h3>Key Overnight Scores</h3><ul class="standouts bigs"><li>Orlando Magic 133–101 Philadelphia 76ers</li>'
+        '<li>Manchester City 5–0 Bradford City</li><li>Chess: a line with no score</li></ul>'},
+       {"id": "nba", "title": "NBA", "html": '<table class="nflsb"><tr class="one"><td class="aw"><span class="cy">Philadelphia</span> <span class="nk"><span class="rk">(E1)</span> 76ers</span></td>'
+        '<td class="mid">101–133</td><td class="hm w"><span class="cy">Orlando</span> <span class="nk">Magic</span></td></tr><tr class="note end"><td colspan="3"><div class="pl"><span class="t">Anthony Black (ORL): 26 pts</span></div></td></tr>'
+        '<tr class="one"><td class="aw">Washington Wizards</td><td class="mid">103–134</td><td class="hm w">Boston Celtics</td></tr></table>'},
+       {"id": "football", "title": "Football", "html": '<ul class="scores"><li><span class="h">Man City</span><span class="s">5–0</span><span>Bradford City</span></li></ul>'}]
+_t, _w = editor.tag(_ks)
+check("an NBA key score's sentence goes in that game's note row, after the players",
+      editor._add(_t, _w, {"where": "e1", "text": "The Magic's Jalen Suggs scored 26 points."}) and
+      '26 pts</span></div><div class="pl ednote"><span class="t">The Magic&#x27;s Jalen Suggs scored 26 points.</span></div></td></tr>' in _t[1]["html"]
+      and "Suggs" not in _t[0]["html"], _t[1]["html"])
+check("a football key score's sentence goes under that match's grid ('Man City' is Manchester City)",
+      editor._add(_t, _w, {"where": "e2", "text": "Manchester City scored three in six minutes after half-time."}) and "</ul><p class=\"ednote\">Manchester City scored" in _t[2]["html"], _t[2]["html"])
+check("a key line with no score, or no game elsewhere, is still refused",
+      editor._add(_t, _w, {"where": "e3", "text": "Chess: something."}) is False)
+_k2 = [_ks[0], {"id": "nba", "title": "NBA", "html": _ks[1]["html"].replace('<tr class="note end"><td colspan="3"><div class="pl"><span class="t">Anthony Black (ORL): 26 pts</span></div></td></tr>', "")}]
+_t2, _w2 = editor.tag(_k2)
+check("a game row with no players gets its own note row", editor._add(_t2, _w2, {"where": "e1", "text": "Orlando won again."})
+      and '</tr><tr class="note end"><td colspan="3"><div class="pl ednote"><span class="t">Orlando won again.</span></div></td></tr>' in _t2[1]["html"], _t2[1]["html"])
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

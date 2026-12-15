@@ -215,6 +215,11 @@ def _add(sections, where, item):
         sections[b] = {**sections[b], "html": h}
         return True
     i = where.get(w)
+    if i is not None and sections[i].get("id") == "big-stuff":
+        own = own_game(sections, where, w, text)       # queue item 3 (16 Dec): a sentence aimed at a Key Overnight Score goes under that game in its own section
+        if own is True:
+            return True
+        w, i = own, where.get(own) if own else None
     if i is None or sections[i].get("id") in ("big-stuff", "the-morning"):   # Key Overnight Scores are bare scorelines; The Morning tells the story (D, 2026-12-06)
         return False
     text = SPORT_LABEL.sub("", text)                    # 'Football: ...' is a Major Events line; under a game it reads without the label
@@ -245,6 +250,47 @@ def _add(sections, where, item):
         return True
     sections[i] = {**sections[i], "html": h[:m.end()] + f'<li class="ednote">{r.esc(text)}</li>' + h[m.end():]}
     return True
+
+
+def _side_in(side, plain):
+    """Every word of a team's name is in the text, or its first three letters are ('Manchester City' in the grid's 'Man City')."""
+    words = [x for x in re.findall(r"[\w'’-]+", side) if x[0].isupper() or x[0].isdigit()]
+    return bool(words) and all(re.search(rf"(?<![\w-]){re.escape(x)}(?![\w-])", plain) or re.search(rf"(?<![\w-]){re.escape(x[:3])}(?![\w-])", plain)
+                               for x in words)
+
+
+def own_game(sections, where, w, text):
+    """The same game as Key Overnight Score `w`, in its own sport's section (queue item 3, 16 Dec 2026: true sentences on the Jaguars, the Celtics and
+    the Magic were refused because they were aimed at the bare scoreline). A tagged line of that game: its id. An NBA game row: the sentence is put
+    in the row's note under the players, and True. Nothing found: None (the sentence is refused as before)."""
+    key = element_text(sections, where, w) or ""
+    sides = re.split(r"\s+\d+\s*[–-]\s*\d+\s*", _html.unescape(key).strip(), maxsplit=1)
+    if len(sides) != 2 or not all(x.strip() for x in sides):
+        return None
+    both = lambda plain: all(_side_in(x.strip(), plain) for x in sides)   # noqa: E731
+    skip = {"big-stuff", "the-morning", *KEEP_SECTIONS}
+    for eid, n in where.items():
+        if sections[n].get("id") in skip:
+            continue
+        m = re.search(rf'<(li|p)[^>]*data-e="{eid}"[^>]*>(.*?)</\1>', sections[n]["html"], re.S)
+        if m and both(_html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))):          # cells run together without a space ('5–0Bradford')
+            return eid
+    for n, s_ in enumerate(sections):
+        if s_.get("id") in skip:
+            continue
+        h = s_["html"]
+        for m in re.finditer(r'<tr class="one">(.*?)</tr>', h, re.S):
+            if not both(_html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))):
+                continue
+            line = f'<div class="pl ednote"><span class="t">{r.esc(text)}</span></div>'
+            note = re.match(r'<tr class="note[^"]*"><td colspan="3">(.*?)</td></tr>', h[m.end():], re.S)
+            if note:
+                k = m.end() + note.end() - len("</td></tr>")
+                sections[n] = {**s_, "html": h[:k] + line + h[k:]}
+            else:
+                sections[n] = {**s_, "html": h[:m.end()] + f'<tr class="note end"><td colspan="3">{line}</td></tr>' + h[m.end():]}
+            return True
+    return None
 
 
 SPORT_LABEL = re.compile(r"^[A-Z][A-Za-z ]{1,20}:\s+")
