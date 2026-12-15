@@ -1,14 +1,14 @@
 {
   "picks": [
     {
-      "date": "2026-12-15",
-      "fav": "Philadelphia 76ers",
-      "game": "Philadelphia 76ers at Orlando Magic",
-      "id": "401910106",
+      "date": "2026-12-16",
+      "fav": "San Antonio Spurs",
+      "game": "San Antonio Spurs at Cleveland Cavaliers",
+      "id": "401910115",
       "kind": "underdog",
       "path": "basketball/nba",
-      "pick": "Orlando Magic",
-      "why": "Orlando is 12-11 and plays at home against Philadelphia (18-8), and the Magic's near-even record and home court give them the best shot among the underdogs."
+      "pick": "Cleveland Cavaliers",
+      "why": "Cleveland is the underdog at 10-15 against a 21-5 Spurs side, but playing at home gives the Cavaliers their best chance of an upset."
     }
   ],
   "rivalry": [
@@ -17,7 +17,7 @@
   ],
   "season": "2026-27",
   "underdog": [
-    1,
+    2,
     6
   ]
 }
