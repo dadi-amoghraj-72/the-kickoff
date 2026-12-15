@@ -334,7 +334,8 @@ STAT_SCHEMA = {"type": "object", "properties": {"big": {"type": "string"}, "unit
 
 
 # 'the second half', 'first-half stoppage time' and 'half-time' are match words, not sums (7 Dec: the opening was refused for "half")
-ARITHMETIC = re.compile(r"\b(?:more|fewer|less|higher|lower) than\b|\btwice (?:as|the)\b|\bdouble\b|\bhalf (?:of|as)\b|\bhalved\b|\bcombined\b|\bbetween them\b|\btotal of\b|%|\bper ?cent\b", re.I)
+ARITHMETIC = re.compile(r"\b(?:more|fewer|less|higher|lower) than\b|\btwice (?:as|the)\b|\bdouble\b|\bhalf (?:of|as)\b|\bhalved\b|\bcombined\b|\bbetween them\b|\btotal of\b|%|\bper ?cent\b"
+                        r"|\b(?:one|two|three|four) (?:more )?(?:places?|spots?) (?:is |are )?(?:up for grabs|left|remain)", re.I)   # 16 Dec: "one more place is up for grabs" (two quarter-finals were still to play)
 
 
 def plain(html):
