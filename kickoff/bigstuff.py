@@ -31,7 +31,8 @@ def dedupe_news(items):
     return out
 
 
-MOVES = re.compile(r"\b(?:signs?|signed|signing|re-signs?|extension|extends?|contract|trade[sd]?|traded|loan(?:ed|s)?|waive[sd]?)\b", re.I)
+MOVES = re.compile(r"\b(?:signs?|signed|signing|re-signs?|extension|extends?|contract|trade[sd]?|traded|loan(?:ed|s)?|waive[sd]?|appointed|hired)\b"
+                   r"|\bto (?:start|join|become) as\b|\bnamed (?:as )?(?:the )?new\b", re.I)   # 16 Dec: "Verstappen's engineer to start as McLaren chief" sat in Biggest News
 MAX_MOVES = 3
 
 

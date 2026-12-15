@@ -286,5 +286,7 @@ _pole6 = events.f1_pole([("Abu Dhabi Grand Prix", "Isack Hadjar", "Red Bull", "1
 check("a pole goes from Key Overnight Scores once its race is run, and stays before (6 Dec: the editor may no longer drop it)",
       "On pole" not in bigstuff.build(_pole6 + [_race])["html"] and "On pole" in bigstuff.build(_pole6)["html"])
 
+check("a job move is a Move, not Biggest News (16 Dec: Verstappen's engineer to start as McLaren chief)", bool(bigstuff.MOVES.search("Max Verstappen's long-time engineer to start as McLaren chief on July 1, 2027")) and bool(bigstuff.MOVES.search("Ferrari appointed a new team principal")) and not bigstuff.MOVES.search("Lionel Messi has become the first three-time MLS MVP"))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
