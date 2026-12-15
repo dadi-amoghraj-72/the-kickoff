@@ -175,6 +175,22 @@ around.notes.call_json = fake_claude([{"picks": [{"n": 1, "text": "Beau Greaves,
 _g2 = around.stories(object(), _gp, NOW, set(), page="Seed Out: J. Wade [8] lost 0-3 to Beau Greaves. James Wade")[0]
 check("stories: a name on today's page counts as checked (14 Dec: 'James Wade' was refused)", len(_g2) == 1 and "James Wade" in _g2[0]["text"], _g2)
 
+_told = ["Javokhir Sindarov beat Gukesh Dommaraju in the world chess championship match, taking the title away from the reigning champion."]
+_sp = [item("Sindarov crowned world chess champion by FIDE", "Javokhir Sindarov is the new champion.", hours=4, link="https://x/sin"),
+       item("Mountain runner finishes a race across seven deserts", "Anna Kowalska ran across seven deserts in a month.", hours=4, link="https://x/run")]
+around.notes.call_json = fake_claude([{"picks": [{"n": 1, "text": "Chess has a new world champion in Javokhir Sindarov."}]},
+                                      {"picks": [{"n": 2, "text": "Anna Kowalska ran across seven deserts in a month."}]}])
+_g3 = around.stories(object(), _sp, NOW, set(), told=_told)[0]
+check("stories: a story about someone told this week is refused and another picked (16 Dec: Sindarov's title came back five days on)",
+      len(_g3) == 1 and _g3[0]["link"] == "https://x/run", _g3)
+around.notes.call_json = fake_claude([{"picks": [{"n": 1, "text": "Chess has a new world champion in Javokhir Sindarov."}]}] * 4)
+check("stories: when only told stories are picked there is no story, never the told one's headline",
+      around.stories(object(), _sp[:1], NOW, set(), told=_told)[0] == [])
+check("full names: a person, not a competition", around.full_names("Luke Littler won the World Cup at the Grand Slam") == {"Luke Littler"})
+check("the brief's own words are refused (16 Dec: 'both are teams this reader follows', 'a major non-routine result')",
+      any("brief talking" in x for x in around.notes.check_note("Both are teams this reader follows.", {})) and
+      any("brief talking" in x for x in around.notes.check_note("It is a major non-routine result.", {})))
+
 # ---- the whole block -------------------------------------------------------------------------------------
 around.notes.call_json = real_call
 

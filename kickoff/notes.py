@@ -59,6 +59,8 @@ TABLE_TALK = re.compile(r"\b(table|position|positions|placed|ranked|ranking|top|
                         r"sixth|seventh|eighth|ninth|tenth|\d+(?:st|nd|rd|th))\b", re.I)
 
 # Hype the voice rules ban, and the word limit for each length instruction.
+# 16 Dec 2026: Watch Tonight said "both are teams this reader follows", the Story Of The Day "a major non-routine result": the brief's own words, not the sport's
+PROMPT_TALK = re.compile(r"\b(?:this|the) reader\b|\breader follows\b|\bnon-routine\b", re.I)
 HYPE = re.compile(r"thrash|hammer|demolish|humiliat|masterclass|clinical|thriller|stunning|sensational|annihilat", re.I)
 LIMITS = {desc: limit for desc, limit in TIERS.values()}
 
@@ -357,6 +359,8 @@ def check_note(note, f):
         problems.append(f"{len(note.split())} words, over the limit of {limit}")
     if re.search(r"\d['’]|\d\+\d", note):
         problems.append("minute symbols such as 36' or 90+4: write 'the 36th minute' or 'stoppage time'")
+    if PROMPT_TALK.search(note):
+        problems.append(f'"{PROMPT_TALK.search(note).group(0)}" is the brief talking: tell the sport, never mention the reader')
     if HYPE.search(note):
         problems.append(f'hype word "{HYPE.search(note).group(0)}"')
     for m in HISTORY.finditer(note):

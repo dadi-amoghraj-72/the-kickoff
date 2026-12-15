@@ -320,7 +320,23 @@ def already_a_result(text, page):
     return bool(RESULT_WORDS.search(text)) and len([w for w in names if re.search(rf"\b{re.escape(w)}\b", page)]) >= 2
 
 
-def stories(client, items, now, shown, log=None, page=""):
+NOT_A_PERSON = {"World", "Cup", "Championship", "Championships", "Open", "Grand", "Slam", "Prix", "Series", "Federation", "International", "Chess", "Tour",
+                "Final", "Finals", "Masters", "Olympic", "Olympics", "Games", "National", "Super", "Bowl", "League", "Premier", "Women", "Men", "The", "New"}
+
+
+def full_names(text):
+    """Two capitalised words in a row that look like a person ('Javokhir Sindarov'), not a competition ('World Cup')."""
+    return {f"{a} {b}" for a, b in re.findall(r"(?=\b([A-Z][\w'’-]+) ([A-Z][\w'’-]+)\b)", text) if a not in NOT_A_PERSON and b not in NOT_A_PERSON}
+
+
+def told_before(text, told):
+    """The full name a story shares with one told in the last TOLD_DAYS (16 Dec 2026: Sindarov's world title, won 10 Dec and told 11-13 Dec, came back as
+    the Story Of The Day), or None."""
+    mine = full_names(text)
+    return next((n for t in told for n in sorted(mine & full_names(t))), None)
+
+
+def stories(client, items, now, shown, log=None, page="", told=()):
     """(picks [{"text", "link", "source"}], usage): one interesting story, or none. Each text is checked against its own headline and blurb.
     `log` (a list) gets why there is none, so a silent morning shows in the edition's record (D's page had none 22 Nov - 1 Dec and nobody saw why)."""
     log = log if log is not None else []
@@ -340,12 +356,15 @@ def stories(client, items, now, shown, log=None, page=""):
             if not (1 <= x.get("n", 0) <= len(pool)):
                 continue
             p = pool[x["n"] - 1]
-            first = first or p
+            again = told_before(f'{x["text"]} {p["title"]} {p["text"]}', told)
+            first = first or (None if again else p)
             facts = {"headline": p["title"], "blurb": p["text"], "clubs": [], "source": p["source"], "length": notes.TIERS["standard"][0],
                      "page": page}          # 14 Dec: "James Wade" was refused, though Greaves beat him on our own darts table; a name on the page is checked data
             run = notes.copied_words(x["text"], [p["title"], p["text"]])
             # 16 Dec: four tries all said "out in the first round of", refused each time without being told which words, so the story was lost
             bad = notes.check_note(x["text"], facts) + ([f'it copies the words "{run}" from the item: say that part differently'] if run else [])
+            if again:
+                bad.append(f"{again} was in the paper on an earlier morning this week: pick a story about someone else")
             if page and already_a_result(x["text"], page):
                 bad.append("it is a result already on the page: pick a story, not a score")
             if OUTLET_TALK.search(x["text"]) or (p.get("source") and p["source"].lower() in x["text"].lower()):
@@ -585,11 +604,12 @@ def run(now, st, source, client=None):
             html += f'<h4 class="sport{" first" if not html else ""}">{r.esc(head)}</h4>' + ((extra + body) if key == "games" else (body + extra))
             stats["shown"] += len(shown) + (1 if extra else 0)
     story_why = []
-    picks, usage2 = stories(client, items, now, set(seen) | set(story_log), story_why, re.sub(r"<[^>]+>", " ", html))
+    picks, usage2 = stories(client, items, now, set(seen) | set(story_log), story_why, re.sub(r"<[^>]+>", " ", html), [t["text"] for t in told])
     stats["story"] = {"pool": len(story_pool(items, now, set(seen) | set(story_log))), "picked": len(picks), **({"why": story_why[:3]} if not picks else {})}
     stats["claude_usage"] = {k: stats["claude_usage"][k] + usage2[k] for k in usage2}
     for p in picks:
         story_log[p["link"]] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        told.append({"text": p["text"], "at": now.strftime("%Y-%m-%dT%H:%M:%SZ")})     # so tomorrow's story and Around lines know it was told
     sections = []
     if html:
         sections.append({"id": "other-sports", "title": "Other Sports", "html": html})
