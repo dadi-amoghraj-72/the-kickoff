@@ -16,6 +16,7 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 11. **Games still live at 6:15** (14 Dec: three NBA games "In progress", and the opening said "Celtics lead Nets 101–92 in the fourth quarter", stale by the time D reads). Since the build moved to 6:15, more games are live. The opening skips live scores (it may say "were playing at 6am"); Yesterday's Games keeps them. (Watch Tonight no longer picks a game under way: fixed 14 Dec.)
 
 ## Waiting for D
+- (17 Dec) **A rebuild loses fresh news the held build had.** The 6:15 page had Arsenal Women appointing Nick Cushing (BBC). The BBC feed dropped the item before the 6:36 rebuild, so your paper did not have it. Keep the held build's news items in a rebuild, or have the check compare the two pages' news before sending?
 - (16 Dec) **Watch Tonight on a day with two followed teams playing at 9am** picked a Thursday 4am League Cup tie (Liverpool v Bournemouth) over Spurs at Cavaliers and India v Sri Lanka. Prefer a game with a followed team, or a cricket game India plays, inside the next 24 hours?
 - (16 Dec) **The NFL Monday night game** has no place for a story sentence (two-row table), so the Jaguars' sentence is still refused after queue item 3.
 - (15 Dec) **Running Stories drop a past result after two editions.** The Celtics' NBA Cup final win (13 Dec) was still a running story on 15 Dec and was retold in Watch Tonight.
