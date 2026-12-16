@@ -320,5 +320,13 @@ _t2, _w2 = editor.tag(_k2)
 check("a game row with no players gets its own note row", editor._add(_t2, _w2, {"where": "e1", "text": "Orlando won again."})
       and '</tr><tr class="note end"><td colspan="3"><div class="pl ednote"><span class="t">Orlando won again.</span></div></td></tr>' in _t2[1]["html"], _t2[1]["html"])
 
+# 17 Dec 2026: the editor dropped the only story and "Story Of The Day" stood empty
+_sd = [{"id": "stories", "title": "Story Of The Day", "html": '<ul class="stories"><li>A seven-year-old took a chess title. <a href="x">GreekReporter</a></li></ul>'},
+       {"id": "nba", "title": "NBA", "html": "<ul><li>Spurs 117-113 Cavaliers</li></ul>"}, {"id": "empty", "title": "Was empty", "html": ""}]
+_ts, _ws = editor.tag(_sd)
+editor._drop(_ts, _ws, "e1")
+_left = editor.emptied_out(editor.untag(_ts), _sd)
+check("a section the editor's drops leave with no words goes, heading and all; others stay", [s["id"] for s in _left] == ["nba", "empty"], _left)
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

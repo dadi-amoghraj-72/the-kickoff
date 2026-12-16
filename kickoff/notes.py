@@ -183,12 +183,16 @@ def match_facts(m, tier, rows=None, previous=None, competition="Premier League",
 def plain_note(f):
     """The safe fallback: a scoreline and scorers, built by code with no AI."""
     line = f"{f['home']} {f['final_score']} {f['away']}."
-    parts = []
+    by_team = {}                                       # 17 Dec 2026: one mixed list put Inter's Haley Bugeja among Arsenal's scorers
     for g in f["goals"]:
         tag = {"penalty": " (pen)", "own goal": " (OG)"}.get(g["type"], "")
-        parts.append(f"{g['scorer']} {g['minute']}{tag}")
+        scorers = by_team.setdefault(g.get("for", "?"), {})
+        scorers.setdefault(g["scorer"], []).append(f"{g['minute']}{tag}")   # 'Alessia Russo 20', 51', 69' (pen)': a hat-trick reads as one
+    parts = [f"{team}: " + ", ".join(f"{p} {', '.join(ms)}" for p, ms in scorers.items())
+             for team in [t for t in (f["home"], f["away"]) if t in by_team] + [t for t in by_team if t not in (f["home"], f["away"])]
+             for scorers in [by_team[team]]]
     if parts:
-        line += " Goals: " + ", ".join(parts) + "."
+        line += " Goals: " + "; ".join(parts) + "."
     if f["red_cards"]:
         line += " Red card: " + ", ".join(f"{r['player']} {r['minute']}" for r in f["red_cards"]) + "."
     return line

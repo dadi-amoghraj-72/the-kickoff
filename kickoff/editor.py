@@ -44,6 +44,14 @@ def tag(sections):
     return out, where
 
 
+def emptied_out(sections, before):
+    """A section the editor's drops left with no words is taken off the page, heading and all
+    (17 Dec 2026: the only story was dropped and 'Story Of The Day' stood with nothing under it)."""
+    words = lambda h: re.sub(r"<[^>]+>|\s", "", h or "")   # noqa: E731
+    was = {s["id"]: words(s.get("html")) for s in before}
+    return [s for s in sections if words(s.get("html")) or not was.get(s["id"])]
+
+
 def untag(sections):
     return [{**s, "html": re.sub(r' data-e="e\d+"', "", s["html"])} for s in sections]
 
@@ -523,7 +531,7 @@ def review(edition, events, client, day, wire_items=None, model=None):
             return edition, record
         sections, rec = apply(edition, obj, [dict(s) for s in tagged], where, wire_items, cands)
         record.update({k: v for k, v in rec.items() if k != "stars"})
-        new = {**edition, "sections": untag(sections), "headlines": headlines_after(edition.get("headlines") or [], rec)}
+        new = {**edition, "sections": emptied_out(untag(sections), edition["sections"]), "headlines": headlines_after(edition.get("headlines") or [], rec)}
         return new, record
     except Exception as e:
         record["error"] = f"{type(e).__name__}: {e}"[:300]

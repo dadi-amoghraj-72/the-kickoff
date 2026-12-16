@@ -95,6 +95,12 @@ check("'remain' implies continuity and needs a previous position; 'still' alone 
 check("'now' is just a time word and is allowed", not any("implies" in p for p in notes.check_note("Arsenal are now top of the table.", big)))
 check("plain fallback note has the score and scorers", notes.plain_note(f).startswith("Chelsea 2-0 Manchester United.") and scorer in notes.plain_note(f))
 
+_ia = {"home": "Internazionale", "away": "Arsenal", "final_score": "1-6", "red_cards": [], "goals": [
+    {"minute": "20'", "scorer": "Alessia Russo", "for": "Arsenal", "type": "goal"}, {"minute": "64'", "scorer": "Haley Bugeja", "for": "Internazionale", "type": "goal"},
+    {"minute": "69'", "scorer": "Alessia Russo", "for": "Arsenal", "type": "penalty"}, {"minute": "90'+3'", "scorer": "Stina Blackstenius", "for": "Arsenal", "type": "goal"}]}
+check("plain note: goals grouped by team, home first, a player's goals together (17 Dec: Inter's scorer sat among Arsenal's)",
+      notes.plain_note(_ia) == "Internazionale 1-6 Arsenal. Goals: Internazionale: Haley Bugeja 64'; Arsenal: Alessia Russo 20', 69' (pen), Stina Blackstenius 90'+3'.", notes.plain_note(_ia))
+
 # ---- Talking to Claude (fake) ----
 class Fake:
     def __init__(self, replies):
