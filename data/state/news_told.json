@@ -1,6 +1,35 @@
 {
   "told": [
     {
+      "at": "2026-12-08T22:55:34.216839+00:00",
+      "club": "Arsenal",
+      "kind": "transfer_confirmed",
+      "names": [
+        "Declan",
+        "Rice"
+      ]
+    },
+    {
+      "at": "2026-12-08T22:55:34.216839+00:00",
+      "club": "Arsenal",
+      "kind": "transfer_confirmed",
+      "names": [
+        "Bukayo",
+        "Declan",
+        "Rice",
+        "Saka"
+      ]
+    },
+    {
+      "at": "2026-12-08T22:55:34.216839+00:00",
+      "club": "Arsenal",
+      "kind": "transfer_confirmed",
+      "names": [
+        "Declan",
+        "Rice"
+      ]
+    },
+    {
       "at": "2026-12-09T22:55:26.435854+00:00",
       "club": "Real Madrid",
       "kind": "milestone",
@@ -102,48 +131,6 @@
         "Messi",
         "Miami",
         "Preki"
-      ]
-    },
-    {
-      "at": "2026-12-16T22:15:26.799866+00:00",
-      "club": "Arsenal",
-      "kind": "manager_appointed",
-      "names": [
-        "Cushing",
-        "Denver",
-        "Nick",
-        "Summit"
-      ]
-    },
-    {
-      "at": "2026-12-16T22:15:26.799866+00:00",
-      "club": "Arsenal",
-      "kind": "manager_appointed",
-      "names": [
-        "Cushing",
-        "Denver",
-        "Nick",
-        "Summit",
-        "Super",
-        "Women"
-      ]
-    },
-    {
-      "at": "2026-12-16T22:15:26.799866+00:00",
-      "club": "Arsenal",
-      "kind": "transfer_confirmed",
-      "names": [
-        "Jurrien",
-        "Timber"
-      ]
-    },
-    {
-      "at": "2026-12-16T22:15:26.799866+00:00",
-      "club": "Arsenal",
-      "kind": "transfer_confirmed",
-      "names": [
-        "Jurriën",
-        "Timber"
       ]
     }
   ]
