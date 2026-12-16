@@ -101,6 +101,10 @@ _ia = {"home": "Internazionale", "away": "Arsenal", "final_score": "1-6", "red_c
 check("plain note: goals grouped by team, home first, a player's goals together (17 Dec: Inter's scorer sat among Arsenal's)",
       notes.plain_note(_ia) == "Internazionale 1-6 Arsenal. Goals: Internazionale: Haley Bugeja 64'; Arsenal: Alessia Russo 20', 69' (pen), Stina Blackstenius 90'+3'.", notes.plain_note(_ia))
 
+check("a scorer by surname alone is refused when the facts give the full name (17 Dec: 'Russo's hat trick')",
+      any("Russo" in p and "alone" in p for p in notes.check_note("Russo's hat trick led Arsenal to a 6-1 win.", _ia))
+      and not any("alone" in p for p in notes.check_note("Alessia Russo scored three as Arsenal won 6-1. Russo also hit the post.", _ia)))
+
 # ---- Talking to Claude (fake) ----
 class Fake:
     def __init__(self, replies):

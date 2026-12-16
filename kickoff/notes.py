@@ -333,6 +333,20 @@ def wrong_games_in_hand(note, f):
     return out
 
 
+def surname_alone(note, f):
+    """A scorer or player sent off named by surname alone when the facts give the full name (17 Dec 2026: "Russo's hat trick",
+    from a report headline, when the goals list says Alessia Russo). A second mention after the full name is fine."""
+    people = {g.get("scorer") for g in f.get("goals") or []} | {r.get("player") for r in f.get("red_cards") or []}
+    out = []
+    for full in sorted(p for p in people if p and " " in p):
+        last = full.split()[-1]
+        if full in note:
+            continue
+        if re.search(rf"(?<![\w-]){re.escape(last)}(?![\w-])", note):
+            out.append(f'"{last}" alone: write the full name, {full}')
+    return out
+
+
 def check_note(note, f):
     """Problems found in a note: any number or capitalised name that isn't in the facts. Empty list = OK."""
     vocab = _vocab(f)
@@ -358,6 +372,7 @@ def check_note(note, f):
         problems.append(f"the score {bad} never happened in this match: use only the scores along the way")
     problems += wrong_bursts(note, f)
     problems += wrong_games_in_hand(note, f)
+    problems += surname_alone(note, f)
     limit = LIMITS.get(f.get("length"))
     if limit and len(note.split()) > limit:
         problems.append(f"{len(note.split())} words, over the limit of {limit}")
