@@ -57,7 +57,15 @@
       "darts:2027:28",
       "darts:2027:29",
       "darts:2027:30",
-      "darts:2027:31"
+      "darts:2027:31",
+      "darts:2027:32",
+      "darts:2027:33",
+      "darts:2027:34",
+      "darts:2027:35",
+      "darts:2027:36",
+      "darts:2027:37",
+      "darts:2027:38",
+      "darts:2027:39"
     ]
   },
   "events": {
@@ -197,10 +205,12 @@
     "https://www.straitstimes.com/sport/alpine-skiing-goggia-tames-wild-ride-to-claim-30th-world-cup-win",
     "https://www.bbc.co.uk/sport/cycling/articles/c9p8302m3y27o?at_medium=RSS&at_campaign=rss",
     "https://www.straitstimes.com/sport/brilliant-beau-greaves-becomes-second-woman-to-win-a-match-at-the-world-darts-championship",
-    "https://www.thehindu.com/sport/one-lift-each-one-gold-bellana-bhargavis-khelo-india-youth-games-win/article71813679.ece"
+    "https://www.thehindu.com/sport/one-lift-each-one-gold-bellana-bhargavis-khelo-india-youth-games-win/article71813679.ece",
+    "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBCVUdpM2NZMnE5V2U2NzdrRWN6dDBxMWNrb1NrVXRhS3lUUERuSHRaU3RVRjVONUc4VGd2X0c4SURGeC1vT1NOUVk5YVVYVjN4N3B5Qm5Zazl1VjAxNHpxeU44cDE?oc=5"
   ],
   "stories": {
     "https://en.chessbase.com/post/gukesh-interview-post-wch-2026": "2026-12-12T22:15:26Z",
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWG02d3lYZlp6MWMtQ0NISTV1ZjBTaEUwNWxfRGxlZ2lmS1F2X2hXWmhPMnNFMGh2LWxUVzY2ZnEtdElTVFBESzBqMTRYNXpwblNjUTN0d2J4Rk82Mmd0bzVLempKWE9sam84YjJRaVNyV3Y5Tk1tTUlvWGVLVWktTU1OSHY?oc=5": "2026-12-16T22:15:26Z",
     "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbm1FS21lYTNicDU1NXViSEhIdXpwUnpac2pqczZDN3B6TTVtOWhDcWFUWE5VeldjODJub01lXzdWT0NuUzlmbUJ5LTBVcm85MEttSG01aU5WQ3hEa2hrTDVWZXJ3WFUwMWlvU3k3Yk9HSV9Benc1SFlJM01USUJlRmg2c0lGbm9B?oc=5": "2026-12-11T22:55:29Z",
     "https://www.straitstimes.com/sport/falling-a-little-short-golf-hockey-equestrianism-water-polo-face-cut-from-olympics-in-2032": "2026-12-15T22:46:29Z",
     "https://www.straitstimes.com/sport/football/italys-euro-2020-winner-acerbi-retires-at-38": "2026-12-14T22:15:31Z",
@@ -242,6 +252,14 @@
     {
       "at": "2026-12-15T22:46:29Z",
       "text": "Golf, hockey, equestrianism and water polo are facing removal from the 2032 programme, with the verdict being that they are falling a little short. Several newer sports could come in instead, among them surfing, skateboarding, climbing and cricket."
+    },
+    {
+      "at": "2026-12-16T22:15:26Z",
+      "text": "At the World Darts Championship, 17-year-old Archie Self won his match, while Jonny Clayton was knocked out of the tournament."
+    },
+    {
+      "at": "2026-12-16T22:15:26Z",
+      "text": "A seven-year-old Greek girl has taken a world chess title, and she did it without dropping a single game. Every opponent she faced lost to her, which makes the young Greek's run a striking one."
     }
   ],
   "ufc": {
@@ -516,7 +534,7 @@
     "wr:women's 50m hurdles": "Cornelia Oschkenat, 1231",
     "wr:women's 60m": "?, 1248",
     "wr:women's 60m hurdles": "Devynne Charlton, 1242",
-    "wr:women's 800m": "Jolanda Čeplak, 1255",
+    "wr:women's 800m": "Keely Hodgkinson, 1272",
     "wr:women's amber anning": "?, 1234",
     "wr:women's chrishuna williams": "?, 1295",
     "wr:women's decathlon": "Austra Skujytė, 8358pts",

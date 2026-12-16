@@ -310,6 +310,8 @@ p.sub { margin: 14px 0 2px; font-size: 15px; font-weight: 600; }
 .nflsb tr.note .pl { display: flex; align-items: flex-start; padding-top: 5px; line-height: 1.35; }
 .nflsb tr.note .pl::before { content: "\25C6"; flex: 0 0 16px; box-sizing: border-box; height: 19px; padding-left: 3px; display: flex; align-items: center; font-size: 8px; line-height: 1; color: var(--gold); }
 .nflsb tr.note .pl .t { flex: 1 1 auto; min-width: 0; }
+.nflsb tr.note .pl.ednote { padding-left: 16px; }                     /* queue item 3 (16 Dec 2026): a story sentence under an NBA game, aligned with the players, no diamond */
+.nflsb tr.note .pl.ednote::before { content: none; }
 .nflsb tr.tag td { font-size: 12px; }
 .nbaone.ser td.aw, .nbaone.ser td.hm { font-size: 24px; font-weight: 600; padding-top: 9px; padding-bottom: 6px; }
 .nbaone.ser td.aw.w, .nbaone.ser td.hm.w { color: var(--chalk); font-weight: 800; }

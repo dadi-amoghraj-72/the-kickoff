@@ -1,14 +1,14 @@
 {
   "picks": [
     {
-      "date": "2026-12-16",
-      "fav": "San Antonio Spurs",
-      "game": "San Antonio Spurs at Cleveland Cavaliers",
-      "id": "401910115",
+      "date": "2026-12-17",
+      "fav": "Golden State Warriors",
+      "game": "Golden State Warriors at Indiana Pacers",
+      "id": "401910120",
       "kind": "underdog",
       "path": "basketball/nba",
-      "pick": "Cleveland Cavaliers",
-      "why": "Cleveland (10-15) is the underdog against a much better San Antonio side (21-5), but playing at home gives the Cavaliers their best chance."
+      "pick": "Indiana Pacers",
+      "why": "Indiana is playing at home against a Warriors side that is better on record, and its 10-15 mark is the strongest of the underdogs facing a clear favourite at home."
     }
   ],
   "rivalry": [
@@ -18,6 +18,6 @@
   "season": "2026-27",
   "underdog": [
     2,
-    6
+    7
   ]
 }
