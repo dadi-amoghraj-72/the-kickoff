@@ -20,7 +20,7 @@ from kickoff import render as r
 ET = ZoneInfo("America/New_York")
 HOME_SVG = ('<svg class="home" viewBox="0 0 16 16" width="13" height="13" role="img" aria-label="Home team">'
             '<path fill="currentColor" d="M8 1.2 0.8 7.6h2.1V14h3.6v-3.9h3V14h3.6V7.6h2.1z"/></svg>')
-MY_TEAMS = ("JAX", "PIT")                                          # D's two teams
+MY_TEAMS = ("JAX", "BUF")                                          # the NFL teams D follows (morning.TEAMS: Steelers out, Bills in, D 6 Dec)
 MY_QBS = (("Trevor Lawrence", "JAX"), ("Aaron Rodgers", "PIT"))   # always shown under the top three quarterbacks, with their rank
 BLOWOUT = 24                               # a win by this many points or more is a highlight
 COMEBACK = 14                              # a win after trailing by this many points or more is a highlight
@@ -727,7 +727,7 @@ def key_games(games, ranks=None):
         if lab:
             picks[g["id"]] = (g, lab)
         elif g["away"]["abbr"] in MY_TEAMS or g["home"]["abbr"] in MY_TEAMS:
-            picks[g["id"]] = (g, "Your team")
+            picks[g["id"]] = (g, "Team you follow")
     slates = {}
     for g in todo:
         if not game_label(g):

@@ -264,6 +264,31 @@ def run(source, now, seen=()):
     return html, uids, champ, title
 
 
+def _surname(name):
+    return (name or "").split()[-1].lower() if (name or "").split() else ""
+
+
+def old_players(text, now, seen=()):
+    """(old, new): surnames (lower case) of players whose result an earlier edition's table already showed and who have no new result today,
+    and of players with a result not shown yet.
+    18 Dec 2026: a BBC feed line, 'Luke Humphries and Van Barneveld won their matches... Josh Rock was beaten', retold the 17 Dec table as news."""
+    year_ = season_of((now + timedelta(hours=8)).date())
+    seen = set(seen)
+    old, new = set(), set()
+    for m in schedule(text, year_):
+        if not m["winner"] or m["start"] > now:
+            continue
+        side = old if f"darts:{year_}:{m['no']}" in seen else new
+        side.update(s for s in (_surname(m["p1"]), _surname(m["p2"])) if s)
+    return old - new, new
+
+
+def retells(line, old, new=()):
+    """True when a darts feed line names a player in old and no player with a new result (old_players): a result already told."""
+    named = lambda names: any(re.search(rf"\b{re.escape(s)}\b", line, re.I) for s in names)  # noqa: E731
+    return named(old) and not named(new)
+
+
 def sessions(text, year, now, end):
     """[(start UTC, round label, matches)] for each session starting between now and end, from the schedule (On Today)."""
     games = schedule(text, year)

@@ -98,5 +98,15 @@ check("the final named, ranked as a final", fx and fx[0]["stage"] == "final" and
 now = datetime(2025, 12, 14, 0, 0, tzinfo=U)
 check("the week ahead (watch): first-round sessions are left out", fixtures.darts_sessions(Src(T), now, now + timedelta(days=6), 0, watch=True) == [])
 
+# 18 Dec 2026: a BBC feed line retold the 17 Dec table (matches 1-39 shown before; 40-46 new on the 18 Dec page)
+W27 = (ROOT / "tests/fixtures/darts/2027-18dec.wiki").read_text()
+now = datetime(2026, 12, 17, 22, 15, tzinfo=U)
+old, new = darts.old_players(W27, now, [f"darts:2027:{i}" for i in range(1, 40)])
+check("old players: Humphries, Rock, van Barneveld, Hayter (shown 17 Dec); Bunting is new", {"humphries", "rock", "barneveld", "hayter"} <= old and "bunting" in new and "bunting" not in old, (sorted(old), sorted(new)))
+check("the 18 Dec line about yesterday's results is a retelling",
+      darts.retells("At the World Darts Championship, Luke Humphries and Van Barneveld won their matches, with Barneveld beating Hayter, while Josh Rock was beaten in a surprise.", old, new))
+check("a line about a new result is kept, even if it names an old player too",
+      not darts.retells("Bunting wins scrappy affair to reach round two", old, new) and not darts.retells("Bunting joins Humphries in round two", old, new))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

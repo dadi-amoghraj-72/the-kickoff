@@ -621,20 +621,22 @@ def _g(i, away, home, when, ar="5-5", hr="5-5"):
     return {"id": str(i), "date": _dt.fromisoformat(when).replace(tzinfo=_tz.utc), "week": 15, "status": "scheduled", "ot": False, "neutral": False,
             "broadcast": "", "detail": "", "away": t(away, ar), "home": t(home, hr)}
 KG = [_g(1, "DAL", "DET", "2026-12-11T01:15"),                    # Thursday 8:15pm ET
-      _g(2, "BUF", "NE", "2026-12-13T18:00", "9-3", "8-4"),        # Sunday 1pm ET, a division game
+      _g(2, "PIT", "BAL", "2026-12-13T18:00", "9-3", "8-4"),       # Sunday 1pm ET, a division game
       _g(3, "SF", "ARI", "2026-12-13T18:00", "10-2", "2-10"),      # Sunday 1pm ET, best records but not a division game between playoff teams
       _g(4, "TEN", "JAX", "2026-12-13T18:00", "2-10", "4-8"),      # the Jaguars
       _g(5, "KC", "DEN", "2026-12-13T21:25", "7-5", "8-4"),        # Sunday 4:25pm ET
       _g(6, "LAR", "SEA", "2026-12-13T21:25", "6-6", "6-6"),
       _g(7, "GB", "CHI", "2026-12-14T01:20"),                      # Sunday night
       _g(8, "MIA", "NYJ", "2026-12-15T01:15")]                     # Monday night
-kg = nfl.key_games(KG, {"seeds": {"BUF": 2, "NE": 6, "SF": 1}})
+kg = nfl.key_games(KG, {"seeds": {"PIT": 2, "BAL": 6, "SF": 1}})
 whys = {g["id"]: why for g, why in kg}
 check("Key Games: Thursday, Sunday and Monday night, the Jaguars, one 1pm pick (the division game between two playoff teams, not the best records) and one 4:25 pick (best combined record)",
-      whys == {"1": "Thursday Night Football", "2": "Division game, both in playoff places", "4": "Your team", "5": "Best records of the slate",
+      whys == {"1": "Thursday Night Football", "2": "Division game, both in playoff places", "4": "Team you follow", "5": "Best records of the slate",
                "7": "Sunday Night Football", "8": "Monday Night Football"}, whys)
-kh = nfl.key_games_html(KG, {"seeds": {"BUF": 2, "NE": 6}})
+kh = nfl.key_games_html(KG, {"seeds": {"PIT": 2, "BAL": 6}})
 check("Key Games html: a heading, kickoff in Singapore time (Sunday 1pm ET is Mon 2am SGT), the Jaguars in bold, no YTP", "<h4>Key Games</h4>" in kh and "Mon 2am SGT" in kh and "<strong>Team JAX</strong>" in kh and "YTP" not in kh, kh[:300])
+check("18 Dec: the followed NFL teams are morning.TEAMS' (Jaguars and Bills, not the Steelers), and the label never says 'your'",
+      set(nfl.MY_TEAMS) == {"JAX", "BUF"} and "Your team" not in kh and "Team you follow" in kh, (nfl.MY_TEAMS, kh[:200]))
 check("Monday's line: Sunday and Monday night in one sentence", nfl.still_to_play(KG[6:]) == '<p class="muted">Still to play: Sunday Night Football, Team GB at Team CHI (Mon 9:20am); Monday Night Football, Team MIA at Team NYJ (Tue 9:15am).</p>', nfl.still_to_play(KG[6:]))
 
 check("8 Dec: lower-case play words are plain English too", nfl.plain_play("Reggie Virgil 91 Yd pass from Kedon Slovis") == "Reggie Virgil 91-yard pass from Kedon Slovis"

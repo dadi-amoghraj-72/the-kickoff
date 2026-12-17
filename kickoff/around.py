@@ -483,7 +483,13 @@ def run(now, st, source, client=None):
         story_events = []
     darts_state = st.get("darts") or {}
     darts_stars = []
-    try:                                               # the PDC World Championship: its own tables (kickoff/darts.py); before the majors, so its champion is not also a bare line
+    darts_old = (set(), set())
+    try:                                               # players whose results an earlier edition's darts table showed: a feed line about only them is not news (18 Dec 2026)
+        if darts.in_window((now + timedelta(hours=8)).date()):
+            darts_old = darts.old_players(source.wikitext(darts.TITLE.format(y=darts.season_of((now + timedelta(hours=8)).date()))) or "", now, darts_state.get("seen", []))
+    except Exception:
+        darts_old = (set(), set())
+    try:                                              # the PDC World Championship: its own tables (kickoff/darts.py); before the majors, so its champion is not also a bare line
         d_html, d_uids, d_champ, d_title = darts.run(source, now, darts_state.get("seen", []))
         if d_html:
             blocks["darts"].append(d_html)
@@ -574,6 +580,8 @@ def run(now, st, source, client=None):
             if c["sport"] == "worldcups" and not lead and re.fullmatch(r"[A-Z][a-z]+(?: [a-z]+){0,2}", v.get("named") or ""):
                 lead = v["named"]                                    # 'Alpine skiing' for a 'World Cup slalom': the sport's name only, never a person or a number
             if c["sport"] == "games" and not (lead and OURS.search(f"{c['title']} {c['text']}")):   # a Games line says its sport and is about India or Singapore (D, 2026-11-08)
+                continue
+            if c["sport"] == "darts" and darts.retells(f"{v['summary'] or ''} {c['title']}", *darts_old):   # yesterday's darts table told again (18 Dec 2026)
                 continue
             if c["sport"] == "worldcups" and (not lead or EXCLUDE["worldcups"].search(lead)):   # a World Cups line must be able to say its sport, and it is not a sport with its own section (D, 2026-11-22: rugby's Nations Championship)
                 continue
