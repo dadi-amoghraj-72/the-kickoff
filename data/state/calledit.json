@@ -1,14 +1,14 @@
 {
   "picks": [
     {
-      "date": "2026-12-17",
-      "fav": "Golden State Warriors",
-      "game": "Golden State Warriors at Indiana Pacers",
-      "id": "401910120",
+      "date": "2026-12-18",
+      "fav": "Portland Trail Blazers",
+      "game": "Portland Trail Blazers at Indiana Pacers",
+      "id": "401910130",
       "kind": "underdog",
       "path": "basketball/nba",
       "pick": "Indiana Pacers",
-      "why": "Indiana (10-15) hosts Golden State (14-11), who are clearly better, but playing at home gives the Pacers their best underdog chance on this slate."
+      "why": "Indiana is playing at home, and its 11-15 record is not far below Portland's 15-11, so the home crowd gives the underdog a real chance."
     }
   ],
   "rivalry": [
@@ -17,7 +17,7 @@
   ],
   "season": "2026-27",
   "underdog": [
-    2,
+    3,
     7
   ]
 }

@@ -24445,6 +24445,7 @@
     "espn-1525667|Parvez Hossain Emon|qi32",
     "espn-1525667|Tanzid Hasan|bat100",
     "espn-1525668|Donovan Ferreira|bat100",
+    "espn-1525671|Anrich Nortje|5w",
     "espn-1528703|Mahli Beardman|5w",
     "espn-1528704|Tom Banton|bat100",
     "espn-1528705|Ben Duckett|bat100",
@@ -24631,7 +24632,9 @@
   "status": {
     "espn-1525662": "Bangladesh trail by 57 runs",
     "espn-1525663": "South Africa lead by 403 runs",
+    "espn-1525671": "England won toss & batted",
     "espn-1528711": "Australia lead by 84 runs",
+    "espn-1528712": "New Zealand won toss & batted",
     "espn-1539442": "New Zealand trail by 213 runs",
     "espn-1539443": "India require 268 runs",
     "espn-1543896": "SA Women trail by 22 runs",
@@ -24644,7 +24647,9 @@
   "test_done": {
     "espn-1525662": 4,
     "espn-1525663": 3,
+    "espn-1525671": 0,
     "espn-1528711": 3,
+    "espn-1528712": 0,
     "espn-1539442": 3,
     "espn-1539443": 4,
     "espn-1543896": 4,
@@ -24729,6 +24734,32 @@
         "wkts": 10
       }
     ],
+    "espn-1525671": [
+      {
+        "bat": {
+          "Asa Tribe": 56,
+          "Ben Duckett": 94,
+          "Dan Lawrence": 23,
+          "Emilio Gay": 84,
+          "Gus Atkinson": 1,
+          "Harry Brook": 0,
+          "Joe Root": 19,
+          "Jofra Archer": 10,
+          "Jordan Cox": 25,
+          "Ollie Robinson": 23,
+          "Sonny Baker": 1
+        },
+        "bowl": {
+          "Anrich Nortje": 6,
+          "Kagiso Rabada": 0,
+          "Marco Jansen": 0,
+          "Simon Harmer": 3,
+          "Wiaan Mulder": 0
+        },
+        "runs": 342,
+        "wkts": 9
+      }
+    ],
     "espn-1528711": [
       {
         "bat": {
@@ -24802,6 +24833,28 @@
         },
         "runs": 307,
         "wkts": 6
+      }
+    ],
+    "espn-1528712": [
+      {
+        "bat": {
+          "Daryl Mitchell": 24,
+          "Devon Conway": 61,
+          "Henry Nicholls": 12,
+          "Rachin Ravindra": 49,
+          "Tom Blundell": 2,
+          "Tom Latham": 82
+        },
+        "bowl": {
+          "Cameron Green": 0,
+          "Matt Renshaw": 0,
+          "Michael Neser": 0,
+          "Mitchell Starc": 2,
+          "Mitchell Swepson": 1,
+          "Scott Boland": 1
+        },
+        "runs": 240,
+        "wkts": 4
       }
     ],
     "espn-1539442": [
@@ -25065,7 +25118,9 @@
   "test_sig": {
     "espn-1525662": "[{'inning': 'Bangladesh Inning 1', 'r': 400, 'w': 10, 'o': 101.2}, {'inning': 'South Africa Inning 1', 'r': 557, 'w': 10, 'o': 124.1}, {'inning': 'Bangladesh Inning 2', 'r': 168, 'w': 10, 'o': 55.3}, {'inning': 'South Africa Inning 2', 'r': 12, 'w': 1, 'o': 1.3}]",
     "espn-1525663": "[{'inning': 'Bangladesh Inning 1', 'r': 91, 'w': 10, 'o': 33.3}, {'inning': 'South Africa Inning 1', 'r': 494, 'w': 7, 'o': 115.0}, {'inning': 'Bangladesh Inning 2', 'r': 184, 'w': 10, 'o': 49.4}]",
+    "espn-1525671": "[{'inning': 'England Inning 1', 'r': 342, 'w': 9, 'o': 87.0}]",
     "espn-1528711": "[{'inning': 'Australia Inning 1', 'r': 379, 'w': 10, 'o': 112.5}, {'inning': 'New Zealand Inning 1', 'r': 480, 'w': 10, 'o': 168.2}, {'inning': 'Australia Inning 2', 'r': 307, 'w': 6, 'o': 135.1}]",
+    "espn-1528712": "[{'inning': 'New Zealand Inning 1', 'r': 240, 'w': 4, 'o': 86.0}]",
     "espn-1539442": "[{'inning': 'New Zealand Inning 1', 'r': 368, 'w': 10, 'o': 121.0}, {'inning': 'India Inning 1', 'r': 720, 'w': 9, 'o': 166.0}, {'inning': 'New Zealand Inning 2', 'r': 239, 'w': 5, 'o': 120.0}]",
     "espn-1539443": "[{'inning': 'New Zealand Inning 1', 'r': 356, 'w': 10, 'o': 116.3}, {'inning': 'India Inning 1', 'r': 246, 'w': 10, 'o': 86.1}, {'inning': 'New Zealand Inning 2', 'r': 307, 'w': 5, 'o': 75.0}, {'inning': 'India Inning 2', 'r': 150, 'w': 1, 'o': 65.4}]",
     "espn-1543896": "[{'inning': 'South Africa Women Inning 1', 'r': 276, 'w': 10, 'o': 98.5}, {'inning': 'India Women Inning 1', 'r': 457, 'w': 10, 'o': 117.0}, {'inning': 'South Africa Women Inning 2', 'r': 358, 'w': 6, 'o': 142.0}, {'inning': 'India Women Inning 2', 'r': 103, 'w': 6, 'o': 27.3}]",

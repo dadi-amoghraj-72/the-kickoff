@@ -65,7 +65,14 @@
       "darts:2027:36",
       "darts:2027:37",
       "darts:2027:38",
-      "darts:2027:39"
+      "darts:2027:39",
+      "darts:2027:40",
+      "darts:2027:41",
+      "darts:2027:42",
+      "darts:2027:43",
+      "darts:2027:44",
+      "darts:2027:45",
+      "darts:2027:46"
     ]
   },
   "events": {
@@ -206,12 +213,16 @@
     "https://www.bbc.co.uk/sport/cycling/articles/c9p8302m3y27o?at_medium=RSS&at_campaign=rss",
     "https://www.straitstimes.com/sport/brilliant-beau-greaves-becomes-second-woman-to-win-a-match-at-the-world-darts-championship",
     "https://www.thehindu.com/sport/one-lift-each-one-gold-bellana-bhargavis-khelo-india-youth-games-win/article71813679.ece",
-    "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBCVUdpM2NZMnE5V2U2NzdrRWN6dDBxMWNrb1NrVXRhS3lUUERuSHRaU3RVRjVONUc4VGd2X0c4SURGeC1vT1NOUVk5YVVYVjN4N3B5Qm5Zazl1VjAxNHpxeU44cDE?oc=5"
+    "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBCVUdpM2NZMnE5V2U2NzdrRWN6dDBxMWNrb1NrVXRhS3lUUERuSHRaU3RVRjVONUc4VGd2X0c4SURGeC1vT1NOUVk5YVVYVjN4N3B5Qm5Zazl1VjAxNHpxeU44cDE?oc=5",
+    "https://www.bbc.co.uk/sport/darts/articles/ckpdwwj6jqy3o?at_medium=RSS&at_campaign=rss",
+    "https://www.straitstimes.com/sport/alpine-skiing-age-defying-paris-storms-to-record-breaking-val-gardena-victory",
+    "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4wZzBJSlY1MTlYeENRcS1RRElBR3dXejNBejdKOE9ldC1iYVVOaEM1LXdZOWJLR2EwYjRPdHpjcWJ0MjJTRE1xSUtMdFN3VG11ZlBJZVEzZ3BfQWlHUEpDczZub3k?oc=5"
   ],
   "stories": {
     "https://en.chessbase.com/post/gukesh-interview-post-wch-2026": "2026-12-12T22:15:26Z",
     "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbm1FS21lYTNicDU1NXViSEhIdXpwUnpac2pqczZDN3B6TTVtOWhDcWFUWE5VeldjODJub01lXzdWT0NuUzlmbUJ5LTBVcm85MEttSG01aU5WQ3hEa2hrTDVWZXJ3WFUwMWlvU3k3Yk9HSV9Benc1SFlJM01USUJlRmg2c0lGbm9B?oc=5": "2026-12-11T22:55:29Z",
     "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNFdtRGRHMW9URS0tRHNOdmVWLUJSdW1UZS13amlNVXdzRWxyZk0wdlBfYXdybE1oMkl5cV8taDdRMnFhNk5PaHJIUUxqMWpfTHN2aGlSZ1hEUHFyRmhvZi1GdjhfeWlaVmM3aU9OUjlwNlFlWE1LY2gxV0I5cnp0M0ljNHptOTN4TXRLLXJleGhtaUpDRWJ0dGJuMjQ?oc=5": "2026-12-16T22:36:59Z",
+    "https://timesofindia.indiatimes.com/sports/football/top-stories/police-called-to-bayern-munichs-training-ground-after-masked-man-climbs-floodlight/articleshow/136829701.cms": "2026-12-17T22:15:28Z",
     "https://www.straitstimes.com/sport/falling-a-little-short-golf-hockey-equestrianism-water-polo-face-cut-from-olympics-in-2032": "2026-12-15T22:46:29Z",
     "https://www.straitstimes.com/sport/football/italys-euro-2020-winner-acerbi-retires-at-38": "2026-12-14T22:15:31Z",
     "https://www.thehindu.com/sport/sindarov-the-new-monarch-on-the-chess-throne/article71801495.ece": "2026-12-10T22:55:36Z"
@@ -260,6 +271,22 @@
     {
       "at": "2026-12-16T22:36:59Z",
       "text": "Rory McIlroy is stepping into course design, teaming up with Gil Hanse to help create the venue for the 2031 Ryder Cup in Spain. The golfer who has starred in the event will now shape the ground it is played on."
+    },
+    {
+      "at": "2026-12-17T22:15:28Z",
+      "text": "Bunting wins scrappy affair to reach round two"
+    },
+    {
+      "at": "2026-12-17T22:15:28Z",
+      "text": "Italy's Dominik Paris won the men's World Cup downhill at Val Gardena, becoming the oldest man ever to win a World Cup race."
+    },
+    {
+      "at": "2026-12-17T22:15:28Z",
+      "text": "At the World Darts Championship, Luke Humphries and Van Barneveld won their matches, with Barneveld beating Hayter, while Josh Rock was beaten in a surprise."
+    },
+    {
+      "at": "2026-12-17T22:15:28Z",
+      "text": "A masked man scaled a floodlight at Bayern Munich's practice site, and police were summoned. Reporter Torben Hoffmann said he was determined to talk with Joshua Kimmich. Kimmich and coach Vincent Kompany both tried to coax him down."
     }
   ],
   "ufc": {
