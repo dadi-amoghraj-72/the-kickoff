@@ -2,13 +2,17 @@
   "budget": {
     "budget": 10.0,
     "mode": "normal",
-    "pct": 0.517,
-    "spent": 5.1733
+    "pct": 0.537,
+    "spent": 5.3736
   },
-  "built": "2026-12-17T22:15:28Z",
+  "built": "2026-12-17T22:39:38Z",
   "claude": "normal",
   "date": "2026-12-18",
   "failed": [],
-  "problems": [],
-  "warnings": []
+  "problems": [
+    "top-30 ranking: SourceError"
+  ],
+  "warnings": [
+    "Missing today: top-30 ranking: SourceError"
+  ]
 }
