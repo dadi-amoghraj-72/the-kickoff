@@ -101,8 +101,8 @@
   },
   "295": {
     "news_added": "2026-12-14T21:30:06.231567Z",
-    "reported": true,
-    "status": "i"
+    "reported": false,
+    "status": "d"
   },
   "350": {
     "news_added": null,
