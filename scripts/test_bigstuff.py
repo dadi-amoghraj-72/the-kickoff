@@ -286,6 +286,22 @@ _pole6 = events.f1_pole([("Abu Dhabi Grand Prix", "Isack Hadjar", "Red Bull", "1
 check("a pole goes from Key Overnight Scores once its race is run, and stays before (6 Dec: the editor may no longer drop it)",
       "On pole" not in bigstuff.build(_pole6 + [_race])["html"] and "On pole" in bigstuff.build(_pole6)["html"])
 
+# ---- Queue 2 (18 Dec 2026): Key Overnight Scores on light days
+_cav = {**_ng(139, 89), "away": {"abbr": "MIA", "name": "Miami Heat", "score": 139}, "home": {"abbr": "CLE", "name": "Cleveland Cavaliers", "score": 89}}
+_ev = events.nba([_cav], {"LAL", "SAS", "PHI"}, 5, key_teams=_k, followed={"LAL", "PHI", "CLE", "SAS", "BOS"})
+check("12 Dec: the Cavaliers' 139-89 loss at the Heat (a followed team) is a candidate, marked followed, and makes the list", len(_ev) == 1 and _ev[0].get("followed") and [x["text"] for x in bigstuff.select(_ev, 5)] == [_ev[0]["text"]], _ev)
+check("a followed team's game without one: the old rule stands (Clippers at Heat still out)", events.nba([_ng(95, 110)], set(), 4, key_teams=_k, followed={"CLE"}) == [])
+_vil = st("football", 7.5, "Champions League: Villarreal 4–2 Sabah", stage="top", plain=True)
+_mu = st("football", 7.0, "Champions League: Manchester United 1–1 RB Leipzig", stage="top")
+_cel = st("nba", 1.4, "NBA: Boston Celtics 110–104 Atlanta Hawks", followed=True)
+_fill = [st("nfl", 9, "nfl a"), st("cricket", 8.5, "cricket b"), st("football", 8, "football c"), st("nba", 7.8, "nba d")]
+_wed = [x["text"] for x in bigstuff.select(_fill + [_vil, _mu, _cel], WED)]
+check("9 and 10 Dec, a Wednesday: Man Utd 1-1 Leipzig (a listed club) and Celtics at Hawks (followed) come before a plain Champions League game",
+      _wed.index(_mu["text"]) < 5 and _vil["text"] not in _wed and len(_wed) == 5, _wed)
+_mon = [x["text"] for x in bigstuff.select(_fill + [_vil, _mu, _cel], MON)]
+check("on a heavy Monday nothing changes: the plain game ranks by score and a low followed game stays out", _vil["text"] in _mon and _cel["text"] not in _mon, _mon)
+check("followed NFL teams are the Jaguars and Bills (events.MY_NFL, 18 Dec)", events.MY_NFL == {"JAX", "BUF"})
+
 check("a job move is a Move, not Biggest News (16 Dec: Verstappen's engineer to start as McLaren chief)", bool(bigstuff.MOVES.search("Max Verstappen's long-time engineer to start as McLaren chief on July 1, 2027")) and bool(bigstuff.MOVES.search("Ferrari appointed a new team principal")) and not bigstuff.MOVES.search("Lionel Messi has become the first three-time MLS MVP"))
 
 print(f"\n{sum(results)} of {len(results)} passed")

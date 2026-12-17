@@ -13,7 +13,7 @@ from kickoff import tennis as tennis_mod
 DASH = "–"
 ARSENAL_IDS = {"359", "19973"}                      # Arsenal and Arsenal Women (ESPN team ids)
 MY_FOOTBALL = ARSENAL_IDS
-MY_NFL = {"JAX", "PIT"}                             # the Jaguars (Trevor Lawrence) and the Steelers (Aaron Rodgers)
+MY_NFL = {"JAX", "BUF"}                             # the NFL teams D follows (Steelers out, Bills in: D, 6 Dec 2026)
 LAD = "19"                                           # the Dodgers' ESPN team id: D's team in the MLB postseason only
 KOHLI = re.compile(r"\bkohli\b", re.I)
 MINE_CRICKET = re.compile(r"^(india|sunrisers hyderabad|royal challengers (bangalore|bengaluru))$", re.I)    # India men, Sunrisers, Royal Challengers (Kohli's team)
@@ -149,6 +149,8 @@ def football(comps, weekday, ranks=None):
             if all(clubs.is_listed(i) for i in ids):
                 sc += importance.BIG_MEETING
             e = story("football", label, text, round(sc, 2), mine, stage)
+            if stage == "top" and not cares and comp in ("Champions League", "UEFA Champions League"):
+                e["plain"] = True                               # a Champions League league-phase game with no listed club: below a followed team or a listed club on a light day (queue 2, 18 Dec 2026)
             if "359" in ids:
                 e["first"] = 1                                  # Arsenal first, Arsenal Women right after (D, 2026-11-09)
             elif mine:
@@ -164,10 +166,11 @@ def football_perf(comp, performers_list):
 
 # ---- NBA ---------------------------------------------------------------------------------------
 
-def nba(games, mine_teams, weekday, key_teams=None):
+def nba(games, mine_teams, weekday, key_teams=None, followed=()):
     """games: nba.parse_game dicts (final ones are used). mine_teams: codes of the teams with a tracked player on them. Every playoff and play-in game counts.
     key_teams: when given, a plain regular-season game (not an NBA Cup game) is a story only when one of these teams played (D, 2026-11-30: the Lakers, Spurs,
-    76ers and each conference's leader; every playoff, play-in and NBA Cup game still counts)."""
+    76ers and each conference's leader; every playoff, play-in and NBA Cup game still counts). followed: the teams D follows; their games are always
+    candidates and are marked "followed" (on a light day they clear the bar: bigstuff.select; 12 Dec 2026: the Cavaliers' 139-89 loss was left out)."""
     out = []
     for g in games:
         if g["status"] != "final":
@@ -184,7 +187,7 @@ def nba(games, mine_teams, weekday, key_teams=None):
             stage = "final"
         else:
             stage = "regular"
-        if key_teams is not None and stage == "regular" and not g.get("cup") and not ({a["abbr"], h["abbr"]} & set(key_teams)):
+        if key_teams is not None and stage == "regular" and not g.get("cup") and not ({a["abbr"], h["abbr"]} & (set(key_teams) | set(followed))):
             continue
         mine = a["abbr"] in mine_teams or h["abbr"] in mine_teams
         text = f"NBA: {win['name']} {win['score']}{DASH}{lose['score']} {lose['name']}" + (" (OT)" if g.get("ot") else "")
@@ -193,7 +196,8 @@ def nba(games, mine_teams, weekday, key_teams=None):
         wow = margin >= 35
         bonus = (0.5 if g.get("ot") else 0) + (0.05 * max(margin - 20, 0))
         drama = bool(g.get("clutch")) or (bool(g.get("ot")) and margin <= 3) or margin <= 1             # a game-winner in the last seconds, a close overtime, a one-point game
-        out.append(story("nba", "NBA", text, importance.story_score("nba", stage, mine, margin_bonus=bonus, wow=wow, weekday=weekday, drama=drama), mine, stage))
+        out.append(story("nba", "NBA", text, importance.story_score("nba", stage, mine, margin_bonus=bonus, wow=wow, weekday=weekday, drama=drama), mine, stage,
+                         **({"followed": True} if {a["abbr"], h["abbr"]} & set(followed) else {})))
     return out
 
 

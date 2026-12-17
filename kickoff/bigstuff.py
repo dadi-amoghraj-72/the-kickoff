@@ -50,8 +50,12 @@ def select(stories, weekday):
     """The stories that make the list, best first. Arsenal's result ("first") leads; the cap depends on the weekday; a sport is limited to PER_SPORT lines unless the
     story is D's team's or a final (those are never squeezed out); a story under MIN_SCORE is dropped (a quiet morning has fewer lines)."""
     cap = importance.CAP.get(weekday, 5)
-    ranked = sorted((s for s in stories if s.get("kind", "result") == "result" and (s["score"] >= importance.MIN_SCORE or s.get("primetime")) and not s.get("promote")),   # F1 and tennis have Major Events
-                    key=lambda s: (s.get("first") or 9, -s["score"], s["text"]))       # Arsenal (1), then Arsenal Women (2), then by score
+    light = not importance.heavy(weekday)
+    # Queue 2 (18 Dec 2026): on a light day a followed team's game clears the bar, and a plain Champions League game (no listed club) comes after the rest
+    # (9 Dec: Villarreal 4-2 Sabah over Man Utd 1-1 Leipzig; 10 Dec: Lens v Bodø/Glimt over Celtics at Hawks)
+    ranked = sorted((s for s in stories if s.get("kind", "result") == "result" and (s["score"] >= importance.MIN_SCORE or s.get("primetime") or (light and s.get("followed")))
+                     and not s.get("promote")),   # F1 and tennis have Major Events
+                    key=lambda s: (s.get("first") or 9, bool(light and s.get("plain")), -s["score"], s["text"]))       # Arsenal (1), then Arsenal Women (2), then by score
     per, out = {}, []
     for s in ranked:
         n = per.get(s["sport"], 0)

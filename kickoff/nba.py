@@ -887,7 +887,7 @@ def run(now, day, st, source):
         nights = [(f"{p['name']} ({p['team']}): {line(p)}", w + (MINE_STAR if p["team"] in mine_teams else 0), big_night(p), p["team"] in mine_teams)      # D, 2026-11-22: James Harden (CLE) is D's player and leads a 51-point night
                   for i, (w, p) in enumerate(ranked) if i < 3 or big_night(p)]
         key = set(KEY) | {t for seeds_ in (keep.get("seeds") or {}).values() for t, n in seeds_.items() if n == 1}
-        story_events = events.nba(new, set(KEY), day.weekday(), key_teams=key) + events.nba_perf(nights)
+        story_events = events.nba(new, set(KEY), day.weekday(), key_teams=key, followed=set(FIRST)) + events.nba_perf(nights)
     except Exception:
         story_events = []
     return {"html": html, "state": keep, "stats": stats, "events": story_events, "young_in": {"nba": flat}}
