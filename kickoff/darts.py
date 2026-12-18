@@ -49,6 +49,13 @@ def _strip(cell):
 def _name(cell):
     """('Michael Smith', 91.19, True) from "'''[[Michael Smith (darts player)|Michael Smith]]''' 91.19" (bold: the winner)."""
     won = "'''" in cell
+    pf = re.search(r"\{\{\s*PDCFlag\s*\|([^{}]*)\}\}", cell, re.I)
+    if pf:                                             # 19 Dec 2026: the page moved to {{PDCFlag|Henry Coates|avg=99.17|b=1}} (b=1: the winner); the table had no names
+        parts = [p.strip() for p in re.sub(r"\[\[(?:[^\]|]+\|)?([^\]]+)\]\]", r"\1", pf.group(1)).split("|")]
+        kv = dict(p.split("=", 1) for p in parts if "=" in p)
+        nm = re.sub(r"\s*\((?:darts player)[^)]*\)$", "", next((p for p in parts if p and "=" not in p), ""))
+        avg = (kv.get("avg") or "").strip()
+        return nm, (float(avg) if re.fullmatch(r"\d{2,3}(?:\.\d{1,2})?", avg) else None), won or (kv.get("b") or "").strip() == "1"
     text = re.sub(r"\{\{[^{}]*\}\}", "", cell)
     m = re.search(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", text)
     nm = (m.group(2) or m.group(1)).strip() if m else re.sub(r"'''|\d+\.\d+", "", text).strip()

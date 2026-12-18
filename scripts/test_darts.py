@@ -108,5 +108,22 @@ check("the 18 Dec line about yesterday's results is a retelling",
 check("a line about a new result is kept, even if it names an old player too",
       not darts.retells("Bunting wins scrappy affair to reach round two", old, new) and not darts.retells("Bunting joins Humphries in round two", old, new))
 
+# 19 Dec 2026: the page moved to {{PDCFlag|Name|avg=..|b=1}} cells and the table printed scores with no names or averages
+_PF = "\n".join([
+    "{{hidden begin|title=Friday, 18 December 2026}}",
+    '{| class="wikitable"',
+    "|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''",
+    "|-",
+    "| '''51''' || rowspan=\"2\" | 1 || {{PDCFlag|Peter Wright|avg=89.00}} || {{dart score|1|3}} || {{PDCFlag|Henry Coates|avg=99.17|b=1}} || {{dart score|1|3}} || {{dart score|1|3}} || {{dart score|3|1}} || {{dart score|0|3}} || {{n/a}}",
+    "|-",
+    "| '''41''' || {{PDCFlag|Mensur Suljović|avg= 88.20|b=1}} || {{dart score|3|0}} || {{PDCFlag|Stef Kosters |avg=81.74|flag=NED}} || {{dart score|3|1}} || {{dart score|3|0}} || {{dart score|3|0}} || colspan=2{{n/a}}",
+    "|}",
+    "{{hidden end}}"])
+_pf = darts.schedule(_PF, 2027)
+check("PDCFlag cells: names, averages and the winner are read (Coates beat Wright 3-1, 99.17)",
+      [(m["p1"], m["p2"], m["avg1"], m["avg2"], m["winner"]) for m in _pf] == [("Peter Wright", "Henry Coates", 89.0, 99.17, 2), ("Mensur Suljović", "Stef Kosters", 88.2, 81.74, 1)], _pf)
+_ph = darts.round_table("1", _pf, {}, 2)
+check("PDCFlag cells: the table shows the names", "H. Coates" in _ph and "P. Wright" in _ph and '<td class="dt-pl"></td>' not in _ph, _ph[:400])
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
