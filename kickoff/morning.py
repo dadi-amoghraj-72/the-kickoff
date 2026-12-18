@@ -372,7 +372,12 @@ def check_piece(obj, facts, ctx):
     bad += editor_.surname_only(text, json.dumps(facts, ensure_ascii=False), set(ctx.get("clubs") or ()))   # the facts, never a retry's own refusal text
     if JUNK.search(text):
         bad.append("stray markup or brackets in the text: plain words only")
+    if CODE.search(text):                                       # 19 Dec 2026: "for NZ-W against BAN-W" in Stat Of The Night
+        bad.append(f'"{CODE.search(text).group(0)}" is a feed code: write the team\'s name (New Zealand, Bangladesh)')
     return bad
+
+
+CODE = re.compile(r"\b[A-Z]{2,4}-W\b")
 
 
 JUNK = re.compile(r"</?\w+\s*/?>|[{}\[\]]|\bplaceholder\b|\bundefined\b|\bNone\b(?! of\b)")       # 6 Dec dry runs: a stray '}' and '</br>' reached the page; 11 Dec: 'None of the teams you follow played' is English

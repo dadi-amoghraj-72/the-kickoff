@@ -50,9 +50,13 @@ check("the plain stat: the first Star with a figure, never short-course swimming
 check("the plain Watch Tonight: the day's first line", "Los Angeles Lakers at Oklahoma City Thunder" in morning.watch_plain(morning.today_items(content["on-today"]["html"])))
 check("a trailing bracket or tag is cleaned off, not refused", morning.tidy("Arsenal drew 1–1.</br>") == "Arsenal drew 1–1." and morning.tidy("He scored 35 points.}") == "He scored 35 points.")
 check("markup inside a reply is refused (trailing junk is cleaned off first)", morning.check_piece({"opening": "Arsenal drew {score} 1–1.", "wry": ""}, {"x": "Arsenal drew 1–1"}, {"piece": "opening"}) != [])
+_cf = {"x": "Georgia Plimmer (NZ-W): 112* (127), 12x4 v BAN-W; New Zealand W v Bangladesh W"}
+check("19 Dec: a feed code such as NZ-W in a Morning piece is refused; the team's name is fine",
+      any("feed code" in p for p in morning.check_piece({"big": "112", "unit": "runs", "line": "Georgia Plimmer made 112 not out for NZ-W against BAN-W."}, _cf, {"piece": "stat"}))
+      and not any("feed code" in p for p in morning.check_piece({"big": "112", "unit": "runs", "line": "Georgia Plimmer made 112 not out for New Zealand against Bangladesh."}, _cf, {"piece": "stat"})))
 
 # the gate
-good = {"sections": [{"id": "the-morning", "html": '<p class="lede">Arsenal drew 1–1 at Tottenham Hotspur last night.</p><p class="sotn">308 yards</p>'},
+good ={"sections": [{"id": "the-morning", "html": '<p class="lede">Arsenal drew 1–1 at Tottenham Hotspur last night.</p><p class="sotn">308 yards</p>'},
                      {"id": "big-stuff", "html": "<h3>Stars Of The Night</h3><ul><li>Brock Purdy (SF): 308 passing yards</li></ul>"},
                      {"id": "on-today", "html": '<div class="callout">Watch Tonight</div><ul><li>8am NBA: Los Angeles Lakers at Oklahoma City Thunder</li></ul>'}]}
 check("the gate: a good edition says nothing", gate.check(good) == [], gate.check(good))

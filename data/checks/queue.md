@@ -15,6 +15,9 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 11. **Games still live at 6:15** (14 Dec: three NBA games "In progress", and the opening said "Celtics lead Nets 101–92 in the fourth quarter", stale by the time D reads). Since the build moved to 6:15, more games are live. The opening skips live scores (it may say "were playing at 6am"); Yesterday's Games keeps them. (Watch Tonight no longer picks a game under way: fixed 14 Dec.)
 
 ## Waiting for D
+- (19 Dec) **"Pollard" by surname in the opening**, from a headline with no full name. Should the opening name a person only when the facts give the full name (else leave them out)?
+- (19 Dec) **The underdog reason was muddled** ("Cleveland is the underdog but has the better chance here"). Limit it to the two records and who is at home?
+- (19 Dec) **A darts news line was padded** ("…, a result reported among the tournament's latest match outcomes"). Keep the plain headline when a rewrite adds no fact?
 - (18 Dec) **Rodgers is still an always-listed quarterback** (nfl.MY_QBS: Trevor Lawrence and Aaron Rodgers). The Steelers went out on 6 Dec; keep Rodgers as a player you follow, or swap him for Josh Allen?
 - (18 Dec) **The footer says "all sources answered" when one failed** (today: the top-30 ranking, SourceError). Same as the 12 Dec item below; it happened again.
 - (17 Dec) **A rebuild loses fresh news the held build had.** The 6:15 page had Arsenal Women appointing Nick Cushing (BBC). The BBC feed dropped the item before the 6:36 rebuild, so your paper did not have it. Keep the held build's news items in a rebuild, or have the check compare the two pages' news before sending?
