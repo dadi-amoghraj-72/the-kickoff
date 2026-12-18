@@ -1,14 +1,14 @@
 {
   "picks": [
     {
-      "date": "2026-12-18",
-      "fav": "Portland Trail Blazers",
-      "game": "Portland Trail Blazers at Indiana Pacers",
-      "id": "401910130",
+      "date": "2026-12-19",
+      "fav": "Detroit Pistons",
+      "game": "Cleveland Cavaliers at Detroit Pistons",
+      "id": "401910138",
       "kind": "underdog",
       "path": "basketball/nba",
-      "pick": "Indiana Pacers",
-      "why": "Indiana is playing at home, and Portland's 15-11 record is only a modest edge over Indiana's 11-15, so the Pacers have the best real shot."
+      "pick": "Cleveland Cavaliers",
+      "why": "Cleveland (11-16) is the underdog at Detroit (15-11), but the Cavaliers are the road team with the best record among the underdogs facing a clearly stronger side, so they have a real shot."
     }
   ],
   "rivalry": [
@@ -18,6 +18,6 @@
   "season": "2026-27",
   "underdog": [
     3,
-    7
+    8
   ]
 }

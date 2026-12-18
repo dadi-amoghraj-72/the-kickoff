@@ -97,6 +97,30 @@
         "Kane",
         "Who"
       ]
+    },
+    {
+      "at": "2026-12-18T22:15:28.057523+00:00",
+      "club": "Arsenal",
+      "kind": "manager_appointed",
+      "names": [
+        "Cushing",
+        "Nick",
+        "Super",
+        "Women"
+      ]
+    },
+    {
+      "at": "2026-12-18T22:15:28.057523+00:00",
+      "club": "Arsenal",
+      "kind": "manager_appointed",
+      "names": [
+        "Cushing",
+        "Denver",
+        "Garry",
+        "Nick",
+        "Summit",
+        "Tom"
+      ]
     }
   ]
 }

@@ -73,7 +73,15 @@
       "darts:2027:44",
       "darts:2027:45",
       "darts:2027:46",
-      "darts:2027:47"
+      "darts:2027:47",
+      "darts:2027:48",
+      "darts:2027:49",
+      "darts:2027:50",
+      "darts:2027:51",
+      "darts:2027:52",
+      "darts:2027:53",
+      "darts:2027:54",
+      "darts:2027:55"
     ]
   },
   "events": {
@@ -216,7 +224,8 @@
     "https://www.thehindu.com/sport/one-lift-each-one-gold-bellana-bhargavis-khelo-india-youth-games-win/article71813679.ece",
     "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBCVUdpM2NZMnE5V2U2NzdrRWN6dDBxMWNrb1NrVXRhS3lUUERuSHRaU3RVRjVONUc4VGd2X0c4SURGeC1vT1NOUVk5YVVYVjN4N3B5Qm5Zazl1VjAxNHpxeU44cDE?oc=5",
     "https://www.theguardian.com/sport/2026/dec/17/stephen-bunting-relieved-win-motomu-sakai-gerwyn-price-pdc-world-darts",
-    "https://www.straitstimes.com/sport/alpine-skiing-age-defying-paris-storms-to-record-breaking-val-gardena-victory"
+    "https://www.straitstimes.com/sport/alpine-skiing-age-defying-paris-storms-to-record-breaking-val-gardena-victory",
+    "https://www.bbc.co.uk/sport/darts/articles/crz6q6xyge6yo?at_medium=RSS&at_campaign=rss"
   ],
   "stories": {
     "https://en.chessbase.com/post/gukesh-interview-post-wch-2026": "2026-12-12T22:15:26Z",
@@ -225,13 +234,9 @@
     "https://timesofindia.indiatimes.com/sports/football/top-stories/police-called-to-bayern-munichs-training-ground-after-masked-man-climbs-floodlight/articleshow/136829701.cms": "2026-12-17T22:39:38Z",
     "https://www.straitstimes.com/sport/falling-a-little-short-golf-hockey-equestrianism-water-polo-face-cut-from-olympics-in-2032": "2026-12-15T22:46:29Z",
     "https://www.straitstimes.com/sport/football/italys-euro-2020-winner-acerbi-retires-at-38": "2026-12-14T22:15:31Z",
-    "https://www.thehindu.com/sport/sindarov-the-new-monarch-on-the-chess-throne/article71801495.ece": "2026-12-10T22:55:36Z"
+    "https://www.theguardian.com/sport/2026/dec/18/peter-wright-rising-star-henry-coates-michael-van-gerwen-fallon-sherrock": "2026-12-18T22:15:28Z"
   },
   "told": [
-    {
-      "at": "2026-12-10T22:55:36Z",
-      "text": "Javokhir Sindarov beat Gukesh Dommaraju in the world chess championship match, taking the title away from the reigning champion."
-    },
     {
       "at": "2026-12-11T22:55:29Z",
       "text": "Luke Littler began his defence of the PDC World Championship title by beating Christian Kist 3-0 in the opening match he played."
@@ -283,6 +288,14 @@
     {
       "at": "2026-12-17T22:39:38Z",
       "text": "Police called to Bayern Munich's training ground after masked man climbs floodlight"
+    },
+    {
+      "at": "2026-12-18T22:15:28Z",
+      "text": "Debutant Coates, 20, beats two-time winner Wright"
+    },
+    {
+      "at": "2026-12-18T22:15:28Z",
+      "text": "Peter Wright dumped out of PDC world darts by rising star Henry Coates"
     }
   ],
   "ufc": {
