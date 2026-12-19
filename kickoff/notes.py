@@ -344,6 +344,16 @@ def surname_alone(note, f):
             continue
         if re.search(rf"(?<![\w-]){re.escape(last)}(?![\w-])", note):
             out.append(f'"{last}" alone: write the full name, {full}')
+    # 20 Dec 2026: "Moreira hit a post", a player who neither scored nor was sent off; the match report names him in full (Diego Moreira).
+    from kickoff import editor                                  # here, not at the top: editor imports notes
+    report = (f.get("report") or {}) if isinstance(f.get("report"), dict) else {}
+    src = " ".join([report.get("headline") or "", report.get("text") or ""] + list(f.get("key_events") or []))
+    clubs = {w for t in (f.get("home"), f.get("away")) if t for w in t.split()}
+    done = {p.split('"')[1] for p in out}
+    for p in editor.surname_only(note, src, clubs):
+        w = p.split('"')[1]
+        if w not in done and not re.search(rf"[A-ZÀ-Þ][\w'’.-]+ {re.escape(w)}(?![\w-])", note):   # 'Cody Gakpo' is named in full, whatever the report calls him
+            out.append(p)
     return out
 
 

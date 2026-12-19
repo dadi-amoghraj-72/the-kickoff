@@ -104,6 +104,12 @@ check("plain note: goals grouped by team, home first, a player's goals together 
 check("a scorer by surname alone is refused when the facts give the full name (17 Dec: 'Russo's hat trick')",
       any("Russo" in p and "alone" in p for p in notes.check_note("Russo's hat trick led Arsenal to a 6-1 win.", _ia))
       and not any("alone" in p for p in notes.check_note("Alessia Russo scored three as Arsenal won 6-1. Russo also hit the post.", _ia)))
+_mc = {"home": "AC Milan", "away": "Como", "final_score": "1-1", "goals": [{"minute": "40'", "scorer": "Christian Pulisic", "for": "AC Milan", "type": "goal"}],
+       "red_cards": [], "report": {"headline": "Milan held to draw", "text": "Diego Moreira hit the post in stoppage time for AC Milan."}, "key_events": []}
+check("a player who did not score, named by surname alone, is refused when the report names him in full (20 Dec: 'Moreira hit a post')",
+      any("Moreira" in p and "alone" in p for p in notes.check_note("Moreira hit a post in stoppage time.", _mc))
+      and not any("alone" in p for p in notes.check_note("Diego Moreira hit a post in stoppage time.", _mc))
+      and not any("alone" in p for p in notes.check_note("AC Milan drew 1-1 with Como.", _mc)))
 
 # ---- Talking to Claude (fake) ----
 class Fake:
