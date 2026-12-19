@@ -15,6 +15,9 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 11. **Games still live at 6:15** (14 Dec: three NBA games "In progress", and the opening said "Celtics lead Nets 101–92 in the fourth quarter", stale by the time D reads). Since the build moved to 6:15, more games are live. The opening skips live scores (it may say "were playing at 6am"); Yesterday's Games keeps them. (Watch Tonight no longer picks a game under way: fixed 14 Dec.)
 
 ## Waiting for D
+- (20 Dec) **Major Injuries shows two lines, ordered by first name**, so Waldemar Anton's straight red (violent conduct, Dortmund) was cut while Julian Ryerson's second yellow stayed. Put straight reds before second yellows, or show three?
+- (20 Dec) **Editor sentences can name a player by surname alone** when its news source has no first name ("Barcola's challenge"; ESPN has Bradley Barcola on Liverpool's roster). Give the editor's full-name check the night's football rosters?
+- (20 Dec) **Biggest News carried a BBC scorecard headline** ("Gill hits 172* & Kohli 107* as India beat SL - third ODI scorecard"), the same result as Stat, Stars and the cricket section. Leave scorecard headlines out of Biggest News?
 - (19 Dec) **"Pollard" by surname in the opening**, from a headline with no full name. Should the opening name a person only when the facts give the full name (else leave them out)?
 - (19 Dec) **The underdog reason was muddled** ("Cleveland is the underdog but has the better chance here"). Limit it to the two records and who is at home?
 - (19 Dec) **A darts news line was padded** ("…, a result reported among the tournament's latest match outcomes"). Keep the plain headline when a rewrite adds no fact?
