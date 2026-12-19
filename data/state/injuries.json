@@ -64,6 +64,11 @@
     "reported": false,
     "status": "a"
   },
+  "155": {
+    "news_added": null,
+    "reported": false,
+    "status": "a"
+  },
   "156": {
     "news_added": null,
     "reported": false,
@@ -91,6 +96,11 @@
   },
   "280": {
     "news_added": "2026-11-29T22:30:05.487081Z",
+    "reported": false,
+    "status": "a"
+  },
+  "286": {
+    "news_added": "2026-11-10T19:00:09.431074Z",
     "reported": false,
     "status": "a"
   },
@@ -134,6 +144,11 @@
     "reported": false,
     "status": "a"
   },
+  "372": {
+    "news_added": "2026-12-05T14:00:06.577452Z",
+    "reported": false,
+    "status": "a"
+  },
   "379": {
     "news_added": "2026-09-27T10:30:09.051435Z",
     "reported": false,
@@ -151,6 +166,11 @@
   },
   "390": {
     "news_added": null,
+    "reported": false,
+    "status": "a"
+  },
+  "391": {
+    "news_added": "2026-11-07T21:30:08.752464Z",
     "reported": false,
     "status": "a"
   },
@@ -214,6 +234,11 @@
     "reported": false,
     "status": "a"
   },
+  "502": {
+    "news_added": "2026-10-19T22:30:08.861525Z",
+    "reported": false,
+    "status": "a"
+  },
   "503": {
     "news_added": "2026-08-21T15:00:07.610517Z",
     "reported": false,
@@ -224,15 +249,20 @@
     "reported": false,
     "status": "a"
   },
+  "565": {
+    "news_added": null,
+    "reported": false,
+    "status": "a"
+  },
   "572": {
     "news_added": null,
     "reported": false,
     "status": "a"
   },
   "579": {
-    "news_added": null,
-    "reported": false,
-    "status": "a"
+    "news_added": "2026-12-19T19:30:06.705410Z",
+    "reported": true,
+    "status": "s"
   },
   "586": {
     "news_added": "2026-12-04T18:30:06.286524Z",
@@ -245,9 +275,9 @@
     "status": "a"
   },
   "82": {
-    "news_added": null,
-    "reported": false,
-    "status": "a"
+    "news_added": "2026-12-19T13:30:06.583768Z",
+    "reported": true,
+    "status": "s"
   },
   "86": {
     "news_added": null,
@@ -260,6 +290,11 @@
     "status": "a"
   },
   "88": {
+    "news_added": null,
+    "reported": false,
+    "status": "a"
+  },
+  "95": {
     "news_added": null,
     "reported": false,
     "status": "a"

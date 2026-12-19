@@ -81,13 +81,26 @@
       "darts:2027:52",
       "darts:2027:53",
       "darts:2027:54",
-      "darts:2027:55"
+      "darts:2027:55",
+      "darts:2027:56",
+      "darts:2027:57",
+      "darts:2027:58",
+      "darts:2027:59",
+      "darts:2027:60",
+      "darts:2027:61",
+      "darts:2027:62"
     ]
   },
   "events": {
     "swimming:Hugarian Junior Championships:Szeged:2026": {
       "end": null,
       "first": "2026-12-08",
+      "start": null,
+      "title": ""
+    },
+    "swimming:ISL All-Star Match:London:2026": {
+      "end": null,
+      "first": "2026-12-20",
       "start": null,
       "title": ""
     },
@@ -225,22 +238,21 @@
     "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBCVUdpM2NZMnE5V2U2NzdrRWN6dDBxMWNrb1NrVXRhS3lUUERuSHRaU3RVRjVONUc4VGd2X0c4SURGeC1vT1NOUVk5YVVYVjN4N3B5Qm5Zazl1VjAxNHpxeU44cDE?oc=5",
     "https://www.theguardian.com/sport/2026/dec/17/stephen-bunting-relieved-win-motomu-sakai-gerwyn-price-pdc-world-darts",
     "https://www.straitstimes.com/sport/alpine-skiing-age-defying-paris-storms-to-record-breaking-val-gardena-victory",
-    "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB0MUdsTENCX0ZXRW52QlIxcnp0WmlvNlFWMUhWR1V2ZUJDWXJDUkgwdGlBa2oyWDdXc3NUU3E5V0JyUWNhZlRjN3RHUWFuQmwwRlFxTnBDVG1TX2twbGtrV3lCWVY?oc=5"
+    "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB0MUdsTENCX0ZXRW52QlIxcnp0WmlvNlFWMUhWR1V2ZUJDWXJDUkgwdGlBa2oyWDdXc3NUU3E5V0JyUWNhZlRjN3RHUWFuQmwwRlFxTnBDVG1TX2twbGtrV3lCWVY?oc=5",
+    "wr:swim:World record:short course:Men's 4 × 50m freestyle relay:1:21.14",
+    "https://en.chessbase.com/post/tata-steel-chess-2027-lineup",
+    "https://news.google.com/rss/articles/CBMiZEFVX3lxTE85aV8zTElyRXIyQVNRQjRsMjJWZjdDVDZramt0eV9xdkFRSHN6Q3M4TlhWdV9UTm9YS1pIaXJNR19hUEZiT3dMWnZEcWNoTlZDWlZaLWRZUU5TV1dJMS12dFYwbXg?oc=5"
   ],
   "stories": {
     "https://en.chessbase.com/post/gukesh-interview-post-wch-2026": "2026-12-12T22:15:26Z",
-    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbm1FS21lYTNicDU1NXViSEhIdXpwUnpac2pqczZDN3B6TTVtOWhDcWFUWE5VeldjODJub01lXzdWT0NuUzlmbUJ5LTBVcm85MEttSG01aU5WQ3hEa2hrTDVWZXJ3WFUwMWlvU3k3Yk9HSV9Benc1SFlJM01USUJlRmg2c0lGbm9B?oc=5": "2026-12-11T22:55:29Z",
     "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNFdtRGRHMW9URS0tRHNOdmVWLUJSdW1UZS13amlNVXdzRWxyZk0wdlBfYXdybE1oMkl5cV8taDdRMnFhNk5PaHJIUUxqMWpfTHN2aGlSZ1hEUHFyRmhvZi1GdjhfeWlaVmM3aU9OUjlwNlFlWE1LY2gxV0I5cnp0M0ljNHptOTN4TXRLLXJleGhtaUpDRWJ0dGJuMjQ?oc=5": "2026-12-16T22:36:59Z",
+    "https://timesofindia.indiatimes.com/sports/football/top-stories/no-beer-no-world-cup-laliga-chief-javier-tebas-calls-on-spain-to-lift-stadium-alcohol-ban-to-meet-2030-hosting-requirements/articleshow/136881506.cms": "2026-12-19T22:15:25Z",
     "https://timesofindia.indiatimes.com/sports/football/top-stories/police-called-to-bayern-munichs-training-ground-after-masked-man-climbs-floodlight/articleshow/136829701.cms": "2026-12-17T22:39:38Z",
     "https://www.straitstimes.com/sport/falling-a-little-short-golf-hockey-equestrianism-water-polo-face-cut-from-olympics-in-2032": "2026-12-15T22:46:29Z",
     "https://www.straitstimes.com/sport/football/italys-euro-2020-winner-acerbi-retires-at-38": "2026-12-14T22:15:31Z",
     "https://www.theguardian.com/football/2026/dec/18/europe-lazio-serie-a-frosinone-bundesliga-bayern-munich-werder-bremen": "2026-12-18T22:35:39Z"
   },
   "told": [
-    {
-      "at": "2026-12-11T22:55:29Z",
-      "text": "Luke Littler began his defence of the PDC World Championship title by beating Christian Kist 3-0 in the opening match he played."
-    },
     {
       "at": "2026-12-12T22:15:26Z",
       "text": "Austria's Cornelia Huetter won the women's World Cup downhill at Beaver Creek, Colorado, her second win there in the same week."
@@ -296,6 +308,18 @@
     {
       "at": "2026-12-18T22:35:39Z",
       "text": "European football: Lazio tighten grip on top spot in Serie A after thrashing Frosinone"
+    },
+    {
+      "at": "2026-12-19T22:15:25Z",
+      "text": "The January Tata Steel Masters in Wijk aan Zee has its final field, with new world champion Sindarov and Firouzja out and So, Erigaisi and Maghsoodloo added."
+    },
+    {
+      "at": "2026-12-19T22:15:25Z",
+      "text": "At the World Darts Championship, Dave Chisnall beat Lisa Ashton in a match reported in the BBC's round-up of results."
+    },
+    {
+      "at": "2026-12-19T22:15:25Z",
+      "text": "LaLiga president Javier Tebas wants Spain to scrap its ban on alcohol in stadiums, both for domestic games and for the 2030 World Cup. He argues the law leaves Spanish clubs earning less than rivals elsewhere. Beer was on sale at Real Madrid's Santiago Bernabeu during November's NFL game."
     }
   ],
   "ufc": {
@@ -505,7 +529,7 @@
     "wr:swim:World record:short course:Men's 4 × 100m freestyle relay": "United States (Caeleb Dressel, Chris Guiliano, Luke Hobson, Jack Alexy), 3:01.33",
     "wr:swim:World record:short course:Men's 4 × 100m medley relay": "United States (Adam Chaney, Van Mathias, Ilya Kharun, Jack Alexy), 3:14.79",
     "wr:swim:World record:short course:Men's 4 × 200m freestyle relay": "United States (Luke Hobson, Jack Alexy, Maximus Williamson, Chris Guiliano), 6:38.39",
-    "wr:swim:World record:short course:Men's 4 × 50m freestyle relay": "United States (Caeleb Dressel, Ryan Held, Jack Conger, Michael Chadwick), 1:21.80",
+    "wr:swim:World record:short course:Men's 4 × 50m freestyle relay": "United States (Caeleb Dressel, Jack Alexy, Chris Guiliano, Van Mathias), 1:21.14",
     "wr:swim:World record:short course:Men's 4 × 50m medley relay": "Italy (Lorenzo Mora, Nicolò Martinenghi, Matteo Rivolta, Leonardo Deplano), 1:29.72",
     "wr:swim:World record:short course:Men's 400m freestyle": "Zhang Zhanshuo (China), 3:31.81",
     "wr:swim:World record:short course:Men's 400m individual medley": "Léon Marchand (France), 3:52.23",

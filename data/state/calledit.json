@@ -1,14 +1,14 @@
 {
   "picks": [
     {
-      "date": "2026-12-19",
-      "fav": "Detroit Pistons",
-      "game": "Cleveland Cavaliers at Detroit Pistons",
-      "id": "401910138",
+      "date": "2026-12-20",
+      "fav": "Los Angeles Lakers",
+      "game": "Los Angeles Lakers at Denver Nuggets",
+      "id": "401910148",
       "kind": "underdog",
       "path": "basketball/nba",
-      "pick": "Cleveland Cavaliers",
-      "why": "Cleveland (11-16) is the underdog but has the better chance here: Detroit (15-11) is the favourite, yet Cleveland's record is not far off a .500 level and Detroit hosts."
+      "pick": "Denver Nuggets",
+      "why": "Denver are at home with a winning 14-11 record, and home court gives them a real chance to upset the Lakers despite the 21-6 mark."
     }
   ],
   "rivalry": [
@@ -18,6 +18,6 @@
   "season": "2026-27",
   "underdog": [
     3,
-    8
+    9
   ]
 }
