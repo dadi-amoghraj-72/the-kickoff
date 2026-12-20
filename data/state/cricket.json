@@ -1,328 +1,790 @@
 {
   "cards": {
-    "espn-1529237": {
+    "espn-1525671": {
       "innings": [
         {
           "batting": [
             {
-              "b": 72,
-              "fours": 8,
+              "b": 127,
+              "fours": 12,
               "mark": "",
-              "name": "Pathum Nissanka",
-              "out": "c Brar b Bumrah",
-              "r": 63,
+              "name": "Emilio Gay",
+              "out": "c Markram b Harmer",
+              "r": 84,
               "sixes": 0,
-              "sr": 87.5
+              "sr": 66.14
             },
             {
-              "b": 22,
-              "fours": 0,
+              "b": 99,
+              "fours": 14,
               "mark": "",
-              "name": "Kamindu Mendis",
-              "out": "c & b Jadeja",
-              "r": 20,
-              "sixes": 1,
-              "sr": 90.9
+              "name": "Ben Duckett",
+              "out": "c †Rickelton b Nortje",
+              "r": 94,
+              "sixes": 0,
+              "sr": 94.94
             },
             {
-              "b": 113,
-              "fours": 8,
+              "b": 91,
+              "fours": 10,
+              "mark": "",
+              "name": "Asa Tribe",
+              "out": "c Markram b Nortje",
+              "r": 56,
+              "sixes": 0,
+              "sr": 61.53
+            },
+            {
+              "b": 44,
+              "fours": 0,
               "mark": "(c)",
-              "name": "Kusal Mendis",
-              "out": "c Sundar b Reddy",
-              "r": 108,
-              "sixes": 2,
-              "sr": 95.57
+              "name": "Joe Root",
+              "out": "c †Rickelton b Nortje",
+              "r": 19,
+              "sixes": 0,
+              "sr": 43.18
             },
             {
-              "b": 3,
+              "b": 1,
               "fours": 0,
               "mark": "",
-              "name": "Pavan Rathnayake",
-              "out": "c Shubman Gill b Bumrah",
+              "name": "Harry Brook",
+              "out": "c Markram b Nortje",
               "r": 0,
               "sixes": 0,
               "sr": 0.0
             },
             {
-              "b": 23,
-              "fours": 0,
+              "b": 53,
+              "fours": 3,
               "mark": "",
-              "name": "Janith Liyanage",
-              "out": " b Sundar",
-              "r": 14,
-              "sixes": 1,
-              "sr": 60.86
+              "name": "Dan Lawrence",
+              "out": "st †Rickelton b Harmer",
+              "r": 23,
+              "sixes": 0,
+              "sr": 43.39
             },
             {
-              "b": 61,
-              "fours": 5,
-              "mark": "",
-              "name": "Dasun Shanaka",
-              "out": "not out",
-              "r": 79,
-              "sixes": 4,
-              "sr": 129.5
-            },
-            {
-              "b": 7,
+              "b": 47,
               "fours": 2,
               "mark": "",
-              "name": "Wanindu Hasaranga",
-              "out": "not out",
-              "r": 12,
+              "name": "Jordan Cox",
+              "out": "c Ackerman b Harmer",
+              "r": 25,
               "sixes": 0,
-              "sr": 171.42
+              "sr": 53.19
+            },
+            {
+              "b": 13,
+              "fours": 0,
+              "mark": "",
+              "name": "Gus Atkinson",
+              "out": "c Zubayr Hamza b Nortje",
+              "r": 1,
+              "sixes": 0,
+              "sr": 7.69
+            },
+            {
+              "b": 14,
+              "fours": 1,
+              "mark": "",
+              "name": "Jofra Archer",
+              "out": "c Bavuma b Nortje",
+              "r": 10,
+              "sixes": 0,
+              "sr": 71.42
+            },
+            {
+              "b": 48,
+              "fours": 8,
+              "mark": "",
+              "name": "Ollie Robinson",
+              "out": "not out",
+              "r": 47,
+              "sixes": 0,
+              "sr": 97.91
+            },
+            {
+              "b": 24,
+              "fours": 1,
+              "mark": "",
+              "name": "Sonny Baker",
+              "out": "c Markram b Jansen",
+              "r": 6,
+              "sixes": 0,
+              "sr": 25.0
             }
           ],
           "bowling": [
             {
-              "eco": 6.3,
-              "m": 1,
-              "name": "Jasprit Bumrah",
-              "nb": 0,
-              "o": 10.0,
-              "r": 63,
-              "w": 2,
-              "wd": 1
-            },
-            {
-              "eco": 8.7,
+              "eco": 4.47,
               "m": 0,
-              "name": "Mohammed Siraj",
+              "name": "Kagiso Rabada",
               "nb": 0,
-              "o": 10.0,
-              "r": 87,
+              "o": 21.0,
+              "r": 94,
               "w": 0,
-              "wd": 1
+              "wd": 0
             },
             {
-              "eco": 3.0,
-              "m": 1,
-              "name": "Ravindra Jadeja",
+              "eco": 3.12,
+              "m": 4,
+              "name": "Marco Jansen",
               "nb": 0,
-              "o": 10.0,
-              "r": 30,
+              "o": 16.2,
+              "r": 51,
               "w": 1,
               "wd": 0
             },
             {
-              "eco": 5.11,
+              "eco": 3.83,
               "m": 0,
-              "name": "Washington Sundar",
-              "nb": 0,
-              "o": 9.0,
-              "r": 46,
-              "w": 1,
-              "wd": 1
-            },
-            {
-              "eco": 6.77,
-              "m": 0,
-              "name": "Gurnoor Brar",
-              "nb": 0,
-              "o": 9.0,
-              "r": 61,
-              "w": 0,
-              "wd": 1
-            },
-            {
-              "eco": 9.0,
-              "m": 0,
-              "name": "Nitish Kumar Reddy",
+              "name": "Wiaan Mulder",
               "nb": 1,
-              "o": 2.0,
-              "r": 18,
-              "w": 1,
+              "o": 12.0,
+              "r": 46,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 4.57,
+              "m": 2,
+              "name": "Anrich Nortje",
+              "nb": 0,
+              "o": 21.0,
+              "r": 96,
+              "w": 6,
+              "wd": 1
+            },
+            {
+              "eco": 3.47,
+              "m": 1,
+              "name": "Simon Harmer",
+              "nb": 0,
+              "o": 23.0,
+              "r": 80,
+              "w": 3,
               "wd": 0
             }
           ],
-          "bowling_team": "India",
+          "bowling_team": "South Africa",
           "declared": false,
           "dnb": [],
           "extras": {
-            "b_lb": 10,
+            "b_lb": 5,
             "nb": 1,
-            "total": 15,
-            "w": 4
+            "total": 7,
+            "w": 1
           },
           "fow": "",
-          "label": "",
-          "overs": 50.0,
-          "runs": 311,
-          "team": "Sri Lanka",
-          "wickets": 5
+          "label": "1st innings",
+          "overs": 93.2,
+          "runs": 372,
+          "team": "England",
+          "wickets": 10
         },
         {
           "batting": [
             {
-              "b": 16,
+              "b": 18,
+              "fours": 3,
+              "mark": "",
+              "name": "Aiden Markram",
+              "out": "c Tribe b Atkinson",
+              "r": 17,
+              "sixes": 0,
+              "sr": 94.44
+            },
+            {
+              "b": 7,
+              "fours": 0,
+              "mark": "",
+              "name": "Marques Ackerman",
+              "out": "c †Cox b Robinson",
+              "r": 2,
+              "sixes": 0,
+              "sr": 28.57
+            },
+            {
+              "b": 2,
+              "fours": 0,
+              "mark": "",
+              "name": "Zubayr Hamza",
+              "out": "c †Cox b Atkinson",
+              "r": 1,
+              "sixes": 0,
+              "sr": 50.0
+            },
+            {
+              "b": 71,
+              "fours": 2,
+              "mark": "(c)",
+              "name": "Temba Bavuma",
+              "out": "c †Cox b Baker",
+              "r": 19,
+              "sixes": 0,
+              "sr": 26.76
+            },
+            {
+              "b": 27,
+              "fours": 2,
+              "mark": "",
+              "name": "Lhuan-dre Pretorius",
+              "out": "c Brook b Archer",
+              "r": 15,
+              "sixes": 0,
+              "sr": 55.55
+            },
+            {
+              "b": 59,
+              "fours": 8,
+              "mark": "",
+              "name": "Ryan Rickelton",
+              "out": "c Lawrence b Baker",
+              "r": 40,
+              "sixes": 0,
+              "sr": 67.79
+            },
+            {
+              "b": 18,
+              "fours": 1,
+              "mark": "",
+              "name": "Wiaan Mulder",
+              "out": "c Atkinson b Robinson",
+              "r": 7,
+              "sixes": 0,
+              "sr": 38.88
+            },
+            {
+              "b": 4,
+              "fours": 0,
+              "mark": "",
+              "name": "Marco Jansen",
+              "out": "c †Cox b Baker",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 46,
+              "fours": 3,
+              "mark": "",
+              "name": "Simon Harmer",
+              "out": "c Brook b Lawrence",
+              "r": 18,
+              "sixes": 0,
+              "sr": 39.13
+            },
+            {
+              "b": 52,
               "fours": 5,
               "mark": "",
-              "name": "Rohit Sharma",
-              "out": "c PHKD Mendis b Fernando",
+              "name": "Kagiso Rabada",
+              "out": "not out",
               "r": 25,
               "sixes": 0,
-              "sr": 156.25
+              "sr": 48.07
             },
             {
-              "b": 157,
-              "fours": 22,
-              "mark": "(c)",
-              "name": "Shubman Gill",
-              "out": "not out",
-              "r": 172,
-              "sixes": 3,
-              "sr": 109.55
-            },
-            {
-              "b": 111,
-              "fours": 9,
+              "b": 1,
+              "fours": 0,
               "mark": "",
-              "name": "Virat Kohli",
-              "out": "not out",
-              "r": 107,
+              "name": "Anrich Nortje",
+              "out": "run out (Gay)",
+              "r": 0,
               "sixes": 0,
-              "sr": 96.39
+              "sr": 0.0
             }
           ],
           "bowling": [
             {
-              "eco": 7.71,
-              "m": 0,
-              "name": "Asitha Fernando",
+              "eco": 2.53,
+              "m": 5,
+              "name": "Ollie Robinson",
               "nb": 0,
-              "o": 7.0,
-              "r": 54,
-              "w": 1,
-              "wd": 1
-            },
-            {
-              "eco": 8.0,
-              "m": 0,
-              "name": "Dilshan Madushanka",
-              "nb": 0,
-              "o": 5.0,
-              "r": 40,
-              "w": 0,
+              "o": 13.0,
+              "r": 33,
+              "w": 2,
               "wd": 0
             },
             {
-              "eco": 6.2,
-              "m": 0,
-              "name": "Dunith Wellalage",
+              "eco": 3.35,
+              "m": 5,
+              "name": "Gus Atkinson",
               "nb": 0,
-              "o": 10.0,
-              "r": 62,
-              "w": 0,
+              "o": 14.0,
+              "r": 47,
+              "w": 2,
               "wd": 0
             },
             {
-              "eco": 5.04,
-              "m": 0,
-              "name": "Dushmantha Chameera",
-              "nb": 0,
-              "o": 8.2,
-              "r": 42,
-              "w": 0,
-              "wd": 1
-            },
-            {
-              "eco": 6.4,
-              "m": 0,
-              "name": "Wanindu Hasaranga",
-              "nb": 0,
-              "o": 10.0,
-              "r": 64,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 4.66,
-              "m": 0,
-              "name": "Dasun Shanaka",
-              "nb": 0,
-              "o": 3.0,
-              "r": 14,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 7.5,
-              "m": 0,
-              "name": "Janith Liyanage",
+              "eco": 3.25,
+              "m": 1,
+              "name": "Dan Lawrence",
               "nb": 0,
               "o": 4.0,
+              "r": 13,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 2.38,
+              "m": 5,
+              "name": "Jofra Archer",
+              "nb": 0,
+              "o": 13.5,
+              "r": 33,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 3.0,
+              "m": 1,
+              "name": "Sonny Baker",
+              "nb": 0,
+              "o": 6.0,
+              "r": 18,
+              "w": 3,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "England",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 6,
+            "nb": 0,
+            "total": 6,
+            "w": 0
+          },
+          "fow": "",
+          "label": "1st innings",
+          "overs": 50.5,
+          "runs": 150,
+          "team": "South Africa",
+          "wickets": 10
+        },
+        {
+          "batting": [
+            {
+              "b": 14,
+              "fours": 1,
+              "mark": "",
+              "name": "Emilio Gay",
+              "out": "c Pretorius b Jansen",
+              "r": 6,
+              "sixes": 0,
+              "sr": 42.85
+            },
+            {
+              "b": 26,
+              "fours": 2,
+              "mark": "",
+              "name": "Ben Duckett",
+              "out": " b Nortje",
+              "r": 21,
+              "sixes": 0,
+              "sr": 80.76
+            },
+            {
+              "b": 60,
+              "fours": 4,
+              "mark": "",
+              "name": "Asa Tribe",
+              "out": "c †Rickelton b Jansen",
+              "r": 36,
+              "sixes": 0,
+              "sr": 60.0
+            },
+            {
+              "b": 177,
+              "fours": 15,
+              "mark": "(c)",
+              "name": "Joe Root",
+              "out": "not out",
+              "r": 148,
+              "sixes": 2,
+              "sr": 83.61
+            },
+            {
+              "b": 13,
+              "fours": 2,
+              "mark": "",
+              "name": "Harry Brook",
+              "out": "c †Rickelton b Rabada",
+              "r": 9,
+              "sixes": 0,
+              "sr": 69.23
+            },
+            {
+              "b": 25,
+              "fours": 3,
+              "mark": "",
+              "name": "Dan Lawrence",
+              "out": "c Ackerman b Harmer",
+              "r": 24,
+              "sixes": 1,
+              "sr": 96.0
+            },
+            {
+              "b": 65,
+              "fours": 5,
+              "mark": "",
+              "name": "Jordan Cox",
+              "out": "c Bavuma b Nortje",
               "r": 30,
+              "sixes": 0,
+              "sr": 46.15
+            },
+            {
+              "b": 19,
+              "fours": 2,
+              "mark": "",
+              "name": "Gus Atkinson",
+              "out": "c †Rickelton b Nortje",
+              "r": 12,
+              "sixes": 0,
+              "sr": 63.15
+            },
+            {
+              "b": 2,
+              "fours": 0,
+              "mark": "",
+              "name": "Jofra Archer",
+              "out": "c Zubayr Hamza b Harmer",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 36,
+              "fours": 2,
+              "mark": "",
+              "name": "Ollie Robinson",
+              "out": "not out",
+              "r": 20,
+              "sixes": 0,
+              "sr": 55.55
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 2.37,
+              "m": 5,
+              "name": "Kagiso Rabada",
+              "nb": 0,
+              "o": 16.0,
+              "r": 38,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 5.0,
+              "m": 2,
+              "name": "Marco Jansen",
+              "nb": 2,
+              "o": 14.0,
+              "r": 70,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 2.5,
+              "m": 2,
+              "name": "Wiaan Mulder",
+              "nb": 3,
+              "o": 8.0,
+              "r": 20,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 6.07,
+              "m": 0,
+              "name": "Anrich Nortje",
+              "nb": 0,
+              "o": 14.0,
+              "r": 85,
+              "w": 3,
+              "wd": 1
+            },
+            {
+              "eco": 4.73,
+              "m": 0,
+              "name": "Simon Harmer",
+              "nb": 0,
+              "o": 19.0,
+              "r": 90,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 9.0,
+              "m": 0,
+              "name": "Aiden Markram",
+              "nb": 0,
+              "o": 1.0,
+              "r": 9,
               "w": 0,
               "wd": 0
             }
           ],
-          "bowling_team": "Sri Lanka",
+          "bowling_team": "South Africa",
+          "declared": true,
+          "dnb": [],
+          "extras": {
+            "b_lb": 16,
+            "nb": 5,
+            "total": 22,
+            "w": 1
+          },
+          "fow": "",
+          "label": "2nd innings",
+          "overs": 72.0,
+          "runs": 328,
+          "team": "England",
+          "wickets": 8
+        },
+        {
+          "batting": [
+            {
+              "b": 24,
+              "fours": 0,
+              "mark": "",
+              "name": "Aiden Markram",
+              "out": "c Robinson b Atkinson",
+              "r": 10,
+              "sixes": 0,
+              "sr": 41.66
+            },
+            {
+              "b": 122,
+              "fours": 18,
+              "mark": "",
+              "name": "Marques Ackerman",
+              "out": "lbw b Robinson",
+              "r": 124,
+              "sixes": 3,
+              "sr": 101.63
+            },
+            {
+              "b": 40,
+              "fours": 5,
+              "mark": "",
+              "name": "Zubayr Hamza",
+              "out": " b Lawrence",
+              "r": 25,
+              "sixes": 0,
+              "sr": 62.5
+            },
+            {
+              "b": 161,
+              "fours": 8,
+              "mark": "(c)",
+              "name": "Temba Bavuma",
+              "out": "c †Cox b Atkinson",
+              "r": 81,
+              "sixes": 1,
+              "sr": 50.31
+            },
+            {
+              "b": 21,
+              "fours": 1,
+              "mark": "",
+              "name": "Wiaan Mulder",
+              "out": "c †Cox b Baker",
+              "r": 6,
+              "sixes": 0,
+              "sr": 28.57
+            },
+            {
+              "b": 78,
+              "fours": 3,
+              "mark": "",
+              "name": "Ryan Rickelton",
+              "out": "c Brook b Lawrence",
+              "r": 31,
+              "sixes": 0,
+              "sr": 39.74
+            },
+            {
+              "b": 67,
+              "fours": 4,
+              "mark": "",
+              "name": "Lhuan-dre Pretorius",
+              "out": "c †Cox b Atkinson",
+              "r": 24,
+              "sixes": 0,
+              "sr": 35.82
+            },
+            {
+              "b": 9,
+              "fours": 1,
+              "mark": "",
+              "name": "Marco Jansen",
+              "out": "c Lawrence b Robinson",
+              "r": 5,
+              "sixes": 0,
+              "sr": 55.55
+            },
+            {
+              "b": 23,
+              "fours": 0,
+              "mark": "",
+              "name": "Simon Harmer",
+              "out": "c Duckett b Robinson",
+              "r": 4,
+              "sixes": 0,
+              "sr": 17.39
+            },
+            {
+              "b": 11,
+              "fours": 2,
+              "mark": "",
+              "name": "Kagiso Rabada",
+              "out": "c & b Atkinson",
+              "r": 17,
+              "sixes": 1,
+              "sr": 154.54
+            },
+            {
+              "b": 0,
+              "fours": 0,
+              "mark": "",
+              "name": "Anrich Nortje",
+              "out": "not out",
+              "r": 0,
+              "sixes": 0,
+              "sr": null
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 3.39,
+              "m": 5,
+              "name": "Ollie Robinson",
+              "nb": 2,
+              "o": 20.2,
+              "r": 69,
+              "w": 3,
+              "wd": 0
+            },
+            {
+              "eco": 2.42,
+              "m": 5,
+              "name": "Gus Atkinson",
+              "nb": 0,
+              "o": 21.0,
+              "r": 51,
+              "w": 4,
+              "wd": 0
+            },
+            {
+              "eco": 5.0,
+              "m": 1,
+              "name": "Jofra Archer",
+              "nb": 0,
+              "o": 11.0,
+              "r": 55,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 4.9,
+              "m": 3,
+              "name": "Sonny Baker",
+              "nb": 0,
+              "o": 10.0,
+              "r": 49,
+              "w": 1,
+              "wd": 1
+            },
+            {
+              "eco": 3.66,
+              "m": 4,
+              "name": "Dan Lawrence",
+              "nb": 0,
+              "o": 24.0,
+              "r": 88,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 3.0,
+              "m": 1,
+              "name": "Joe Root",
+              "nb": 0,
+              "o": 6.0,
+              "r": 18,
+              "w": 0,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "England",
           "declared": false,
           "dnb": [],
           "extras": {
-            "b_lb": 8,
-            "nb": 0,
-            "total": 10,
-            "w": 2
+            "b_lb": 2,
+            "nb": 2,
+            "total": 5,
+            "w": 1
           },
           "fow": "",
-          "label": "",
-          "overs": 47.2,
-          "runs": 314,
-          "team": "India",
-          "wickets": 1
+          "label": "2nd innings",
+          "overs": 92.2,
+          "runs": 332,
+          "team": "South Africa",
+          "wickets": 10
         }
       ],
       "potm": [
         {
-          "name": "Shubman Gill",
-          "team": "India"
+          "name": "Joe Root",
+          "team": "England"
         }
       ],
       "standouts": [
         {
-          "against": "India",
-          "balls": 113,
-          "fours": 8,
+          "against": "England",
+          "economy": 4.57,
+          "kind": "five-for",
+          "maidens": 2,
+          "match": "South Africa vs England, 1st Test, England tour of South Africa 2026/27",
+          "name": "Anrich Nortje",
+          "overs": 21.0,
+          "result": "England won by 218 runs",
+          "runs_conceded": 96,
+          "team": "South Africa",
+          "wickets": 6
+        },
+        {
+          "against": "South Africa",
+          "balls": 177,
+          "fours": 15,
           "kind": "century",
-          "match": "India vs Sri Lanka, 3rd ODI, Sri Lanka tour of India 2026/27",
-          "name": "Kusal Mendis",
-          "not_out": false,
-          "result": "India won by 9 wkts (16b rem)",
-          "runs": 108,
+          "match": "South Africa vs England, 1st Test, England tour of South Africa 2026/27",
+          "name": "Joe Root",
+          "not_out": true,
+          "result": "England won by 218 runs",
+          "runs": 148,
           "sixes": 2,
-          "team": "Sri Lanka"
+          "team": "England"
         },
         {
-          "against": "Sri Lanka",
-          "balls": 157,
-          "fours": 22,
+          "against": "England",
+          "balls": 122,
+          "fours": 18,
           "kind": "century",
-          "match": "India vs Sri Lanka, 3rd ODI, Sri Lanka tour of India 2026/27",
-          "name": "Shubman Gill",
-          "not_out": true,
-          "result": "India won by 9 wkts (16b rem)",
-          "runs": 172,
+          "match": "South Africa vs England, 1st Test, England tour of South Africa 2026/27",
+          "name": "Marques Ackerman",
+          "not_out": false,
+          "result": "England won by 218 runs",
+          "runs": 124,
           "sixes": 3,
-          "team": "India"
-        },
-        {
-          "against": "Sri Lanka",
-          "balls": 111,
-          "fours": 9,
-          "kind": "century",
-          "match": "India vs Sri Lanka, 3rd ODI, Sri Lanka tour of India 2026/27",
-          "name": "Virat Kohli",
-          "not_out": true,
-          "result": "India won by 9 wkts (16b rem)",
-          "runs": 107,
-          "sixes": 0,
-          "team": "India"
+          "team": "South Africa"
         }
       ],
-      "status": "India won by 9 wkts (16b rem)"
+      "status": "England won by 218 runs"
     },
     "espn-1539440": {
       "innings": [
@@ -24316,6 +24778,7 @@
   },
   "seen": [
     "0e3699f8-43b2-461b-a659-4d38daf9bf35",
+    "39fcf707-244f-42dd-a8eb-a8bfd9131e4f",
     "786781a5-0548-479e-b268-a87521ea2e36",
     "c547eb46-2025-413a-b7f2-6d1584daa42f",
     "de774f34-7940-44c4-acce-8918a8069613",
@@ -24327,6 +24790,7 @@
     "espn-1525667",
     "espn-1525668",
     "espn-1525669",
+    "espn-1525671",
     "espn-1528703",
     "espn-1528704",
     "espn-1528705",
@@ -24406,7 +24870,7 @@
     "espn-1525663": "South Africa lead by 403 runs",
     "espn-1525671": "South Africa require 391 runs",
     "espn-1528711": "Australia lead by 84 runs",
-    "espn-1528712": "New Zealand lead by 46 runs",
+    "espn-1528712": "Australia require 342 runs",
     "espn-1539442": "New Zealand trail by 213 runs",
     "espn-1539443": "India require 268 runs",
     "espn-1543896": "SA Women trail by 22 runs",
@@ -24419,9 +24883,9 @@
   "test_done": {
     "espn-1525662": 4,
     "espn-1525663": 3,
-    "espn-1525671": 3,
+    "espn-1525671": 4,
     "espn-1528711": 3,
-    "espn-1528712": 2,
+    "espn-1528712": 3,
     "espn-1539442": 3,
     "espn-1539443": 4,
     "espn-1543896": 4,
@@ -24582,20 +25046,27 @@
       {
         "bat": {
           "Aiden Markram": 10,
-          "Marques Ackerman": 108,
-          "Temba Bavuma": 16,
+          "Anrich Nortje": 0,
+          "Kagiso Rabada": 17,
+          "Lhuan-dre Pretorius": 24,
+          "Marco Jansen": 5,
+          "Marques Ackerman": 124,
+          "Ryan Rickelton": 31,
+          "Simon Harmer": 4,
+          "Temba Bavuma": 81,
+          "Wiaan Mulder": 6,
           "Zubayr Hamza": 25
         },
         "bowl": {
-          "Dan Lawrence": 1,
-          "Gus Atkinson": 1,
+          "Dan Lawrence": 2,
+          "Gus Atkinson": 4,
           "Joe Root": 0,
           "Jofra Archer": 0,
-          "Ollie Robinson": 0,
-          "Sonny Baker": 0
+          "Ollie Robinson": 3,
+          "Sonny Baker": 1
         },
-        "runs": 160,
-        "wkts": 2
+        "runs": 332,
+        "wkts": 10
       }
     ],
     "espn-1528711": [
@@ -24727,14 +25198,38 @@
       },
       {
         "bat": {
-          "Devon Conway": 10,
-          "Tom Latham": 14
+          "Daryl Mitchell": 21,
+          "Devon Conway": 86,
+          "Glenn Phillips": 65,
+          "Henry Nicholls": 23,
+          "Jacob Duffy": 28,
+          "Matthew Fisher": 2,
+          "Nathan Smith": 38,
+          "Rachin Ravindra": 29,
+          "Tom Blundell": 11,
+          "Tom Latham": 16
         },
         "bowl": {
+          "Cameron Green": 1,
+          "Matt Renshaw": 0,
+          "Michael Neser": 3,
           "Mitchell Starc": 0,
-          "Scott Boland": 0
+          "Mitchell Swepson": 0,
+          "Scott Boland": 3
         },
-        "runs": 25,
+        "runs": 329,
+        "wkts": 8
+      },
+      {
+        "bat": {
+          "Matt Renshaw": 6,
+          "Travis Head": 2
+        },
+        "bowl": {
+          "Michael Rae": 0,
+          "Nathan Smith": 0
+        },
+        "runs": 9,
         "wkts": 0
       }
     ],
@@ -24999,9 +25494,9 @@
   "test_sig": {
     "espn-1525662": "[{'inning': 'Bangladesh Inning 1', 'r': 400, 'w': 10, 'o': 101.2}, {'inning': 'South Africa Inning 1', 'r': 557, 'w': 10, 'o': 124.1}, {'inning': 'Bangladesh Inning 2', 'r': 168, 'w': 10, 'o': 55.3}, {'inning': 'South Africa Inning 2', 'r': 12, 'w': 1, 'o': 1.3}]",
     "espn-1525663": "[{'inning': 'Bangladesh Inning 1', 'r': 91, 'w': 10, 'o': 33.3}, {'inning': 'South Africa Inning 1', 'r': 494, 'w': 7, 'o': 115.0}, {'inning': 'Bangladesh Inning 2', 'r': 184, 'w': 10, 'o': 49.4}]",
-    "espn-1525671": "[{'inning': 'England Inning 1', 'r': 372, 'w': 10, 'o': 93.2}, {'inning': 'South Africa Inning 1', 'r': 150, 'w': 10, 'o': 50.5}, {'inning': 'England Inning 2', 'r': 328, 'w': 8, 'o': 72.0}, {'inning': 'South Africa Inning 2', 'r': 160, 'w': 2, 'o': 30.0}]",
+    "espn-1525671": "[{'inning': 'England Inning 1', 'r': 372, 'w': 10, 'o': 93.2}, {'inning': 'South Africa Inning 1', 'r': 150, 'w': 10, 'o': 50.5}, {'inning': 'England Inning 2', 'r': 328, 'w': 8, 'o': 72.0}, {'inning': 'South Africa Inning 2', 'r': 332, 'w': 10, 'o': 92.2}]",
     "espn-1528711": "[{'inning': 'Australia Inning 1', 'r': 379, 'w': 10, 'o': 112.5}, {'inning': 'New Zealand Inning 1', 'r': 480, 'w': 10, 'o': 168.2}, {'inning': 'Australia Inning 2', 'r': 307, 'w': 6, 'o': 135.1}]",
-    "espn-1528712": "[{'inning': 'New Zealand Inning 1', 'r': 384, 'w': 10, 'o': 131.3}, {'inning': 'Australia Inning 1', 'r': 363, 'w': 10, 'o': 116.5}, {'inning': 'New Zealand Inning 2', 'r': 25, 'w': 0, 'o': 9.0}]",
+    "espn-1528712": "[{'inning': 'New Zealand Inning 1', 'r': 384, 'w': 10, 'o': 131.3}, {'inning': 'Australia Inning 1', 'r': 363, 'w': 10, 'o': 116.5}, {'inning': 'New Zealand Inning 2', 'r': 329, 'w': 8, 'o': 90.5}, {'inning': 'Australia Inning 2', 'r': 9, 'w': 0, 'o': 3.0}]",
     "espn-1539442": "[{'inning': 'New Zealand Inning 1', 'r': 368, 'w': 10, 'o': 121.0}, {'inning': 'India Inning 1', 'r': 720, 'w': 9, 'o': 166.0}, {'inning': 'New Zealand Inning 2', 'r': 239, 'w': 5, 'o': 120.0}]",
     "espn-1539443": "[{'inning': 'New Zealand Inning 1', 'r': 356, 'w': 10, 'o': 116.3}, {'inning': 'India Inning 1', 'r': 246, 'w': 10, 'o': 86.1}, {'inning': 'New Zealand Inning 2', 'r': 307, 'w': 5, 'o': 75.0}, {'inning': 'India Inning 2', 'r': 150, 'w': 1, 'o': 65.4}]",
     "espn-1543896": "[{'inning': 'South Africa Women Inning 1', 'r': 276, 'w': 10, 'o': 98.5}, {'inning': 'India Women Inning 1', 'r': 457, 'w': 10, 'o': 117.0}, {'inning': 'South Africa Women Inning 2', 'r': 358, 'w': 6, 'o': 142.0}, {'inning': 'India Women Inning 2', 'r': 103, 'w': 6, 'o': 27.3}]",

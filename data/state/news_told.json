@@ -85,6 +85,36 @@
         "Nick",
         "Women"
       ]
+    },
+    {
+      "at": "2026-12-20T22:15:28.288383+00:00",
+      "club": "Ipswich Town",
+      "kind": "manager_sacked",
+      "names": [
+        "Gary",
+        "Neil"
+      ]
+    },
+    {
+      "at": "2026-12-20T22:15:28.288383+00:00",
+      "club": "Ipswich Town",
+      "kind": "manager_sacked",
+      "names": [
+        "Albion",
+        "Brighton",
+        "Gary",
+        "Hove",
+        "Neil"
+      ]
+    },
+    {
+      "at": "2026-12-20T22:15:28.288383+00:00",
+      "club": "Ipswich",
+      "kind": "manager_sacked",
+      "names": [
+        "Gary",
+        "Neil"
+      ]
     }
   ]
 }

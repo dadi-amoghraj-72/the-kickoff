@@ -2,13 +2,25 @@
   "budget": {
     "budget": 10.0,
     "mode": "normal",
-    "pct": 0.626,
-    "spent": 6.2624
+    "pct": 0.659,
+    "spent": 6.5872
   },
-  "built": "2026-12-19T22:15:25Z",
+  "built": "2026-12-20T22:15:28Z",
   "claude": "normal",
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "failed": [],
-  "problems": [],
-  "warnings": []
+  "problems": [
+    "cricket: no scorecard for Perth Scorchers v Hobart Hurricanes",
+    "the morning: plain the opening",
+    "the morning: plain Stat Of The Night",
+    "the morning: plain Watch Tonight",
+    "editor (no reply)"
+  ],
+  "warnings": [
+    "Cricket: no scorecard for Perth Scorchers v Hobart Hurricanes",
+    "Written by code today (Claude's was refused): the opening",
+    "Written by code today (Claude's was refused): Stat Of The Night",
+    "Written by code today (Claude's was refused): Watch Tonight",
+    "Missing today: editor"
+  ]
 }

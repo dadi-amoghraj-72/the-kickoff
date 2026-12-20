@@ -1,16 +1,5 @@
 {
-  "picks": [
-    {
-      "date": "2026-12-20",
-      "fav": "Los Angeles Lakers",
-      "game": "Los Angeles Lakers at Denver Nuggets",
-      "id": "401910148",
-      "kind": "underdog",
-      "path": "basketball/nba",
-      "pick": "Denver Nuggets",
-      "why": "Denver are at home with a winning 14-11 record, and home court gives them a real chance to upset the Lakers despite the 21-6 mark."
-    }
-  ],
+  "picks": [],
   "rivalry": [
     1,
     0
@@ -18,6 +7,6 @@
   "season": "2026-27",
   "underdog": [
     3,
-    9
+    10
   ]
 }
