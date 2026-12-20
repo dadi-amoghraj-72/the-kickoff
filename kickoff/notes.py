@@ -418,6 +418,16 @@ def cost(usage, model=None):
     return (usage["input"] * price[0] + usage["output"] * price[1]) / 1_000_000
 
 
+LIMIT_HIT = []      # 21 Dec: the account's spending limit ("You have reached your specified API usage limits...") said in D's message, not "Claude's was refused"
+
+
+def _limit(e):
+    msg = str(getattr(e, "message", "") or e)
+    if "usage limit" in msg.lower() and not LIMIT_HIT:
+        m = re.search(r"regain access on (\d{4}-\d{2}-\d{2})", msg)
+        LIMIT_HIT.append(m.group(1) if m else "")
+
+
 def call_json(client, system, schema, content, model=None, effort=None):
     """One Claude call that must return JSON matching the schema. Returns (parsed object or None, usage).
     Any failure (API error, refusal, cut-off, unreadable reply) returns None and a warning, never an exception."""
@@ -429,9 +439,11 @@ def call_json(client, system, schema, content, model=None, effort=None):
         try:
             resp = client.beta.messages.create(betas=["server-side-fallback-2026-07-01"], fallbacks="default", **body)
         except anthropic.BadRequestError as e:
+            _limit(e)
             print(f"WARN  fallbacks option rejected, retrying without it: {e.message[:120]}", file=sys.stderr)
             resp = client.messages.create(**body)
     except Exception as e:
+        _limit(e)
         print(f"WARN  Claude call failed: {type(e).__name__}", file=sys.stderr)
         return None, {"input": 0, "output": 0}
     usage = {"input": resp.usage.input_tokens, "output": resp.usage.output_tokens}

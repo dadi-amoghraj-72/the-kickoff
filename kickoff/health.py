@@ -44,12 +44,19 @@ def plain_problem(p):
 def check(out, now, use_claude, cache=None):
     """Warnings for the edition (short lines, no '⚠': the message adds it). out: daily.run_day's result; cache: the Mac's cricket cache as loaded, or None to skip."""
     warn = []
+    limit = out.get("claude_limit")
+    if limit is not None:                                  # 21 Dec: the account's spending limit, said plainly and first
+        back = datetime.strptime(limit, "%Y-%m-%d").strftime("%-d %b") if limit else "the limit is raised"
+        warn.append(f"Claude was unavailable: the Anthropic account's spending limit is reached (back on {back} or when the limit is raised). Today's writing is by code")
     for sid in out.get("failed") or []:
         warn.append(f"{NAMES.get(sid, sid)}: could not be built today (its data source failed)")
     for p in out.get("problems") or []:
         if p.split(" (")[0] in (out.get("failed") or []) or p.startswith("cricket: no scorecard"):
             continue                                       # already said above, or by the cricket adapter
-        warn.append(plain_problem(p))                     # D, 7 Dec: the checker's reasons pasted into the message; they stay in the run log and the edition
+        line = plain_problem(p)
+        if limit is not None and line.startswith("Written by code"):
+            continue                                       # the limit line above already says it
+        warn.append(line)                     # D, 7 Dec: the checker's reasons pasted into the message; they stay in the run log and the edition
     mode = (out.get("budget") or {}).get("mode")
     if use_claude and not out.get("client_used"):
         warn.append("Claude was off: plain notes today" + (" (this month's budget is used up)" if mode == "plain" else " (no key)"))

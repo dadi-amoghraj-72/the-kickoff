@@ -281,7 +281,9 @@ def trust_line(edition, now, problems, failed):
     bits = [f"Built {built.hour % 12 or 12}:{built.minute:02d}{'am' if built.hour < 12 else 'pm'}"]
     n = len(failed) + len(edition.get("warnings") or [])
     bits.append("all sources answered" if not n else f"{n} part{'s' if n > 1 else ''} missing")
-    if edition.get("claude") not in ("off", "plain", None):
+    if notes.LIMIT_HIT:
+        bits.append("Claude unavailable (spending limit), written by code")       # 21 Dec: not "every Claude sentence checked"
+    elif edition.get("claude") not in ("off", "plain", None):
         bits.append("every Claude sentence checked")
     return " \u00b7 ".join(bits)
 
@@ -333,6 +335,7 @@ def run_day(now, day, st, make_adapters, use_claude=False, env=None, today=None)
         out = build_edition(now, day, st, make_adapters(client), b["mode"] if client else "plain" if use_claude else "off", today, client,
                            the_morning=morning.build)
     out["budget"], out["client_used"] = b, client is not None
+    out["claude_limit"] = notes.LIMIT_HIT[0] if notes.LIMIT_HIT else None     # 21 Dec: the account's spending limit, for the health check
     return out
 
 

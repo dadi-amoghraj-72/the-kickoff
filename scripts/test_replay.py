@@ -45,6 +45,11 @@ op = morning.opening_plain(content, rows, [])
 check("the plain opening: the night's first scores, the followed teams, what is on today",
       op == "Real Betis 6–5 Atlético Madrid. Boston Celtics won 117–103 at Detroit Pistons; Arsenal drew 1–1 at Tottenham Hotspur. "
             "Today: 8am NBA: Los Angeles Lakers at Oklahoma City Thunder.", op)
+_wsl = {"big-stuff": {"html": '<h3>Key Overnight Scores</h3><p class="subhead">Football</p><p class="subhead comp">Premier League</p><ul><li>Arsenal <span>3–2</span> Manchester United</li></ul>'
+                             '<p class="subhead comp">Women&#x27;s Super League</p><ul><li>Manchester City <span class="n">5–1</span> Everton</li></ul><p class="subhead">NBA</p><ul><li>Los Angeles Lakers 114–106 Denver Nuggets</li></ul>'}}
+_op = morning.opening_plain(_wsl, [{"name": "Arsenal", "last": "W 3–2 v Manchester United (21 Dec)", "new": True}], [])
+check("21 Dec: the plain opening names a football score's competition (the women's 5–1 is not read as the men's); other sports stay bare",
+      _op.startswith("Women's Super League: Manchester City 5–1 Everton; Los Angeles Lakers 114–106 Denver Nuggets."), _op)
 check("the plain stat: the first Star with a figure, never short-course swimming", morning.stat_plain(content) == {"big": "308", "unit": "passing yards", "line": "Brock Purdy (SF): 308 passing yards, 4 TD v NYG"},
       morning.stat_plain(content))
 check("the plain Watch Tonight: the day's first line", "Los Angeles Lakers at Oklahoma City Thunder" in morning.watch_plain(morning.today_items(content["on-today"]["html"])))

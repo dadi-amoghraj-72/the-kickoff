@@ -69,6 +69,11 @@ check("an edition without an opening keeps the old ping", telegram.build_message
 
 t = daily.trust_line({"editor": {"applied": [{"add": "x"}, {"add": "y"}, {"drop": "z"}], "rejected": [1]}, "claude": "normal"}, NOW, [], [])
 check("trust line: one short line, built time in Singapore, sources, the check (D, 6 Dec)", t == "Built 8:00am \u00b7 all sources answered \u00b7 every Claude sentence checked", t)
+from kickoff import notes as _notes  # noqa: E402
+_notes.LIMIT_HIT[:] = ["2027-01-01"]
+_t = daily.trust_line({"claude": "normal"}, NOW, [], [])
+_notes.LIMIT_HIT.clear()
+check("21 Dec: with the spending limit hit, the footer says Claude was unavailable, not 'every Claude sentence checked'", "spending limit" in _t and "every Claude" not in _t, _t)
 check("a missing part is said", "2 parts missing" in daily.trust_line({"warnings": ["a"], "claude": "off"}, NOW, [], ["nba"]))
 page = render.render_edition({"date": "2026-12-06", "sections": [{"id": "x", "title": "X", "html": "<p>x</p>"}], "trust": "Built 7:01am"})
 check("the trust line is printed above the footer", '<p class="trust">Built 7:01am</p><footer>' in page)

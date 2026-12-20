@@ -494,6 +494,20 @@ def _block(html, title):
     return [plain(x) for x in re.findall(r"<li[^>]*>(.*?)</li>", m.group(1), re.S)] if m else []
 
 
+def _scores_named(html):
+    """Key Overnight Scores as plain lines, each football line led by its competition ('Women's Super League: Manchester City 5–1 Everton').
+    21 Dec: the plain opening said 'Manchester City 5–1 Everton' alone, which reads as the men's game."""
+    m = re.search(r"<h3>Key Overnight Scores</h3>(.*?)(?=<h3>|$)", html or "", re.S)
+    out, comp = [], ""
+    for sub, kind, li in re.findall(r'<p class="subhead( comp)?">(.*?)</p>|(<li[^>]*>.*?</li>)', m.group(1), re.S) if m else []:
+        if li:
+            text = plain(re.sub(r"^<li[^>]*>|</li>$", "", li))
+            out.append(f"{comp}: {text}" if comp else text)
+        else:
+            comp = plain(kind) if sub else ""
+    return out
+
+
 RESULT_WORD = {"W": "won", "L": "lost", "D": "drew"}
 
 
@@ -503,7 +517,7 @@ def opening_plain(content, rows, items):
     big = (content.get("big-stuff") or {}).get("html", "")
     parts = []
     mine = [x["name"] for x in rows if x.get("new")]                       # a followed team's game is told in its own sentence, not twice
-    top = [t for t in _block(big, "Major Events")[:1] + _block(big, "Key Overnight Scores") if not any(n in t for n in mine)][:2]
+    top = [t for t in _block(big, "Major Events")[:1] + _scores_named(big) if not any(n in t for n in mine)][:2]
     if top:
         parts.append("; ".join(x.rstrip(".") for x in top) + ".")
     played = []

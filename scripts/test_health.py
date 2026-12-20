@@ -49,5 +49,19 @@ check("the ping shows up to four warnings, then how many more", "⚠ w3" in msg 
 wf = (ROOT / "scripts" / "daily.py").read_text()
 check("the real run adds the health lines to the edition before it is saved and the ping is built", wf.index("health.check(") < wf.index("write_text(json.dumps(ed"))
 
+# 21 Dec: the Anthropic account's spending limit is said plainly and first, not as "Claude's was refused"
+_lim = {**good, "claude_limit": "2027-01-01", "problems": ["the morning: plain opening (no reply)", "the morning: no editor (no reply)"]}
+_w = health.check(_lim, now, True, fresh_cache)
+check("21 Dec: the spending limit is the first line, with the date access comes back", _w and "spending limit" in _w[0] and "1 Jan" in _w[0], _w)
+check("21 Dec: with the limit said, the 'Claude's was refused' lines are left out; a missing part is still named",
+      not any("refused" in x for x in _w) and "Missing today: the editor" in _w, _w)
+check("21 Dec: a normal morning has no limit line", not any("spending limit" in x for x in health.check(good, now, True, fresh_cache)))
+from kickoff import notes  # noqa: E402
+notes.LIMIT_HIT.clear()
+notes._limit(Exception("Error code: 400 - You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC."))
+notes._limit(Exception("overloaded"))
+check("21 Dec: the limit error is recorded once, with its date; other errors are not", notes.LIMIT_HIT == ["2027-01-01"], notes.LIMIT_HIT)
+notes.LIMIT_HIT.clear()
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
