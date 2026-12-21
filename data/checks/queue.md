@@ -15,6 +15,8 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 11. **Games still live at 6:15** (14 Dec: three NBA games "In progress", and the opening said "Celtics lead Nets 101–92 in the fourth quarter", stale by the time D reads). Since the build moved to 6:15, more games are live. The opening skips live scores (it may say "were playing at 6am"); Yesterday's Games keeps them. (Watch Tonight no longer picks a game under way: fixed 14 Dec.)
 
 ## Waiting for D
+- (22 Dec) **Stars Of The Night picked by code can be weak** (Dak Prescott, 181 yards in a defeat, ahead of Matthew Fisher's 4/48 that won a Test). The editor normally corrects it. When Claude is off, ask for 250 passing yards or a win before a quarterback is a Star?
+- (22 Dec) **One test suite takes about 90 seconds** (test_daily) because it fetches live feeds one after another; every other suite takes about a second. Give it saved data, so every fix is checked in seconds?
 - (21 Dec) **The Mac's cricket job runs at 6:40, after the 6:15 build**, so its scorecards never reach the held build. Today the BBL game (Perth Scorchers v Hobart Hurricanes) had a result line and a ⚠ "no scorecard", while the Mac had the card at 6:40. Move the Mac job to 6:00?
 - (21 Dec) **Biggest News has no plain version.** When Claude can't be reached (today: the spending limit), the section is simply gone. Show the top two headlines as they are, with no Claude ranking, or leave it out as now?
 - (21 Dec) **Stat Of The Night written by code repeats its number** ("48 pts Cooper Flagg (DAL): 48 pts, 8 ast, 3 stl"). Drop the figure from the line when it is the big number?
