@@ -206,6 +206,7 @@ check("send_document posts multipart to sendDocument with the chat id, the capti
       and b'name="chat_id"\r\n\r\n42' in b and b"caption here" in b and b'filename="page.html"' in b and "<html>The Kickoff \u00e9</html>".encode() in b and b.rstrip().endswith(b"--"))
 os.environ["TELEGRAM_BOT_TOKEN"] = "TESTTOKEN"
 srv.shutdown()
+srv.server_close()                                  # else the port still accepts and the failed upload waits out its 60 seconds
 try:
     telegram.send_document(f)
     err = ""

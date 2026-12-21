@@ -52,6 +52,8 @@ check("21 Dec: the plain opening names a football score's competition (the women
       _op.startswith("Women's Super League: Manchester City 5–1 Everton; Los Angeles Lakers 114–106 Denver Nuggets."), _op)
 check("the plain stat: the first Star with a figure, never short-course swimming", morning.stat_plain(content) == {"big": "308", "unit": "passing yards", "line": "Brock Purdy (SF): 308 passing yards, 4 TD v NYG"},
       morning.stat_plain(content))
+_gold = {"big-stuff": {"html": '<h3>Stars Of The Night</h3><ul><li>Giannis Antetokounmpo (MIA): <span class="n">33 pts</span>, <span class="n">10 reb</span></li></ul>'}}
+check("22 Dec: no space before a comma where a gold figure ends", (morning.stat_plain(_gold) or {}).get("line") == "Giannis Antetokounmpo (MIA): 33 pts, 10 reb", morning.stat_plain(_gold))
 check("the plain Watch Tonight: the day's first line", "Los Angeles Lakers at Oklahoma City Thunder" in morning.watch_plain(morning.today_items(content["on-today"]["html"])))
 check("a trailing bracket or tag is cleaned off, not refused", morning.tidy("Arsenal drew 1–1.</br>") == "Arsenal drew 1–1." and morning.tidy("He scored 35 points.}") == "He scored 35 points.")
 check("markup inside a reply is refused (trailing junk is cleaned off first)", morning.check_piece({"opening": "Arsenal drew {score} 1–1.", "wry": ""}, {"x": "Arsenal drew 1–1"}, {"piece": "opening"}) != [])
@@ -76,6 +78,9 @@ check("the gate: a missing opening, a missing Watch Tonight and stray text are e
 nostory = json.loads(json.dumps(good)); nostory["story"] = {"pool": 40, "picked": 0, "why": ["attempt 1: ..."]}
 check("the gate: no Story Of The Day is named (9-10 Dec 2026: none two mornings running, silently)",
       "Missing today: Story Of The Day (every pick was refused)" in gate.check(nostory) and gate.check({**good, "story": {"pool": 40, "picked": 1}}) == [], gate.check(nostory))
+
+_noreply = {**nostory, "story": {"pool": 40, "picked": 0, "why": ["attempt 1: no reply"]}}
+check("22 Dec: when Claude never answered, the gate does not say the picks were refused", "Missing today: Story Of The Day (no answer from Claude)" in gate.check(_noreply) and not any("refused" in x for x in gate.check(_noreply)), gate.check(_noreply))
 
 # the true catches: real refused replies from data/claude_log, kept for good (the log keeps 30 days). However a rule is narrowed, these stay refused.
 _fns = record.checks()

@@ -341,7 +341,7 @@ ARITHMETIC = re.compile(r"\b(?:more|fewer|less|higher|lower) than\b|\btwice (?:a
 def plain(html):
     import html as _h
     text = re.sub(r"</(?:p|li|h\d|td|tr|div|ul|table)>", " · ", html or "")      # blocks stay apart: '12 Dec' then 'Gukesh' is not a person 'Dec Gukesh' (7 Dec)
-    text = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
+    text = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", text))).strip().replace(" ,", ",")      # 22 Dec: "33 pts , 10 reb" (a gold figure, then a comma)
     return re.sub(r"\s*·(?:\s*·)+", " ·", text).strip(" ·")
 
 
