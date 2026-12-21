@@ -97,7 +97,15 @@
       "darts:2027:68",
       "darts:2027:69",
       "darts:2027:70",
-      "darts:2027:71"
+      "darts:2027:71",
+      "darts:2027:72",
+      "darts:2027:73",
+      "darts:2027:74",
+      "darts:2027:75",
+      "darts:2027:76",
+      "darts:2027:77",
+      "darts:2027:78",
+      "darts:2027:79"
     ]
   },
   "events": {
@@ -110,6 +118,12 @@
     "swimming:ISL All-Star Match:London:2026": {
       "end": null,
       "first": "2026-12-20",
+      "start": null,
+      "title": ""
+    },
+    "swimming:NMBA Championships 2026:Gqeberha:2026": {
+      "end": null,
+      "first": "2026-12-22",
       "start": null,
       "title": ""
     },
@@ -251,7 +265,8 @@
     "wr:swim:World record:short course:Men's 4 × 50m freestyle relay:1:21.14",
     "https://en.chessbase.com/post/tata-steel-chess-2027-lineup",
     "https://news.google.com/rss/articles/CBMiZEFVX3lxTE85aV8zTElyRXIyQVNRQjRsMjJWZjdDVDZramt0eV9xdkFRSHN6Q3M4TlhWdV9UTm9YS1pIaXJNR19hUEZiT3dMWnZEcWNoTlZDWlZaLWRZUU5TV1dJMS12dFYwbXg?oc=5",
-    "maj:2026 European Women's Handball Championship"
+    "maj:2026 European Women's Handball Championship",
+    "wr:swim:World junior record:long course:Boys' 50m freestyle:21.41"
   ],
   "stories": {
     "https://news.google.com/rss/articles/CBMinAFBVV95cUxQNFdtRGRHMW9URS0tRHNOdmVWLUJSdW1UZS13amlNVXdzRWxyZk0wdlBfYXdybE1oMkl5cV8taDdRMnFhNk5PaHJIUUxqMWpfTHN2aGlSZ1hEUHFyRmhvZi1GdjhfeWlaVmM3aU9OUjlwNlFlWE1LY2gxV0I5cnp0M0ljNHptOTN4TXRLLXJleGhtaUpDRWJ0dGJuMjQ?oc=5": "2026-12-16T22:36:59Z",
@@ -262,18 +277,6 @@
     "https://www.theguardian.com/football/2026/dec/18/europe-lazio-serie-a-frosinone-bundesliga-bayern-munich-werder-bremen": "2026-12-18T22:35:39Z"
   },
   "told": [
-    {
-      "at": "2026-12-13T22:15:32Z",
-      "text": "Italy's Sofia Goggia won the women's World Cup super-G at Beaver Creek on Sunday, taking the 30th World Cup victory of her career on a course that caught out many rivals."
-    },
-    {
-      "at": "2026-12-13T22:15:32Z",
-      "text": "Cameron Mason won a bronze medal at a cyclo-cross World Cup round in Glasgow, finishing on the podium before a big home crowd of about 15,000."
-    },
-    {
-      "at": "2026-12-13T22:15:32Z",
-      "text": "Brilliant Beau Greaves becomes second woman to win a match at the world darts championship"
-    },
     {
       "at": "2026-12-14T22:15:31Z",
       "text": "Andhra Pradesh weightlifter Bellana Bhargavi won gold at the Khelo India Youth Games, succeeding with her single attempt in both the snatch and the clean and jerk."
