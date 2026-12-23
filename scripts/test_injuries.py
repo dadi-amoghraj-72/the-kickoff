@@ -100,6 +100,8 @@ h = inj.html(shown)
 check("block order: out, suspended, doubt, then returns", h.index(">O<") < h.index(">S<") < h.index(">D<") < h.index("Back &lt;b&gt;"))
 check("block escapes text and names its source", "&lt;b&gt;" in h and "<b>" not in h and "official player status" in h)
 check("a doubt shows its chance", "(50% chance of playing)" in h)
+check("a doubt whose note already gives the chance says it once (24 Dec)",
+      inj.html([dict(shown[1], detail="Groin injury - 50% chance of playing")]).count("chance of playing") == 1)
 check("Arsenal's items can be left out of the football block (they go in the Arsenal section)", "Back" not in inj.html(shown, exclude_team="ARS"))
 check("nothing to show, no block", inj.html([]) == "" and inj.html(shown[:1], exclude_team="ARS") == "")
 
