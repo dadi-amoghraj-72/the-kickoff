@@ -147,7 +147,7 @@ The first section (rail icon: a newspaper), read in about a minute:
 
 (`kickoff/ontoday.py`, `fixtures.py`)
 
-- **On Today:** from now until the next edition. **While You're Up** (7am to 11pm), then **Overnight** (11pm to 7am). At most 12 lines, the highest scores, in time order; a game under way says "Under way".
+- **On Today:** from now until the next edition. **While You're Up** (7am to 11pm), then **Overnight** (11pm to 7am). At most 12 lines, the highest scores, in time order; a game under way says "Under way" and sits in While You're Up, whatever hour it began (23 Dec 2026).
 - **What is in:** D's teams; every final, knockout and playoff game; a listed club's league game; Champions League nights with a listed club; a plain NBA game only for D's five teams; the NFL's night games and D's two teams; the MLB postseason; every international of the Test-playing nations and the IPL; every F1 session; a Slam's late rounds; UFC main events; badminton finals days and golf starts ("All day"); FA Cup ties with a Premier League club; Arsenal Women's Champions League games; every League Cup tie from the quarter-finals; every game of a world top-20 national side ("Friendly: Brazil v Japan"); each World Chess Championship game.
 - **A Test under way** shows its day and start time ("11:30am · Bangladesh v West Indies · 2nd Test · Day 4"), "Under way" only during play, and outranks a listed club's routine league game.
 - **★ Don't Miss** opens On Today: up to three of D's teams' games, finals, semi-finals and playoffs, derbies, top-of-the-table clashes (both in their league's top 4), meetings of two of the 17 big clubs, and every F1 qualifying, sprint and race; never a plain NBA or MLB regular-season game. Ranked by score, then the clubs' table places. **A World Chess Championship game always keeps a place.** The same games are marked rust in the time list.
@@ -356,3 +356,13 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 - GitHub started the 6:55am backup timer 17 hours late, at 00:20 Singapore time, and it built and sent 16 Dec's edition at midnight. Now a timer run outside 6am to noon Singapore time builds and sends nothing, and leaves a warning on the run.
 - The midnight build was undone (its edition record and state restored; the page and the sent marker kept), so the 6:15 Mac build makes the morning edition at the same link, with no second message.
 - Story Of The Day: when a write-up repeats six words from the item, the retry names those words. On 16 Dec all four tries said "out in the first round of" and were never told which words, so only the headline ran.
+
+## One home per item (queue items 1 and 8, built 23 Dec 2026; `kickoff/onehome.py`)
+- **A performance has one place:** Stat Of The Night, else Stars Of The Night, else the NBA's Standouts. It runs after the editor, on exact matches only. A Standout stays when the editor's sentence sits under it, or when it was the game-winner. The game tables and cricket's own Standouts are not touched.
+- **A Star of the previous edition is not a Star again** (the same line, word for word). The Stars are kept in the edition as `told.stars`.
+- **Running Stories:**
+  - a finished result ("won the final", "to win the match") is told one morning only (`told.finished`; the opening's facts leave it out too);
+  - a line whose every game is already a followed team's "Next" at the same time is left out. A final always keeps its line. Claude's facts still have it.
+- "The previous edition" is the newest one before the day, never the day's own, so a rebuild does not compare with itself. A fault here never costs the edition; it is reported as a problem.
+- **An event on with nothing shown** (a BWF event in our calendar, or a darts World Championship session in the last day) is named in the run log ("On but nothing shown: ..."), under `silent` in `run_log.json`, for the morning check. Never in the message.
+- **Stat Of The Night written by code** reads a cricketer's figures ("137 runs", "5/60"). Before, it skipped them and took the first NBA or NFL line under them.

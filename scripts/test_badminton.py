@@ -151,6 +151,9 @@ check("on a day in the window: every early match of interest (and no other) as a
 check("each match is shown once: the same page the next morning gives nothing", bd.run(wiki, date(2025, 3, 17), d1["state"])["blocks"] == [])
 half = {k: dict(v) for k, v in d1["state"].items()}
 half["2025 All England Open"]["seen"] = [x for x in half["2025 All England Open"]["seen"] if x.split("|")[0] not in ("Final", "Semi-finals")]
+check("queue item 8: an event on yesterday with no line to show is named as silent; one that showed lines, one over, and one not begun are not",
+      bd.run(wiki, date(2025, 3, 17), d1["state"])["silent"] == ["All England Open"] and d1["silent"] == [] and bd.run(wiki, date(2025, 3, 20), {})["silent"] == []
+      and bd.run(wiki, date(2025, 3, 11), {})["silent"] == [], (d1["silent"], bd.run(wiki, date(2025, 3, 11), {})["silent"]))
 d3 = bd.run(wiki, date(2025, 3, 17), half)
 check("a later morning shows only what is new: forgetting the semi-finals and final gives just those 10 tables and no bullets", d3["blocks"][0][1].count('<div class="tennis">') == 10 and "<li>" not in d3["blocks"][0][1])
 check("a page that has no draw yet, no page, or a Wikipedia that is down gives nothing and no error", bd.run(Wiki({"2025 All England Open": "{{Infobox badminton}}"}), date(2025, 3, 17), {})["blocks"] == [] and bd.run(Wiki({}), date(2025, 3, 17), {})["blocks"] == []

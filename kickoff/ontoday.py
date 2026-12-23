@@ -86,7 +86,7 @@ def today_html(found):
     if picks:
         out += '<h3>\u2605 Don\'t Miss</h3><ul class="standouts ontoday dontmiss">' + "".join(_line(f, other_day(f), big=True) for f in picks) + "</ul>"
     for which, heading in (("sun", "\u2600\ufe0e While You're Up"), ("moon", "\u263e Overnight")):
-        rows = [f for f in chosen if tag(f["when"]) == which]
+        rows = [f for f in chosen if ("sun" if "live" in f["flags"] else tag(f["when"])) == which]      # 23 Dec 2026: a 6am game, under way at 6:15, sat under tonight's Overnight
         if rows:
             out += f'<h3>{heading}</h3><ul class="standouts ontoday">' + "".join(_line(f, other_day(f), big=any(f is p for p in picks)) for f in rows) + "</ul>"
     return out

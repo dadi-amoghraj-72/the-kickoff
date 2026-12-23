@@ -183,6 +183,10 @@ gf = [f for f in got if f["sport"] == "golf"]
 check("golf: the Masters' start is a fixture for the week (In The Week Ahead), the day only, no time zone label", len(gf) == 1 and gf[0]["text"] == "Golf: Masters Tournament starts" and gf[0]["stage"] == "final", gf)
 check("golf: a major that has already started, or starts after the window, is not listed", [f for f in fixtures.collect(_G(), utc(2025, 4, 11, 0, 0), utc(2025, 4, 14, 0, 0), 0)[0] if f["sport"] == "golf"] == [])
 
+# 23 Dec 2026: New Zealand W v Bangladesh W began at 6am, was under way at the 6:15 build, and sat under tonight's "Overnight"
+_six = ontoday.today_html([{**fixtures.fixture("cricket", "International", "Cricket: New Zealand W v Bangladesh W", utc(2026, 12, 22, 22, 0), 9, False, "regular"), "flags": {"live"}},
+                           fixtures.fixture("darts", "Darts", "Darts: Second Round", utc(2026, 12, 23, 19, 0), 8, False, "regular")])
+check("a 6am game under way is While You're Up, not Overnight", _six.index("While You") < _six.index("New Zealand W") < _six.index("Overnight") < _six.index("Second Round"), _six)
 # games already under way are On Today too (D, 2026-11-05): a D's-team NBA game that tipped off before the edition, marked live and shown as "Under way"
 lv = []
 for e in nbs:

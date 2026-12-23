@@ -85,6 +85,12 @@ boom = Src(None)
 boom.wikitext = lambda t: (_ for _ in ()).throw(RuntimeError("down"))
 check("a page that fails: nothing, no error", darts.run(boom, datetime(2026, 12, 11, 23, 30, tzinfo=U))[0] == "")
 
+# queue item 8: was the darts played in the last day (then its matches should show)?
+_ps = Src(T.replace("2026", "2027").replace("2025", "2026"))
+check("a session that ended this morning counts as played; before the first session, and out of season, nothing does",
+      darts.played_lately(_ps, datetime(2026, 12, 12, 1, 30, tzinfo=U)) and not darts.played_lately(_ps, datetime(2026, 12, 11, 10, 0, tzinfo=U)) and not darts.played_lately(_ps, datetime(2026, 11, 29, 23, 0, tzinfo=U)))
+check("a page that fails is not a miss", darts.played_lately(boom, datetime(2026, 12, 12, 1, 30, tzinfo=U)) is False)
+
 # On Today: the sessions in the window (the 2025/26 page read as if a year later is not needed: the code reads the page for today's season)
 s25 = Src(re.sub(r"\{\{dart score\|\d+\|\d+\}\}", "", T))          # the page before play: no scores
 now = datetime(2025, 12, 12, 0, 0, tzinfo=U)                   # 8am SGT, Friday 12 Dec 2025

@@ -316,7 +316,7 @@ def run(wiki, today, state, fails=None):
     final the new early-round lines of interest and the new semi-final and final tables, each match once. wiki.wikitext(title) -> text ('' when missing).
     state: {page title: {"seen": [match ids], "announced": bool}}."""
     st = {k: {"seen": list(v.get("seen", [])), "announced": bool(v.get("announced") or v.get("noted"))} for k, v in (state or {}).items()}
-    blocks, stories = [], []
+    blocks, stories, silent = [], [], []
     for name, titles, months in CALENDAR:
         years = {today.year} | ({today.year + 1} if today.month >= 11 and 1 in months else set())
         if today.month not in months:
@@ -354,10 +354,12 @@ def run(wiki, today, state, fails=None):
                             new[d] = fresh
                             stories += title_stories(name, level_of(text), d, fresh)
                 html = event_html(name, new, tops, notice)
+                if start < today <= end + timedelta(days=1) and not new:
+                    silent.append(name)                      # played yesterday and no line: said in the run log (kickoff/gate.py)
                 if html:
                     blocks.append((title, html))
                     mine["seen"] += [mid(m) for ms in new.values() for m in ms]
                 mine["seen"] = mine["seen"][-400:]
             except Exception:
                 (fails if fails is not None else []).append("badminton")
-    return {"blocks": blocks, "stories": stories, "state": dict(list(st.items())[-12:])}
+    return {"blocks": blocks, "stories": stories, "silent": silent, "state": dict(list(st.items())[-12:])}

@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from kickoff import cricketcache, daily, gate, health, record, render, telegram  # noqa: E402
+from kickoff import cricketcache, daily, gate, health, onehome, record, render, telegram  # noqa: E402
 from kickoff import state as state_files  # noqa: E402
 from kickoff.envfile import load_env  # noqa: E402
 
@@ -45,7 +45,7 @@ if daily.edition_exists(day, data_dir) and not force:
 
 now = datetime.now(timezone.utc)
 before = daily.load_state(state_dir)
-out = daily.run_day(now, day, before, daily.real_adapters, use_claude=use_claude, today=daily.real_today)
+out = daily.run_day(now, day, before, daily.real_adapters, use_claude=use_claude, today=daily.real_today, prev=onehome.last_edition(day, data_dir))
 ed = out["edition"]
 health_lines = health.check(out, now, use_claude, cricketcache.load())        # what should have come through and did not: said in D's ping (D, 2026-11-08)
 if health_lines:
@@ -57,7 +57,9 @@ if len(out["failed"]) == len(daily.real_adapters(None)):
 (data_dir / f"{day.isoformat()}.json").write_text(json.dumps(ed, indent=2, ensure_ascii=False) + "\n")
 changed = daily.save_state(out["state"], before, state_dir)
 state_files.save("run_log", {"date": day.isoformat(), "built": ed["built"], "failed": out["failed"], "problems": out["problems"], "warnings": ed.get("warnings", []), "claude": ed["claude"],
-                             "budget": out["budget"]}, state_dir)
+                             "budget": out["budget"], "silent": gate.silent(out["stats"])}, state_dir)
+for line in gate.silent(out["stats"]):                              # for the morning check, never in D's message (queue item 8)
+    print("Gate:", line, file=sys.stderr)
 log_dir = data_dir.parent / "claude_log"                           # what Claude was given and wrote, for scripts/replay.py (kept 30 days)
 log_dir.mkdir(parents=True, exist_ok=True)
 (log_dir / f"{day.isoformat()}.json").write_text(json.dumps(record.take(), ensure_ascii=False) + "\n")

@@ -13,6 +13,12 @@ def text_of(html):
     return re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", html))).strip()
 
 
+def silent(stats):
+    """An event of our own calendars that was being played but showed no lines, for the run log and the morning check, never D's message (queue item 8;
+    12 Dec 2026: the BWF World Tour Finals were on, Lakshya Sen 3-0, and the page had nothing). Badminton and the darts World Championship."""
+    return [f"On but nothing shown: {n}" for n in ((stats or {}).get("around") or {}).get("silent") or []]
+
+
 def check(edition):
     """Plain lines, empty on a good morning."""
     out = []

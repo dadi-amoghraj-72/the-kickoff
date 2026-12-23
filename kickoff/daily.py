@@ -16,7 +16,7 @@ from datetime import datetime, timedelta, timezone
 
 from kickoff import clubs, f1blurb, f1grid
 from kickoff import around, awards, bigstuff, cricket_wc, budget, nhl, ontoday, young_sports, youngguns, cricket, cricketcache, f1, football, football_season, ipl, mlb, nba, nfl, order, preview, render, tennis
-from kickoff import editor, morning, notes, settings, sportsnews
+from kickoff import editor, morning, notes, onehome, settings, sportsnews
 from kickoff import state as state_files
 from kickoff.sources import espn, espn_cricket, espn_mlb, espn_nba, espn_nfl, espn_nhl, espn_tennis, feeds, jolpica, wikipedia
 from kickoff.sources import cricket as cricket_source
@@ -152,7 +152,7 @@ def real_today(now, day, st):
 
 # ---- The edition --------------------------------------------------------------------------------
 
-def build_edition(now, day, st, adapters, mode="normal", today=None, client=None, age_lookup=None, editor_on=True, the_morning=None):
+def build_edition(now, day, st, adapters, mode="normal", today=None, client=None, age_lookup=None, editor_on=True, the_morning=None, prev=None):
     """Run every adapter. Returns {"edition", "state", "problems", "failed", "stats"}.
     edition: the dict the site renders; state: the new state for every sport (a failed sport keeps its old state); failed: the adapters that raised."""
     content, new_state, problems, failed, headlines, stats = {}, copy.deepcopy(st), [], [], [], {}
@@ -179,6 +179,10 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         problems += got.get("problems", [])
         warnings += got.get("warnings", [])                     # data that should be there and is not: also in D's Telegram message (D, 2026-11-08)
         stats[sid] = got.get("stats", {})
+    try:                                                         # a Star of the previous edition is not a Star again (kickoff/onehome.py)
+        events = onehome.fresh(events, prev)
+    except Exception as e:
+        problems.append(f"one home, yesterday ({type(e).__name__})")
     try:                                                         # Young Guns: rookies and under-21s who did something notable (kickoff/youngguns.py)
         yst = copy.deepcopy(st.get("youngguns") or {})
         found = []
@@ -223,7 +227,7 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         problems.append(f"big stuff ({type(e).__name__})")
     try:                                                         # The Morning (D, 2026-12-06): the opening, Your Teams, Running Stories, Stat Of The Night
         since = now - timedelta(hours=24)
-        mo = the_morning(content, now, day, since, client, st=st.get("calledit"), stories=match_stories) if the_morning else {"html": "", "opening": "", "stats": {"usage": {}}}
+        mo = the_morning(content, now, day, since, client, st=st.get("calledit"), stories=match_stories, prev=prev) if the_morning else {"html": "", "opening": "", "stats": {"usage": {}}}
         if mo["html"]:
             content["the-morning"] = {"title": "The Morning Brief", "html": mo["html"]}
         if mo.get("watch") and "on-today" in content:
@@ -236,6 +240,8 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         for k_ in ("your_teams", "trust_bits"):
             if mo.get(k_):
                 edition_extra[k_] = mo[k_]
+        if mo.get("finished"):
+            edition_extra["told"] = {"finished": mo["finished"]}
         stats["morning"] = {**{k: v for k, v in mo["stats"].items() if k != "usage"}, "claude_usage": mo["stats"]["usage"]}
         if mo["opening"] and mo["stats"].get("opening"):       # the message leads with Claude's opening only; a plain one would repeat the headlines under it
             edition_opening = mo["opening"]
@@ -266,6 +272,10 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         edition["editor"] = {k: rec.get(k) for k in ("applied", "rejected", "flags", "error") if rec.get(k)}
         if rec.get("error"):
             problems.append(f"editor ({rec['error'][:80]})")
+    try:                                                         # each performance in one place, after the editor's last word (kickoff/onehome.py)
+        edition = onehome.same_day(edition)
+    except Exception as e:
+        problems.append(f"one home ({type(e).__name__})")
     edition["trust"] = trust_line(edition, now, problems, failed)       # the footer says how the morning went (D, 2026-12-06)
     edition = clubs.reader_names(edition)                                # 'Inter Milan', not 'Internazionale' (D, 6 Dec)
     try:
@@ -325,15 +335,15 @@ def make_client(b, env, use_claude):
     return anthropic.Anthropic()
 
 
-def run_day(now, day, st, make_adapters, use_claude=False, env=None, today=None):
+def run_day(now, day, st, make_adapters, use_claude=False, env=None, today=None, prev=None):
     """The budget guard, then build_edition. make_adapters(client) -> the adapter list (real_adapters for a real run). Returns build_edition's dict plus
-    "budget" (see budget.status) and "client_used"."""
+    "budget" (see budget.status) and "client_used". prev: the previous edition, so nothing in it is told again as new (onehome.last_edition)."""
     env = os.environ if env is None else env
     b = budget.status(st.get("costs"), day)
     client = make_client(b, env, use_claude)
     with budget.models(b["mode"]):
         out = build_edition(now, day, st, make_adapters(client), b["mode"] if client else "plain" if use_claude else "off", today, client,
-                           the_morning=morning.build)
+                           the_morning=morning.build, prev=prev)
     out["budget"], out["client_used"] = b, client is not None
     out["claude_limit"] = notes.LIMIT_HIT[0] if notes.LIMIT_HIT else None     # 21 Dec: the account's spending limit, for the health check
     return out

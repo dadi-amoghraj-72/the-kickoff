@@ -304,9 +304,35 @@ def running(around_html, tables, rows=(), derbies=(), cup="", day=None, finals=(
     within RACE_GAP points, a run of STREAK wins or defeats for a team D follows. A quiet day has fewer lines, or none."""
     races = [league_line(n, tables.get(n)) for n, _ in LEAGUES if tables.get(n) and len(tables[n]) > 1 and tables[n][0]["points"] - tables[n][1]["points"] <= RACE_GAP]
     items = [x for x in [chess_line(around_html, day), cup, *finals, *[derby_line(c, tables, day) for c in derbies], *races, *[streak_line(x) for x in rows]] if x]
-    if not items:
-        return "", []
-    return '<h3>Running Stories</h3><ul class="standouts running">' + "".join(f"<li>{r.esc(i)}</li>" for i in items) + "</ul>", items
+    return running_html(items), items
+
+
+def running_html(items):
+    return '<h3>Running Stories</h3><ul class="standouts running">' + "".join(f"<li>{r.esc(i)}</li>" for i in items) + "</ul>" if items else ""
+
+
+FINISHED = re.compile(r"\bwon the final\b|\bto win the match\b")
+
+
+def finished_told(prev):
+    """The finished results earlier editions already had in Running Stories (kept under "told", so a line dropped on day two does not come back on day three)."""
+    if not prev:
+        return []
+    shown = _block(next((s.get("html", "") for s in prev.get("sections") or [] if s["id"] == "the-morning"), ""), "Running Stories")
+    return list(dict.fromkeys([*((prev.get("told") or {}).get("finished") or []), *[x for x in shown if FINISHED.search(x)]]))[-10:]
+
+
+def in_teams(item, rows):
+    """Is every game of this line already a followed team's 'Next' at the same time? 'NBA Cup semi-finals: Boston Celtics v Atlanta Hawks and San Antonio
+    Spurs v Memphis Grizzlies, today 8am.' (9 Dec 2026). A final keeps its line (D, 12 Dec: a final must stand out)."""
+    if re.search(r"\bfinal\b", item, re.I):
+        return False
+    covered = set()
+    for x in rows:
+        m = re.match(r"Next: (?:v|at) (.+), (.+)$", x.get("next") or "")
+        if m and x["name"] in item and m.group(1) in item and m.group(2) in item:
+            covered.add(frozenset((x["name"], m.group(1))))
+    return 0 < item.count(" v ") <= len(covered)
 
 
 # ---- The opening and Stat Of The Night (Claude) --------------------------------------------------
@@ -539,14 +565,17 @@ def stat_plain(content):
     """Stat Of The Night written by code: the first Star Of The Night with a figure ('Brock Purdy (SF): 308 passing yards, 4 TD v NYG' -> 308, passing
     yards). Never short-course swimming. None when no Star has one."""
     for text in _block((content.get("big-stuff") or {}).get("html", ""), "Stars Of The Night"):
+        inn = re.search(r": (\d+)\*? \(\d+\)", text) or re.search(r": (\d+/\d+)(?= )", text)     # a cricketer's 137 (117) or 5/60 (23 Dec 2026: skipped, so an NBA line below it won)
+        if inn:
+            return {"big": inn.group(1), "unit": "" if "/" in inn.group(1) else "runs", "line": text}
         m = re.search(r": (\d[\d.,]*) ([a-z]+(?: [a-z]+)?)\b", text)
         if m and not re.search(r"short.course", text, re.I):
             return {"big": m.group(1), "unit": m.group(2), "line": text}
     return None
 
 
-def build(content, now, day, since, client=None, fetch=get_json, tables=None, st=None, stories=None):
-    """{"html", "opening", "stats"}. content: the sections built so far ({id: {"title", "html"}}). since: when the last edition was built (UTC).
+def build(content, now, day, since, client=None, fetch=get_json, tables=None, st=None, stories=None, prev=None):
+    """{"html", "opening", "stats"}. prev: the previous edition (a finished result is a Running Story once). content: the sections built so far ({id: {"title", "html"}}). since: when the last edition was built (UTC).
     tables: {league name: rows}; fetched here when not given. Never raises."""
     stats = {"teams": 0, "running": 0, "opening": False, "stat": False, "usage": {"input": 0, "output": 0}, "log": []}
     fetch = memo(fetch)                          # Running Stories and Our Picks read the same scoreboards: one fetch each per run
@@ -573,7 +602,11 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
         cup = ""
     run_html, items = running((content.get("other-sports") or {}).get("html", ""), tables, rows, derbies, cup, day,
                               finals_today((content.get("on-today") or {}).get("html", "")))
-    stats.update(teams=len(rows), running=len(items))
+    told = finished_told(prev)
+    items = [x for x in items if x not in told]                            # a finished result is told one morning only (14-16 Dec: the NBA Cup final, four days running)
+    shown = [x for x in items if not in_teams(x, rows)]                    # a game already in Teams You Follow at the same time; Claude's facts keep it
+    run_html = running_html(shown)
+    stats.update(teams=len(rows), running=len(shown))
     opening, stat, wry, watch, plain_used = "", "", "", "", []
     facts = facts_for(content, rows, items)
     if stories:
@@ -614,7 +647,7 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
     if stat_obj:
         line = re.sub(r"(?<![\d.:-])(\d{1,3})-(\d{1,3})(?![\d.:-])", "\\1\u2013\\2", stat_obj["line"].strip())   # '4-1' as the page writes it, '4–1'
         unit = (stat_obj.get("unit") or "").strip()
-        unit = unit if unit and len(unit.split()) <= 2 and unit.lower() in line.lower() else ""       # a unit the sentence itself uses, else none
+        unit = unit if unit and len(unit.split()) <= 2 and (unit.lower() in line.lower() or "Stat Of The Night" in plain_used) else ""       # a unit the sentence itself uses, else none
         stat = callout("Stat Of The Night", f'<p class="sotn"><span class="big">{r.esc(stat_obj["big"].strip())}'
                        + (f'<span class="unit"> {r.esc(unit)}</span>' if unit else "") + f'</span> {r.esc(line)}</p>')
     try:
@@ -647,4 +680,4 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
             + special + teams_html(rows) + run_html + stat)
     played = [f"{x['name']}: {x['last'].split(' · ')[-1]}" for x in rows if x["new"]]
     return {"html": html, "opening": opening, "watch": watch, "called": called, "called_state": called_state, "stats": stats,
-            "your_teams": played}
+            "your_teams": played, "finished": list(dict.fromkeys([*told, *[x for x in items if FINISHED.search(x)]]))[-10:]}

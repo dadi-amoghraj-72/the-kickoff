@@ -473,6 +473,7 @@ def run(now, st, source, client=None):
         blocks["badminton"] += [h for _, h in b["blocks"]]
         badminton_state = b["state"]
         badminton_stories = b.get("stories", [])
+        stats["silent"] = list(b.get("silent") or [])
     except Exception:
         stats["failed"] += 1
     try:
@@ -491,6 +492,8 @@ def run(now, st, source, client=None):
         darts_old = (set(), set())
     try:                                              # the PDC World Championship: its own tables (kickoff/darts.py); before the majors, so its champion is not also a bare line
         d_html, d_uids, d_champ, d_title = darts.run(source, now, darts_state.get("seen", []))
+        if not d_html and darts.played_lately(source, now):
+            stats["silent"] = stats.get("silent", []) + [darts.NAME]
         if d_html:
             blocks["darts"].append(d_html)
             darts_state = {"seen": (darts_state.get("seen", []) + d_uids)[-200:]}

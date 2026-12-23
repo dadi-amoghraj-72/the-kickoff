@@ -252,6 +252,17 @@ def block(text, now, seen=()):
     return html, [f"darts:{year_}:{m['no']}" for m in new], champ
 
 
+def played_lately(source, now):
+    """Did a session end in the last day? (Its matches should then be on the page; a rest day is not a miss.) False when the page cannot be read."""
+    if not in_window((now + timedelta(hours=8)).date()):
+        return False
+    try:
+        text = source.wikitext(TITLE.format(y=season_of((now + timedelta(hours=8)).date()))) or ""
+        return any(timedelta(hours=SESSION_HOURS) <= now - m["start"] <= timedelta(hours=24) for m in schedule(text, season_of((now + timedelta(hours=8)).date())))
+    except Exception:
+        return False
+
+
 def run(source, now, seen=()):
     """(html, uids, champion line or None, page title) for the edition, or ("", [], None, title) out of season or when the page fails."""
     today = (now + timedelta(hours=8)).date()
