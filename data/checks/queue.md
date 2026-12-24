@@ -2,16 +2,17 @@
 
 Agreed changes, built on change days only: **Wednesday and Friday** (first seen in the Thursday and Saturday editions). The 7:15 morning check builds the top items on those mornings. Each item: replay passes, every RECOVERED line read, tests, SPEC, merge. When an item is done, move it to "Done" with its commit.
 
-## Next (Friday 25 Dec)
+## Next (Wednesday 30 Dec)
 4. **Arsenal big-game preview** (D said yes, 11 Dec). Before Arsenal's league games against a top-six side or a rival, and all their Champions League knockout games: a short block in the Arsenal section on the morning of the game (or the morning before, if the game is before 7am SGT). It gives both sides' place and points, their last five results, the kick-off in SGT, and one Claude sentence on what is at stake (checked like every note). Plain without Claude. First real test: Manchester United at Arsenal, Mon 21 Dec 12:30am SGT, so the preview runs in the 20 Dec edition.
-5. **Reading-time cap** (D said yes, 11 Dec). Measure the "min read" of the last 30 editions after item 1 lands; set the cap at about today's median. The gate names any edition over the cap in the run log (not in the message), and the morning check proposes what to cut. No automatic cutting.
-6. **Finals day** (D, 12 Dec: "today being the NBA Cup final, why is it not very clearly highlighted?"). When a final or title decider is on today (an NBA Cup final, a Slam final, a Champions League final, a World Championship final), On Today names it as the final ("9am NBA Cup final: San Antonio Spurs v Boston Celtics"), it is the Watch Tonight pick, and the opening leads with it. It is shown once at the top, not three times down the list.
 7. **A short wrap for a big event that ends** (D, 12 Dec: Sindarov's title was a scoreline in four places and no prose; repeating a final the next day is fine). The morning after a world championship, Slam, Cup or major final: two or three checked sentences in that event's block on how it was won. Example: "Sindarov won games 5 and 6 back to back, lost game 11, won game 12 on his 21st birthday, and drew game 13 to take the title." These must come from our own match table and the reports, checked like every note.
 9. **No repeated sentence in a note** (13 and 14 Dec): the editor's added sentence said again what the report sentence had just said ("lengthy VAR checks" twice in Man City 3–3 Chelsea; the disputed second penalty twice in Arsenal 4–1 Bournemouth). An added sentence that shares its main fact with a sentence already in the note is dropped.
 10. **Darts prose leads with the story** (13 Dec): "Jack Drayton won his match while Kaya Baysal lost" when Beau Greaves had beaten James Wade [8] 3–0; the prose picks a seed out or a first first. (The retelling half is done: 18 Dec, 49a0865, a feed line naming only players from an earlier edition's table is dropped; that covers the 17 Dec Clayton repeat too.)
 11. **Games still live at 6:15** (14 Dec: three NBA games "In progress", and the opening said "Celtics lead Nets 101–92 in the fourth quarter", stale by the time D reads). Since the build moved to 6:15, more games are live. The opening skips live scores (it may say "were playing at 6am"); Yesterday's Games keeps them. (Watch Tonight no longer picks a game under way: fixed 14 Dec.)
 
 ## Waiting for D
+- (25 Dec) **The World Rapid and Blitz starts Sat 26 Dec in Istanbul** (to 30 Dec; Magnus Carlsen defends both titles). Around The Sporting World may carry news lines, but On Today lists only two-player matches, so it will not say it is on. Add a daily "World Rapid, day 1" line?
+- (25 Dec) **Packers at Bears (8-6 v 11-3, Sat 2am, Christmas Day) was in Running Stories and the NFL's Key Games but not in On Today**, which lists only teams you follow and night games. Add the NFL's holiday games?
+- (25 Dec) **A second case of weak Stars** (see 22 Dec): on a 15-game NBA night the only Star was Jake Fraser-McGurk's 35 off 11. Ishan Kishan's match-winning 82 and Jamal Murray's 39 points, 7 rebounds and 7 assists missed the bar. Always show at least three when Claude is off?
 - (24 Dec) **Super Cups are not covered at all.** Lazio beat Inter 2–1 in the Italian Super Cup on Wed 23 Dec at 4am, and neither the 23 nor the 24 Dec paper has it. Add the Italian and Spanish Super Cups as results, with the winner named? It means two more ESPN feeds.
 - (24 Dec) **The message's "Today" lists the first three games by time**, so Nuggets at Lakers (11am) and India v Sri Lanka (9:30pm, the page's own Watch Tonight) were left out. Always include the Watch Tonight pick?
 - (23 Dec) **The code-written opening names three followed teams at most.** Four played, so the Cavaliers' 107–100 win over the Knicks was left out. Name all of them, or keep three?
@@ -37,6 +38,8 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 - (12 Dec) **On Today labels the NBA Cup final** as a final, so Watch Tonight needn't explain it.
 
 ## Done
+- 25 Dec, fb8b503: item 6, finals day (the final leads the opening, is Watch Tonight, and is listed once). Claude's side of it is untried until the spending limit lifts.
+- 25 Dec, fb8b503: item 5, the reading-time cap: 13 minutes, named in the run log only.
 - 23 Dec, a8fb7a4: item 1, one home per item (a performance is in Stat, else Stars, else the NBA's Standouts; yesterday's Star and a finished result are not told again). It doesn't touch Claude's prose: the opening may still name something the page has lower down. This also covers the 15 Dec "Running Stories drop a past result" proposal.
 - 23 Dec, a8fb7a4: item 8, a badminton or darts event that was on but showed nothing is named in the run log. Golf, tennis and the other majors are not covered.
 - 18 Dec, 1c0d5ac: item 2, Key Overnight Scores on light days (a followed team's game clears the bar; a plain Champions League game comes last).
