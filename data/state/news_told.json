@@ -1,24 +1,6 @@
 {
   "told": [
     {
-      "at": "2026-12-16T22:36:59.324365+00:00",
-      "club": "Arsenal",
-      "kind": "transfer_confirmed",
-      "names": [
-        "Jurrien",
-        "Timber"
-      ]
-    },
-    {
-      "at": "2026-12-16T22:36:59.324365+00:00",
-      "club": "Arsenal",
-      "kind": "transfer_confirmed",
-      "names": [
-        "Jurriën",
-        "Timber"
-      ]
-    },
-    {
       "at": "2026-12-17T22:39:38.648415+00:00",
       "club": "Bayern Munich",
       "kind": "injury",
