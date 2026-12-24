@@ -87,5 +87,12 @@ _fns = record.checks()
 for _c in json.loads((ROOT / "scripts" / "fixtures" / "true_catches.json").read_text()):
     _now = _fns[_c["piece"]](_c["reply"], _c["facts"], {**_c["ctx"], "piece": _c["piece"]})
     check(f"a true catch stays refused ({_c['day']} {_c['piece']}: {str(_c['reply'])[:60]}...)", _now, _c["why"])
+# the reading-time cap (queue item 5, built 25 Dec 2026)
+_long = {**good, "sections": [{**x, "title": x["id"]} for x in good["sections"]] + [{"id": "nba", "title": "NBA", "html": "<p>" + "word " * (230 * gate.MAX_MINUTES) + "</p>"}]}
+check("an edition over the cap is named with its longest sections; one at the cap is not",
+      gate.too_long(_long)[0].startswith(f"Long read: {gate.MAX_MINUTES + 1} min (cap {gate.MAX_MINUTES}). Longest: NBA {230 * gate.MAX_MINUTES} words")
+      and gate.too_long({"sections": [_long["sections"][-1]]}) == [], gate.too_long(_long))
+check("the cap never reaches D's message", gate.check(_long) == [], gate.check(_long))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

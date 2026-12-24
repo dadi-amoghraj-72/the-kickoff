@@ -352,6 +352,7 @@ OPEN_SYS = ("You write the opening of a daily sports digest read over breakfast 
 OPEN_SYS += (" Name every person exactly as the facts name them: their full name when the facts give it, and only the surname when the facts give "
              "only that; never add a first name from memory (7 Dec: 'Gabriel' and 'Mohammed' were refused and the edition went out without an opening). "
              "Never say a team stays, climbs or drops in a table unless the facts give both places.")
+OPEN_SYS += " When the facts have 'final_today', a title is decided today: your first sentence names that final, both sides and its time."
 OPEN_SCHEMA = {"type": "object", "properties": {"opening": {"type": "string"}, "wry": {"type": "string"}}, "required": ["opening", "wry"], "additionalProperties": False}
 STAT_SYS = ("From the facts, pick ONE striking number from last night and write one sentence (at most 30 words) that makes it land, e.g. "
             "'Tristan Stubbs and Lhuan-dre Pretorius made 260 of South Africa's 357.' The number must appear in the facts exactly as given (no sums, "
@@ -460,9 +461,23 @@ def today_items(on_today_html):
     return list(dict.fromkeys(plain(x) for x in re.findall(r"<li[^>]*>(.*?)</li>", part, re.S)))
 
 
+def final_item(on_today_html):
+    """Today's title decider as On Today lists it ('9am NBA Cup final: San Antonio Spurs v Boston Celtics'), or '' (kickoff/ontoday.py marks it; queue item 6)."""
+    m = re.search(r'<li class="(?:big )?final">(.*?)</li>', (on_today_html or "").split("In The Week Ahead")[0], re.S)
+    return plain(m.group(1)) if m else ""
+
+
+def names_final(item, final):
+    """Is this Running Stories line the final that already leads the opening and is Watch Tonight?"""
+    return bool(final) and (final in item or item.startswith("NBA Cup final:") and "NBA Cup final:" in final)
+
+
 def watch_tonight(client, on_today_html, facts):
     """(callout html or '', usage, log). The pick must be one of today's lines; the reason passes the fact checker."""
     items = [x for x in today_items(on_today_html) if not x.startswith("Under way")]   # 14 Dec: a game in its 4th quarter at 6:15 is over before D reads
+    final = final_item(on_today_html)
+    if final in items:                                       # a title decider is always the pick; Claude only says why (queue item 6)
+        items = [final]
     if not items:
         return "", {"input": 0, "output": 0}, []
     if client is None:
@@ -541,7 +556,8 @@ def opening_plain(content, rows, items):
     """The opening written by code when Claude's is refused or Claude is off: the night's first lines as the page has them, the followed teams that
     played, what is on next. Plain, but never missing (7 Dec)."""
     big = (content.get("big-stuff") or {}).get("html", "")
-    parts = []
+    final = final_item((content.get("on-today") or {}).get("html", ""))
+    parts = [f"Today: {final.rstrip('.')}."] if final else []             # a final today leads (queue item 6)
     mine = [x["name"] for x in rows if x.get("new")]                       # a followed team's game is told in its own sentence, not twice
     top = [t for t in _block(big, "Major Events")[:1] + _scores_named(big) if not any(n in t for n in mine)][:2]
     if top:
@@ -554,7 +570,9 @@ def opening_plain(content, rows, items):
     if played:
         parts.append("; ".join(played[:3]) + ".")
     today = today_items((content.get("on-today") or {}).get("html", ""))
-    if today:
+    if final:
+        pass
+    elif today:
         parts.append(f"Today: {today[0].rstrip('.')}.")
     elif items:
         parts.append(items[0])
@@ -604,11 +622,14 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
                               finals_today((content.get("on-today") or {}).get("html", "")))
     told = finished_told(prev)
     items = [x for x in items if x not in told]                            # a finished result is told one morning only (14-16 Dec: the NBA Cup final, four days running)
-    shown = [x for x in items if not in_teams(x, rows)]                    # a game already in Teams You Follow at the same time; Claude's facts keep it
+    final = final_item((content.get("on-today") or {}).get("html", ""))
+    shown = [x for x in items if not in_teams(x, rows) and not names_final(x, final)]                    # a game already in Teams You Follow at the same time; Claude's facts keep it
     run_html = running_html(shown)
     stats.update(teams=len(rows), running=len(shown))
     opening, stat, wry, watch, plain_used = "", "", "", "", []
     facts = facts_for(content, rows, items)
+    if final:
+        facts["final_today"] = final
     if stories:
         facts["match_stories"] = stories[:15]              # what made each match: a comeback, the report's headline, a red card
     club_words = sorted({w for rows_ in (tables or {}).values() for x in rows_ or [] for w in re.findall(r"[A-Z][\w'’-]+", x.get("team", ""))}

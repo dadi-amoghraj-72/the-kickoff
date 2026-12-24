@@ -57,8 +57,8 @@ if len(out["failed"]) == len(daily.real_adapters(None)):
 (data_dir / f"{day.isoformat()}.json").write_text(json.dumps(ed, indent=2, ensure_ascii=False) + "\n")
 changed = daily.save_state(out["state"], before, state_dir)
 state_files.save("run_log", {"date": day.isoformat(), "built": ed["built"], "failed": out["failed"], "problems": out["problems"], "warnings": ed.get("warnings", []), "claude": ed["claude"],
-                             "budget": out["budget"], "silent": gate.silent(out["stats"])}, state_dir)
-for line in gate.silent(out["stats"]):                              # for the morning check, never in D's message (queue item 8)
+                             "budget": out["budget"], "silent": gate.silent(out["stats"]), "long": gate.too_long(ed)}, state_dir)
+for line in gate.silent(out["stats"]) + gate.too_long(ed):                              # for the morning check, never in D's message (queue item 8)
     print("Gate:", line, file=sys.stderr)
 log_dir = data_dir.parent / "claude_log"                           # what Claude was given and wrote, for scripts/replay.py (kept 30 days)
 log_dir.mkdir(parents=True, exist_ok=True)

@@ -312,5 +312,54 @@ check("the edition carries On Today after The Big Stuff, and reports a sport tha
 ed2 = daily.build_edition(utc(2026, 11, 4, 23, 15), date(2026, 11, 5), {}, [], today=lambda n, d, s: 1 / 0)
 check("a broken On Today never breaks the edition", any("on today" in p for p in ed2["problems"]))
 
+# Finals day (queue item 6, built 25 Dec 2026; D, 12 Dec: "today being the NBA Cup final, why is it not very clearly highlighted?")
+from kickoff import morning  # noqa: E402
+
+_fd = lambda *a, **k: fixtures.title_decider(fixtures.fixture(*a, **k))  # noqa: E731
+_n12 = utc(2026, 12, 12, 1, 0)
+_cup = _fd("nba", "NBA", "NBA: San Antonio Spurs v Boston Celtics \u00b7 NBA Cup final", _n12, 14, True, "final")
+_psg = _fd("football", "Ligue 1", "Ligue 1: Paris Saint-Germain v Paris FC", utc(2026, 12, 11, 23, 30), 30, True, "regular", {"derby"})
+check("a decider is named up front: NBA Cup final, Champions League final, Super Bowl; a Slam final already says so",
+      _cup["text"] == "NBA Cup final: San Antonio Spurs v Boston Celtics"
+      and _fd("football", "Champions League", "Champions League: Arsenal v Inter Milan", _n12, 12, stage="final")["text"] == "Champions League final: Arsenal v Inter Milan"
+      and _fd("nfl", "NFL", "NFL: Buffalo Bills at Chicago Bears", _n12, 12, stage="final")["text"] == "Super Bowl: Buffalo Bills v Chicago Bears"
+      and "decider" in _fd("tennis", "Australian Open", "Tennis: Australian Open final", _n12, 12, stage="final")["flags"], _cup)
+check("not deciders: an F1 race, a UFC card, a golf start, a World Series game, a chess game, a badminton finals day, a WBBL final, a semi-final",
+      not any("decider" in f["flags"] for f in (_fd("f1", "F1", "F1: Race", _n12, 9, stage="final"), _fd("ufc", "UFC", "UFC 330 (main event)", _n12, 9, stage="final"),
+              _fd("golf", "Golf", "Golf: Masters starts", _n12, 9, False, "final", {"dateonly"}), _fd("mlb", "MLB", "MLB: A at B \u00b7 World Series - Game 3", _n12, 9, stage="final"),
+              _fd("chess", "Chess", "Chess: game 5", _n12, 9, stage="final"), _fd("badminton", "India Open", "Badminton: India Open finals day", _n12, 9, False, "final", {"dateonly"}),
+              _fd("cricket", "WBBL", "Cricket: A v B \u00b7 Final (WBBL)", _n12, 9, stage="final"), _fd("nba", "NBA", "NBA: A v B \u00b7 NBA Cup semi-final", _n12, 9, stage="knockout"))))
+_page = ontoday.today_html([_psg, _cup])
+_box = morning.watch_tonight(None, _page, {})[0]
+_once = ontoday.shown_once(_page, _box)
+check("12 Dec: the NBA Cup final is Watch Tonight, ahead of an earlier line with a higher score, and is on the page once",
+      "9am NBA Cup final: San Antonio Spurs v Boston Celtics" in _box and (_box + _once).count("Boston Celtics") == 1 and _once.count("Paris FC") == 2, _box + _once)
+check("the final as the day's only event: the box stays, no empty heading is left", ontoday.shown_once(ontoday.today_html([_cup]), morning.watch_tonight(None, ontoday.today_html([_cup]), {})[0]) == "")
+check("no box, or a box about something else: On Today keeps every line", ontoday.shown_once(_page, "") == _page and ontoday.shown_once(_page, morning.callout("Watch Tonight", "<p>8pm X</p>")) == _page)
+_live = ontoday.today_html([{**_cup, "flags": _cup["flags"] | {"live"}}, _psg])
+check("a final under way at 6:15 is not the pick (it is over before D reads)", morning.final_item(_live) == "" and "Paris FC" in morning.watch_tonight(None, _live, {})[0], _live)
+_cl = _fd("football", "Champions League", "Champions League: Arsenal v Inter Milan", utc(2026, 12, 12, 19, 0), 20, True, "final")
+check("two finals in one day: the bigger one leads, the other keeps its lines", morning.final_item(ontoday.today_html([_cup, _cl])).endswith("Champions League final: Arsenal v Inter Milan")
+      and ontoday.shown_once(ontoday.today_html([_cup, _cl]), morning.watch_tonight(None, ontoday.today_html([_cup, _cl]), {})[0]).count("NBA Cup final") == 2)
+_low = _fd("darts", "Darts", "Darts: World Championship \u00b7 Final \u00b7 L. Littler v L. Humphries", utc(2026, 12, 12, 20, 0), 1, stage="final")
+_busy = [fixtures.fixture("football", "PL", f"Premier League: A{i} v B{i}", utc(2026, 12, 12, 12, i), 20, True) for i in range(14)]
+check("a busy day never cuts the final, whatever its score", "L. Littler" in morning.final_item(ontoday.today_html(_busy + [_low])))
+_open = morning.opening_plain({"big-stuff": {"html": "<h3>Key Overnight Scores</h3><ul><li>Utah Jazz 120\u2013119 Los Angeles Lakers</li></ul>"}, "on-today": {"html": _page}}, [], [])
+check("the plain opening leads with the final and says it once", _open.startswith("Today: 9am NBA Cup final: San Antonio Spurs v Boston Celtics.") and _open.count("NBA Cup") == 1 and "Utah Jazz" in _open, _open)
+check("Running Stories leaves out the final that is Watch Tonight, and only that one",
+      morning.names_final("NBA Cup final: San Antonio Spurs v Boston Celtics, today 9am.", morning.final_item(_page)) and morning.names_final("Final today: " + morning.final_item(_page), morning.final_item(_page))
+      and not morning.names_final("Final today: 4:10pm Cricket: Sydney Sixers W v Perth Scorchers W (WBBL final)", morning.final_item(_page)) and not morning.names_final("Boston Celtics have won 11 in a row.", ""))
+
+
+class _Ask:                                                 # what Claude is offered on a finals day: the final alone
+    got = None
+
+
+_was = morning._ask
+morning._ask = lambda client, sys_, schema, facts, *a, **k: (setattr(_Ask, "got", facts["today"]), ({"pick": facts["today"][0], "why": "Both are unbeaten."}, {"input": 0, "output": 0}, []))[1]
+_cbox = morning.watch_tonight(object(), _page, {})[0]
+morning._ask = _was
+check("with Claude on, only the final can be picked", _Ask.got == ["9am NBA Cup final: San Antonio Spurs v Boston Celtics"] and "Both are unbeaten." in _cbox, _Ask.got)
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

@@ -6,6 +6,7 @@
                   every F1 race, the late rounds of a Slam)
 
 Plain rules in code; every time is SGT. A block with nothing in it is left out."""
+import re
 from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -38,14 +39,34 @@ def day_end(day):
 
 def pick_today(found, cap=MAX_TODAY):
     """The lines for On Today: the highest scores if there are more than `cap`, then back in time order."""
-    best = sorted(found, key=lambda f: (-f["score"], f["when"]))[:cap]
+    best = sorted(found, key=lambda f: ("decider" not in f["flags"], -f["score"], f["when"]))[:cap]      # a title decider is never cut
     return sorted(best, key=lambda f: f["when"])
 
 
-def _line(f, with_day=False, big=False):
+def the_final(found):
+    """The day's title decider that has not started (the biggest, when there are two), or None (queue item 6; D, 12 Dec 2026: "today being the NBA Cup final, why is
+    it not very clearly highlighted?"). Its lines carry class "final": the opening leads with it and it is Watch Tonight."""
+    todo = [f for f in found if "decider" in f["flags"] and "live" not in f["flags"]]
+    return min(todo, key=lambda f: (-f["score"], f["when"])) if todo else None
+
+
+FINAL_LI = re.compile(r'<li class="(?:big )?final">.*?</li>', re.S)
+
+
+def shown_once(html, watch):
+    """On Today under its Watch Tonight box: the final is in the box, so its other lines go, and a heading left empty goes too. Unchanged when the box is about something else."""
+    text = lambda x: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", x)).strip()  # noqa: E731
+    lines = FINAL_LI.findall(html)
+    if not lines or not any(text(x) in text(watch) for x in lines):
+        return html
+    return re.sub(r"<h3>[^<]*</h3><ul[^>]*></ul>", "", FINAL_LI.sub("", html))
+
+
+def _line(f, with_day=False, big=False, final=False):
     t = f["when"].astimezone(SGT)
     stamp = "Under way" if "live" in f["flags"] else "All day" if "dateonly" in f["flags"] else clock(f["when"])
-    cls = ' class="big"' if big else ""
+    names = (["big"] if big else []) + (["final"] if final else [])
+    cls = f' class="{" ".join(names)}"' if names else ""
     return f'<li{cls}><span class="when">{(t.strftime("%a ") if with_day else "")}{stamp}</span> {r.esc(f["text"])}</li>'
 
 
@@ -67,7 +88,7 @@ def is_big(f):
 
 def dont_miss(chosen, cap=MAX_DONT_MISS):
     """Up to `cap` big games, the most important first by score, then shown in time order."""
-    ranked = sorted((f for f in chosen if is_big(f)), key=lambda f: (-f["score"], f.get("ranks", 99), f["when"]))      # equal scores: the higher-placed clubs first
+    ranked = sorted((f for f in chosen if is_big(f)), key=lambda f: ("decider" not in f["flags"], -f["score"], f.get("ranks", 99), f["when"]))      # equal scores: the higher-placed clubs first
     best = ranked[:cap]
     for must in (f for f in ranked if f["sport"] == "chess" and f not in best):          # the world championship game always has a place (D, 2026-11-23): it replaces the lowest pick
         best = best[:cap - 1] + [must]
@@ -81,14 +102,14 @@ def today_html(found):
         return ""
     first_day = chosen[0]["when"].astimezone(SGT).date()
     other_day = lambda f: f["when"].astimezone(SGT).date() != first_day  # noqa: E731
-    picks = dont_miss(chosen)
+    picks, final = dont_miss(chosen), the_final(chosen)
     out = ""
     if picks:
-        out += '<h3>\u2605 Don\'t Miss</h3><ul class="standouts ontoday dontmiss">' + "".join(_line(f, other_day(f), big=True) for f in picks) + "</ul>"
+        out += '<h3>\u2605 Don\'t Miss</h3><ul class="standouts ontoday dontmiss">' + "".join(_line(f, other_day(f), big=True, final=f is final) for f in picks) + "</ul>"
     for which, heading in (("sun", "\u2600\ufe0e While You're Up"), ("moon", "\u263e Overnight")):
         rows = [f for f in chosen if ("sun" if "live" in f["flags"] else tag(f["when"])) == which]      # 23 Dec 2026: a 6am game, under way at 6:15, sat under tonight's Overnight
         if rows:
-            out += f'<h3>{heading}</h3><ul class="standouts ontoday">' + "".join(_line(f, other_day(f), big=any(f is p for p in picks)) for f in rows) + "</ul>"
+            out += f'<h3>{heading}</h3><ul class="standouts ontoday">' + "".join(_line(f, other_day(f), big=any(f is p for p in picks), final=f is final) for f in rows) + "</ul>"
     return out
 
 

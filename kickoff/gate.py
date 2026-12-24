@@ -5,6 +5,8 @@ message's ⚠ lines and the run log. Holes themselves are filled earlier by the 
 import html as html_lib
 import re
 
+from kickoff import render
+
 JUNK = re.compile(r"&lt;/?[a-z]+\s*/?&gt;|\bplaceholder\b|\bundefined\b|\bNaN\b|(?<![\w.])None(?![\w.])|[{}]")
 
 
@@ -17,6 +19,19 @@ def silent(stats):
     """An event of our own calendars that was being played but showed no lines, for the run log and the morning check, never D's message (queue item 8;
     12 Dec 2026: the BWF World Tour Finals were on, Lakshya Sen 3-0, and the page had nothing). Badminton and the darts World Championship."""
     return [f"On but nothing shown: {n}" for n in ((stats or {}).get("around") or {}).get("silent") or []]
+
+
+MAX_MINUTES = 13       # queue item 5: the median "min read" of the 30 editions to 25 Dec 2026
+
+
+def too_long(edition):
+    """An edition over the reading-time cap, with its longest sections, for the run log and the morning check, which proposes what to cut (queue item 5). Never D's
+    message, and nothing is cut by code."""
+    minutes = render.minutes_of(edition)
+    if minutes <= MAX_MINUTES:
+        return []
+    size = sorted(((render.word_count(s["html"]), s["title"]) for s in edition["sections"]), reverse=True)[:3]
+    return [f"Long read: {minutes} min (cap {MAX_MINUTES}). Longest: " + ", ".join(f"{t} {n} words" for n, t in size)]
 
 
 def check(edition):

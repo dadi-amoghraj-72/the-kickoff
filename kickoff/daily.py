@@ -231,7 +231,7 @@ def build_edition(now, day, st, adapters, mode="normal", today=None, client=None
         if mo["html"]:
             content["the-morning"] = {"title": "The Morning Brief", "html": mo["html"]}
         if mo.get("watch") and "on-today" in content:
-            content["on-today"] = {**content["on-today"], "html": mo["watch"] + content["on-today"]["html"]}
+            content["on-today"] = {**content["on-today"], "html": mo["watch"] + ontoday.shown_once(content["on-today"]["html"], mo["watch"])}
         if mo.get("called"):                                     # Called It? at the end of On Today (D, 2026-12-06)
             on = content.get("on-today") or {"title": "On Today", "html": ""}
             content["on-today"] = {**on, "html": on["html"] + mo["called"]}

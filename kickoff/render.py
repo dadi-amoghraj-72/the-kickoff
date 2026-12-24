@@ -272,11 +272,15 @@ def edition_number(day):
     return n if n >= 1 else None
 
 
+def minutes_of(ed):
+    """The "min read" at the top of the page."""
+    return max(1, math.ceil(sum(word_count(s["html"]) for s in ed["sections"]) / WORDS_PER_MINUTE))
+
+
 def render_edition(ed):
     sections = ed["sections"]
     n = len(sections)
-    total_words = sum(word_count(s["html"]) for s in sections)
-    minutes = max(1, math.ceil(total_words / WORDS_PER_MINUTE))
+    minutes = minutes_of(ed)
     home = ed.get("home", "../../index.html")
     topbar = (f'<div class="topbar"><a href="{home}">Archive</a>'
               f'<span class="chip" id="chip">{minutes} min read</span></div>')

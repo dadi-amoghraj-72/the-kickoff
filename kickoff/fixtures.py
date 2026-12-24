@@ -5,6 +5,7 @@ A fixture: {"sport", "comp", "text", "when" (UTC datetime), "score", "mine", "st
 Which games matter (D, 2026-11-05): D's teams and players; every playoff, play-off and knockout game (NBA, NFL, MLB, IPL, Champions League, cups), not only his teams'; Grand Slam
 quarter-finals and later; every F1 session; a ordinary league game only when one of the 17 listed clubs plays."""
 import re
+import sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -489,6 +490,29 @@ def darts_sessions(src, now, end, weekday, watch=False):
     return out
 
 
+def is_decider(f):
+    """A match that decides a title: the NBA Cup final, the Super Bowl, a football cup final, a Slam or ATP Finals final, the darts final, an international or IPL final
+    (queue item 6). stage "final" alone is not enough: every F1 race, UFC main event, golf start, World Series game and world championship chess game has it too. Another
+    cricket league's final and a badminton finals day (no time, five matches) stay ordinary Don't Miss lines."""
+    if f["stage"] != "final" or "dateonly" in f["flags"]:
+        return False
+    return f["sport"] in ("nba", "nfl", "football", "tennis", "darts") or f["sport"] == "cricket" and f["comp"] in ("International", "Women's international", "IPL", "Cricket")
+
+
+def title_decider(f):
+    """The fixture with its flag "decider" and its name up front ('NBA Cup final: San Antonio Spurs v Boston Celtics'); any other fixture unchanged."""
+    if not is_decider(f):
+        return f
+    text = f["text"]
+    if f["sport"] == "nba" and text.endswith(" \u00b7 NBA Cup final"):
+        text = "NBA Cup final" + text.removeprefix("NBA").removesuffix(" \u00b7 NBA Cup final")
+    elif f["sport"] == "nfl":
+        text = "Super Bowl" + text.removeprefix("NFL").replace(" at ", " v ", 1)          # a neutral ground
+    elif f["sport"] == "football":
+        text = text.replace(": ", " final: ", 1)
+    return {**f, "text": text, "flags": f["flags"] | {"decider"}}
+
+
 def collect(src, now, end, weekday, mine_nba=(), watch=False, tracked_nba=()):
     """Every fixture that matters between now and end (UTC datetimes). Returns (fixtures sorted by time, [sports that failed])."""
     out, failed = [], []
@@ -499,6 +523,8 @@ def collect(src, now, end, weekday, mine_nba=(), watch=False, tracked_nba=()):
                       ("darts", lambda: darts_sessions(src, now, end, weekday, watch))):
         try:
             out += fn()
-        except Exception:
+        except Exception as e:
             failed.append(sport)
+            print(f"WARN  on today, {sport}: {type(e).__name__}: {e}", file=sys.stderr)      # 25 Dec 2026: "on today: chess" with no reason anywhere
+    out = [title_decider(f) for f in out]
     return sorted(out, key=lambda f: (f["when"], -f["score"])), failed

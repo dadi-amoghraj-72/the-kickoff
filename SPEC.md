@@ -362,7 +362,14 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 - **A Star of the previous edition is not a Star again** (the same line, word for word). The Stars are kept in the edition as `told.stars`.
 - **Running Stories:**
   - a finished result ("won the final", "to win the match") is told one morning only (`told.finished`; the opening's facts leave it out too);
-  - a line whose every game is already a followed team's "Next" at the same time is left out. A final always keeps its line. Claude's facts still have it.
+  - a line whose every game is already a followed team's "Next" at the same time is left out. A final always keeps its line, except the one that leads On Today (see Finals day). Claude's facts still have it.
 - "The previous edition" is the newest one before the day, never the day's own, so a rebuild does not compare with itself. A fault here never costs the edition; it is reported as a problem.
 - **An event on with nothing shown** (a BWF event in our calendar, or a darts World Championship session in the last day) is named in the run log ("On but nothing shown: ..."), under `silent` in `run_log.json`, for the morning check. Never in the message.
 - **Stat Of The Night written by code** reads a cricketer's figures ("137 runs", "5/60"). Before, it skipped them and took the first NBA or NFL line under them.
+
+## Finals day and the reading-time cap (queue items 6 and 5, built 25 Dec 2026)
+- **A title decider today** is the NBA Cup final, the Super Bowl, a football cup final, a Slam or ATP Finals final, the darts final, or an international or IPL cricket final (`fixtures.is_decider`). Not one: an F1 race, a UFC card, a golf start, a World Series game, a chess championship game, a badminton finals day (no time, five matches), another cricket league's final. Those stay as they were.
+- It is named up front ("9am NBA Cup final: San Antonio Spurs v Boston Celtics"), is never cut from On Today, and is always Watch Tonight; Claude only says why. The opening leads with it. On Today and Running Stories do not list it again.
+- With two on one day, the bigger one leads and the other keeps its normal lines. One already under way at build time is not the pick.
+- **Reading-time cap: 13 minutes** (`gate.MAX_MINUTES`, the median of the 30 editions to 25 Dec). An edition over it is named in the run log with its three longest sections ("Long read: ..."; `long` in `run_log.json`), never in the message. The morning check proposes what to cut; code cuts nothing.
+- A sport that fails in On Today now leaves its error in the run log (25 Dec: "on today: chess" had no reason anywhere).
