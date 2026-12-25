@@ -45,6 +45,11 @@ op = morning.opening_plain(content, rows, [])
 check("the plain opening: the night's first scores, the followed teams, what is on today",
       op == "Real Betis 6–5 Atlético Madrid. Boston Celtics won 117–103 at Detroit Pistons; Arsenal drew 1–1 at Tottenham Hotspur. "
             "Today: 8am NBA: Los Angeles Lakers at Oklahoma City Thunder.", op)
+_live = {**content, "on-today": {"html": "<h3>Don't Miss</h3><ul><li>Under way NFL: Buffalo Bills at Denver Broncos</li></ul><ul><li>7:30am Cricket: Australia v New Zealand · 3rd Test</li></ul>"}}
+_opl = morning.opening_plain(_live, rows, [])
+check("26 Dec: the plain opening names the next event, never a game already under way", _opl.endswith("Today: 7:30am Cricket: Australia v New Zealand · 3rd Test.") and "Under way" not in _opl, _opl)
+_only = {**content, "on-today": {"html": "<ul><li>Under way NFL: Buffalo Bills at Denver Broncos</li></ul>"}}
+check("26 Dec: with only games under way the opening has no Today sentence", "Today:" not in morning.opening_plain(_only, rows, []) and morning.opening_plain(_only, rows, []) != "")
 _wsl = {"big-stuff": {"html": '<h3>Key Overnight Scores</h3><p class="subhead">Football</p><p class="subhead comp">Premier League</p><ul><li>Arsenal <span>3–2</span> Manchester United</li></ul>'
                              '<p class="subhead comp">Women&#x27;s Super League</p><ul><li>Manchester City <span class="n">5–1</span> Everton</li></ul><p class="subhead">NBA</p><ul><li>Los Angeles Lakers 114–106 Denver Nuggets</li></ul>'}}
 _op = morning.opening_plain(_wsl, [{"name": "Arsenal", "last": "W 3–2 v Manchester United (21 Dec)", "new": True}], [])

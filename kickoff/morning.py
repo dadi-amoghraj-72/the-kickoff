@@ -569,7 +569,7 @@ def opening_plain(content, rows, items):
             played.append(f"{x['name']} {RESULT_WORD[m.group(1)]} {m.group(2)} {'at' if m.group(3) == 'at' else 'against'} {m.group(4)}")
     if played:
         parts.append("; ".join(played[:3]) + ".")
-    today = today_items((content.get("on-today") or {}).get("html", ""))
+    today = [t for t in today_items((content.get("on-today") or {}).get("html", "")) if not t.startswith("Under way")]   # 26 Dec: "Today: Under way NFL: ..." read badly, and that game is over by breakfast
     if final:
         pass
     elif today:
