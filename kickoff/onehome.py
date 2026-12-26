@@ -8,6 +8,7 @@
 Running Stories' two rules (a game already in Teams You Follow; a finished result told once) are in kickoff/morning.py, where the lines are made."""
 import json
 import re
+from datetime import timedelta
 
 from kickoff import bigstuff
 from kickoff.morning import _block, plain
@@ -35,6 +36,19 @@ def stars_told(edition):
     """Every Star of an edition as plain text, the one that moved to Stat Of The Night included (kept under "told")."""
     kept = ((edition or {}).get("told") or {}).get("stars")
     return list(kept) if kept is not None else _block(_html(edition, "big-stuff"), "Stars Of The Night")
+
+
+def star_names(day, data_dir, days=7):
+    """The full names of every Star of the editions in the `days` before `day` (never the day's own, so a rebuild does not count its own Stars as told)."""
+    out = set()
+    for path in data_dir.glob("????-??-??.json"):
+        if (day - timedelta(days=days)).isoformat() <= path.stem < day.isoformat():
+            try:
+                stars = stars_told(json.loads(path.read_text()))
+            except Exception:
+                continue
+            out |= {m.group(1).strip() for m in map(STAR_NAME.match, stars) if m and " " in m.group(1).strip()}
+    return out
 
 
 def fresh(events, prev):

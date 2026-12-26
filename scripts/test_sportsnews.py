@@ -87,5 +87,30 @@ notes.call_json = fake2
 items, _, _ = sportsnews.find(object(), NOW, {"seen": {}, "told": []}, F)
 check("a football pick that is not a feat (a signing) is dropped by code; six goals in a game is kept", [i["link"] for i in items] == ["fb"], items)
 
+# 27 Dec 2026: Fraser-McGurk's record century, a Star on 23 Dec, led Biggest News four days later (Claude had been off, and the feed had re-dated the story)
+import json  # noqa: E402
+import tempfile  # noqa: E402
+from datetime import date  # noqa: E402
+from kickoff import onehome  # noqa: E402
+with tempfile.TemporaryDirectory() as _d:
+    _d = Path(_d)
+    _old = '<h3>Stars Of The Night</h3><ul class="standouts bigstuff"><li>Jake Fraser-McGurk (MR): <span class="n">136</span> (50) v SS</li></ul>'
+    (_d / "2026-12-23.json").write_text(json.dumps({"sections": [{"id": "big-stuff", "html": _old}]}))
+    (_d / "2026-12-10.json").write_text(json.dumps({"told": {"stars": ["Old Star (MR): 100 (50)"]}}))
+    (_d / "2026-12-27.json").write_text(json.dumps({"told": {"stars": ["Sameer Rizvi (UP): 159 (82)"]}}))
+    _names = onehome.star_names(date(2026, 12, 27), _d)
+check("the week's Star names: earlier editions only, never the day's own (a rebuild) nor one two weeks old", _names == {"Jake Fraser-McGurk"}, _names)
+_n = datetime(2026, 12, 26, 22, 15, tzinfo=timezone.utc)
+_i = lambda title, text, h: {"title": title, "text": text, "link": title, "source": "x", "published": _n - timedelta(hours=h)}  # noqa: E731
+_c = [_i("Fraser-McGurk smashes 32-ball century, the fastest in BBL history", "Jake Fraser-McGurk shaved seven balls off the BBL record", 66),
+      _i("Rizvi breaks Gaikwad's record by smashing 17 sixes", "Most sixes in an innings in the Vijay Hazare Trophy", 58),
+      _i("Mumbai Indians sign Fraser-McGurk", "Jake Fraser-McGurk joins in a trade", 30),
+      _i("Another record for Fraser-McGurk", "Jake Fraser-McGurk hit a 29-ball hundred", 8)]
+check("only the old feat of a Star already told is dropped; another's feat, his trade and last night's new record stay", [sportsnews.feat_told(x, _n, _names) for x in _c] == [True, False, False, False])
+_seen = []
+notes.call_json = lambda client, system, schema, text, **k: (_seen.append(text), ({"picks": []}, {"input": 0, "output": 0}))[1]
+sportsnews.find(object(), _n, {}, {"Cricket": _c}, _names)
+check("Claude is never shown the told feat", len(_seen) == 1 and "32-ball" not in _seen[0] and "17 sixes" in _seen[0], _seen)
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

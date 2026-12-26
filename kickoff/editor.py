@@ -431,6 +431,14 @@ def check_piece(text, src, ctx):
     return check_add(text, src, ctx.get("titles") or "") + team_problems(text, ctx.get("players") or {}) + surname_only(text, src, set(ctx.get("clubs") or ()))
 
 
+def repeats(text, sections):
+    """True when one paragraph already on the page has nearly every word of the sentence (27 Dec 2026: 'Brighton scored inside the first six minutes and Fulham did not
+    have a shot in the first half' was added above a match note that said just that)."""
+    words = lambda s: set(re.findall(r"[^\W\d_]{4,}|\d+", s.lower()))  # noqa: E731
+    mine = words(text)
+    return len(mine) >= 5 and any(len(mine & words(_plain(p))) >= 0.8 * len(mine) for s in sections for p in re.findall(r"<p\b[^>]*>(.*?)</p>", s.get("html", ""), re.S))
+
+
 TABLE_PLACE = re.compile(r"\b\d{1,2}(?:st|nd|rd|th) on \d+ points?\b")
 MISTAKE = re.compile(r"\bby mistake\b|\bshould be kept\b|\bin error\b", re.I)
 
@@ -490,6 +498,8 @@ def apply(edition, obj, sections, where, wire_items, cands):
         ctx = {"titles": headings(sections), "players": players, "clubs": sorted(clubs)}
         problems = check_piece(a.get("text", ""), src, ctx)
         record.add("editor_add", a.get("text", ""), src, ctx, problems)
+        if not problems and repeats(a.get("text", ""), sections):
+            problems = ["the page already says this"]
         if problems:
             rec["rejected"].append({"add": a.get("text"), "where": a.get("where"), "sources": a.get("sources"), "why": "; ".join(problems)})
         elif _add(sections, where, a):

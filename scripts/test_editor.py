@@ -328,5 +328,12 @@ editor._drop(_ts, _ws, "e1")
 _left = editor.emptied_out(editor.untag(_ts), _sd)
 check("a section the editor's drops leave with no words goes, heading and all; others stay", [s["id"] for s in _left] == ["nba", "empty"], _left)
 
+# 27 Dec 2026: the editor's Brighton sentence said what the match note below it already said
+_rp = [{"id": "football", "html": "<p>Brighton &amp; Hove Albion scored inside the first six minutes, and Fulham finished the first half without a shot. Jack Hinshelwood scored twice in the win.</p>"
+        "<p>Hull City's unbeaten home record survives. Liverpool led from a corner, but John Egan equalised in the 60th minute.</p>"}]
+check("an added sentence the page already says is a repeat; a new talking point is not",
+      editor.repeats("Brighton & Hove Albion scored inside the first six minutes and Fulham did not have a shot in the first half.", _rp)
+      and not editor.repeats("Hull City's equaliser came after Joe Gomez went down inside his own box and briefly left the pitch.", _rp))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

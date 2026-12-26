@@ -152,12 +152,21 @@ def told_before(sport, item, told):
     return False
 
 
-def find(client, now, st, fetched=None):
-    """(items for Biggest News, new state, usage). items: [{"text", "link", "source", "us": True}], most important first."""
+def feat_told(item, now, stars):
+    """True for a feat more than a day old by a player an earlier edition already had as a Star (27 Dec 2026: Fraser-McGurk's record century, a Star on 23 Dec, led
+    Biggest News four days later: Claude had been off, so nothing was marked seen, and the feed had re-dated the story). His trade or injury is still news."""
+    text = f"{item['title']} {item['text']}"
+    return bool(now - item["published"] > timedelta(days=1) and FEAT.search(text) and any(re.search(rf"(?<!\w){re.escape(n)}(?!\w)", text) for n in stars))
+
+
+def find(client, now, st, fetched=None, stars=()):
+    """(items for Biggest News, new state, usage). items: [{"text", "link", "source", "us": True}], most important first.
+    stars: the names of the last week's Stars (onehome.star_names)."""
     from kickoff import news
     seen = dict((st or {}).get("seen") or {})
     told = [t for t in (st or {}).get("told") or [] if now - datetime.fromisoformat(t["at"]) <= timedelta(days=news.TOLD_DAYS)]
-    cands = [(sp, i) for sp, i in candidates(fetched if fetched is not None else fetch(), now, seen) if not told_before(sp, i, told)]
+    cands = [(sp, i) for sp, i in candidates(fetched if fetched is not None else fetch(), now, seen)
+             if not told_before(sp, i, told) and not feat_told(i, now, stars)]
     none = {"input": 0, "output": 0}
     if not client or not cands:
         return [], {"seen": prune(seen, now), "told": told}, none

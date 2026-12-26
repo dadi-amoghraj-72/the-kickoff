@@ -122,7 +122,7 @@ def real_adapters(client=None, env=None):
 
     def sportsnews_go(now, day, st):                              # the NFL, NBA, F1 and cricket news for Biggest News (kickoff/sportsnews.py): no section of its own
         try:
-            items, new_st, usage = sportsnews.find(client, now, st.get("sportsnews") or {})
+            items, new_st, usage = sportsnews.find(client, now, st.get("sportsnews") or {}, stars=onehome.star_names(day, render.DATA_DIR))
         except Exception:
             items, new_st, usage = [], st.get("sportsnews") or {}, {"input": 0, "output": 0}
         return {"sections": [], "state": {"sportsnews": new_st}, "news": items, "stats": {"claude_usage": usage, "items": len(items)}}
