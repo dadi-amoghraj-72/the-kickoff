@@ -5,20 +5,12 @@
     "pct": 0.666,
     "spent": 6.6584
   },
-  "built": "2026-12-25T22:15:26Z",
+  "built": "2026-12-26T22:15:28Z",
   "claude": "normal",
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "failed": [],
   "long": [],
-  "problems": [
-    "the morning: plain the opening",
-    "the morning: plain Stat Of The Night",
-    "the morning: plain Watch Tonight",
-    "editor (no reply)"
-  ],
+  "problems": [],
   "silent": [],
-  "warnings": [
-    "Claude was unavailable: the Anthropic account's spending limit is reached (back on 1 Jan or when the limit is raised). Today's writing is by code",
-    "Missing today: editor"
-  ]
+  "warnings": []
 }
