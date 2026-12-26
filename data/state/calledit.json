@@ -1,5 +1,16 @@
 {
-  "picks": [],
+  "picks": [
+    {
+      "date": "2026-12-27",
+      "fav": "Dallas Mavericks",
+      "game": "Phoenix Suns at Dallas Mavericks",
+      "id": "401910193",
+      "kind": "underdog",
+      "path": "basketball/nba",
+      "pick": "Phoenix Suns",
+      "why": "Phoenix Suns are 15-15, a .500 record, and that is a solid base for an upset even on the road against a 18-11 Dallas side."
+    }
+  ],
   "rivalry": [
     1,
     0
