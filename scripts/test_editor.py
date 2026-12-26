@@ -335,5 +335,21 @@ check("an added sentence the page already says is a repeat; a new talking point 
       editor.repeats("Brighton & Hove Albion scored inside the first six minutes and Fulham did not have a shot in the first half.", _rp)
       and not editor.repeats("Hull City's equaliser came after Joe Gomez went down inside his own box and briefly left the pitch.", _rp))
 
+# 27 Dec 2026: yesterday's Celtics win was added as a Major Event, its own reason "Not a final, so should not be added"
+_u = lambda text, why="", where="major": editor.unwanted({"text": text, "why": why, "where": where})  # noqa: E731
+_cel = "NBA: The Boston Celtics beat the Miami Heat 131-85 for their 11th straight regular-season win"
+check("an add whose own reason says not to add it is refused, anywhere", bool(_u(_cel, "Not a final, so should not be added.") and _u("Rain fell.", "placeholder", "e5")))
+check("a Major Event must be a final, a title or a champion; an ordinary win is refused", bool(_u(_cel, "A big win.")))
+check("the Major Events of the past weeks still go in", not any(_u(x, "A final played overnight is a Major Event.") for x in (
+      "Chess: Javokhir Sindarov became the 19th world champion, beating Gukesh Dommaraju 7½–5½ with a game to spare after a draw in game 13.",
+      "Badminton: Anders Antonsen won the BWF World Tour Finals men's singles final, beating Alwi Farhan 21–9, 21–9.",
+      "Rugby: France beat South Africa 40–34 to win the Nations Championship.")))
+check("a match sentence needs no title", _u("Hull City's John Egan equalised in the 60th minute.", "The talking point.", "e5") is None)
+_sec = [{"id": "big-stuff", "title": "The Big Stuff", "html": "<h3>Key Overnight Scores</h3><ul><li>Bills 24</li></ul>"}]
+_ta, _wa = editor.tag(_sec)
+_out, _rec = editor.apply({}, {"add": [{"where": "major", "text": _cel, "why": "Not a final, so should not be added.", "sources": ["w1"]}]}, _ta, _wa,
+                          [{"id": "w1", "text": _cel}], [])
+check("apply leaves the page alone and records the refusal", "Major Events" not in _out[0]["html"] and not _rec["applied"] and len(_rec["rejected"]) == 1, _rec)
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
