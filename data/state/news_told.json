@@ -1,6 +1,17 @@
 {
   "told": [
     {
+      "at": "2026-12-18T22:35:39.576388+00:00",
+      "club": "Arsenal",
+      "kind": "manager_appointed",
+      "names": [
+        "Brighton",
+        "Cushing",
+        "Nick",
+        "Women"
+      ]
+    },
+    {
       "at": "2026-12-20T22:15:28.288383+00:00",
       "club": "Ipswich Town",
       "kind": "manager_sacked",
@@ -28,17 +39,6 @@
       "names": [
         "Gary",
         "Neil"
-      ]
-    },
-    {
-      "at": "2026-12-26T22:15:28.693847+00:00",
-      "club": "Ipswich Town",
-      "kind": "manager_appointed",
-      "names": [
-        "Aluko",
-        "Brentford",
-        "Performance",
-        "Sone"
       ]
     }
   ]
