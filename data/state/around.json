@@ -122,12 +122,7 @@
       "darts:2027:93",
       "darts:2027:94",
       "darts:2027:95",
-      "darts:2027:96",
-      "darts:2027:97",
-      "darts:2027:98",
-      "darts:2027:99",
-      "darts:2027:100",
-      "darts:2027:101"
+      "darts:2027:96"
     ]
   },
   "events": {
@@ -291,17 +286,12 @@
     "wr:swim:World junior record:long course:Boys' 50m freestyle:21.41"
   ],
   "stories": {
-    "https://news.google.com/rss/articles/CBMipgFBVV95cUxQTnBjX1hHRFB5Ym92T0phT01rQ0hWYUFsTW9UczR6dTR5cU4tU20xMUQ2dHl6QzNCOVAxUUJ1Q09ONUxvZ2RBRWFLOHRsX3FqYnF1WDdhM1U2eXBOQi1oSkVWeC1RVzVXSnRFTm9nU2VodzF4WnlwTjVSZXNMNnlLWHBjUWpINjloSjZCZ21IN2dGanVkcVBDNXN2dEJabWM0V0VGTlFR?oc=5": "2026-12-27T22:15:25Z",
     "https://timesofindia.indiatimes.com/sports/more-sports/snooker/billiards/sourav-kothari-scripts-history-becomes-only-second-indian-after-pankaj-advani-to-complete-billiards-grand-slam/articleshow/137067650.cms": "2026-12-26T22:36:01Z"
   },
   "told": [
     {
       "at": "2026-12-26T22:36:01Z",
       "text": "Sourav Kothari scripts history, becomes only 2nd Indian to complete billiards Grand Slam"
-    },
-    {
-      "at": "2026-12-27T22:15:25Z",
-      "text": "Beau Greaves has become the first woman to reach the fourth round of the World Darts Championship. Her run into the last 16 is a landmark moment for the sport."
     }
   ],
   "ufc": {
