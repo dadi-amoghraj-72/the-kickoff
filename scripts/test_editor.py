@@ -351,5 +351,24 @@ _out, _rec = editor.apply({}, {"add": [{"where": "major", "text": _cel, "why": "
                           [{"id": "w1", "text": _cel}], [])
 check("apply leaves the page alone and records the refusal", "Major Events" not in _out[0]["html"] and not _rec["applied"] and len(_rec["rejected"]) == 1, _rec)
 
+# 28 Dec 2026: the only injury line was dropped ("nothing in the sources supports the line") and its heading stood over the source line alone
+_ih = ('<h3>Premier League</h3><p>Chelsea won.</p><h3>Injuries And Returns</h3><ul class="team-news"><li><strong>Levi Samuels Colwill</strong> (CHE) Back in contention</li></ul>'
+       "<p class=\"muted\">From the Premier League's official player status updates.</p>")
+_is = [{"id": "football", "title": "Football", "html": _ih}]
+_ti, _wi = editor.tag(_is)
+_out, _rec = editor.apply({}, {"drop": [{"id": "e2", "why": "Garbled, and nothing in the sources supports the line."}]}, [dict(x) for x in _ti], _wi, [], [])
+check("a status line is not dropped only because the sources do not mention it", "Colwill" in _out[0]["html"] and len(_rec["rejected"]) == 1, _rec)
+_out, _rec = editor.apply({}, {"drop": [{"id": "e2", "why": "He retired in 2025."}]}, [dict(x) for x in _ti], _wi, [], [])
+check("when the last injury line is dropped, its heading and source line go too", "Injuries And Returns" not in _out[0]["html"] and "official player status" not in _out[0]["html"]
+      and "Chelsea won." in _out[0]["html"], _out[0]["html"])
+
+# 28 Dec 2026: "put New Zealand ahead on day two" under "New Zealand trail by 119 runs"
+_nz = "Ravindra took 4 for 14 at the MCG to bowl Australia out and put New Zealand ahead on day two"
+_cs = [{"id": "cricket", "title": "Cricket", "html": "<h3>International</h3><ul><li>Australia v New Zealand · New Zealand trail by 119 runs · Rachin Ravindra 4/14</li></ul>"}]
+_add = lambda text: editor.apply({}, {"add": [{"where": "e1", "text": text, "why": "The day.", "sources": ["w1"]}]}, *[(lambda t: [dict(x) for x in t])(editor.tag(_cs)[0]), editor.tag(_cs)[1]],  # noqa: E731
+                                 [{"id": "w1", "text": _nz}], [])[1]
+check("a sentence that puts the trailing side ahead is refused", "trail" in str(_add("Rachin Ravindra took 4 for 14 to put New Zealand ahead.")["rejected"]), _add("Rachin Ravindra took 4 for 14 to put New Zealand ahead."))
+check("the same news in other words goes in", len(_add("Rachin Ravindra's 4 for 14 bowled Australia out.")["applied"]) == 1, _add("Rachin Ravindra's 4 for 14 bowled Australia out."))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

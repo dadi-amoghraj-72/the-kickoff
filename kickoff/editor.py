@@ -162,12 +162,17 @@ def ask(client, page, wire_items, cands, model=None):
 
 # ---- Applying the edits ---------------------------------------------------------------------------------------
 
+# 28 Dec 2026: the only injury line was dropped and "Injuries And Returns" stood over its source line alone
+EMPTY_INJURIES = re.compile(r"<h3>Injuries And Returns</h3>\s*<p[^>]*>From the Premier League's official player status updates[^<]*</p>")
+
+
 def _tidy(h):
     """After drops: no empty lists, no sub-heading or heading left with nothing under it."""
     for _ in range(4):
         h = re.sub(r"<ul[^>]*>\s*</ul>", "", h)
         h = re.sub(r'<p class="subhead comp">[^<]*</p>(?=\s*(?:<p class="subhead|<h3>|$))', "", h)
         h = re.sub(r'<p class="subhead">[^<]*</p>(?=\s*(?:<p class="subhead">|<h3>|$))', "", h)
+        h = EMPTY_INJURIES.sub("", h)
         h = re.sub(r"<h3>[^<]*</h3>(?=\s*(?:<h3>|$))", "", h)
     return h
 
@@ -423,7 +428,7 @@ def team_problems(text, players):
 
 KEEP_SECTIONS = {"on-today", "the-morning"}   # the-morning (6 Dec): its team rows are code data and its sentences pass their own fact checks;                          # D's viewing plan follows his own rules (Don't Miss repeats a While You're Up game on purpose)
 KEEP_WORDS = re.compile(r"\b(?:keep|kept|no issue|leave it|is fine)\b|\bnot (?:be )?drop(?:ped)?\b", re.I)   # 6 Dec: Maguire dropped with "so this should not be dropped"   # D, 3-4 Dec 2026: Verstappen at Daytona and Lamine Yamal's injury removed with 'so kept'
-NO_SUPPORT = re.compile(r"not (?:supported|in the (?:news)?wire|mentioned)|no support|unconfirmed|cannot be confirmed|nothing in the (?:news)?wire|not confirmed (?:as \w+ )?by the (?:news)?wire", re.I)   # D, 2026-12-01: a true IPL story was dropped for this
+NO_SUPPORT = re.compile(r"not (?:supported|in the (?:news)?wire|mentioned)|no support|unconfirmed|cannot be confirmed|nothing in the (?:(?:news)?wire|sources?)|not confirmed (?:as \w+ )?by the (?:news)?wire", re.I)   # D, 2026-12-01: a true IPL story was dropped for this
 
 
 def check_piece(text, src, ctx):
@@ -442,6 +447,15 @@ def repeats(text, sections):
 # 27 Dec 2026: "The Boston Celtics beat the Miami Heat" (yesterday's result) went in as a Major Event with the reason "Not a final, so should not be added"
 NOT_WANTED = re.compile(r"\b(?:should|must|do) not be (?:added|applied|included|used)\b|\bnot a final\b|\bplaceholder\b|\bignore (?:this|it)\b|\bdo not (?:add|apply)\b", re.I)
 TITLE = re.compile(r"\b(?:finals?|titles?|champions?|championships?|cup|trophy|medals?|crown(?:ed)?|grand slam|gold)\b", re.I)
+
+
+def ahead_but_trailing(text, page):
+    """The side a sentence puts ahead while the page has it trailing, or None (28 Dec 2026: 'took 4 for 14 to bowl Australia out and put New Zealand ahead on day two'
+    under 'New Zealand trail by 119 runs')."""
+    for team in set(re.findall(r"([A-Z][a-z]+(?: [A-Z][a-z]+)*) trail by \d", page)):
+        if re.search(rf"\b{re.escape(team)}\s+(?:(?:is|are|was|were|went|moved)\s+)?(?:ahead|in front|in the lead|lead|led)\b", text):
+            return team
+    return None
 
 
 def unwanted(add):
@@ -514,6 +528,10 @@ def apply(edition, obj, sections, where, wire_items, cands):
         record.add("editor_add", a.get("text", ""), src, ctx, problems)
         if not problems and repeats(a.get("text", ""), sections):
             problems = ["the page already says this"]
+        if not problems and a.get("where") in where:
+            trailing = ahead_but_trailing(a.get("text", ""), _plain(sections[where[a["where"]]]["html"]))
+            if trailing:
+                problems = [f"it puts {trailing} ahead, but the page says they trail"]
         if not problems and unwanted(a):
             problems = [unwanted(a)]
         if problems:

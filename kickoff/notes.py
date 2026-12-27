@@ -33,7 +33,7 @@ Hard rules:
 - Each match has a "length" instruction. Follow it strictly: a short note is ONE sentence.
 - Write minutes in plain words ("the 38th minute", "stoppage time"). Never copy symbols such as ' or +.
 - Mention a red card whenever there is one. State a team's table position and points as they are now. Say a team
-  moved, climbed, dropped or stayed only if the facts include "position_before" for that team.
+  moved, climbed or dropped only if the facts include "position_before" for that team, and stayed only if they include "position_unchanged".
 - The scorers and their minutes are already printed above the note. When the facts include a "report" (the match report),
   tell what turned the match and why it matters, in your own words from the report; never copy six words in a row from it.
   When there are only "key_events", use those. Do not list the scorers again unless a goal itself is the story.
@@ -54,13 +54,15 @@ MOVEMENT = re.compile(r"\b(stay(?:s|ed)?|remain(?:s|ed)?|climb(?:s|ed|ing)?|ris(
                       r"drop(?:s|ped)?|fall(?:s|en)?|fell|slip(?:s|ped)?|leapfrog\w*|overtak\w*|overtook|"
                       r"(?<!points )(?:up|down) to(?! (?:ten|nine|eight|10|9|8) men)|(?:up|down) from|unchanged|again)\b", re.I)   # not "still": "trailed by 15 and still beat the Eagles" is no table move (11 Dec replay)   # "down to ten men" is a red card, not a table move (7 Dec: Atlético v Betis lost its note)
 
+STAYED = re.compile(r"stay(?:s|ed)?|remain(?:s|ed)?|unchanged", re.I)       # true when the facts say "position_unchanged"
+
 # A movement word only matters when the sentence is about the table or a position ("fell behind" is a match event).
 TABLE_TALK = re.compile(r"\b(table|position|positions|placed|ranked|ranking|top|bottom|points|first|second|third|fourth|fifth|"
                         r"sixth|seventh|eighth|ninth|tenth|\d+(?:st|nd|rd|th))\b", re.I)
 
 # Hype the voice rules ban, and the word limit for each length instruction.
 # 16 Dec 2026: Watch Tonight said "both are teams this reader follows", the Story Of The Day "a major non-routine result": the brief's own words, not the sport's
-PROMPT_TALK = re.compile(r"\b(?:this|the) reader\b|\breader follows\b|\bnon-routine\b", re.I)
+PROMPT_TALK = re.compile(r"\b(?:this|the) reader\b|\breader follows\b|\bthe report (?:says|said|notes|adds)\b|\bnon-routine\b", re.I)
 HYPE = re.compile(r"thrash|hammer|demolish|humiliat|masterclass|clinical|thriller|stunning|sensational|annihilat", re.I)
 LIMITS = {desc: limit for desc, limit in TIERS.values()}
 
@@ -169,6 +171,8 @@ def match_facts(m, tier, rows=None, previous=None, competition="Premier League",
                 entry = {"position_now": row["rank"], "points": row["points"], "played": row["played"]}
                 if previous and m[side]["id"] in previous and previous[m[side]["id"]] != row["rank"]:
                     entry["position_before"] = previous[m[side]["id"]]
+                elif previous and m[side]["id"] in previous:
+                    entry["position_unchanged"] = True       # 28 Dec 2026: 'Arsenal stay first' was true and refused, and the Arsenal note fell back to a bare score
                 table[names[side]] = entry
         if table:
             facts["table"] = table
@@ -398,13 +402,16 @@ def check_note(note, f):
             continue                                      # 10 Dec: the facts say "ex-Manchester United", the note says "formerly of"
         if word == "unbeaten" and _not_out(note, f):      # 11 Dec: 'unbeaten on 122' is cricket's not out (122*), a fact on the page
             continue
+        if word == "in a row" and vocab & {"straight", "consecutive", "successive"}:      # 28 Dec: the report's "ninth straight contest"
+            continue
         if not all(part in vocab for part in re.split(r"[\s-]+", word) if part != "ex"):
             problems.append(f'"{m.group(0)}" is a claim about history or form that is not in the facts')
     moved = any("position_before" in t for t in (f.get("table") or {}).values())
+    unmoved = any(t.get("position_unchanged") for t in (f.get("table") or {}).values())
     for sentence in re.split(r"(?<=[.!?])\s+", note):
         if TABLE_TALK.search(sentence):
             for m in MOVEMENT.finditer(sentence):
-                if not moved:
+                if not moved and not (unmoved and STAYED.fullmatch(m.group(0))):
                     problems.append(f'"{m.group(0)}" implies a table move, but no previous position was given')
     return sorted(set(problems))
 

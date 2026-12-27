@@ -302,6 +302,7 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
   - Stray tags or brackets are stripped from the sentence, and scores are written with an en dash.
   - A missing stat is a logged problem.
 - **Short-course swimming** gets its world-record lines only, under one line: "Short-course World Championships, Beijing · day 3 of 6". There is no Wikipedia introduction.
+- **28 Dec 2026:** a side the page says trails is never put ahead in an editor sentence; the last injury line's heading and source line go with it. A match note may say a team "stays" when the facts carry `position_unchanged`, and "in a row" when the report says straight, successive or consecutive; "the report says" is refused. Lichess's "too many requests" is asked again after a minute, once a run.
 - **The editor can no longer drop:**
   - anything in The Morning Brief;
   - a table place ("18th on 11 points"), which code checks against ESPN;

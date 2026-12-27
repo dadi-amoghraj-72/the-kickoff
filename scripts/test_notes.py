@@ -202,5 +202,14 @@ check("a true burst passes: three in nine minutes from the 60th to the 69th, twi
       and notes.wrong_bursts("It went 2-2 in five minutes.", eve) == [])
 check("a burst in a text with no goals list (a story) is not checked", notes.wrong_bursts("They scored three times in five minutes.", {"headline": "x"}) == [])
 
+# 28 Dec 2026: both Arsenal notes were refused, for "stay first" (true: unchanged) and "ninth match in a row" (the report's "ninth straight contest")
+_cry = {"home": "Crystal Palace", "away": "Arsenal", "final_score": "1-1", "goals": [], "red_cards": [],
+        "table": {"Arsenal": {"position_now": 1, "points": 38, "played": 17, "position_unchanged": True}}, "report": {"headline": "Arsenal drop points", "text": "a ninth straight contest without a clean sheet"}}
+check("'stay first' passes when the place is unchanged, 'climb' does not", not any("table move" in p for p in notes.check_note("Arsenal stay first on 38 points.", _cry))
+      and any("table move" in p for p in notes.check_note("Arsenal climb to first on 38 points.", _cry)))
+check("'in a row' passes when the report says 'straight', not otherwise", not any("in a row" in p for p in notes.check_note("Arsenal conceded for the ninth match in a row.", _cry))
+      and any("in a row" in p for p in notes.check_note("Arsenal conceded for the ninth match in a row.", {**_cry, "report": {"headline": "", "text": "ninth"}})))
+check("'the report says' is refused", bool(notes.check_note("Arsenal drew, though the report says they pushed.", _cry)))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
