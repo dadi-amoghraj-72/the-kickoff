@@ -66,11 +66,16 @@
   },
   "149": {
     "news_added": "2026-12-21T21:00:06.900717Z",
-    "reported": true,
-    "status": "s"
+    "reported": false,
+    "status": "a"
   },
   "15": {
     "news_added": null,
+    "reported": false,
+    "status": "a"
+  },
+  "151": {
+    "news_added": "2026-11-08T15:00:09.230933Z",
     "reported": false,
     "status": "a"
   },
@@ -86,6 +91,11 @@
   },
   "156": {
     "news_added": null,
+    "reported": false,
+    "status": "a"
+  },
+  "159": {
+    "news_added": "2026-12-13T14:00:06.087368Z",
     "reported": false,
     "status": "a"
   },
