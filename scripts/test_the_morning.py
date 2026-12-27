@@ -178,5 +178,13 @@ check("a player of the same sport passes, in every sport", not morning.other_spo
       and not morning.other_sport_people("Mon 3am Premier League: Chelsea v Arsenal", "João Pedro scored three.", _ppl))
 check("the page's own headings are not a reason", bool(morning.notes.PROMPT_TALK.search("It is the day's one 'Don't Miss' listing")))
 
+# 28 Dec 2026: the opening said "Havertz" and "Disasi" because Arsenal's match was not in its match stories
+from kickoff import football as _fb  # noqa: E402
+_sl = _fb.story_line({"competition": "English Premier League", "home": "Crystal Palace", "away": "Arsenal", "final_score": "1-1", "goals": [{"scorer": "Kai Havertz"}, {"scorer": "Axel Disasi"}],
+                      "report": {"headline": "Arsenal drop points as late Palace goal leaves gap to Man City at 4", "text": ""}})
+_op = lambda t: morning.check_piece({"opening": t}, {"football": "Crystal Palace 1-1 Arsenal Disasi 80' Havertz 71'", "match_stories": [_sl]}, {"piece": "opening", "clubs": ["Crystal", "Palace", "Arsenal"]})  # noqa: E731
+check("with Arsenal's match story the opening must give the scorers' full names", any("Havertz" in x for x in _op("Arsenal drew 1-1 at Crystal Palace after Havertz scored."))
+      and not _op("Arsenal drew 1-1 at Crystal Palace after Kai Havertz scored."), (_op("Arsenal drew 1-1 at Crystal Palace after Kai Havertz scored."),))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

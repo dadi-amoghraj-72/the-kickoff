@@ -243,6 +243,16 @@ def copied_run(note, sources, n=6):
     return bool(copied_words(note, sources, n))
 
 
+RUN_COUNT = re.compile(r"\b(\d+(?:st|nd|rd|th)?|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)\b", re.I)
+
+
+def _run_backed(before, vocab):
+    """'the ninth match in a row' when the facts have both 'straight' (or consecutive, successive) and that very count. The count is needed because a report has
+    'straight' for a straight red card too."""
+    counts = RUN_COUNT.findall(" ".join(before.split()[-5:]))
+    return bool(counts) and counts[-1].lower() in vocab and bool(vocab & {"straight", "consecutive", "successive"})
+
+
 def check_piece(note, f, ctx=None):
     """Problems in a match note: the fact check, and no sentence copied from the match report. Pure, so scripts/replay.py can run it over saved days."""
     problems = check_note(note, f)
@@ -402,7 +412,7 @@ def check_note(note, f):
             continue                                      # 10 Dec: the facts say "ex-Manchester United", the note says "formerly of"
         if word == "unbeaten" and _not_out(note, f):      # 11 Dec: 'unbeaten on 122' is cricket's not out (122*), a fact on the page
             continue
-        if word == "in a row" and vocab & {"straight", "consecutive", "successive"}:      # 28 Dec: the report's "ninth straight contest"
+        if word == "in a row" and _run_backed(note[:m.start()], vocab):      # 28 Dec: the report's "ninth straight contest"
             continue
         if not all(part in vocab for part in re.split(r"[\s-]+", word) if part != "ex"):
             problems.append(f'"{m.group(0)}" is a claim about history or form that is not in the facts')

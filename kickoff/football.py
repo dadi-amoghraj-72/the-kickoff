@@ -330,6 +330,7 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
                 for g in block.get("games") or []:
                     home = (g.get("home") or {}).get("id") == club["id"]
                     arsenal_hurt += [(who, ((g.get("away") if home else g.get("home")) or {}).get("name") or "") for who in focus.injured_off(g, club["id"])]
+        match_stories[:0] = [x for x in (story_line(f) for f in block["facts"]) if x]      # 28 Dec: Arsenal's scorers reached the opening only as 'Havertz' and 'Disasi'
         if block["facts"] and club is focus.ARSENAL:
             f = block["facts"][0]
             headline_result = f"{f['home']} {f['final_score'].replace('-', '–')} {f['away']}"

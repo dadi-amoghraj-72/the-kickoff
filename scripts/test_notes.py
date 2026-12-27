@@ -211,5 +211,9 @@ check("'in a row' passes when the report says 'straight', not otherwise", not an
       and any("in a row" in p for p in notes.check_note("Arsenal conceded for the ninth match in a row.", {**_cry, "report": {"headline": "", "text": "ninth"}})))
 check("'the report says' is refused", bool(notes.check_note("Arsenal drew, though the report says they pushed.", _cry)))
 
+_red = {**_cry, "report": {"headline": "", "text": "a straight red card in the ninth minute"}}
+check("a straight red card does not back 'their fourth draw in a row'", any("in a row" in p for p in notes.check_note("It was their fourth draw in a row.", _red)))
+check("'in a row' with no count is still refused", any("in a row" in p for p in notes.check_note("Arsenal drew again in a row.", _cry)))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
