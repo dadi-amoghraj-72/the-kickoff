@@ -399,12 +399,31 @@ def check_piece(obj, facts, ctx):
     bad += editor_.surname_only(text, json.dumps(facts, ensure_ascii=False), set(ctx.get("clubs") or ()))   # the facts, never a retry's own refusal text
     if JUNK.search(text):
         bad.append("stray markup or brackets in the text: plain words only")
+    if piece == "watch":
+        bad += other_sport_people(obj.get("pick") or "", text, ctx.get("people") or {})
     if CODE.search(text):                                       # 19 Dec 2026: "for NZ-W against BAN-W" in Stat Of The Night
         bad.append(f'"{CODE.search(text).group(0)}" is a feed code: write the team\'s name (New Zealand, Bangladesh)')
     return bad
 
 
 CODE = re.compile(r"\b[A-Z]{2,4}-W\b")
+PERSON = re.compile(r"([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)+) \(")          # 'Cooper Flagg (DAL)', 'Rachin Ravindra (New Zealand)'
+PICK_SPORT = {"NFL": "nfl", "NBA": "nba", "NBA Cup final": "nba", "Super Bowl": "nfl", "Cricket": "cricket"}
+
+
+def people_by_sport(content):
+    """{sport: [names]} of the players each sport's section shows, for the Watch Tonight check."""
+    return {s: sorted(set(PERSON.findall(plain((content.get(s) or {}).get("html", ""))))) for s in ("nba", "nfl", "cricket", "football")}
+
+
+def other_sport_people(pick, why, people):
+    """28 Dec 2026: Jaguars at Cowboys was worth watching because 'Cooper Flagg scored 41 points for Dallas', an NBA player. A person in the reason who is on the
+    page only in another sport is refused."""
+    label = re.sub(r"^.*?\d(?:am|pm) |^All day ", "", pick).split(":")[0].strip()
+    own = PICK_SPORT.get(label, "football")
+    mine = set(people.get(own) or ())
+    return [f"{n} is in another sport ({s.upper() if s in ('nba', 'nfl') else s}), not in {pick}: give a reason from this event"
+            for s, names in people.items() if s != own for n in names if n not in mine and n in why]
 
 
 JUNK = re.compile(r"</?\w+\s*/?>|[{}\[\]]|\bplaceholder\b|\bundefined\b|\bNone\b(?! of\b)")       # 6 Dec dry runs: a stray '}' and '</br>' reached the page; 11 Dec: 'None of the teams you follow played' is English
@@ -472,7 +491,7 @@ def names_final(item, final):
     return bool(final) and (final in item or item.startswith("NBA Cup final:") and "NBA Cup final:" in final)
 
 
-def watch_tonight(client, on_today_html, facts):
+def watch_tonight(client, on_today_html, facts, people=None):
     """(callout html or '', usage, log). The pick must be one of today's lines; the reason passes the fact checker."""
     items = [x for x in today_items(on_today_html) if not x.startswith("Under way")]   # 14 Dec: a game in its 4th quarter at 6:15 is over before D reads
     final = final_item(on_today_html)
@@ -483,7 +502,7 @@ def watch_tonight(client, on_today_html, facts):
     if client is None:
         return watch_plain(items), {"input": 0, "output": 0}, ["plain"]
     f = {"today": items, **facts, "length": None}
-    got, usage, log = _ask(client, WATCH_SYS, WATCH_SCHEMA, f, settings.CLAUDE_MODEL, "watch")
+    got, usage, log = _ask(client, WATCH_SYS, WATCH_SCHEMA, f, settings.CLAUDE_MODEL, "watch", ctx={"people": people or {}})
     if not got or got["pick"].strip() not in items:
         return watch_plain(items), usage, log + (["the pick is not one of today's lines"] if got else []) + ["plain"]
     body = f'<p class="watch"><strong>{r.esc(got["pick"].strip())}</strong><br>{r.esc(got["why"].strip())}</p>'
@@ -672,7 +691,7 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
         stat = callout("Stat Of The Night", f'<p class="sotn"><span class="big">{r.esc(stat_obj["big"].strip())}'
                        + (f'<span class="unit"> {r.esc(unit)}</span>' if unit else "") + f'</span> {r.esc(line)}</p>')
     try:
-        watch, u, log = watch_tonight(client, (content.get("on-today") or {}).get("html", ""), facts)
+        watch, u, log = watch_tonight(client, (content.get("on-today") or {}).get("html", ""), facts, people_by_sport(content))
         stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
         stats["log"] += [f"watch: {x}" for x in log if x != "plain"]
         plain_used += ["Watch Tonight"] if "plain" in log else []

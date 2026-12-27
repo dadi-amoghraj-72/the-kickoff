@@ -62,7 +62,7 @@ TABLE_TALK = re.compile(r"\b(table|position|positions|placed|ranked|ranking|top|
 
 # Hype the voice rules ban, and the word limit for each length instruction.
 # 16 Dec 2026: Watch Tonight said "both are teams this reader follows", the Story Of The Day "a major non-routine result": the brief's own words, not the sport's
-PROMPT_TALK = re.compile(r"\b(?:this|the) reader\b|\breader follows\b|\bthe report (?:says|said|notes|adds)\b|\bnon-routine\b", re.I)
+PROMPT_TALK = re.compile(r"\b(?:this|the) reader\b|\breader follows\b|\bDon['’]t Miss\b|\bthe report (?:says|said|notes|adds)\b|\bnon-routine\b", re.I)
 HYPE = re.compile(r"thrash|hammer|demolish|humiliat|masterclass|clinical|thriller|stunning|sensational|annihilat", re.I)
 LIMITS = {desc: limit for desc, limit in TIERS.values()}
 

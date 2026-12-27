@@ -143,22 +143,5 @@ check("two days before: the weekday; three days before: nothing yet",
       majors.upcoming(_W(), _d(2026, 12, 9))[0][1].startswith("Starts on Friday:") and majors.upcoming(_W(), _d(2026, 12, 8)) == [])
 check("start dates read from the infobox: a range in one month, and across years",
       majors.start_date("8–16 November 2025", 2025) == _d(2025, 11, 8) and majors.start_date("15 December 2025 – {{nowrap|3 January 2026}}", 2026) == _d(2025, 12, 15))
-# 28 Dec 2026: Lichess answered "too many requests" (HTTP 429) and chess was missing from On Today
-from kickoff import http as _http  # noqa: E402
-from kickoff.sources import other_sports as _os  # noqa: E402
-_n, _waits = [], []
-
-
-def _get(url, code="HTTP 429"):
-    _n.append(url)
-    if len(_n) == 1:
-        raise _http.SourceError(code)
-    return {"active": []}
-
-
-_src = _os.Source(get_json=_get)
-_src._pause = _waits.append
-check("a 429 from Lichess waits a minute, asks once more, and one answer serves the run", _src.top() == _src.top() == {"active": []} and _waits == [61] and len(_n) == 2, (_n, _waits))
-
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

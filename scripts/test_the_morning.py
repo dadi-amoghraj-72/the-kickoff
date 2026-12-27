@@ -166,5 +166,17 @@ check("13 Dec: games in hand only as the facts say them: 'City, who have played 
       and not _n14.wrong_games_in_hand("Arsenal top on 31, three clear of Manchester City, and Arsenal have a game in hand.", _f14))
 
 
+# 28 Dec 2026: Watch Tonight picked Jaguars at Cowboys "because" the NBA's Cooper Flagg scored 41 for Dallas
+_ppl = morning.people_by_sport({"nba": {"html": "<li>Cooper Flagg (DAL): 41 pts</li>"}, "nfl": {"html": "<li>Trevor Lawrence (JAX): 300 yds</li>"},
+                                "cricket": {"html": "<li>Rachin Ravindra (New Zealand): 4/14</li>"}, "football": {"html": "<li>João Pedro (CHE): 3 goals</li>"}})
+_nfl = "9:20am NFL: Jacksonville Jaguars at Dallas Cowboys"
+check("the players of each section are read", _ppl == {"nba": ["Cooper Flagg"], "nfl": ["Trevor Lawrence"], "cricket": ["Rachin Ravindra"], "football": ["João Pedro"]}, _ppl)
+check("a reason that names another sport's player is refused", bool(morning.other_sport_people(_nfl, "Cooper Flagg scored 41 points for Dallas.", _ppl)))
+check("a player of the same sport passes, in every sport", not morning.other_sport_people(_nfl, "Trevor Lawrence leads Jacksonville.", _ppl)
+      and not morning.other_sport_people("Tue 9am NBA: Mavericks at Suns", "Cooper Flagg scored 41.", _ppl)
+      and not morning.other_sport_people("7am Cricket: Australia v New Zealand", "Rachin Ravindra took four.", _ppl)
+      and not morning.other_sport_people("Mon 3am Premier League: Chelsea v Arsenal", "João Pedro scored three.", _ppl))
+check("the page's own headings are not a reason", bool(morning.notes.PROMPT_TALK.search("It is the day's one 'Don't Miss' listing")))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

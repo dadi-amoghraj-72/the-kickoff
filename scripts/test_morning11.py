@@ -175,5 +175,9 @@ check("8 Dec: 'came back from 15 points down to beat' is not a table move", not 
 check("8 Dec: 'down to fifth on 30 points' with no previous place is still a table move", any("table move" in x for x in notes8.check_note(
       "Betis are down to fifth on 30 points.", {"facts": "Betis fifth 30 points"})))
 check("8 Dec: Watch Tonight is told to name people as the facts do", "never adding a name from memory" in morning8.WATCH_SYS)
+# 28 Dec 2026: Lichess refused the World Rapid's page (HTTP 429), and On Today lost its chess; the list already says it is a Swiss
+from kickoff import chess_live as _cl  # noqa: E402
+check("28 Dec: an event the list calls a Swiss is not asked about; a match, or one with no format, is", not _cl.may_be_match({"info": {"format": "13-round Swiss"}})
+      and _cl.may_be_match({"info": {"format": "Match"}}) and _cl.may_be_match({"info": {"format": "14 games", "players": "Gukesh vs Sindarov"}}) and _cl.may_be_match({}))
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)

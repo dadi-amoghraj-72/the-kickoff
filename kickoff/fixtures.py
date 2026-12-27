@@ -83,7 +83,7 @@ class Sources:
         other, out = self._other(), []
         for it in other.top().get("active") or []:
             tour = it.get("tour") or {}
-            if (tour.get("tier") or 0) < 5:
+            if (tour.get("tier") or 0) < 5 or not chess_live.may_be_match(tour):
                 continue
             full = other.tour(tour["id"])
             if chess_live.is_match(full.get("tour") or tour):

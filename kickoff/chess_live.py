@@ -134,6 +134,13 @@ def is_match(tour):
     return info.get("format") == "Match" or " vs " in (info.get("players") or "")
 
 
+def may_be_match(tour):
+    """False when Lichess's list already says the event is something else ('13-round Swiss'), so its page is not asked for: asking for the World Rapid's page was
+    refused as too many requests (HTTP 429) and cost On Today its chess (28 Dec 2026)."""
+    info = tour.get("info") or {}
+    return is_match(tour) or not info.get("format")
+
+
 def _points(x):
     """2.5 -> '2½', 0.5 -> '½', 3.0 -> '3'."""
     whole = int(x)
@@ -240,6 +247,8 @@ def match_blocks(source, now, stars=None):
         if (tour.get("tier") or 0) < ELITE_TIER or tour.get("id") in seen_tours:
             continue
         seen_tours.add(tour.get("id"))
+        if not may_be_match(tour):
+            continue
         try:
             full = source.tour(tour["id"])
             info_tour = full.get("tour") or tour

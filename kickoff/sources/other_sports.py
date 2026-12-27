@@ -4,8 +4,6 @@ Structured data from ESPN's free JSON (the same family as the other sports): rug
 Everything else comes from news feeds (BBC Sport, The Guardian, ChessBase, Chess.com): headline and short blurb only, never the full article.
 Sports with no usable feed on that day (badminton and field hockey have almost no BBC/Guardian coverage; handball's EHF site has no feed; FIH and PDC pages did not answer) are
 covered only when the general BBC and Guardian sport feeds mention them. Any failing page is skipped; one never costs the rest."""
-import time
-
 from kickoff import http
 from kickoff.sources import feeds
 
@@ -41,8 +39,6 @@ class Source:
 
     def __init__(self, get_json=http.get_json, fetch=feeds.fetch_all):
         self._get, self._fetch, self.calls = get_json, fetch, 0
-
-    _pause = staticmethod(time.sleep)
 
     def _json(self, url):
         self.calls += 1
@@ -109,16 +105,7 @@ class Source:
 
     def top(self):
         """Lichess's broadcast list: the active and the recently finished events with their latest round."""
-        if not hasattr(self, "_top"):                           # one answer a run: three callers read it
-            url = "https://lichess.org/api/broadcast/top"
-            try:
-                self._top = self._json(url)
-            except http.SourceError as e:
-                if "429" not in str(e):
-                    raise
-                self._pause(61)                                 # Lichess asks for a full minute after "too many requests" (25 and 28 Dec 2026: chess was missing)
-                self._top = self._json(url)
-        return self._top
+        return self._json("https://lichess.org/api/broadcast/top")
 
     def tour(self, tour_id):
         return self._json(f"https://lichess.org/api/broadcast/{tour_id}")
