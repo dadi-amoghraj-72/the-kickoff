@@ -468,6 +468,15 @@ def check_piece(text, src, ctx):
     return check_add(text, src, ctx.get("titles") or "") + team_problems(text, ctx.get("players") or {}) + surname_only(text, src, set(ctx.get("clubs") or ()))
 
 
+def full_names(src, players):
+    """The box scores' full names of the players the sources give by surname, when only one player has it (29 Dec 2026: 'Stephen Curry is to have an MRI on his
+    injured knee' was refused because the report, cut short, said 'Curry')."""
+    by_last = {}
+    for full in players:
+        by_last.setdefault(SUFFIX.sub("", full).split()[-1], []).append(full)
+    return "".join(f" {v[0]}." for k, v in by_last.items() if len(v) == 1 and v[0] not in src and re.search(rf"(?<![\w-]){re.escape(k)}(?![\w-])", src))
+
+
 def repeats(text, sections):
     """True when one paragraph already on the page has nearly every word of the sentence (27 Dec 2026: 'Brighton scored inside the first six minutes and Fulham did not
     have a shot in the first half' was added above a match note that said just that)."""
@@ -555,6 +564,7 @@ def apply(edition, obj, sections, where, wire_items, cands):
         src = source_text(sections, where, wire_items, a.get("sources") or [])
         for k in dict.fromkeys(where[x] for x in [a.get("where", "")] + list(a.get("sources") or []) if x in where):
             src += " " + _plain(sections[k]["html"])  # the names and numbers of the sections it goes in and cites (a scorecard's batters)
+        src += full_names(src, players)
         ctx = {"titles": headings(sections), "players": players, "clubs": sorted(clubs)}
         problems = check_piece(a.get("text", ""), src, ctx)
         record.add("editor_add", a.get("text", ""), src, ctx, problems)

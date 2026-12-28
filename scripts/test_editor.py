@@ -401,6 +401,11 @@ _pl = wire_.players_of({"boxscore": {"players": [{"team": {"displayName": "Los A
                         "injuries": [{"team": {"displayName": "Los Angeles Lakers"}, "injuries": [{"athlete": {"displayName": "Luka Doncic"}}]}]})
 check("29 Dec: an injured player's team is known by its nickname too", editor.team_problems("Austin Reaves played through illness for the Lakers, who were again without Luka Doncic.", _pl) == [], _pl)
 check("29 Dec: and he is still refused with another team", editor.team_problems("The Grizzlies missed Luka Doncic.", _pl) != [])
+_cu = {"Stephen Curry": ["Golden State Warriors", "Warriors"], "Jalen Williams": ["Thunder"], "Jaylin Williams": ["Thunder"]}
+_cs_ = "Yaxel Lendeborg lifts Warriors; Curry to have MRI on injured knee"
+check("29 Dec: a player the report gives by surname may be written in full", editor.check_piece("The Warriors' Stephen Curry is to have an MRI on his injured knee.",
+      _cs_ + editor.full_names(_cs_, _cu), {"players": _cu}) == [])
+check("29 Dec: not a surname two players share, nor one the sources never give", editor.full_names("Williams scored 20.", _cu) == "" and editor.full_names("The Heat won.", _cu) == "")
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

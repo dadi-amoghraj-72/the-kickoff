@@ -379,3 +379,4 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 ## A sentence under its own game (29 Dec 2026)
 - An editor sentence aimed at a Key Overnight Score goes under the game it is about: one naming both teams of an NBA game goes to that game; any other must name a side, or a listed player, of the game it is aimed at, else it is refused (`editor.own_game`). The Hornets' comeback against the Heat had been printed under Hawks 96–132 Spurs.
 - An injured player's team is known by its nickname too (`wire.players_of`), so "the Lakers ... without Luka Doncic" is not refused.
+- A player the source gives by surname ("Curry to have MRI") may be written in full when only one player in the night's box scores and injury lists has that surname (`editor.full_names`).
