@@ -272,10 +272,33 @@ def _side_in(side, plain):
                                for x in words)
 
 
+SHARED = {"Angeles", "City", "United", "Town"}      # words two teams share: no proof of which game a sentence is about
+
+
+def about(text, game):
+    """True when the sentence names a side of the game (a word of four or more letters of its row), or a player listed with it by full name."""
+    names = {re.sub(r"['’]s?$", "", w) for w in re.findall(r"[A-Z0-9][\w'’-]{3,}", text)} - NOT_NAMES - SHARED
+    return any(re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-])", game) for n in names)
+
+
+def named_rows(text, rows):
+    """The NBA rows whose two teams (nicknames) are both in the sentence."""
+    out = []
+    for i, row in enumerate(rows):
+        cells = [re.sub(r'<span class="(?:rk|dog)".*?</span>|<[^>]+>', " ", x) for x in re.findall(r'<span class="nk">(.*?)</span></td>', row, re.S)]
+        nicks = [("Timberwolves" if x.split()[-1] == "T-Wolves" else x.split()[-1]) for x in cells if x.split()]
+        said = text.replace("T-Wolves", "Timberwolves")
+        if len(nicks) == 2 and all(re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-])", said) for n in nicks):
+            out.append(i)
+    return out
+
+
 def own_game(sections, where, w, text):
     """The same game as Key Overnight Score `w`, in its own sport's section (queue item 3, 16 Dec 2026: true sentences on the Jaguars, the Celtics and
     the Magic were refused because they were aimed at the bare scoreline). A tagged line of that game: its id. An NBA game row: the sentence is put
-    in the row's note under the players, and True. Nothing found: None (the sentence is refused as before)."""
+    in the row's note under the players, and True. Nothing found: None (the sentence is refused as before).
+    29 Dec 2026: 'The Hornets came back ... to beat the Heat' was aimed at the Spurs' score and printed under Hawks 96-132 Spurs. So a sentence that names both
+    teams of one NBA game goes to that game, and any other must name a side (or a listed player) of the game it goes under."""
     key = element_text(sections, where, w) or ""
     sides = re.split(r"\s+\d+\s*[–-]\s*\d+\s*", _html.unescape(key).strip(), maxsplit=1)
     if len(sides) != 2 or not all(x.strip() for x in sides):
@@ -286,15 +309,24 @@ def own_game(sections, where, w, text):
         if sections[n].get("id") in skip:
             continue
         m = re.search(rf'<(li|p)[^>]*data-e="{eid}"[^>]*>(.*?)</\1>', sections[n]["html"], re.S)
-        if m and both(_html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))):          # cells run together without a space ('5–0Bradford')
-            return eid
+        plain = _html.unescape(re.sub(r"<[^>]+>", " ", m.group(2))) if m else ""        # cells run together without a space ('5–0Bradford')
+        if m and both(plain):
+            return eid if about(text, plain + " " + key) else None
     for n, s_ in enumerate(sections):
         if s_.get("id") in skip:
             continue
         h = s_["html"]
-        for m in re.finditer(r'<tr class="one">(.*?)</tr>', h, re.S):
-            if not both(_html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))):
+        rows = list(re.finditer(r'<tr class="one">(.*?)</tr>', h, re.S))
+        named = named_rows(text, [m.group(1) for m in rows])
+        for i, m in enumerate(rows):
+            row = _html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))
+            if (i not in named) if named else not both(row):
                 continue
+            if not named:
+                note = re.match(r'<tr class="note[^"]*">(.*?)</tr>', h[m.end():], re.S)
+                listed = re.findall(r'<span class="t">([^<(]+?) \(', note.group(1)) if note else []
+                if not about(text, row) and not any(_html.unescape(x) in text for x in listed):
+                    return None
             line = f'<div class="pl ednote"><span class="t">{r.esc(text)}</span></div>'
             note = re.match(r'<tr class="note[^"]*"><td colspan="3">(.*?)</td></tr>', h[m.end():], re.S)
             if note:

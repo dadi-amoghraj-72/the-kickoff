@@ -156,8 +156,10 @@ def players_of(summary):
     out = {}
     groups = [(g.get("team") or {}, [a for st in g.get("statistics") or [] for a in st.get("athletes") or []]) for g in (summary.get("boxscore") or {}).get("players") or []]
     groups += [(g.get("team") or {}, g.get("injuries") or []) for g in summary.get("injuries") or []]
+    known = {}        # an injury list's team has its full name only (29 Dec 2026: 'the Lakers ... without Luka Doncic' was refused for not saying 'Los Angeles Lakers')
     for team, athletes in groups:
         words = [w for w in (team.get("displayName"), team.get("name"), team.get("location"), team.get("shortDisplayName")) if w]
+        words = known.setdefault(team.get("displayName"), words)
         for a in athletes:
             n = ((a.get("athlete") or {}).get("displayName") or "").strip()
             if n and words:

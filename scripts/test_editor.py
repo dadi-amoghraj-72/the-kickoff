@@ -370,5 +370,37 @@ _add = lambda text: editor.apply({}, {"add": [{"where": "e1", "text": text, "why
 check("a sentence that puts the trailing side ahead is refused", "trail" in str(_add("Rachin Ravindra took 4 for 14 to put New Zealand ahead.")["rejected"]), _add("Rachin Ravindra took 4 for 14 to put New Zealand ahead."))
 check("the same news in other words goes in", len(_add("Rachin Ravindra's 4 for 14 bowled Australia out.")["applied"]) == 1, _add("Rachin Ravindra's 4 for 14 bowled Australia out."))
 
+# 29 Dec 2026: the Hornets' comeback against the Heat, aimed at the Spurs' key score, was printed under Hawks 96-132 Spurs
+_row = lambda a, an, s, h, hn, who: (f'<tr class="one"><td class="aw"><span class="cy">{a}</span> <span class="nk"><span class="rk">(E4)</span> {an}</span></td><td class="mid">{s}</td>'  # noqa: E731
+                                     f'<td class="hm w"><span class="cy">{h}</span> <span class="nk">{hn} <span class="rk">(W1)</span></span></td></tr>'
+                                     f'<tr class="note end"><td colspan="3"><div class="pl"><span class="t">{who}: 26 pts</span></div></td></tr>')
+_hh = [{"id": "big-stuff", "title": "The Big Stuff", "html": '<h3>Key Overnight Scores</h3><ul class="standouts bigs"><li>San Antonio Spurs 132–96 Atlanta Hawks</li><li>Philadelphia 76ers 119–117 Los Angeles Clippers</li></ul>'},
+       {"id": "nba", "title": "NBA", "html": "<table>" + _row("Atlanta", "Hawks", "96–132", "San Antonio", "Spurs", "Dylan Harper (SAS)")
+        + _row("Charlotte", 'Hornets<span class="dog" title="Underdog win">*</span>', "129–123", "Miami", "Heat", "Brandon Miller (CHA)")
+        + _row("Philadelphia", "76ers", "119–117", "Los Angeles", "Clippers", "Tyrese Maxey (PHI)") + "</table>"}]
+
+
+def _placed(where_, text):
+    """The players' line above the sentence, or False when it was refused."""
+    t_, w_ = editor.tag(_hh)
+    if not editor._add(t_, w_, {"where": where_, "text": text}):
+        return False
+    return re.findall(r'<span class="t">([^<]*)</span></div><div class="pl ednote">', t_[1]["html"])
+
+
+check("29 Dec: a sentence naming both teams of another NBA game goes under that game",
+      _placed("e1", "The Hornets came back from a 22-point deficit to beat the Heat, with Brandon Miller scoring 33 points.") == ["Brandon Miller (CHA): 26 pts"])
+check("29 Dec: a sentence about neither side of the game it is aimed at is refused", _placed("e1", "The Bucks lost for the 28th time.") is False)
+check("29 Dec: 'Los Angeles' alone does not make it the Clippers' game", _placed("e2", "Los Angeles won on the road.") is False)
+check("29 Dec: a listed player's full name is enough", _placed("e1", "Dylan Harper led the way with 26 points.") == ["Dylan Harper (SAS): 26 pts"])
+check("29 Dec: '76ers' alone is enough", _placed("e2", "The 76ers' Tyrese Maxey hit back-to-back threes.") == ["Tyrese Maxey (PHI): 26 pts"])
+_tf, _wf = editor.tag(_ks)
+check("29 Dec: a football sentence about another match is not put under this one", editor._add(_tf, _wf, {"where": "e2", "text": "Hull City scored late."}) is False)
+from kickoff import wire as wire_  # noqa: E402
+_pl = wire_.players_of({"boxscore": {"players": [{"team": {"displayName": "Los Angeles Lakers", "name": "Lakers", "location": "Los Angeles"}, "statistics": [{"athletes": [{"athlete": {"displayName": "Austin Reaves"}}]}]}]},
+                        "injuries": [{"team": {"displayName": "Los Angeles Lakers"}, "injuries": [{"athlete": {"displayName": "Luka Doncic"}}]}]})
+check("29 Dec: an injured player's team is known by its nickname too", editor.team_problems("Austin Reaves played through illness for the Lakers, who were again without Luka Doncic.", _pl) == [], _pl)
+check("29 Dec: and he is still refused with another team", editor.team_problems("The Grizzlies missed Luka Doncic.", _pl) != [])
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

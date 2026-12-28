@@ -375,3 +375,7 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 - With two on one day, the bigger one leads and the other keeps its normal lines. One already under way at build time is not the pick.
 - **Reading-time cap: 13 minutes** (`gate.MAX_MINUTES`, the median of the 30 editions to 25 Dec). An edition over it is named in the run log with its three longest sections ("Long read: ..."; `long` in `run_log.json`), never in the message. The morning check proposes what to cut; code cuts nothing.
 - A sport that fails in On Today now leaves its error in the run log (25 Dec: "on today: chess" had no reason anywhere).
+
+## A sentence under its own game (29 Dec 2026)
+- An editor sentence aimed at a Key Overnight Score goes under the game it is about: one naming both teams of an NBA game goes to that game; any other must name a side, or a listed player, of the game it is aimed at, else it is refused (`editor.own_game`). The Hornets' comeback against the Heat had been printed under Hawks 96–132 Spurs.
+- An injured player's team is known by its nickname too (`wire.players_of`), so "the Lakers ... without Luka Doncic" is not refused.
