@@ -127,13 +127,7 @@
       "darts:2027:98",
       "darts:2027:99",
       "darts:2027:100",
-      "darts:2027:101",
-      "darts:2027:102",
-      "darts:2027:103",
-      "darts:2027:104",
-      "darts:2027:105",
-      "darts:2027:106",
-      "darts:2027:107"
+      "darts:2027:101"
     ]
   },
   "events": {
@@ -295,16 +289,11 @@
     "https://news.google.com/rss/articles/CBMiZEFVX3lxTE85aV8zTElyRXIyQVNRQjRsMjJWZjdDVDZramt0eV9xdkFRSHN6Q3M4TlhWdV9UTm9YS1pIaXJNR19hUEZiT3dMWnZEcWNoTlZDWlZaLWRZUU5TV1dJMS12dFYwbXg?oc=5",
     "maj:2026 European Women's Handball Championship",
     "wr:swim:World junior record:long course:Boys' 50m freestyle:21.41",
-    "https://www.bbc.co.uk/sport/darts/articles/cvj665rwz70wo?at_medium=RSS&at_campaign=rss",
-    "https://www.straitstimes.com/sport/chess-indias-venkatesh-wins-world-rapid-title-ahead-of-carlsen",
-    "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5UNHdVcnNHTVg0STdGeV84Q1NkUF9yaXdONkJJajM4RmpHX0ZkdmFjWlBKUG5yNVhGRFQxTW9NOG9tRDdWdzctb0RzaVZtclBXRDNzRkY0LWFodUV6dWJSSl9FOFg?oc=5",
-    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNURDd0R3YlFueUdhSGloWVdUWnBVOWxUcGJYU09yaGhKSTh4LTE5ejRBRDdVOEp5NFJ0dnhSTGdiZjV2QzlQRjlOVzE2dFEta2x1ekZpLXhSRS05aC1TVndqSlVEWFpmaG5TTkFBaWJpcWhpa0pzSlg1V2RsLVFkamV2cW90aER4Uzlv?oc=5",
-    "https://www.straitstimes.com/sport/alpine-skiing-ljutic-wins-maiden-giant-slalom-title-in-gosau-odermatt-triumphs-in-bormio"
+    "https://www.bbc.co.uk/sport/darts/articles/cvj665rwz70wo?at_medium=RSS&at_campaign=rss"
   ],
   "stories": {
     "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMVp0aHVJQktJNTM2T0ZXSk5heDROZ0xhdkZLRjBva3dmVGFBeWM3UExrUXlNbWtIUVZmdkRldzV6dUd2VWI5bm1xYXVOS2RxekdDV0dtOFJjTGdFNXNfV2Z5eGtXQktOUDUteFZ4SlV6d19ya3JjWmVBb0RLMzdUVHVlbUdiUmhmbnRKUjVfWU5vMUdsM1FId3BJQQ?oc=5": "2026-12-27T22:35:41Z",
-    "https://timesofindia.indiatimes.com/sports/more-sports/snooker/billiards/sourav-kothari-scripts-history-becomes-only-second-indian-after-pankaj-advani-to-complete-billiards-grand-slam/articleshow/137067650.cms": "2026-12-26T22:36:01Z",
-    "https://www.theguardian.com/football/2026/dec/28/spain-head-coach-luis-de-la-fuente-football-interview": "2026-12-28T22:15:23Z"
+    "https://timesofindia.indiatimes.com/sports/more-sports/snooker/billiards/sourav-kothari-scripts-history-becomes-only-second-indian-after-pankaj-advani-to-complete-billiards-grand-slam/articleshow/137067650.cms": "2026-12-26T22:36:01Z"
   },
   "told": [
     {
@@ -318,26 +307,6 @@
     {
       "at": "2026-12-27T22:35:41Z",
       "text": "Beau Greaves has become the first woman ever to get into the last 16 of the World Darts Championship. It is a landmark moment for the sport and one that keeps her run in the tournament going."
-    },
-    {
-      "at": "2026-12-28T22:15:23Z",
-      "text": "India's Pranav Venkatesh took the world rapid chess title in Istanbul, finishing ahead of Magnus Carlsen, who had been the reigning champion."
-    },
-    {
-      "at": "2026-12-28T22:15:23Z",
-      "text": "Luke Humphries won his match at the PDC World Darts Championship, ending the run of teenager Archie Self."
-    },
-    {
-      "at": "2026-12-28T22:15:23Z",
-      "text": "Andrew Gilding beat Archie Self 4-2 at the World Darts Championship, ending the teenager's run in the tournament."
-    },
-    {
-      "at": "2026-12-28T22:15:23Z",
-      "text": "Croatia's Zrinka Ljutic won her first career World Cup giant slalom in Gosau, holding off New Zealand's Alice Robinson, while Odermatt also won in Bormio."
-    },
-    {
-      "at": "2026-12-28T22:15:23Z",
-      "text": "Luis de la Fuente, now coach of the world champions Spain, was jobless in 2013 until a small classified ad started a path that ended in World Cup glory in 2026. He says he does not believe in luck, calling it a word for the mediocre."
     }
   ],
   "ufc": {
