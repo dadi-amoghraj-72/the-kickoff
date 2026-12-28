@@ -1,14 +1,14 @@
 {
   "picks": [
     {
-      "date": "2026-12-28",
-      "fav": "Denver Nuggets",
-      "game": "Indiana Pacers at Denver Nuggets",
-      "id": "401910203",
+      "date": "2026-12-29",
+      "fav": "Detroit Lions",
+      "game": "New York Giants at Detroit Lions",
+      "id": "401873155",
       "kind": "underdog",
-      "path": "basketball/nba",
-      "pick": "Indiana Pacers",
-      "why": "Indiana is 14-17 against a Denver side at 17-12, and Denver's edge is modest in record terms, yet the Pacers are the nearest to .500 underdog."
+      "path": "football/nfl",
+      "pick": "New York Giants",
+      "why": "The Giants have a winning record at 8-5-1, so they are a solid team, though the Lions at 11-3 are clearly better and have home advantage."
     }
   ],
   "rivalry": [
@@ -18,6 +18,6 @@
   "season": "2026-27",
   "underdog": [
     3,
-    11
+    12
   ]
 }
