@@ -1,8 +1,13 @@
 {
  "cards": {
   "espn-1525672": {
-   "built": "2026-12-28T22:40:02Z",
-   "potm": [],
+   "built": "2026-12-29T22:40:05Z",
+   "potm": [
+    {
+     "name": "David Bedingham",
+     "team": "South Africa"
+    }
+   ],
    "scorecard": [
     {
      "batting": [
@@ -502,7 +507,7 @@
         "name": "Aiden Markram"
        },
        "dismissal-text": "c †Cox b Archer",
-       "m": null,
+       "m": 41,
        "mark": "",
        "r": 19,
        "sr": 61.29
@@ -515,7 +520,7 @@
         "name": "Marques Ackerman"
        },
        "dismissal-text": "c Lawrence b Atkinson",
-       "m": null,
+       "m": 17,
        "mark": "",
        "r": 12,
        "sr": 92.3
@@ -528,7 +533,7 @@
         "name": "David Bedingham"
        },
        "dismissal-text": "c †Cox b Baker",
-       "m": null,
+       "m": 346,
        "mark": "",
        "r": 182,
        "sr": 83.48
@@ -541,7 +546,7 @@
         "name": "Temba Bavuma"
        },
        "dismissal-text": "c †Cox b Baker",
-       "m": null,
+       "m": 192,
        "mark": "(c)",
        "r": 56,
        "sr": 42.74
@@ -554,7 +559,7 @@
         "name": "Tony de Zorzi"
        },
        "dismissal-text": "c †Cox b Robinson",
-       "m": null,
+       "m": 36,
        "mark": "",
        "r": 9,
        "sr": 42.85
@@ -567,7 +572,7 @@
         "name": "Ryan Rickelton"
        },
        "dismissal-text": "lbw b Archer",
-       "m": null,
+       "m": 19,
        "mark": "†",
        "r": 0,
        "sr": 0.0
@@ -580,23 +585,23 @@
         "name": "Wiaan Mulder"
        },
        "dismissal-text": "b Atkinson",
-       "m": null,
+       "m": 97,
        "mark": "",
        "r": 38,
        "sr": 65.51
       },
       {
-       "4s": 8,
-       "6s": 1,
-       "b": 76,
+       "4s": 9,
+       "6s": 3,
+       "b": 104,
        "batsman": {
         "name": "Marco Jansen"
        },
        "dismissal-text": "not out",
-       "m": null,
+       "m": 159,
        "mark": "",
-       "r": 50,
-       "sr": 65.78
+       "r": 70,
+       "sr": 67.3
       },
       {
        "4s": 1,
@@ -606,7 +611,7 @@
         "name": "Kagiso Rabada"
        },
        "dismissal-text": "b Atkinson",
-       "m": null,
+       "m": 16,
        "mark": "",
        "r": 5,
        "sr": 41.66
@@ -619,7 +624,7 @@
         "name": "Anrich Nortje"
        },
        "dismissal-text": "c Baker b Robinson",
-       "m": null,
+       "m": 47,
        "mark": "",
        "r": 6,
        "sr": 20.0
@@ -627,15 +632,15 @@
       {
        "4s": 5,
        "6s": 0,
-       "b": 17,
+       "b": 22,
        "batsman": {
         "name": "Dane Paterson"
        },
-       "dismissal-text": "not out",
-       "m": null,
+       "dismissal-text": "c †Cox b Archer",
+       "m": 63,
        "mark": "",
-       "r": 23,
-       "sr": 135.29
+       "r": 25,
+       "sr": 113.63
       }
      ],
      "bowling": [
@@ -657,11 +662,11 @@
        "bowler": {
         "name": "Gus Atkinson"
        },
-       "eco": 4.18,
+       "eco": 4.16,
        "m": 4,
-       "nb": 1,
-       "o": 22.0,
-       "r": 92,
+       "nb": 2,
+       "o": 25.0,
+       "r": 104,
        "w": 3,
        "wd": 0
       },
@@ -670,12 +675,12 @@
        "bowler": {
         "name": "Jofra Archer"
        },
-       "eco": 4.15,
+       "eco": 4.21,
        "m": 2,
        "nb": 1,
-       "o": 19.0,
-       "r": 79,
-       "w": 2,
+       "o": 21.2,
+       "r": 90,
+       "w": 3,
        "wd": 0
       },
       {
@@ -722,25 +727,256 @@
       "dnb": [],
       "extras": {
        "lb": 2,
-       "nb": 2,
-       "total": 5,
+       "nb": 3,
+       "total": 6,
        "w": 1
       },
-      "fow": "1-16 (Ackerman, 3.6), 2-41 (Markram, 9.1), 3-208 (Bavuma, 50.1), 4-235 (de Zorzi, 57.4), 5-240 (Rickelton, 60.6), 6-309 (Bedingham, 76.6), 7-329 (Mulder, 83.5), 8-343 (Rabada, 87.3), 9-360 (Nortje, 96.6)",
+      "fow": "1-16 (Ackerman, 3.6), 2-41 (Markram, 9.1), 3-208 (Bavuma, 50.1), 4-235 (de Zorzi, 57.4), 5-240 (Rickelton, 60.6), 6-309 (Bedingham, 76.6), 7-329 (Mulder, 83.5), 8-343 (Rabada, 87.3), 9-360 (Nortje, 96.6), 10-428 (Paterson, 108.2)",
       "total": {
-       "o": 103.0,
-       "r": 405,
-       "rr": 3.93,
-       "w": 9
+       "o": 108.2,
+       "r": 428,
+       "rr": 3.95,
+       "w": 10
       }
      },
      "inning": "South Africa 2nd Innings"
+    },
+    {
+     "batting": [
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 8,
+       "batsman": {
+        "name": "Emilio Gay"
+       },
+       "dismissal-text": "c †Rickelton b Rabada",
+       "m": 13,
+       "mark": "",
+       "r": 2,
+       "sr": 25.0
+      },
+      {
+       "4s": 3,
+       "6s": 0,
+       "b": 13,
+       "batsman": {
+        "name": "Ben Duckett"
+       },
+       "dismissal-text": "c Markram b Paterson",
+       "m": 19,
+       "mark": "",
+       "r": 12,
+       "sr": 92.3
+      },
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 1,
+       "batsman": {
+        "name": "Jamie Smith"
+       },
+       "dismissal-text": "b Rabada",
+       "m": 1,
+       "mark": "",
+       "r": 0,
+       "sr": 0.0
+      },
+      {
+       "4s": 3,
+       "6s": 0,
+       "b": 56,
+       "batsman": {
+        "name": "Joe Root"
+       },
+       "dismissal-text": "c Ackerman b Nortje",
+       "m": 107,
+       "mark": "(c)",
+       "r": 24,
+       "sr": 42.85
+      },
+      {
+       "4s": 2,
+       "6s": 2,
+       "b": 18,
+       "batsman": {
+        "name": "Harry Brook"
+       },
+       "dismissal-text": "c †Rickelton b Rabada",
+       "m": 28,
+       "mark": "",
+       "r": 22,
+       "sr": 122.22
+      },
+      {
+       "4s": 1,
+       "6s": 0,
+       "b": 18,
+       "batsman": {
+        "name": "Dan Lawrence"
+       },
+       "dismissal-text": "c Mulder b Nortje",
+       "m": 25,
+       "mark": "",
+       "r": 4,
+       "sr": 22.22
+      },
+      {
+       "4s": 6,
+       "6s": 1,
+       "b": 43,
+       "batsman": {
+        "name": "Jordan Cox"
+       },
+       "dismissal-text": "c Bedingham b Nortje",
+       "m": 56,
+       "mark": "†",
+       "r": 39,
+       "sr": 90.69
+      },
+      {
+       "4s": 6,
+       "6s": 1,
+       "b": 45,
+       "batsman": {
+        "name": "Gus Atkinson"
+       },
+       "dismissal-text": "c Markram b Mulder",
+       "m": 66,
+       "mark": "",
+       "r": 48,
+       "sr": 106.66
+      },
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 8,
+       "batsman": {
+        "name": "Ollie Robinson"
+       },
+       "dismissal-text": "c Markram b Nortje",
+       "m": 9,
+       "mark": "",
+       "r": 2,
+       "sr": 25.0
+      },
+      {
+       "4s": 4,
+       "6s": 1,
+       "b": 25,
+       "batsman": {
+        "name": "Jofra Archer"
+       },
+       "dismissal-text": "not out",
+       "m": 52,
+       "mark": "",
+       "r": 34,
+       "sr": 136.0
+      },
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 4,
+       "batsman": {
+        "name": "Sonny Baker"
+       },
+       "dismissal-text": "c Mulder b Rabada",
+       "m": 4,
+       "mark": "",
+       "r": 1,
+       "sr": 25.0
+      }
+     ],
+     "bowling": [
+      {
+       "0s": 0,
+       "bowler": {
+        "name": "Kagiso Rabada"
+       },
+       "eco": 5.2,
+       "m": 2,
+       "nb": 3,
+       "o": 11.2,
+       "r": 59,
+       "w": 4,
+       "wd": 0
+      },
+      {
+       "0s": 0,
+       "bowler": {
+        "name": "Dane Paterson"
+       },
+       "eco": 2.83,
+       "m": 1,
+       "nb": 3,
+       "o": 6.0,
+       "r": 17,
+       "w": 1,
+       "wd": 0
+      },
+      {
+       "0s": 0,
+       "bowler": {
+        "name": "Marco Jansen"
+       },
+       "eco": 3.87,
+       "m": 1,
+       "nb": 1,
+       "o": 8.0,
+       "r": 31,
+       "w": 0,
+       "wd": 0
+      },
+      {
+       "0s": 0,
+       "bowler": {
+        "name": "Anrich Nortje"
+       },
+       "eco": 5.9,
+       "m": 1,
+       "nb": 2,
+       "o": 10.0,
+       "r": 59,
+       "w": 4,
+       "wd": 0
+      },
+      {
+       "0s": 0,
+       "bowler": {
+        "name": "Wiaan Mulder"
+       },
+       "eco": 10.33,
+       "m": 0,
+       "nb": 0,
+       "o": 3.0,
+       "r": 31,
+       "w": 1,
+       "wd": 0
+      }
+     ],
+     "espn": {
+      "dnb": [],
+      "extras": {
+       "b": 6,
+       "lb": 14,
+       "nb": 9,
+       "total": 29
+      },
+      "fow": "1-10 (Gay, 2.5), 2-10 (Smith, 2.6), 3-15 (Duckett, 3.3), 4-50 (Brook, 8.3), 5-64 (Lawrence, 13.1), 6-118 (Root, 23.6), 7-125 (Cox, 25.3), 8-133 (Robinson, 27.2), 9-212 (Atkinson, 37.3), 10-217 (Baker, 38.2)",
+      "total": {
+       "o": 38.2,
+       "r": 217,
+       "rr": 5.66,
+       "w": 10
+      }
+     },
+     "inning": "England 2nd Innings"
     }
    ],
-   "status": "Day 3: South Africa lead by 385 runs"
+   "status": "South Africa won by 191 runs"
   },
   "espn-1528713": {
-   "built": "2026-12-28T22:40:02Z",
+   "built": "2026-12-29T22:40:05Z",
    "potm": [],
    "scorecard": [
     {
@@ -998,7 +1234,7 @@
         "name": "Tom Latham"
        },
        "dismissal-text": "c †Carey b Hazlewood",
-       "m": null,
+       "m": 106,
        "mark": "(c)",
        "r": 29,
        "sr": 37.66
@@ -1011,7 +1247,7 @@
         "name": "Devon Conway"
        },
        "dismissal-text": "c †Carey b Boland",
-       "m": null,
+       "m": 182,
        "mark": "",
        "r": 47,
        "sr": 43.51
@@ -1024,7 +1260,7 @@
         "name": "Henry Nicholls"
        },
        "dismissal-text": "c †Carey b Murphy",
-       "m": null,
+       "m": 27,
        "mark": "",
        "r": 5,
        "sr": 22.72
@@ -1037,7 +1273,7 @@
         "name": "Rachin Ravindra"
        },
        "dismissal-text": "c †Carey b Murphy",
-       "m": null,
+       "m": 146,
        "mark": "",
        "r": 34,
        "sr": 36.95
@@ -1050,7 +1286,7 @@
         "name": "Michael Rae"
        },
        "dismissal-text": "run out (Inglis/†Carey)",
-       "m": null,
+       "m": 22,
        "mark": "",
        "r": 5,
        "sr": 29.41
@@ -1063,7 +1299,7 @@
         "name": "Daryl Mitchell"
        },
        "dismissal-text": "c Clayton b Hazlewood",
-       "m": null,
+       "m": 275,
        "mark": "",
        "r": 64,
        "sr": 32.32
@@ -1071,15 +1307,15 @@
       {
        "4s": 9,
        "6s": 1,
-       "b": 195,
+       "b": 200,
        "batsman": {
         "name": "Tom Blundell"
        },
-       "dismissal-text": "not out",
-       "m": null,
+       "dismissal-text": "c †Carey b Green",
+       "m": 354,
        "mark": "†",
-       "r": 111,
-       "sr": 56.92
+       "r": 112,
+       "sr": 56.0
       },
       {
        "4s": 1,
@@ -1089,7 +1325,7 @@
         "name": "Glenn Phillips"
        },
        "dismissal-text": "c Green b Cummins",
-       "m": null,
+       "m": 42,
        "mark": "",
        "r": 10,
        "sr": 45.45
@@ -1097,15 +1333,41 @@
       {
        "4s": 2,
        "6s": 0,
-       "b": 87,
+       "b": 107,
        "batsman": {
         "name": "Nathan Smith"
        },
-       "dismissal-text": "not out",
-       "m": null,
+       "dismissal-text": "c Smith b Green",
+       "m": 130,
        "mark": "",
-       "r": 32,
-       "sr": 36.78
+       "r": 36,
+       "sr": 33.64
+      },
+      {
+       "4s": 1,
+       "6s": 1,
+       "b": 23,
+       "batsman": {
+        "name": "Kyle Jamieson"
+       },
+       "dismissal-text": "c †Carey b Cummins",
+       "m": 38,
+       "mark": "",
+       "r": 16,
+       "sr": 69.56
+      },
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 8,
+       "batsman": {
+        "name": "Matt Henry"
+       },
+       "dismissal-text": "not out",
+       "m": 15,
+       "mark": "",
+       "r": 2,
+       "sr": 25.0
       }
      ],
      "bowling": [
@@ -1140,24 +1402,24 @@
        "bowler": {
         "name": "Pat Cummins"
        },
-       "eco": 2.65,
-       "m": 5,
+       "eco": 2.67,
+       "m": 6,
        "nb": 0,
-       "o": 29.0,
-       "r": 77,
-       "w": 1,
-       "wd": 1
+       "o": 33.2,
+       "r": 89,
+       "w": 2,
+       "wd": 2
       },
       {
        "0s": 0,
        "bowler": {
         "name": "Todd Murphy"
        },
-       "eco": 2.26,
+       "eco": 2.35,
        "m": 8,
        "nb": 0,
-       "o": 30.0,
-       "r": 68,
+       "o": 31.0,
+       "r": 73,
        "w": 2,
        "wd": 0
       },
@@ -1166,12 +1428,12 @@
        "bowler": {
         "name": "Cameron Green"
        },
-       "eco": 1.88,
-       "m": 5,
+       "eco": 1.86,
+       "m": 6,
        "nb": 0,
-       "o": 18.0,
-       "r": 34,
-       "w": 0,
+       "o": 22.0,
+       "r": 41,
+       "w": 2,
        "wd": 0
       },
       {
@@ -1204,484 +1466,201 @@
      "espn": {
       "dnb": [],
       "extras": {
-       "lb": 6,
+       "lb": 10,
        "nb": 2,
-       "total": 9,
-       "w": 1
+       "total": 14,
+       "w": 2
       },
-      "fow": "1-56 (Latham, 24.1), 2-67 (Nicholls, 29.5), 3-103 (Conway, 40.3), 4-109 (Rae, 45.2), 5-136 (Ravindra, 61.4), 6-262 (Mitchell, 105.1), 7-282 (Phillips, 113.5)",
+      "fow": "1-56 (Latham, 24.1), 2-67 (Nicholls, 29.5), 3-103 (Conway, 40.3), 4-109 (Rae, 45.2), 5-136 (Ravindra, 61.4), 6-262 (Mitchell, 105.1), 7-282 (Phillips, 113.5), 8-348 (Blundell, 138.2), 9-361 (Smith, 142.3), 10-374 (Jamieson, 145.2)",
       "total": {
-       "o": 136.0,
-       "r": 346,
-       "rr": 2.54,
-       "w": 7
+       "o": 145.2,
+       "r": 374,
+       "rr": 2.57,
+       "w": 10
       }
      },
      "inning": "New Zealand 1st Innings"
-    }
-   ],
-   "status": "Day 3: New Zealand lead by 118 runs"
-  },
-  "espn-1529239": {
-   "built": "2026-12-24T22:40:05Z",
-   "potm": [
-    {
-     "name": "Ishan Kishan",
-     "team": "India"
-    }
-   ],
-   "scorecard": [
+    },
     {
      "batting": [
       {
        "4s": 3,
-       "6s": 2,
-       "b": 11,
+       "6s": 0,
+       "b": 64,
        "batsman": {
-        "name": "Vaibhav Sooryavanshi"
+        "name": "Travis Head"
        },
-       "dismissal-text": "c Sineth Jayawardena b Ratnayake",
-       "m": 15,
+       "dismissal-text": "b Jamieson",
+       "m": null,
        "mark": "",
-       "r": 26,
-       "sr": 236.36
+       "r": 44,
+       "sr": 68.75
       },
       {
-       "4s": 0,
+       "4s": 4,
        "6s": 0,
-       "b": 5,
+       "b": 23,
        "batsman": {
-        "name": "Abhishek Sharma"
+        "name": "Jake Weatherald"
        },
-       "dismissal-text": "c †BKG Mendis b Chameera",
-       "m": 20,
+       "dismissal-text": "b Jamieson",
+       "m": null,
        "mark": "",
-       "r": 2,
-       "sr": 40.0
+       "r": 25,
+       "sr": 108.69
       },
       {
        "4s": 7,
-       "6s": 2,
-       "b": 54,
-       "batsman": {
-        "name": "Ishan Kishan"
-       },
-       "dismissal-text": "c Sineth Jayawardena b Shanaka",
-       "m": 90,
-       "mark": "†",
-       "r": 82,
-       "sr": 151.85
-      },
-      {
-       "4s": 0,
        "6s": 0,
-       "b": 2,
+       "b": 71,
        "batsman": {
-        "name": "Shreyas Iyer"
+        "name": "Jack Clayton"
        },
-       "dismissal-text": "c Thushara b Chameera",
-       "m": 2,
-       "mark": "(c)",
-       "r": 0,
-       "sr": 0.0
+       "dismissal-text": "b Smith",
+       "m": null,
+       "mark": "",
+       "r": 34,
+       "sr": 47.88
       },
       {
-       "4s": 0,
-       "6s": 3,
-       "b": 21,
+       "4s": 7,
+       "6s": 0,
+       "b": 154,
        "batsman": {
-        "name": "Tilak Varma"
+        "name": "Steven Smith"
        },
-       "dismissal-text": "c sub (C Wickramasinghe) b Ratnayake",
-       "m": 32,
+       "dismissal-text": "not out",
+       "m": null,
+       "mark": "",
+       "r": 64,
+       "sr": 41.55
+      },
+      {
+       "4s": 1,
+       "6s": 0,
+       "b": 64,
+       "batsman": {
+        "name": "Cameron Green"
+       },
+       "dismissal-text": "c Phillips b Smith",
+       "m": null,
+       "mark": "",
+       "r": 26,
+       "sr": 40.62
+      },
+      {
+       "4s": 3,
+       "6s": 0,
+       "b": 95,
+       "batsman": {
+        "name": "Josh Inglis"
+       },
+       "dismissal-text": "not out",
+       "m": null,
        "mark": "",
        "r": 30,
-       "sr": 142.85
-      },
-      {
-       "4s": 0,
-       "6s": 2,
-       "b": 15,
-       "batsman": {
-        "name": "Shivam Dube"
-       },
-       "dismissal-text": "c Liyanage b Malinga",
-       "m": 21,
-       "mark": "",
-       "r": 23,
-       "sr": 153.33
-      },
-      {
-       "4s": 0,
-       "6s": 2,
-       "b": 6,
-       "batsman": {
-        "name": "Naman Dhir"
-       },
-       "dismissal-text": "c sub (C Wickramasinghe) b Thushara",
-       "m": 11,
-       "mark": "",
-       "r": 13,
-       "sr": 216.66
-      },
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 2,
-       "batsman": {
-        "name": "Axar Patel"
-       },
-       "dismissal-text": "b Thushara",
-       "m": 2,
-       "mark": "",
-       "r": 1,
-       "sr": 50.0
-      },
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 2,
-       "batsman": {
-        "name": "Prince Yadav"
-       },
-       "dismissal-text": "not out",
-       "m": 15,
-       "mark": "",
-       "r": 4,
-       "sr": 200.0
-      },
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 2,
-       "batsman": {
-        "name": "Arshdeep Singh"
-       },
-       "dismissal-text": "not out",
-       "m": 3,
-       "mark": "",
-       "r": 2,
-       "sr": 100.0
+       "sr": 31.57
       }
      ],
      "bowling": [
       {
-       "0s": 7,
+       "0s": 0,
        "bowler": {
-        "name": "Nuwan Thushara"
+        "name": "Matt Henry"
        },
-       "eco": 7.75,
-       "m": 0,
+       "eco": 1.92,
+       "m": 2,
        "nb": 0,
-       "o": 4.0,
-       "r": 31,
-       "w": 2,
-       "wd": 2
+       "o": 14.0,
+       "r": 27,
+       "w": 0,
+       "wd": 0
       },
       {
-       "0s": 10,
+       "0s": 0,
        "bowler": {
-        "name": "Dushmantha Chameera"
+        "name": "Kyle Jamieson"
        },
-       "eco": 10.5,
-       "m": 1,
+       "eco": 3.92,
+       "m": 3,
        "nb": 0,
-       "o": 4.0,
+       "o": 14.0,
+       "r": 55,
+       "w": 2,
+       "wd": 0
+      },
+      {
+       "0s": 0,
+       "bowler": {
+        "name": "Nathan Smith"
+       },
+       "eco": 3.0,
+       "m": 3,
+       "nb": 3,
+       "o": 14.0,
        "r": 42,
        "w": 2,
        "wd": 0
       },
       {
-       "0s": 5,
+       "0s": 0,
        "bowler": {
-        "name": "Tharindu Ratnayake"
+        "name": "Michael Rae"
        },
-       "eco": 9.25,
-       "m": 0,
+       "eco": 2.94,
+       "m": 3,
        "nb": 0,
-       "o": 4.0,
-       "r": 37,
-       "w": 2,
-       "wd": 0
-      },
-      {
-       "0s": 8,
-       "bowler": {
-        "name": "Eshan Malinga"
-       },
-       "eco": 8.0,
-       "m": 0,
-       "nb": 0,
-       "o": 4.0,
-       "r": 32,
-       "w": 1,
-       "wd": 1
-      },
-      {
-       "0s": 1,
-       "bowler": {
-        "name": "Vijayakanth Viyaskanth"
-       },
-       "eco": 10.0,
-       "m": 0,
-       "nb": 0,
-       "o": 1.0,
-       "r": 10,
-       "w": 0,
-       "wd": 0
-      },
-      {
-       "0s": 2,
-       "bowler": {
-        "name": "Dasun Shanaka"
-       },
-       "eco": 12.33,
-       "m": 0,
-       "nb": 0,
-       "o": 3.0,
-       "r": 37,
-       "w": 1,
-       "wd": 2
-      }
-     ],
-     "espn": {
-      "dnb": [
-       "Varun"
-      ],
-      "extras": {
-       "lb": 2,
-       "total": 8,
-       "w": 6
-      },
-      "fow": "1-30 (Sooryavanshi, 2.2), 2-36 (Sharma, 3.2), 3-36 (Iyer, 3.4), 4-90 (Varma, 10.2), 5-140 (Dube, 15.1), 6-168 (Dhir, 17.3), 7-170 (Patel, 17.6), 8-186 (Kishan, 19.3)",
-      "total": {
-       "o": 20.0,
-       "r": 191,
-       "rr": 9.55,
-       "w": 8
-      }
-     },
-     "inning": "India Innings"
-    },
-    {
-     "batting": [
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 3,
-       "batsman": {
-        "name": "Lahiru Udara"
-       },
-       "dismissal-text": "c Naman Dhir b Prince Yadav",
-       "m": 6,
-       "mark": "",
-       "r": 1,
-       "sr": 33.33
-      },
-      {
-       "4s": 1,
-       "6s": 2,
-       "b": 7,
-       "batsman": {
-        "name": "Sineth Jayawardena"
-       },
-       "dismissal-text": "lbw b Arshdeep Singh",
-       "m": 17,
-       "mark": "",
-       "r": 19,
-       "sr": 271.42
-      },
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 5,
-       "batsman": {
-        "name": "Kusal Mendis"
-       },
-       "dismissal-text": "c Varun b Arshdeep Singh",
-       "m": 6,
-       "mark": "(c) †",
-       "r": 4,
-       "sr": 80.0
-      },
-      {
-       "4s": 4,
-       "6s": 1,
-       "b": 32,
-       "batsman": {
-        "name": "Kamindu Mendis"
-       },
-       "dismissal-text": "c Arshdeep Singh b Naman Dhir",
-       "m": 49,
-       "mark": "",
-       "r": 36,
-       "sr": 112.5
-      },
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 1,
-       "batsman": {
-        "name": "Janith Liyanage"
-       },
-       "dismissal-text": "run out (Tilak Varma)",
-       "m": 1,
-       "mark": "",
-       "r": 0,
-       "sr": 0.0
-      },
-      {
-       "4s": 4,
-       "6s": 0,
-       "b": 20,
-       "batsman": {
-        "name": "Dasun Shanaka"
-       },
-       "dismissal-text": "c Iyer b Dube",
-       "m": 27,
-       "mark": "",
-       "r": 25,
-       "sr": 125.0
-      },
-      {
-       "4s": 1,
-       "6s": 5,
-       "b": 32,
-       "batsman": {
-        "name": "Tharindu Ratnayake"
-       },
-       "dismissal-text": "not out",
-       "m": 51,
-       "mark": "",
+       "o": 17.0,
        "r": 50,
-       "sr": 156.25
+       "w": 0,
+       "wd": 0
       },
       {
-       "4s": 1,
-       "6s": 0,
-       "b": 12,
-       "batsman": {
-        "name": "Vijayakanth Viyaskanth"
-       },
-       "dismissal-text": "c Tilak Varma b Dube",
-       "m": 23,
-       "mark": "",
-       "r": 12,
-       "sr": 100.0
-      },
-      {
-       "4s": 1,
-       "6s": 0,
-       "b": 8,
-       "batsman": {
-        "name": "Dushmantha Chameera"
-       },
-       "dismissal-text": "not out",
-       "m": 11,
-       "mark": "",
-       "r": 7,
-       "sr": 87.5
-      }
-     ],
-     "bowling": [
-      {
-       "0s": 13,
+       "0s": 0,
        "bowler": {
-        "name": "Arshdeep Singh"
+        "name": "Rachin Ravindra"
        },
-       "eco": 6.5,
-       "m": 0,
+       "eco": 2.77,
+       "m": 1,
        "nb": 0,
-       "o": 4.0,
-       "r": 26,
-       "w": 2,
-       "wd": 2
+       "o": 9.0,
+       "r": 25,
+       "w": 0,
+       "wd": 0
       },
       {
-       "0s": 12,
+       "0s": 0,
        "bowler": {
-        "name": "Prince Yadav"
+        "name": "Glenn Phillips"
        },
-       "eco": 6.75,
-       "m": 0,
+       "eco": 2.7,
+       "m": 1,
        "nb": 0,
-       "o": 4.0,
+       "o": 10.0,
        "r": 27,
-       "w": 1,
-       "wd": 2
-      },
-      {
-       "0s": 11,
-       "bowler": {
-        "name": "Varun Chakravarthy"
-       },
-       "eco": 8.5,
-       "m": 0,
-       "nb": 0,
-       "o": 4.0,
-       "r": 34,
        "w": 0,
        "wd": 0
-      },
-      {
-       "0s": 1,
-       "bowler": {
-        "name": "Axar Patel"
-       },
-       "eco": 12.0,
-       "m": 0,
-       "nb": 0,
-       "o": 2.0,
-       "r": 24,
-       "w": 0,
-       "wd": 1
-      },
-      {
-       "0s": 8,
-       "bowler": {
-        "name": "Shivam Dube"
-       },
-       "eco": 9.25,
-       "m": 0,
-       "nb": 0,
-       "o": 4.0,
-       "r": 37,
-       "w": 2,
-       "wd": 0
-      },
-      {
-       "0s": 6,
-       "bowler": {
-        "name": "Naman Dhir"
-       },
-       "eco": 6.0,
-       "m": 0,
-       "nb": 0,
-       "o": 2.0,
-       "r": 12,
-       "w": 1,
-       "wd": 1
       }
      ],
      "espn": {
       "dnb": [],
       "extras": {
-       "lb": 1,
-       "total": 7,
-       "w": 6
+       "b": 7,
+       "nb": 3,
+       "total": 10
       },
-      "fow": "1-14 (Udara, 1.1), 2-25 (Mendis, 2.2), 3-27 (Jayawardena, 2.4), 4-27 (Liyanage, 2.5), 5-76 (Shanaka, 8.6), 6-89 (Mendis, 12.1), 7-137 (Viyaskanth, 17.2)",
+      "fow": "1-46 (Weatherald, 7.2), 2-106 (Head, 25.1), 3-110 (Clayton, 26.6), 4-169 (Green, 48.6)",
       "total": {
-       "o": 20.0,
-       "r": 161,
-       "rr": 8.05,
-       "w": 7
+       "o": 78.0,
+       "r": 233,
+       "rr": 2.98,
+       "w": 4
       }
      },
-     "inning": "Sri Lanka Innings"
+     "inning": "Australia 2nd Innings"
     }
    ],
-   "status": "India won by 30 runs"
+   "status": "Day 4: Australia lead by 87 runs"
   },
   "espn-1529240": {
    "built": "2026-12-27T22:40:00Z",
@@ -2146,448 +2125,6 @@
     }
    ],
    "status": "India won by 17 runs"
-  },
-  "espn-1545508": {
-   "built": "2026-12-24T22:40:05Z",
-   "potm": [
-    {
-     "name": "Matt Hennig",
-     "team": "Melbourne Renegades"
-    }
-   ],
-   "scorecard": [
-    {
-     "batting": [
-      {
-       "4s": 4,
-       "6s": 6,
-       "b": 45,
-       "batsman": {
-        "name": "Shai Hope"
-       },
-       "dismissal-text": "c Dixon b Sutherland",
-       "m": 75,
-       "mark": "†",
-       "r": 74,
-       "sr": 164.44
-      },
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 4,
-       "batsman": {
-        "name": "Will Prestwidge"
-       },
-       "dismissal-text": "c Hennig b Rogers",
-       "m": 5,
-       "mark": "",
-       "r": 3,
-       "sr": 75.0
-      },
-      {
-       "4s": 3,
-       "6s": 1,
-       "b": 16,
-       "batsman": {
-        "name": "Beau Webster"
-       },
-       "dismissal-text": "b Hennig",
-       "m": 21,
-       "mark": "",
-       "r": 25,
-       "sr": 156.25
-      },
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 10,
-       "batsman": {
-        "name": "Ben McDermott"
-       },
-       "dismissal-text": "c †Bairstow b Hennig",
-       "m": 17,
-       "mark": "(c)",
-       "r": 6,
-       "sr": 60.0
-      },
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 1,
-       "batsman": {
-        "name": "Tim David"
-       },
-       "dismissal-text": "c & b Hennig",
-       "m": 1,
-       "mark": "",
-       "r": 0,
-       "sr": 0.0
-      },
-      {
-       "4s": 2,
-       "6s": 0,
-       "b": 15,
-       "batsman": {
-        "name": "Nikhil Chaudhary"
-       },
-       "dismissal-text": "lbw b Rogers",
-       "m": 18,
-       "mark": "",
-       "r": 14,
-       "sr": 93.33
-      },
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 9,
-       "batsman": {
-        "name": "Nick Hobson"
-       },
-       "dismissal-text": "b Mustafizur Rahman",
-       "m": 14,
-       "mark": "",
-       "r": 7,
-       "sr": 77.77
-      },
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 11,
-       "batsman": {
-        "name": "Rishad Hossain"
-       },
-       "dismissal-text": "c †Bairstow b Rogers",
-       "m": 12,
-       "mark": "",
-       "r": 9,
-       "sr": 81.81
-      },
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 6,
-       "batsman": {
-        "name": "Adam Zampa"
-       },
-       "dismissal-text": "not out",
-       "m": 12,
-       "mark": "",
-       "r": 4,
-       "sr": 66.66
-      },
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 3,
-       "batsman": {
-        "name": "Billy Stanlake"
-       },
-       "dismissal-text": "not out",
-       "m": 3,
-       "mark": "",
-       "r": 2,
-       "sr": 66.66
-      }
-     ],
-     "bowling": [
-      {
-       "0s": 2,
-       "bowler": {
-        "name": "Ben Manenti"
-       },
-       "eco": 8.5,
-       "m": 0,
-       "nb": 0,
-       "o": 2.0,
-       "r": 17,
-       "w": 0,
-       "wd": 0
-      },
-      {
-       "0s": 10,
-       "bowler": {
-        "name": "Tom Rogers"
-       },
-       "eco": 6.75,
-       "m": 0,
-       "nb": 0,
-       "o": 4.0,
-       "r": 27,
-       "w": 3,
-       "wd": 0
-      },
-      {
-       "0s": 9,
-       "bowler": {
-        "name": "Mustafizur Rahman"
-       },
-       "eco": 8.0,
-       "m": 0,
-       "nb": 0,
-       "o": 4.0,
-       "r": 32,
-       "w": 1,
-       "wd": 1
-      },
-      {
-       "0s": 2,
-       "bowler": {
-        "name": "Callum Stow"
-       },
-       "eco": 14.0,
-       "m": 0,
-       "nb": 0,
-       "o": 1.0,
-       "r": 14,
-       "w": 0,
-       "wd": 0
-      },
-      {
-       "0s": 10,
-       "bowler": {
-        "name": "Will Sutherland"
-       },
-       "eco": 5.0,
-       "m": 0,
-       "nb": 0,
-       "o": 4.0,
-       "r": 20,
-       "w": 1,
-       "wd": 2
-      },
-      {
-       "0s": 10,
-       "bowler": {
-        "name": "Matt Hennig"
-       },
-       "eco": 5.75,
-       "m": 0,
-       "nb": 0,
-       "o": 4.0,
-       "r": 23,
-       "w": 3,
-       "wd": 0
-      },
-      {
-       "0s": 2,
-       "bowler": {
-        "name": "Michael Bracewell"
-       },
-       "eco": 15.0,
-       "m": 0,
-       "nb": 0,
-       "o": 1.0,
-       "r": 15,
-       "w": 0,
-       "wd": 1
-      }
-     ],
-     "espn": {
-      "dnb": [
-       "Bean"
-      ],
-      "extras": {
-       "b": 1,
-       "lb": 4,
-       "total": 9,
-       "w": 4
-      },
-      "fow": "1-10 (Prestwidge, 1.2), 2-55 (Webster, 6.3), 3-84 (McDermott, 10.1), 4-84 (David, 10.2), 5-117 (Chaudhary, 14.2), 6-136 (Hope, 16.3), 7-136 (Hobson, 17.1), 8-149 (Hossain, 19.1)",
-      "total": {
-       "o": 20.0,
-       "r": 153,
-       "rr": 7.65,
-       "w": 8
-      }
-     },
-     "inning": "Hobart Hurricanes Innings"
-    },
-    {
-     "batting": [
-      {
-       "4s": 0,
-       "6s": 0,
-       "b": 2,
-       "batsman": {
-        "name": "Josh Brown"
-       },
-       "dismissal-text": "c & b Chaudhary",
-       "m": 1,
-       "mark": "",
-       "r": 0,
-       "sr": 0.0
-      },
-      {
-       "4s": 2,
-       "6s": 4,
-       "b": 11,
-       "batsman": {
-        "name": "Jake Fraser-McGurk"
-       },
-       "dismissal-text": "c & b Webster",
-       "m": 17,
-       "mark": "",
-       "r": 35,
-       "sr": 318.18
-      },
-      {
-       "4s": 2,
-       "6s": 1,
-       "b": 16,
-       "batsman": {
-        "name": "Harry Dixon"
-       },
-       "dismissal-text": "c Rishad Hossain b Zampa",
-       "m": 22,
-       "mark": "",
-       "r": 22,
-       "sr": 137.5
-      },
-      {
-       "4s": 4,
-       "6s": 0,
-       "b": 25,
-       "batsman": {
-        "name": "Jonny Bairstow"
-       },
-       "dismissal-text": "not out",
-       "m": 52,
-       "mark": "†",
-       "r": 37,
-       "sr": 148.0
-      },
-      {
-       "4s": 1,
-       "6s": 0,
-       "b": 16,
-       "batsman": {
-        "name": "Michael Bracewell"
-       },
-       "dismissal-text": "b Zampa",
-       "m": 21,
-       "mark": "",
-       "r": 11,
-       "sr": 68.75
-      },
-      {
-       "4s": 3,
-       "6s": 0,
-       "b": 17,
-       "batsman": {
-        "name": "Will Sutherland"
-       },
-       "dismissal-text": "not out",
-       "m": 23,
-       "mark": "(c)",
-       "r": 25,
-       "sr": 147.05
-      }
-     ],
-     "bowling": [
-      {
-       "0s": 5,
-       "bowler": {
-        "name": "Nikhil Chaudhary"
-       },
-       "eco": 9.5,
-       "m": 0,
-       "nb": 0,
-       "o": 2.0,
-       "r": 19,
-       "w": 1,
-       "wd": 1
-      },
-      {
-       "0s": 0,
-       "bowler": {
-        "name": "Billy Stanlake"
-       },
-       "eco": 17.0,
-       "m": 0,
-       "nb": 0,
-       "o": 2.0,
-       "r": 34,
-       "w": 0,
-       "wd": 0
-      },
-      {
-       "0s": 2,
-       "bowler": {
-        "name": "Marcus Bean"
-       },
-       "eco": 18.0,
-       "m": 0,
-       "nb": 0,
-       "o": 1.3,
-       "r": 27,
-       "w": 0,
-       "wd": 0
-      },
-      {
-       "0s": 3,
-       "bowler": {
-        "name": "Beau Webster"
-       },
-       "eco": 8.5,
-       "m": 0,
-       "nb": 0,
-       "o": 2.0,
-       "r": 17,
-       "w": 1,
-       "wd": 0
-      },
-      {
-       "0s": 12,
-       "bowler": {
-        "name": "Adam Zampa"
-       },
-       "eco": 5.0,
-       "m": 0,
-       "nb": 0,
-       "o": 4.0,
-       "r": 20,
-       "w": 2,
-       "wd": 1
-      },
-      {
-       "0s": 8,
-       "bowler": {
-        "name": "Rishad Hossain"
-       },
-       "eco": 5.33,
-       "m": 0,
-       "nb": 0,
-       "o": 3.0,
-       "r": 16,
-       "w": 0,
-       "wd": 0
-      }
-     ],
-     "espn": {
-      "dnb": [
-       "Manenti",
-       "Rogers",
-       "Hennig",
-       "Stow",
-       "Rahman"
-      ],
-      "extras": {
-       "lb": 1,
-       "total": 4,
-       "w": 3
-      },
-      "fow": "1-0 (Brown, 0.2), 2-48 (Fraser-McGurk, 3.4), 3-58 (Dixon, 4.6), 4-92 (Bracewell, 9.4)",
-      "total": {
-       "o": 14.3,
-       "r": 134,
-       "rr": 9.24,
-       "w": 4
-      }
-     },
-     "inning": "Melbourne Renegades Innings"
-    }
-   ],
-   "status": "Renegades won by 6 wkts (9b rem) (DLS)"
   },
   "espn-1545509": {
    "built": "2026-12-26T22:40:05Z",
@@ -4459,6 +3996,444 @@
    ],
    "status": "Heat won by 3 runs"
   },
+  "espn-1545513": {
+   "built": "2026-12-29T22:40:05Z",
+   "potm": [
+    {
+     "name": "Matthew Spoors",
+     "team": "Melbourne Stars"
+    }
+   ],
+   "scorecard": [
+    {
+     "batting": [
+      {
+       "4s": 6,
+       "6s": 2,
+       "b": 48,
+       "batsman": {
+        "name": "Thomas Rogers"
+       },
+       "dismissal-text": "not out",
+       "m": 99,
+       "mark": "",
+       "r": 64,
+       "sr": 133.33
+      },
+      {
+       "4s": 2,
+       "6s": 0,
+       "b": 6,
+       "batsman": {
+        "name": "Finn Allen"
+       },
+       "dismissal-text": "c †Hope b Stanlake",
+       "m": 14,
+       "mark": "",
+       "r": 9,
+       "sr": 150.0
+      },
+      {
+       "4s": 7,
+       "6s": 2,
+       "b": 38,
+       "batsman": {
+        "name": "Macalister Wright"
+       },
+       "dismissal-text": "c McDermott b Ellis",
+       "m": 51,
+       "mark": "",
+       "r": 63,
+       "sr": 165.78
+      },
+      {
+       "4s": 3,
+       "6s": 0,
+       "b": 5,
+       "batsman": {
+        "name": "Hilton Cartwright"
+       },
+       "dismissal-text": "c Prestwidge b Webster",
+       "m": 4,
+       "mark": "",
+       "r": 13,
+       "sr": 260.0
+      },
+      {
+       "4s": 0,
+       "6s": 1,
+       "b": 6,
+       "batsman": {
+        "name": "Glenn Maxwell"
+       },
+       "dismissal-text": "c Hobson b Zampa",
+       "m": 5,
+       "mark": "",
+       "r": 9,
+       "sr": 150.0
+      },
+      {
+       "4s": 2,
+       "6s": 3,
+       "b": 17,
+       "batsman": {
+        "name": "Matthew Spoors"
+       },
+       "dismissal-text": "not out",
+       "m": 22,
+       "mark": "",
+       "r": 38,
+       "sr": 223.52
+      }
+     ],
+     "bowling": [
+      {
+       "0s": 1,
+       "bowler": {
+        "name": "Nikhil Chaudhary"
+       },
+       "eco": 11.0,
+       "m": 0,
+       "nb": 0,
+       "o": 1.0,
+       "r": 11,
+       "w": 0,
+       "wd": 0
+      },
+      {
+       "0s": 6,
+       "bowler": {
+        "name": "Beau Webster"
+       },
+       "eco": 13.33,
+       "m": 0,
+       "nb": 0,
+       "o": 3.0,
+       "r": 40,
+       "w": 1,
+       "wd": 1
+      },
+      {
+       "0s": 11,
+       "bowler": {
+        "name": "Billy Stanlake"
+       },
+       "eco": 5.25,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 21,
+       "w": 1,
+       "wd": 1
+      },
+      {
+       "0s": 7,
+       "bowler": {
+        "name": "Nathan Ellis"
+       },
+       "eco": 11.75,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 47,
+       "w": 1,
+       "wd": 3
+      },
+      {
+       "0s": 5,
+       "bowler": {
+        "name": "Adam Zampa"
+       },
+       "eco": 11.75,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 47,
+       "w": 1,
+       "wd": 1
+      },
+      {
+       "0s": 6,
+       "bowler": {
+        "name": "Rishad Hossain"
+       },
+       "eco": 9.5,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 38,
+       "w": 0,
+       "wd": 2
+      }
+     ],
+     "espn": {
+      "dnb": [
+       "Macdonald",
+       "Overton",
+       "Overton",
+       "Hatcher",
+       "Siddle (c)",
+       "Blackford"
+      ],
+      "extras": {
+       "total": 8,
+       "w": 8
+      },
+      "fow": "1-28 (Allen, 2.5), 2-131 (Wright, 13.5), 3-144 (Cartwright, 14.4), 4-153 (Maxwell, 15.4)",
+      "total": {
+       "o": 20.0,
+       "r": 204,
+       "rr": 10.2,
+       "w": 4
+      }
+     },
+     "inning": "Melbourne Stars Innings"
+    },
+    {
+     "batting": [
+      {
+       "4s": 2,
+       "6s": 0,
+       "b": 7,
+       "batsman": {
+        "name": "Shai Hope"
+       },
+       "dismissal-text": "c Maxwell b C Overton",
+       "m": 12,
+       "mark": "†",
+       "r": 10,
+       "sr": 142.85
+      },
+      {
+       "4s": 5,
+       "6s": 3,
+       "b": 46,
+       "batsman": {
+        "name": "Will Prestwidge"
+       },
+       "dismissal-text": "c J Overton b Spoors",
+       "m": 63,
+       "mark": "",
+       "r": 68,
+       "sr": 147.82
+      },
+      {
+       "4s": 3,
+       "6s": 1,
+       "b": 21,
+       "batsman": {
+        "name": "Beau Webster"
+       },
+       "dismissal-text": "lbw b Spoors",
+       "m": 25,
+       "mark": "",
+       "r": 31,
+       "sr": 147.61
+      },
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 3,
+       "batsman": {
+        "name": "Ben McDermott"
+       },
+       "dismissal-text": "c & b Maxwell",
+       "m": 5,
+       "mark": "",
+       "r": 1,
+       "sr": 33.33
+      },
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 1,
+       "batsman": {
+        "name": "Nikhil Chaudhary"
+       },
+       "dismissal-text": "c Wright b Spoors",
+       "m": 2,
+       "mark": "",
+       "r": 0,
+       "sr": 0.0
+      },
+      {
+       "4s": 1,
+       "6s": 0,
+       "b": 4,
+       "batsman": {
+        "name": "Tim David"
+       },
+       "dismissal-text": "b Hatcher",
+       "m": 4,
+       "mark": "",
+       "r": 5,
+       "sr": 125.0
+      },
+      {
+       "4s": 1,
+       "6s": 0,
+       "b": 7,
+       "batsman": {
+        "name": "Nick Hobson"
+       },
+       "dismissal-text": "c Wright b J Overton",
+       "m": 15,
+       "mark": "",
+       "r": 7,
+       "sr": 100.0
+      },
+      {
+       "4s": 2,
+       "6s": 0,
+       "b": 9,
+       "batsman": {
+        "name": "Nathan Ellis"
+       },
+       "dismissal-text": "c J Overton b C Overton",
+       "m": 20,
+       "mark": "(c)",
+       "r": 9,
+       "sr": 100.0
+      },
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 3,
+       "batsman": {
+        "name": "Rishad Hossain"
+       },
+       "dismissal-text": "c Spoors b Hatcher",
+       "m": 5,
+       "mark": "",
+       "r": 1,
+       "sr": 33.33
+      },
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 4,
+       "batsman": {
+        "name": "Adam Zampa"
+       },
+       "dismissal-text": "c Maxwell b J Overton",
+       "m": 5,
+       "mark": "",
+       "r": 3,
+       "sr": 75.0
+      },
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 5,
+       "batsman": {
+        "name": "Billy Stanlake"
+       },
+       "dismissal-text": "not out",
+       "m": 5,
+       "mark": "",
+       "r": 4,
+       "sr": 80.0
+      }
+     ],
+     "bowling": [
+      {
+       "0s": 6,
+       "bowler": {
+        "name": "Craig Overton"
+       },
+       "eco": 9.6,
+       "m": 0,
+       "nb": 0,
+       "o": 3.2,
+       "r": 32,
+       "w": 2,
+       "wd": 1
+      },
+      {
+       "0s": 9,
+       "bowler": {
+        "name": "Liam Hatcher"
+       },
+       "eco": 7.75,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 31,
+       "w": 2,
+       "wd": 2
+      },
+      {
+       "0s": 4,
+       "bowler": {
+        "name": "Glenn Maxwell"
+       },
+       "eco": 9.5,
+       "m": 0,
+       "nb": 0,
+       "o": 2.0,
+       "r": 19,
+       "w": 1,
+       "wd": 0
+      },
+      {
+       "0s": 9,
+       "bowler": {
+        "name": "Jamie Overton"
+       },
+       "eco": 5.66,
+       "m": 0,
+       "nb": 0,
+       "o": 3.0,
+       "r": 17,
+       "w": 2,
+       "wd": 0
+      },
+      {
+       "0s": 1,
+       "bowler": {
+        "name": "Peter Siddle"
+       },
+       "eco": 12.0,
+       "m": 0,
+       "nb": 0,
+       "o": 2.0,
+       "r": 24,
+       "w": 0,
+       "wd": 0
+      },
+      {
+       "0s": 11,
+       "bowler": {
+        "name": "Matthew Spoors"
+       },
+       "eco": 4.75,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 19,
+       "w": 3,
+       "wd": 0
+      }
+     ],
+     "espn": {
+      "dnb": [],
+      "extras": {
+       "total": 3,
+       "w": 3
+      },
+      "fow": "1-23 (Hope, 2.3), 2-73 (Webster, 8.2), 3-86 (McDermott, 9.6), 4-87 (Chaudhary, 10.3), 5-94 (David, 11.4), 6-122 (Prestwidge, 14.3), 7-124 (Hobson, 15.1), 8-133 (Hossain, 16.2), 9-137 (Zampa, 17.2), 10-142 (Ellis, 18.2)",
+      "total": {
+       "o": 18.2,
+       "r": 142,
+       "rr": 7.74,
+       "w": 10
+      }
+     },
+     "inning": "Hobart Hurricanes Innings"
+    }
+   ],
+   "status": "Stars won by 62 runs"
+  },
   "espn-1548868": {
    "built": "2026-12-26T22:40:05Z",
    "potm": [
@@ -4923,12 +4898,463 @@
     }
    ],
    "status": "IND Women won by 5 wkts (15b rem)"
+  },
+  "espn-1548869": {
+   "built": "2026-12-29T22:40:05Z",
+   "potm": [
+    {
+     "name": "Chloe Tryon",
+     "team": "South Africa Women"
+    }
+   ],
+   "scorecard": [
+    {
+     "batting": [
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 6,
+       "batsman": {
+        "name": "Laura Wolvaardt"
+       },
+       "dismissal-text": "b AB Kaur",
+       "m": 6,
+       "mark": "(c)",
+       "r": 2,
+       "sr": 33.33
+      },
+      {
+       "4s": 1,
+       "6s": 0,
+       "b": 13,
+       "batsman": {
+        "name": "Tazmin Brits"
+       },
+       "dismissal-text": "b Rawat",
+       "m": 31,
+       "mark": "",
+       "r": 11,
+       "sr": 84.61
+      },
+      {
+       "4s": 2,
+       "6s": 1,
+       "b": 14,
+       "batsman": {
+        "name": "Sune Luus"
+       },
+       "dismissal-text": "b Shree Charani",
+       "m": 17,
+       "mark": "",
+       "r": 26,
+       "sr": 185.71
+      },
+      {
+       "4s": 6,
+       "6s": 3,
+       "b": 39,
+       "batsman": {
+        "name": "Marizanne Kapp"
+       },
+       "dismissal-text": "c Rawat b NSS Sharma",
+       "m": 58,
+       "mark": "",
+       "r": 71,
+       "sr": 182.05
+      },
+      {
+       "4s": 2,
+       "6s": 0,
+       "b": 16,
+       "batsman": {
+        "name": "Faye Tunnicliffe"
+       },
+       "dismissal-text": "c Shree Charani b Rawat",
+       "m": 23,
+       "mark": "",
+       "r": 19,
+       "sr": 118.75
+      },
+      {
+       "4s": 0,
+       "6s": 2,
+       "b": 20,
+       "batsman": {
+        "name": "Annerie Dercksen"
+       },
+       "dismissal-text": "c H Kaur b NSS Sharma",
+       "m": 40,
+       "mark": "",
+       "r": 20,
+       "sr": 100.0
+      },
+      {
+       "4s": 3,
+       "6s": 0,
+       "b": 9,
+       "batsman": {
+        "name": "Chloe Tryon"
+       },
+       "dismissal-text": "not out",
+       "m": 16,
+       "mark": "",
+       "r": 17,
+       "sr": 188.88
+      },
+      {
+       "4s": 1,
+       "6s": 0,
+       "b": 3,
+       "batsman": {
+        "name": "Yasmeen Khan"
+       },
+       "dismissal-text": "not out",
+       "m": 3,
+       "mark": "†",
+       "r": 7,
+       "sr": 233.33
+      }
+     ],
+     "bowling": [
+      {
+       "0s": 5,
+       "bowler": {
+        "name": "Renuka Singh"
+       },
+       "eco": 8.0,
+       "m": 0,
+       "nb": 0,
+       "o": 3.0,
+       "r": 24,
+       "w": 0,
+       "wd": 0
+      },
+      {
+       "0s": 7,
+       "bowler": {
+        "name": "Amanjot Kaur"
+       },
+       "eco": 8.0,
+       "m": 0,
+       "nb": 0,
+       "o": 3.0,
+       "r": 24,
+       "w": 1,
+       "wd": 2
+      },
+      {
+       "0s": 8,
+       "bowler": {
+        "name": "Nandani Sharma"
+       },
+       "eco": 9.0,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 36,
+       "w": 2,
+       "wd": 0
+      },
+      {
+       "0s": 8,
+       "bowler": {
+        "name": "Shree Charani"
+       },
+       "eco": 11.0,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 44,
+       "w": 1,
+       "wd": 0
+      },
+      {
+       "0s": 9,
+       "bowler": {
+        "name": "Prema Rawat"
+       },
+       "eco": 5.75,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 23,
+       "w": 2,
+       "wd": 1
+      },
+      {
+       "0s": 2,
+       "bowler": {
+        "name": "Deepti Sharma"
+       },
+       "eco": 13.5,
+       "m": 0,
+       "nb": 0,
+       "o": 2.0,
+       "r": 27,
+       "w": 0,
+       "wd": 2
+      }
+     ],
+     "espn": {
+      "dnb": [
+       "Wyngaard",
+       "Naidu",
+       "Khaka"
+      ],
+      "extras": {
+       "lb": 1,
+       "total": 6,
+       "w": 5
+      },
+      "fow": "1-5 (Wolvaardt, 1.3), 2-41 (Luus, 5.1), 3-47 (Brits, 6.3), 4-94 (Tunnicliffe, 11.2), 5-139 (Kapp, 16.1), 6-171 (Dercksen, 19.2)",
+      "total": {
+       "o": 20.0,
+       "r": 179,
+       "rr": 8.95,
+       "w": 6
+      }
+     },
+     "inning": "South Africa Women Innings"
+    },
+    {
+     "batting": [
+      {
+       "4s": 3,
+       "6s": 2,
+       "b": 15,
+       "batsman": {
+        "name": "Smriti Mandhana"
+       },
+       "dismissal-text": "c Wyngaard b Kapp",
+       "m": 22,
+       "mark": "(c)",
+       "r": 27,
+       "sr": 180.0
+      },
+      {
+       "4s": 1,
+       "6s": 0,
+       "b": 10,
+       "batsman": {
+        "name": "Shafali Verma"
+       },
+       "dismissal-text": "b Kapp",
+       "m": 13,
+       "mark": "",
+       "r": 11,
+       "sr": 110.0
+      },
+      {
+       "4s": 3,
+       "6s": 0,
+       "b": 16,
+       "batsman": {
+        "name": "Jemimah Rodrigues"
+       },
+       "dismissal-text": "c Luus b Tryon",
+       "m": 28,
+       "mark": "",
+       "r": 17,
+       "sr": 106.25
+      },
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 11,
+       "batsman": {
+        "name": "Harmanpreet Kaur"
+       },
+       "dismissal-text": "c Wyngaard b Tryon",
+       "m": 17,
+       "mark": "",
+       "r": 7,
+       "sr": 63.63
+      },
+      {
+       "4s": 3,
+       "6s": 1,
+       "b": 32,
+       "batsman": {
+        "name": "Amanjot Kaur"
+       },
+       "dismissal-text": "not out",
+       "m": 51,
+       "mark": "",
+       "r": 39,
+       "sr": 121.87
+      },
+      {
+       "4s": 1,
+       "6s": 0,
+       "b": 11,
+       "batsman": {
+        "name": "Deepti Sharma"
+       },
+       "dismissal-text": "c Naidu b Tryon",
+       "m": 17,
+       "mark": "",
+       "r": 8,
+       "sr": 72.72
+      },
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 5,
+       "batsman": {
+        "name": "Richa Ghosh"
+       },
+       "dismissal-text": "c Brits b Naidu",
+       "m": 5,
+       "mark": "†",
+       "r": 2,
+       "sr": 40.0
+      },
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 3,
+       "batsman": {
+        "name": "Prema Rawat"
+       },
+       "dismissal-text": "c †Yasmeen Khan b Tryon",
+       "m": 3,
+       "mark": "",
+       "r": 2,
+       "sr": 66.66
+      },
+      {
+       "4s": 1,
+       "6s": 1,
+       "b": 10,
+       "batsman": {
+        "name": "Shree Charani"
+       },
+       "dismissal-text": "c Naidu b Tryon",
+       "m": 7,
+       "mark": "",
+       "r": 12,
+       "sr": 120.0
+      },
+      {
+       "4s": 2,
+       "6s": 0,
+       "b": 7,
+       "batsman": {
+        "name": "Nandani Sharma"
+       },
+       "dismissal-text": "run out (Tunnicliffe/Khaka)",
+       "m": 12,
+       "mark": "",
+       "r": 10,
+       "sr": 142.85
+      },
+      {
+       "4s": 0,
+       "6s": 0,
+       "b": 0,
+       "batsman": {
+        "name": "Renuka Singh"
+       },
+       "dismissal-text": "not out",
+       "m": 2,
+       "mark": "",
+       "r": 0,
+       "sr": null
+      }
+     ],
+     "bowling": [
+      {
+       "0s": 11,
+       "bowler": {
+        "name": "Marizanne Kapp"
+       },
+       "eco": 8.0,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 32,
+       "w": 2,
+       "wd": 0
+      },
+      {
+       "0s": 13,
+       "bowler": {
+        "name": "Caitlin Wyngaard"
+       },
+       "eco": 6.25,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 25,
+       "w": 0,
+       "wd": 0
+      },
+      {
+       "0s": 8,
+       "bowler": {
+        "name": "Ayabonga Khaka"
+       },
+       "eco": 8.5,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 34,
+       "w": 0,
+       "wd": 1
+      },
+      {
+       "0s": 10,
+       "bowler": {
+        "name": "Seshnie Naidu"
+       },
+       "eco": 8.5,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 34,
+       "w": 1,
+       "wd": 2
+      },
+      {
+       "0s": 13,
+       "bowler": {
+        "name": "Chloe Tryon"
+       },
+       "eco": 4.0,
+       "m": 0,
+       "nb": 0,
+       "o": 4.0,
+       "r": 16,
+       "w": 5,
+       "wd": 1
+      }
+     ],
+     "espn": {
+      "dnb": [],
+      "extras": {
+       "b": 6,
+       "lb": 3,
+       "total": 15,
+       "w": 6
+      },
+      "fow": "1-27 (Verma, 2.5), 2-42 (Mandhana, 4.5), 3-72 (Kaur, 8.3), 4-73 (Rodrigues, 8.5), 5-92 (Sharma, 12.1), 6-102 (Ghosh, 13.4), 7-105 (Rawat, 14.2), 8-119 (Charani, 16.2), 9-148 (Sharma, 19.4)",
+      "total": {
+       "o": 20.0,
+       "r": 150,
+       "rr": 7.5,
+       "w": 9
+      }
+     },
+     "inning": "India Women Innings"
+    }
+   ],
+   "status": "SA Women won by 29 runs"
   }
  },
- "ran": "2026-12-28T22:40:02Z",
+ "ran": "2026-12-29T22:40:05Z",
  "series": {
   "espn-1525672": {
-   "built": "2026-12-28T22:40:02Z",
+   "built": "2026-12-29T22:40:05Z",
    "rows": [
     {
      "date": "Dec 17-20 2026",
@@ -4951,21 +5377,21 @@
      "venue": "Johannesburg"
     },
     {
-     "date": "Dec 26-30 2026",
+     "date": "Dec 26-29 2026",
      "format": "Test",
      "n": "2nd",
-     "result": "Day 3: South Africa lead by 385 runs",
+     "result": "South Africa won by 191 runs",
      "starts": null,
      "teams": [
       {
        "abbr": "SA",
        "name": "South Africa",
-       "score": "247 & 405/9 *"
+       "score": "247 & 428"
       },
       {
        "abbr": "ENG",
        "name": "England",
-       "score": "267"
+       "score": "267 & 217"
       }
      ],
      "venue": "Centurion"
@@ -5053,7 +5479,7 @@
    ]
   },
   "espn-1528713": {
-   "built": "2026-12-28T22:40:02Z",
+   "built": "2026-12-29T22:40:05Z",
    "rows": [
     {
      "date": "Dec 9-13 2026",
@@ -5099,18 +5525,18 @@
      "date": "Dec 26-30 2026",
      "format": "Test",
      "n": "3rd",
-     "result": "Day 3: New Zealand lead by 118 runs",
+     "result": "Day 4: Australia lead by 87 runs",
      "starts": null,
      "teams": [
       {
        "abbr": "AUS",
        "name": "Australia",
-       "score": "228"
+       "score": "228 & 233/4 *"
       },
       {
        "abbr": "NZ",
        "name": "New Zealand",
-       "score": "346/7 *"
+       "score": "374"
       }
      ],
      "venue": "Melbourne"
@@ -5140,15 +5566,27 @@
  },
  "tables": {
   "BBL": {
-   "built": "2026-12-28T22:40:02Z",
+   "built": "2026-12-29T22:40:05Z",
    "rows": [
+    {
+     "l": 1,
+     "name": "Melbourne Stars",
+     "nr": 0,
+     "nrr": 1.047,
+     "p": 4,
+     "pos": 1,
+     "pts": 6,
+     "t": 0,
+     "team": "MS",
+     "w": 3
+    },
     {
      "l": 2,
      "name": "Brisbane Heat",
      "nr": 0,
      "nrr": -0.55,
      "p": 5,
-     "pos": 1,
+     "pos": 2,
      "pts": 6,
      "t": 0,
      "team": "BH",
@@ -5160,7 +5598,7 @@
      "nr": 0,
      "nrr": 0.735,
      "p": 3,
-     "pos": 2,
+     "pos": 3,
      "pts": 4,
      "t": 0,
      "team": "PS",
@@ -5172,7 +5610,7 @@
      "nr": 0,
      "nrr": 0.688,
      "p": 4,
-     "pos": 3,
+     "pos": 4,
      "pts": 4,
      "t": 0,
      "team": "SS",
@@ -5184,22 +5622,10 @@
      "nr": 0,
      "nrr": 0.381,
      "p": 4,
-     "pos": 4,
-     "pts": 4,
-     "t": 0,
-     "team": "AS",
-     "w": 2
-    },
-    {
-     "l": 1,
-     "name": "Melbourne Stars",
-     "nr": 0,
-     "nrr": 0.352,
-     "p": 3,
      "pos": 5,
      "pts": 4,
      "t": 0,
-     "team": "MS",
+     "team": "AS",
      "w": 2
     },
     {
@@ -5227,11 +5653,11 @@
      "w": 2
     },
     {
-     "l": 3,
+     "l": 4,
      "name": "Hobart Hurricanes",
      "nr": 0,
-     "nrr": -1.397,
-     "p": 3,
+     "nrr": -1.888,
+     "p": 4,
      "pos": 8,
      "pts": 0,
      "t": 0,
