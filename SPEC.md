@@ -380,6 +380,9 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 - A headline that starts "Sources:" counts as news when its blurb says the thing is done ("have acquired", "has fired"), and is shown without the word. Anything still expected or possible stays out.
 - A team's winning or losing run counts league games only, as the league table does: the NBA Cup final is left out.
 - An added sentence is refused when yesterday's paper said nearly the same, or when it gives a named scorer a minute the goals list does not.
+- **One telling per note (queue item 9).** An added sentence is refused when its match note already has the same kind of event (penalty, handball, VAR, red card, equaliser...) with the same minute, person or phrase.
+- **Games under way at 6:15 (queue item 11).** The opening never gives their score or leader, only that they were still playing; they are not in Don't Miss. They stay in the time list and in Yesterday's Games.
+- The plain opening tells a game between two followed teams once, and says "Coming up" when the next event is not today.
 
 ## A sentence under its own game (29 Dec 2026)
 - An editor sentence aimed at a Key Overnight Score goes under the game it is about: one naming both teams of an NBA game goes to that game; any other must name a side, or a listed player, of the game it is aimed at, else it is refused (`editor.own_game`). The Hornets' comeback against the Heat had been printed under Hawks 96–132 Spurs.

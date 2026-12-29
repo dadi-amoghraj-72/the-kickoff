@@ -353,6 +353,8 @@ OPEN_SYS += (" Name every person exactly as the facts name them: their full name
              "only that; never add a first name from memory (7 Dec: 'Gabriel' and 'Mohammed' were refused and the edition went out without an opening). "
              "Never say a team stays, climbs or drops in a table unless the facts give both places.")
 OPEN_SYS += " When the facts have 'final_today', a title is decided today: your first sentence names that final, both sides and its time."
+OPEN_SYS += (" The games in 'under_way' were still being played when this was written: never give their score or who leads; say at most that they were "
+             "still playing at 6am.")
 OPEN_SCHEMA = {"type": "object", "properties": {"opening": {"type": "string"}, "wry": {"type": "string"}}, "required": ["opening", "wry"], "additionalProperties": False}
 STAT_SYS = ("From the facts, pick ONE striking number from last night and write one sentence (at most 30 words) that makes it land, e.g. "
             "'Tristan Stubbs and Lhuan-dre Pretorius made 260 of South Africa's 357.' The number must appear in the facts exactly as given (no sums, "
@@ -385,6 +387,8 @@ def check_piece(obj, facts, ctx):
         bad.append("it names a source")
     if ARITHMETIC.search(text):                               # 6 Dec 2026 dry run: "40, one more than Cooper Flagg's 38" (two more); no sums or comparisons
         bad.append(f'"{ARITHMETIC.search(text).group(0)}": no comparisons or sums, only the numbers as given')
+    if piece == "opening":
+        bad += live_score(text, ctx.get("under_way") or [])
     if piece == "stat":
         opening = ctx.get("opening") or ""
         if opening and re.search(rf"(?<![\d.]){re.escape(obj['big'].strip())}(?![\d.])", opening):      # D's rule 22: said once
@@ -404,6 +408,34 @@ def check_piece(obj, facts, ctx):
     if CODE.search(text):                                       # 19 Dec 2026: "for NZ-W against BAN-W" in Stat Of The Night
         bad.append(f'"{CODE.search(text).group(0)}" is a feed code: write the team\'s name (New Zealand, Bangladesh)')
     return bad
+
+
+def under_way(content, team_rows):
+    """[[teams, score]] of the games still being played when the page was built: the NBA table's 'In progress' rows and the followed teams' 'Playing now'."""
+    out = []
+    for row in re.findall(r"In progress[^<]*</td></tr>\s*<tr class=\"one[^\"]*\">(.*?)</tr>", (content.get("nba") or {}).get("html", ""), re.S):
+        cells = [plain(re.sub(r'<span class="rk">.*?</span>', "", c)).strip(" ·") for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if len(cells) == 3:
+            out.append([[re.sub(r"\s*·\s*|\s+", " ", cells[0]), re.sub(r"\s*·\s*|\s+", " ", cells[2])], cells[1]])
+    for x in team_rows:
+        m = re.match(r"Playing now (?:v|at) (.+?)(?:, (\d+\u2013\d+))?$", x["next"] or "")
+        if m and not any(x["name"] in g[0] for g in out):
+            out.append([[x["name"], m.group(1)], m.group(2) or ""])
+    return out
+
+
+LEADING = re.compile(r"\b(?:leads?|led|leading|trails?|trailing|ahead|quarter)\b", re.I)
+
+
+def live_score(text, games):
+    """Queue item 11 (14 Dec 2026: 'The Boston Celtics lead the Brooklyn Nets 101-92 in the fourth quarter', long over by breakfast)."""
+    out = []
+    for s in re.split(r"(?<=[.!?;])\s+", text):
+        nums = {frozenset(x) for x in re.findall(r"(\d+)[\u2013-](\d+)", s)}
+        for teams, score in games:
+            if any(t in s for t in teams) and (LEADING.search(s) or score and frozenset(re.findall(r"\d+", score)) in nums):
+                out.append(f"{teams[0]} v {teams[1]} was still being played: no score and no leader, only that they were playing")
+    return list(dict.fromkeys(out))
 
 
 CODE = re.compile(r"\b[A-Z]{2,4}-W\b")
@@ -464,7 +496,7 @@ def facts_for(content, team_rows, running_items):
     return {"big_stuff": pick("big-stuff", 2500), "football": pick("football", 1500), "cricket": pick("cricket", 1500), "nba": pick("nba", 1200),
             "nfl": pick("nfl", 800), "around": pick("other-sports", 1200), "on_today": pick("on-today", 800),
             "followed_teams_last_night": [f"{x['name']}: {x['last']}" for x in team_rows if x["new"]],
-            "followed_teams_next": [f"{x['name']}: {x['next']}" for x in team_rows if x["next"] and ("today" in x["next"] or "Playing now" in x["next"])],
+            "followed_teams_next": [f"{x['name']}: " + re.sub(r"(Playing now .+), \d+\u2013\d+$", r"\1", x["next"]) for x in team_rows if x["next"] and ("today" in x["next"] or "Playing now" in x["next"])],
             "running": running_items}
 
 
@@ -584,7 +616,7 @@ def opening_plain(content, rows, items):
     played = []
     for x in rows:
         m = re.match(r"([WLD]) (\S+) (at|v) (.+?)(?: \(.*\))?$", x["last"].split(" · ")[-1]) if x.get("new") else None
-        if m:
+        if m and not any(m.group(4) in p and x["name"] in p for p in played):     # 30 Dec: 'Cavaliers lost at Celtics; Celtics won against Cavaliers'
             played.append(f"{x['name']} {RESULT_WORD[m.group(1)]} {m.group(2)} {'at' if m.group(3) == 'at' else 'against'} {m.group(4)}")
     if played:
         parts.append("; ".join(played[:3]) + ".")
@@ -592,7 +624,7 @@ def opening_plain(content, rows, items):
     if final:
         pass
     elif today:
-        parts.append(f"Today: {today[0].rstrip('.')}.")
+        parts.append(f"{'Coming up' if re.match(r'(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) ', today[0]) else 'Today'}: {today[0].rstrip('.')}.")      # not 'Today: Thu 3:30am' (30 Dec)
     elif items:
         parts.append(items[0])
     return " ".join(parts)
@@ -649,6 +681,10 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
     facts = facts_for(content, rows, items)
     if final:
         facts["final_today"] = final
+    playing = under_way(content, rows)
+    if playing:
+        facts["under_way"] = [" v ".join(t) for t, _ in playing]
+    facts["people_on_the_page"] = people_by_sport(content)["football"]      # 30 Dec: 'Erling Haaland' refused twice, for his full name is in a table cut off above
     if stories:
         facts["match_stories"] = stories[:15]              # what made each match: a comeback, the report's headline, a red card
     club_words = sorted({w for rows_ in (tables or {}).values() for x in rows_ or [] for w in re.findall(r"[A-Z][\w'’-]+", x.get("team", ""))}
@@ -656,7 +692,7 @@ def build(content, now, day, since, client=None, fetch=get_json, tables=None, st
     got = stat_obj = None
     if client is not None:
         try:
-            got, u, log = _ask(client, OPEN_SYS, OPEN_SCHEMA, {**facts, "length": None}, settings.OVERVIEW_MODEL, "opening", tries=4, ctx={"clubs": club_words})
+            got, u, log = _ask(client, OPEN_SYS, OPEN_SCHEMA, {**facts, "length": None}, settings.OVERVIEW_MODEL, "opening", tries=4, ctx={"clubs": club_words, "under_way": playing})
             stats["usage"] = {k: stats["usage"][k] + u[k] for k in u}
             stats["log"] += [f"opening: {x}" for x in log]
         except Exception as e:

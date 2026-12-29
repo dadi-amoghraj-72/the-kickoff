@@ -191,5 +191,17 @@ _op = lambda t: morning.check_piece({"opening": t}, {"football": "Crystal Palace
 check("with Arsenal's match story the opening must give the scorers' full names", any("Havertz" in x for x in _op("Arsenal drew 1-1 at Crystal Palace after Havertz scored."))
       and not _op("Arsenal drew 1-1 at Crystal Palace after Kai Havertz scored."), (_op("Arsenal drew 1-1 at Crystal Palace after Kai Havertz scored."),))
 
+_nba = ('<tr class="tag"><td colspan="3">Sun 13 Dec · In progress · 4th quarter, 5:35 left</td></tr><tr class="one end"><td class="aw"><span class="cy">Boston</span> <span class="nk"><span class="rk">(E2)</span> Celtics</span></td>'
+        '<td class="mid">101\u201392</td><td class="hm"><span class="cy">Brooklyn</span> <span class="nk">Nets <span class="rk">(E13)</span></span></td></tr>')
+_uw = morning.under_way({"nba": {"html": _nba}}, [{"name": "Boston Celtics", "next": "Playing now v Brooklyn Nets, 101\u201392"}, {"name": "Buffalo Bills", "next": "Playing now at Denver Broncos, 7\u20133"}])
+check("queue 11: the games still being played, each once", _uw == [[["Boston Celtics", "Brooklyn Nets"], "101\u201392"], [["Buffalo Bills", "Denver Broncos"], "7\u20133"]], _uw)
+check("queue 11: a live score or leader is refused in the opening (14 Dec)", morning.live_score("The Boston Celtics lead the Brooklyn Nets 101-92 in the fourth quarter.", _uw) != []
+      and morning.live_score("The Boston Celtics were 101-92 up on the Brooklyn Nets.", _uw) != [])
+check("queue 11: saying they were playing, and a finished score, are fine", morning.live_score("Arsenal lead the league. The Boston Celtics were still playing the Brooklyn Nets at 6am. Spurs won 129-122.", _uw) == [])
+check("queue 11: Claude's facts carry no live score for a followed team", "101" not in str(morning.facts_for({}, [{"name": "Boston Celtics", "next": "Playing now v Brooklyn Nets, 101\u201392", "new": False}], [])["followed_teams_next"]))
+_pl = morning.opening_plain({"on-today": {"html": "<ul><li>Thu 3:30am Premier League: Fulham v Arsenal</li></ul>"}}, [{"name": "Cleveland Cavaliers", "last": "L 120\u2013134 at Boston Celtics (29 Dec)", "new": True},
+                            {"name": "Boston Celtics", "last": "W 134\u2013120 v Cleveland Cavaliers (29 Dec)", "new": True}], [])
+check("30 Dec: two followed teams' game is told once, and tomorrow's game is 'Coming up'", _pl == "Cleveland Cavaliers lost 120\u2013134 at Boston Celtics. Coming up: Thu 3:30am Premier League: Fulham v Arsenal.", _pl)
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

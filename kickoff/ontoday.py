@@ -87,8 +87,9 @@ def is_big(f):
 
 
 def dont_miss(chosen, cap=MAX_DONT_MISS):
-    """Up to `cap` big games, the most important first by score, then shown in time order."""
-    ranked = sorted((f for f in chosen if is_big(f)), key=lambda f: ("decider" not in f["flags"], -f["score"], f.get("ranks", 99), f["when"]))      # equal scores: the higher-placed clubs first
+    """Up to `cap` big games still to start, the most important first by score, then shown in time order. A game under way at 6:15 is over by breakfast
+    (queue item 11: on 26 Dec the only line was Bills at Broncos, in its second quarter); it stays in the time list."""
+    ranked = sorted((f for f in chosen if is_big(f) and "live" not in f["flags"]), key=lambda f: ("decider" not in f["flags"], -f["score"], f.get("ranks", 99), f["when"]))      # equal scores: the higher-placed clubs first
     best = ranked[:cap]
     for must in (f for f in ranked if f["sport"] == "chess" and f not in best):          # the world championship game always has a place (D, 2026-11-23): it replaces the lowest pick
         best = best[:cap - 1] + [must]

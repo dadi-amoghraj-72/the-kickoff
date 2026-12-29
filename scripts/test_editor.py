@@ -418,5 +418,21 @@ check("30 Dec: yesterday's sentence is not told again", editor.repeats("New Zeal
 check("30 Dec: a new fact about the same man is", not editor.repeats("Tom Blundell was out for 112 as New Zealand took a first-innings lead of 146.", _yb))
 check("30 Dec: no edition yesterday is no problem", editor.yesterdays(__import__("datetime").date(2020, 1, 1)) == [])
 
+_n1 = "Leeds United scored early from a penalty after a handball by Matt Crooks, led 3\u20130 by the 40th minute, then added two late goals."
+check("queue 9: the same handball and penalty in other words is a repeat", editor.same_fact("Leeds United were ahead after five minutes, when Matt Crooks handled the ball and Dominic Calvert-Lewin scored the penalty.", _n1) == _n1)
+check("queue 9: the same equaliser at the same minute is a repeat", editor.same_fact("Brighton levelled in the 33rd minute from the free-kick, and words were exchanged between the two benches.",
+      "Brighton levelled in the 33rd minute after Omar Marmoush had given Tottenham an early lead.") is not None)
+check("queue 9: 'lengthy VAR checks' twice (13 Dec) is a repeat", editor.same_fact("Both Chelsea's Cole Palmer goal and Manchester City's equaliser needed lengthy VAR checks.", "The goal stood only after lengthy VAR checks.") is not None)
+check("queue 9: another penalty, another red card or a new injury is not a repeat", [editor.same_fact(*x) for x in (
+      ("Hoffenheim's Adam Hlozek scored two goals, and Bayern Munich's Aleksandar Pavlovic gave away the second penalty.", "Hoffenheim won 3\u20131 after Sven Ulreich saved Fisnik Asllani's penalty; Bayern Munich dropped to 4th."),
+      ("Manchester City's Gianluigi Donnarumma was left out after a series of errors.", "Everton held Manchester City to a goalless draw."),
+      ("There were concerns when João Pedro was substituted after going down with another injury.", "João Pedro returned from injury with all three of Chelsea's goals."))] == [None] * 3)
+_t9, _w9 = editor.tag([{"id": "football", "title": "Football", "html": f"<p>{_n1}</p>"}])
+_o9, _r9 = editor.apply({}, {"add": [{"where": "e1", "text": "Matt Crooks gave away the penalty with a handball.", "why": "x", "sources": ["w1"]}]}, [dict(x) for x in _t9], _w9,
+                        [{"id": "w1", "text": "Matt Crooks gave away the penalty with a handball."}], [])
+check("queue 9: the editor's repeat is refused, with the reason", not _r9["applied"] and "already" in _r9["rejected"][0]["why"], _r9)
+check("30 Dec: a scorecard's name and 'not out' stay apart", "Steven Smith not out" in editor._plain('<td class="name">Steven Smith<span class="dis">not out</span></td>'))
+check("30 Dec: 'Of' is nobody's surname", editor.surname_only("Of the teams followed, Boston won.", "Stars Of The Night") == [])
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

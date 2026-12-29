@@ -62,6 +62,7 @@ def _plain(h):
     h = re.sub(r"</(tr|table|ul|h\d|div)>", "\n", h)
     h = re.sub(r"<h\d[^>]*>", "\n## ", h)
     h = re.sub(r"<(td|th)[^>]*>", " | ", h)
+    h = h.replace('<span class="dis">', " ")          # 30 Dec: 'Steven Smith' + 'not out' read as 'Smithnot', and his full name was refused
     h = re.sub(r"<br\s*/?>", " ", h)
     h = re.sub(r"<[^>]+>", "", h)
     h = _html.unescape(h)
@@ -198,7 +199,8 @@ def _sport_line(text):
     return f"<p><strong>{r.esc(sport)}:</strong> {r.esc(rest)}</p>" if rest and len(sport) <= 24 else f"<p>{r.esc(text)}</p>"
 
 
-def _add(sections, where, item):
+def _add(sections, where, item, why=None):
+    """Puts the sentence on the page; False when it cannot go there (why: a list that gets the reason, when it is a repeat)."""
     w, text = item["where"], item["text"].strip()
     if w == "major":
         b = _section(sections, "big-stuff")
@@ -242,6 +244,15 @@ def _add(sections, where, item):
     m = re.search(rf'<(li|p)[^>]*data-e="{w}"[^>]*>(.*?)</\1>', h, re.S)
     if not m:
         return False
+    clubs = {w_ for t in re.findall(r'<span class="[ha]">([^<]+)</span>', h) for w_ in t.split()}
+
+    def told(note):
+        s = same_fact(text, _plain(note), clubs)
+        if s and why is not None:
+            why.append(f"the note already tells it: {s}")
+        return bool(s)
+    if m.group(1) == "p" and told(m.group(2)):
+        return False
     if m.group(1) == "p":                              # a match note: the sentence continues it (D, 2026-12-01)
         k = m.end() - len("</p>")
         sections[i] = {**sections[i], "html": h[:k] + " " + r.esc(text) + h[k:]}
@@ -256,6 +267,8 @@ def _add(sections, where, item):
         zone = h[end:end + (stop.start() if stop else len(h) - end)]
         for pm in re.finditer(r'<p data-e="e\d+"[^>]*>(.*?)</p>', zone, re.S):
             if row & set(re.findall(r"[A-Z][\w'’-]{3,}", _plain(pm.group(1)))):
+                if told(pm.group(1)):
+                    return False
                 k = end + pm.end() - len("</p>")
                 sections[i] = {**sections[i], "html": h[:k] + " " + r.esc(text) + h[k:]}
                 return True
@@ -398,6 +411,7 @@ def check_add(text, src, titles=""):
 NOT_FIRST_NAMES = set("Jan Feb Mar Apr Jun Jul Aug Sep Sept Oct Nov Dec Mon Tue Wed Thu Fri Sat Sun But And The Then So Yet Or".split())   # '12 Dec Gukesh', 'But Trai Hume' (7 Dec)
 
 
+SMALL = set("Of The And At In On To For From By With".split())         # 30 Dec: 'Stars Of The Night' made "Of the teams followed" a man called Stars Of
 SUFFIX = re.compile(r"\s+(?:Jr\.?|Sr\.?|II|III|IV)$")
 
 
@@ -417,7 +431,7 @@ def surname_only(text, src, clubs=()):
     firsts, name = {}, r"[A-Z][a-zà-ÿ'’]+(?:-[A-Z][a-zà-ÿ'’]+)?"           # a name has small letters ('LEC Napoli' is a code and a club)
     skip = CLUB_WORDS | set(clubs)
     for f_, l_ in re.findall(rf"(?<![\w-])({name}) ({name})(?![\w-])", src or ""):
-        if l_ not in skip and f_ not in skip and f_ not in NOT_FIRST_NAMES:
+        if l_ not in skip | SMALL and f_ not in skip and f_ not in NOT_FIRST_NAMES:
             firsts.setdefault(l_, set()).add(f_)
     out = []
     for m in re.finditer(r"(?<![\w-])([A-Z][\wà-ÿ'’-]+)(?![\w-])", text):
@@ -499,6 +513,29 @@ def wrong_goal_time(text, section_html):
                 for run in re.findall(rf"{re.escape(name)} ((?:\d+(?:\+\d+)?'[^,A-Z]*,? ?)+)", page) for x in re.findall(r"(\d+)(?:\+\d+)?'", run)}
         if n and mins and not {n, n + 1} & mins:
             return n
+    return None
+
+
+CLUB_STARTS = set("Bayern Borussia Inter Internazionale Paris Real Atlético Napoli Lecce Juventus Hoffenheim Chelsea Arsenal Liverpool Everton Barcelona Brighton Hull".split())
+MATCH_EVENTS = [r"penalt|spot-kick", r"handball|handled", r"\bVAR\b", r"red card|sent off|second yellow", r"free[- ]kick", r"own goal|own net", r"equalis|levell",
+                r"concuss", r"woodwork|crossbar|\bpost\b", r"\bwinner\b|winning goal", r"disallow|ruled out|offside"]
+
+
+def same_fact(text, note, clubs=()):
+    """The sentence of a match note that already tells the added sentence's event, else None: the same kind of event with the same minute, the same person or the same
+    phrase (queue item 9: 'lengthy VAR checks' twice on 13 Dec; Matt Crooks's handball and penalty twice on 30 Dec)."""
+    def of(s):
+        low = re.findall(r"[\w'\u2019-]+", s.lower())
+        runs = {" ".join(low[i:i + 3]) for i in range(len(low) - 2) if sum(len(w) >= 4 for w in low[i:i + 3]) >= 2}
+        people = {re.sub(r"['\u2019]s?$", "", w) for w in re.findall(r"(?<=[\w,'\u2019] )[A-Z][\w'\u2019-]{3,}", s)} - CLUB_WORDS - CLUB_STARTS - NOT_NAMES - set(clubs)
+        return people | set(re.findall(r"(\d+)(?:st|nd|rd|th)[- ]minute", s)), runs
+    marks, runs = of(text)
+    events = [e for e in MATCH_EVENTS if re.search(e, text, re.I)]
+    for s in re.split(r"(?<=[.!?])\s+", note):
+        m2, r2 = of(s)
+        for e in events:
+            if re.search(e, s, re.I) and (marks & m2 or any(re.search(e, x, re.I) for x in runs & r2)):
+                return s
     return None
 
 
@@ -609,10 +646,10 @@ def apply(edition, obj, sections, where, wire_items, cands, before_=()):
             problems = [unwanted(a)]
         if problems:
             rec["rejected"].append({"add": a.get("text"), "where": a.get("where"), "sources": a.get("sources"), "why": "; ".join(problems)})
-        elif _add(sections, where, a):
+        elif _add(sections, where, a, why := []):
             rec["applied"].append({"add": a["text"], "where": a["where"], "why": a.get("why", "")})
         else:
-            rec["rejected"].append({"add": a.get("text"), "why": f"no place {a.get('where')}, or none of its names is in that section"})
+            rec["rejected"].append({"add": a.get("text"), "why": why[0] if why else f"no place {a.get('where')}, or none of its names is in that section"})
     return sections, rec
 
 

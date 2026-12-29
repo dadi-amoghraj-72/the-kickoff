@@ -361,5 +361,10 @@ _cbox = morning.watch_tonight(object(), _page, {})[0]
 morning._ask = _was
 check("with Claude on, only the final can be picked", _Ask.got == ["9am NBA Cup final: San Antonio Spurs v Boston Celtics"] and "Both are unbeaten." in _cbox, _Ask.got)
 
+_lv = {**_a, "flags": set(_a["flags"])}
+check("queue 11: a big game is in Don't Miss", ontoday.dont_miss([_lv]) == [_lv])
+_lv["flags"].add("live")
+check("queue 11: but not once it is under way", ontoday.dont_miss([_lv]) == [])
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
