@@ -2,14 +2,16 @@
 
 Agreed changes, built on change days only: **Wednesday and Friday** (first seen in the Thursday and Saturday editions). The 7:15 morning check builds the top items on those mornings. Each item: replay passes, every RECOVERED line read, tests, SPEC, merge. When an item is done, move it to "Done" with its commit.
 
-## Next (Wednesday 30 Dec)
+## Next (Friday 1 Jan)
 4. **Arsenal big-game preview** (D said yes, 11 Dec). Before Arsenal's league games against a top-six side or a rival, and all their Champions League knockout games: a short block in the Arsenal section on the morning of the game (or the morning before, if the game is before 7am SGT). It gives both sides' place and points, their last five results, the kick-off in SGT, and one Claude sentence on what is at stake (checked like every note). Plain without Claude. First real test: Manchester United at Arsenal, Mon 21 Dec 12:30am SGT, so the preview runs in the 20 Dec edition.
 7. **A short wrap for a big event that ends** (D, 12 Dec: Sindarov's title was a scoreline in four places and no prose; repeating a final the next day is fine). The morning after a world championship, Slam, Cup or major final: two or three checked sentences in that event's block on how it was won. Example: "Sindarov won games 5 and 6 back to back, lost game 11, won game 12 on his 21st birthday, and drew game 13 to take the title." These must come from our own match table and the reports, checked like every note.
-9. **No repeated sentence in a note** (13 and 14 Dec): the editor's added sentence said again what the report sentence had just said ("lengthy VAR checks" twice in Man City 3–3 Chelsea; the disputed second penalty twice in Arsenal 4–1 Bournemouth). An added sentence that shares its main fact with a sentence already in the note is dropped. (27 Dec: code now refuses one with nearly the same words as a paragraph on the page. Still open: the same fact in other words.)
 10. **Darts prose leads with the story** (13 Dec): "Jack Drayton won his match while Kaya Baysal lost" when Beau Greaves had beaten James Wade [8] 3–0; the prose picks a seed out or a first first. (The retelling half is done: 18 Dec, 49a0865, a feed line naming only players from an earlier edition's table is dropped; that covers the 17 Dec Clayton repeat too.)
-11. **Games still live at 6:15** (14 Dec: three NBA games "In progress", and the opening said "Celtics lead Nets 101–92 in the fourth quarter", stale by the time D reads). Since the build moved to 6:15, more games are live. The opening skips live scores (it may say "were playing at 6am"); Yesterday's Games keeps them. (Watch Tonight no longer picks a game under way: fixed 14 Dec.) 26 Dec: the code-written opening no longer names a game under way as "Today". Still open: Claude's opening, and Don't Miss, whose only line on 26 Dec was a game already in its 2nd quarter (Bills at Broncos).
 
 ## Waiting for D
+- (30 Dec) **The opening is refused for the word "thrashed"**, twice today, for a 5-0 win. It is on the hype list. Allow it for a win by four or more goals?
+- (30 Dec) **Martin Schindler's nine-darter at the World Championship (27 Dec) was never in the paper**, and neither was Michael van Gerwen's 4-2 defeat to Ryan Joyce as a sentence (it is only in the table). Have code add a nine-darter, and a top-eight seed going out?
+- (30 Dec) **The World Blitz is still missing**: Hans Niemann led the open after day 1 (FIDE). Same as the 25 Dec item below. It ends today.
+- (30 Dec) **The Morning Brief can fall to the plain version over a whole reply.** When only one sentence of Claude's opening is refused, may code drop that sentence and keep the rest?
 - (29 Dec) **Stephen Curry's knee was not in the paper.** He hurt his right knee, will have an MRI and misses today's game, but Biggest News picked nothing and Major Injuries didn't show it. Should a star's new injury always be shown, chosen by code?
 - (29 Dec) **A world title reaches Major Events only if the editor adds it.** The 6:15 page had Pranav Venkatesh's and Lei Tingjie's world rapid titles there; the rebuild had neither (the opening and Chess still told Venkatesh's; Lei's was lost). Have code add world championship wins?
 - (29 Dec) **An empty Biggest News gives no reason.** Claude judged the stories and chose none, but that call is not in the saved log, so the check can't tell why. Log it?
@@ -48,6 +50,8 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 - (12 Dec) **On Today labels the NBA Cup final** as a final, so Watch Tonight needn't explain it.
 
 ## Done
+- 30 Dec, b819af3: item 9, no repeated fact in a note (same event with the same minute, person or phrase). The same fact with none of those in common can still pass.
+- 30 Dec, b819af3: item 11, games still live at 6:15 (no score or leader in the opening, not in Don't Miss).
 - 25 Dec, fb8b503: item 6, finals day (the final leads the opening, is Watch Tonight, and is listed once). Claude's side of it is untried until the spending limit lifts.
 - 25 Dec, fb8b503: item 5, the reading-time cap: 13 minutes, named in the run log only.
 - 23 Dec, a8fb7a4: item 1, one home per item (a performance is in Stat, else Stars, else the NBA's Standouts; yesterday's Star and a finished result are not told again). It doesn't touch Claude's prose: the opening may still name something the page has lower down. This also covers the 15 Dec "Running Stories drop a past result" proposal.
