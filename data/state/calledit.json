@@ -1,14 +1,14 @@
 {
   "picks": [
     {
-      "date": "2026-12-30",
-      "fav": "San Antonio Spurs",
-      "game": "San Antonio Spurs at Memphis Grizzlies",
-      "id": "401910215",
+      "date": "2026-12-29",
+      "fav": "Detroit Lions",
+      "game": "New York Giants at Detroit Lions",
+      "id": "401873155",
       "kind": "underdog",
-      "path": "basketball/nba",
-      "pick": "Memphis Grizzlies",
-      "why": "Memphis is 22-12 and plays at home, so although San Antonio at 28-6 is clearly better, the Grizzlies have a strong winning record to build on."
+      "path": "football/nfl",
+      "pick": "New York Giants",
+      "why": "The Giants have a winning record at 8-5-1, so they are a solid team, though the Lions at 11-3 are clearly better and have home advantage."
     }
   ],
   "rivalry": [
@@ -18,6 +18,6 @@
   "season": "2026-27",
   "underdog": [
     3,
-    13
+    12
   ]
 }

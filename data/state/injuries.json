@@ -101,8 +101,8 @@
   },
   "331": {
     "news_added": "2026-12-23T14:30:06.427147Z",
-    "reported": false,
-    "status": "a"
+    "reported": true,
+    "status": "d"
   },
   "332": {
     "news_added": "2026-12-17T15:30:05.741703Z",
@@ -166,8 +166,8 @@
   },
   "37": {
     "news_added": "2026-12-13T18:00:05.153898Z",
-    "reported": true,
-    "status": "d"
+    "reported": false,
+    "status": "i"
   },
   "372": {
     "news_added": "2026-12-05T14:00:06.577452Z",
@@ -255,9 +255,9 @@
     "status": "a"
   },
   "455": {
-    "news_added": "2026-12-29T19:00:06.689901Z",
+    "news_added": "2026-12-14T20:30:05.733564Z",
     "reported": false,
-    "status": "d"
+    "status": "a"
   },
   "47": {
     "news_added": "2026-07-23T12:01:23.337269Z",
@@ -271,11 +271,6 @@
   },
   "496": {
     "news_added": null,
-    "reported": false,
-    "status": "a"
-  },
-  "502": {
-    "news_added": "2026-10-19T22:30:08.861525Z",
     "reported": false,
     "status": "a"
   },
@@ -306,11 +301,6 @@
   },
   "598": {
     "news_added": "2026-10-25T17:00:10.080582Z",
-    "reported": false,
-    "status": "a"
-  },
-  "639": {
-    "news_added": "2026-12-05T19:30:06.458669Z",
     "reported": false,
     "status": "a"
   },

@@ -133,13 +133,7 @@
       "darts:2027:104",
       "darts:2027:105",
       "darts:2027:106",
-      "darts:2027:107",
-      "darts:2027:108",
-      "darts:2027:109",
-      "darts:2027:110",
-      "darts:2027:111",
-      "darts:2027:112",
-      "darts:2027:113"
+      "darts:2027:107"
     ]
   },
   "events": {
@@ -305,15 +299,10 @@
     "https://www.straitstimes.com/sport/chess-indias-venkatesh-wins-world-rapid-title-ahead-of-carlsen",
     "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5UNHdVcnNHTVg0STdGeV84Q1NkUF9yaXdONkJJajM4RmpHX0ZkdmFjWlBKUG5yNVhGRFQxTW9NOG9tRDdWdzctb0RzaVZtclBXRDNzRkY0LWFodUV6dWJSSl9FOFg?oc=5",
     "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNURDd0R3YlFueUdhSGloWVdUWnBVOWxUcGJYU09yaGhKSTh4LTE5ejRBRDdVOEp5NFJ0dnhSTGdiZjV2QzlQRjlOVzE2dFEta2x1ekZpLXhSRS05aC1TVndqSlVEWFpmaG5TTkFBaWJpcWhpa0pzSlg1V2RsLVFkamV2cW90aER4Uzlv?oc=5",
-    "https://www.straitstimes.com/sport/alpine-skiing-ljutic-wins-maiden-giant-slalom-title-in-gosau-odermatt-triumphs-in-bormio",
-    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNVEVlWXhPZ0lNRHJZLTNTZURTMVB4Rnd4OUNhVXJWVXBDVk9YT1QzS055Yjl5VGh6aFBTNGVoM2xuMHNYYk85anNvZVh4bXVHdWtsRUROaHlrM3NzbGFYdkVsWjZTM1ZnaVhJVVh2emxnU3k0U2Z3R3VQLXdTZUtFTnlYaVhaWU5paFkzZVZiTGlTUUVQOEotald0SDNKVmc3R29MU3NtT2k4WG5vRXRYdnBLcFNRQ3hx?oc=5",
-    "https://www.theguardian.com/sport/2026/dec/29/mikaela-shiffrin-111th-world-cup-win-slalom-paula-moltzan-austria",
-    "https://en.chessbase.com/post/world-rapid-blitz-2026-women-3",
-    "https://www.theguardian.com/sport/2026/dec/28/archie-self-andrew-gilding-gary-anderson-justin-hood-luke-humphries-pdc-world-darts-championship-alexandra-palace"
+    "https://www.straitstimes.com/sport/alpine-skiing-ljutic-wins-maiden-giant-slalom-title-in-gosau-odermatt-triumphs-in-bormio"
   ],
   "stories": {
     "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMVp0aHVJQktJNTM2T0ZXSk5heDROZ0xhdkZLRjBva3dmVGFBeWM3UExrUXlNbWtIUVZmdkRldzV6dUd2VWI5bm1xYXVOS2RxekdDV0dtOFJjTGdFNXNfV2Z5eGtXQktOUDUteFZ4SlV6d19ya3JjWmVBb0RLMzdUVHVlbUdiUmhmbnRKUjVfWU5vMUdsM1FId3BJQQ?oc=5": "2026-12-27T22:35:41Z",
-    "https://timesofindia.indiatimes.com/sports/football/top-stories/spanish-futsal-club-tricks-media-into-believing-lionel-messi-became-its-new-owner-in-december-28-prank/articleshow/137149415.cms": "2026-12-29T22:15:34Z",
     "https://timesofindia.indiatimes.com/sports/more-sports/snooker/billiards/sourav-kothari-scripts-history-becomes-only-second-indian-after-pankaj-advani-to-complete-billiards-grand-slam/articleshow/137067650.cms": "2026-12-26T22:36:01Z",
     "https://www.theguardian.com/football/2026/dec/28/spain-head-coach-luis-de-la-fuente-football-interview": "2026-12-28T22:36:25Z"
   },
@@ -349,26 +338,6 @@
     {
       "at": "2026-12-28T22:36:25Z",
       "text": "Luis de la Fuente was an unemployed coach in 2013 when a small newspaper advert set him on a new path. That road ended with Spain winning the 2026 World Cup. He now walks back to the same offices, greeted with hugs and laughter, with the gold trophy brought home."
-    },
-    {
-      "at": "2026-12-29T22:15:34Z",
-      "text": "Bunting comfortably beat former champion Van Barneveld at the World Darts Championship, moving on in the tournament."
-    },
-    {
-      "at": "2026-12-29T22:15:34Z",
-      "text": "Mikaela Shiffrin won the women's World Cup slalom in Austria ahead of American Paula Moltzan, extending her record to 111 World Cup victories and 74 in slalom."
-    },
-    {
-      "at": "2026-12-29T22:15:34Z",
-      "text": "Lei Tingjie beats Kateryna Lagno to win Women's World Rapid Championship"
-    },
-    {
-      "at": "2026-12-29T22:15:34Z",
-      "text": "Gurney fights back to stun second seed Van Veen while Humphries sails through"
-    },
-    {
-      "at": "2026-12-29T22:15:34Z",
-      "text": "Messi ownership prank: Spanish futsal club tricks media with Lionel Messi takeover"
     }
   ],
   "ufc": {
