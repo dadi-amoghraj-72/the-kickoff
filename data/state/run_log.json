@@ -2,19 +2,22 @@
   "budget": {
     "budget": 10.0,
     "mode": "cheaper",
-    "pct": 0.801,
-    "spent": 8.008
+    "pct": 0.823,
+    "spent": 8.2279
   },
-  "built": "2026-12-29T22:15:34Z",
+  "built": "2026-12-29T22:36:01Z",
   "claude": "cheaper",
   "date": "2026-12-30",
   "failed": [],
   "long": [
-    "Long read: 15 min (cap 13). Longest: NFL 985 words, Cricket 797 words, Football 448 words"
+    "Long read: 15 min (cap 13). Longest: NFL 985 words, Cricket 776 words, Football 431 words"
   ],
-  "problems": [],
+  "problems": [
+    "the morning: plain the opening"
+  ],
   "silent": [],
   "warnings": [
+    "Written by code today (Claude's was refused): the opening",
     "Claude in cheaper mode (most of this month's budget is used)"
   ]
 }
