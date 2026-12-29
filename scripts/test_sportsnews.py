@@ -112,5 +112,14 @@ notes.call_json = lambda client, system, schema, text, **k: (_seen.append(text),
 sportsnews.find(object(), _n, {}, {"Cricket": _c}, _names)
 check("Claude is never shown the told feat", len(_seen) == 1 and "32-ball" not in _seen[0] and "17 sixes" in _seen[0], _seen)
 
+_art = lambda t, d: {"type": "HeadlineNews", "headline": t, "description": d, "published": (NOW - timedelta(hours=2)).isoformat().replace("+00:00", "Z"), "links": {"web": {"href": t}}}  # noqa: E731
+_c = lambda t, d: [i["title"] for _, i in sportsnews.candidates({"NBA": sportsnews.from_espn({"articles": [_art(t, d)]}, "ESPN")}, NOW)]  # noqa: E731
+check("30 Dec: a finished trade is news even when its headline starts 'Sources:', and is shown without it",
+      _c("Sources: Warriors land Anthony Davis, ship Draymond Green to Wizards", "The Warriors have acquired Anthony Davis in a blockbuster deal, sources told ESPN's Shams Charania.")
+      == ["Warriors land Anthony Davis, ship Draymond Green to Wizards"])
+check("30 Dec: a 'Sources:' story that has not happened is still left out",
+      _c("Sources: Wolves expect Kuminga to miss 3 to 4 weeks", "Jonathan Kuminga is expected to miss three to four weeks, league sources told ESPN.") == []
+      and _c("Sources: Lakers could trade a guard", "The Lakers have traded calls with teams.") == [])
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

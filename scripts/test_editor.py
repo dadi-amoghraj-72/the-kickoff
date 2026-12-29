@@ -407,5 +407,16 @@ check("29 Dec: a player the report gives by surname may be written in full", edi
       _cs_ + editor.full_names(_cs_, _cu), {"players": _cu}) == [])
 check("29 Dec: not a surname two players share, nor one the sources never give", editor.full_names("Williams scored 20.", _cu) == "" and editor.full_names("The Heat won.", _cu) == "")
 
+_gh = "<ul class=\"scores\"><li>Hull City0\u20135Leeds UnitedCalvert-Lewin 5' (pen), Justin 37', Stach 80', 87'</li><li>Tottenham1\u20131BrightonMarmoush 4'Kostoulas 33'</li></ul>"
+check("30 Dec: a goal is not given the minute of the handball before it",
+      editor.wrong_goal_time("Leeds United were ahead after three minutes, when Matt Crooks handled the ball and Dominic Calvert-Lewin scored the penalty.", _gh) == 3)
+check("30 Dec: the right minute, a second goal's minute and a sentence with no scorer are fine",
+      [editor.wrong_goal_time(x, _gh) for x in ("Leeds United were ahead after five minutes through Dominic Calvert-Lewin.", "Omar Marmoush scored after just four minutes.",
+       "Anton Stach scored after 87 minutes.", "Brighton levelled from the resulting free-kick after 33 minutes.")] == [None] * 4)
+_yb = [{"html": '<ul><li class="ednote">New Zealand&#x27;s Tom Blundell made his second hundred of the series, giving his side a chance of a series victory.</li></ul>'}]
+check("30 Dec: yesterday's sentence is not told again", editor.repeats("New Zealand's Tom Blundell made his second hundred of the series, giving New Zealand a chance of a famous series victory.", _yb))
+check("30 Dec: a new fact about the same man is", not editor.repeats("Tom Blundell was out for 112 as New Zealand took a first-innings lead of 146.", _yb))
+check("30 Dec: no edition yesterday is no problem", editor.yesterdays(__import__("datetime").date(2020, 1, 1)) == [])
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

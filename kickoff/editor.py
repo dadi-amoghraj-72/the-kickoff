@@ -482,7 +482,34 @@ def repeats(text, sections):
     have a shot in the first half' was added above a match note that said just that)."""
     words = lambda s: set(re.findall(r"[^\W\d_]{4,}|\d+", s.lower()))  # noqa: E731
     mine = words(text)
-    return len(mine) >= 5 and any(len(mine & words(_plain(p))) >= 0.8 * len(mine) for s in sections for p in re.findall(r"<p\b[^>]*>(.*?)</p>", s.get("html", ""), re.S))
+    return len(mine) >= 5 and any(len(mine & words(_plain(p))) >= 0.8 * len(mine) for s in sections for p in re.findall(r'<(?:p\b[^>]*|(?:li|div)[^>]*\bednote"[^>]*)>(.*?)</(?:p|li|div)>', s.get("html", ""), re.S))
+
+
+WORDS_N = {w: n for n, w in enumerate("one two three four five six seven eight nine ten".split(), 1)}
+GOAL_AFTER = re.compile(r"\b(?:ahead|in front|led|lead|scored|level|levelled|equalised|goal)\b[^.;]*?\bafter (?:just |only )?(\w+) minutes?\b", re.I)
+
+
+def wrong_goal_time(text, section_html):
+    """The minute a sentence gives a named scorer when the section's goals have him at another, else None (30 Dec 2026: 'Leeds United were ahead after three
+    minutes', the handball's minute, over a grid that says Calvert-Lewin 5'). 'After four minutes' may be the 4th or the 5th minute."""
+    page = _plain(section_html)
+    for w in GOAL_AFTER.findall(text):
+        n = int(w) if w.isdigit() else WORDS_N.get(w.lower())
+        mins = {int(x) for name in re.findall(r"[A-Z][\w'\u2019-]{3,}", text)
+                for run in re.findall(rf"{re.escape(name)} ((?:\d+(?:\+\d+)?'[^,A-Z]*,? ?)+)", page) for x in re.findall(r"(\d+)(?:\+\d+)?'", run)}
+        if n and mins and not {n, n + 1} & mins:
+            return n
+    return None
+
+
+def yesterdays(day):
+    """Yesterday's sections, so an added sentence is not told two mornings running; [] when there is no such edition."""
+    from datetime import timedelta
+    from kickoff import render
+    try:
+        return json.loads((render.DATA_DIR / f"{day - timedelta(days=1)}.json").read_text())["sections"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
 
 
 # 27 Dec 2026: "The Boston Celtics beat the Miami Heat" (yesterday's result) went in as a Major Event with the reason "Not a final, so should not be added"
@@ -512,7 +539,7 @@ TABLE_PLACE = re.compile(r"\b\d{1,2}(?:st|nd|rd|th) on \d+ points?\b")
 MISTAKE = re.compile(r"\bby mistake\b|\bshould be kept\b|\bin error\b", re.I)
 
 
-def apply(edition, obj, sections, where, wire_items, cands):
+def apply(edition, obj, sections, where, wire_items, cands, before_=()):
     """Applies Claude's edits to a tagged copy. Returns (sections, record)."""
     rec = {"applied": [], "rejected": [], "flags": list(obj.get("flags") or [])[:12]}
     clubs = {w for s_ in (sections.values() if isinstance(sections, dict) else sections)       # the words of the clubs on the page ('Eintracht Frankfurt', then 'Frankfurt')
@@ -570,6 +597,10 @@ def apply(edition, obj, sections, where, wire_items, cands):
         record.add("editor_add", a.get("text", ""), src, ctx, problems)
         if not problems and repeats(a.get("text", ""), sections):
             problems = ["the page already says this"]
+        if not problems and repeats(a.get("text", ""), before_):       # 30 Dec: Tom Blundell's second hundred of the series, told again
+            problems = ["yesterday's paper said this"]
+        if not problems and a.get("where") in where and wrong_goal_time(a.get("text", ""), sections[where[a["where"]]]["html"]):
+            problems = ["the goals above it have no goal at that minute"]
         if not problems and a.get("where") in where:
             trailing = ahead_but_trailing(a.get("text", ""), _plain(sections[where[a["where"]]]["html"]))
             if trailing:
@@ -615,7 +646,7 @@ def review(edition, events, client, day, wire_items=None, model=None):
         if not obj:
             record["error"] = "no reply"
             return edition, record
-        sections, rec = apply(edition, obj, [dict(s) for s in tagged], where, wire_items, cands)
+        sections, rec = apply(edition, obj, [dict(s) for s in tagged], where, wire_items, cands, yesterdays(day))
         record.update({k: v for k, v in rec.items() if k != "stars"})
         new = {**edition, "sections": emptied_out(untag(sections), edition["sections"]), "headlines": headlines_after(edition.get("headlines") or [], rec)}
         return new, record

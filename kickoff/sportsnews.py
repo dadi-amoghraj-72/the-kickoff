@@ -2,7 +2,7 @@
 F1 seats like Liam Lawson's and Arvid Lindblad's, and the IPL's Hardik Pandya-Arshdeep Singh swap were all missed; Biggest News read football only).
 
   1. The sources: ESPN's NFL, NBA and F1 news (its own hard news only, type HeadlineNews), BBC Sport and The Guardian on F1 and cricket, and ESPNcricinfo.
-     Items of the last LOOKBACK not judged before (state "seen"), without the plain noise: nothing that cites 'sources', asks a question, says 'could',
+     Items of the last LOOKBACK not judged before (state "seen"), without the plain noise: nothing that cites 'sources' (unless the blurb says the deal is done), asks a question, says 'could',
      or is a live blog, a podcast, a video or a column.
   2. Claude picks at most two, most important first (an extraordinary feat in any competition always first; football only for such a feat), that a fan of that sport would call big, and writes one plain sentence for each (checked by code like the
      football news). No Claude: nothing.
@@ -40,6 +40,16 @@ OTHER_SIDES = re.compile(r"\b(zimbabwe|afghanistan|bangladesh|sri lanka|west ind
 NOT_YET = re.compile(r"\?|\b(sources?|reportedly|rumou?r\w*|could|would|might|expected|eyes?|eyeing|interest(?:ed)? in|considering|in talks|close to|nears?|"
                      r"set to|poised|likely|on the verge|edges? closer|live|as it happened|verdict|talking points|podcast|quiz|predictions?|ratings|preview|what we learned|explained|q&a|chequered flag|"
                      r"video|in pictures|gallery|highlights)\b|\s\|\s", re.I)        # ' | ' ends a Guardian column's title with its writer's name
+
+# 30 Dec 2026: 'Sources: Warriors land Anthony Davis, ship Draymond Green to Wizards' was thrown out for its first word, and the trade of the season was not in the paper.
+SOURCED = re.compile(r"^sources?:\s*", re.I)
+DONE = re.compile(r"\b(?:has|have) (?:acquired|traded|signed|re-signed|fired|sacked|hired|released|waived)\b", re.I)
+
+
+def headline(title, blurb):
+    """'Sources: X' is 'X' once the blurb says it has happened ('The Warriors have acquired Anthony Davis'); otherwise it stays, and NOT_YET drops it."""
+    return SOURCED.sub("", title) if SOURCED.match(title) and DONE.search(blurb) else title
+
 
 SYSTEM = """You pick the biggest news of the last few days in the NFL, the NBA, Formula 1 and cricket for a sports fan in Singapore who follows India's
 cricket closely and the other sports as a keen fan. Each item is only a headline and a short blurb. You see nothing else, so know nothing else.
@@ -84,7 +94,7 @@ def from_espn(body, source):
             continue
         link = ((a.get("links") or {}).get("web") or {}).get("href") or ""
         if a.get("headline") and link:
-            out.append({"source": source, "title": a["headline"].strip(), "text": (a.get("description") or "").strip(), "link": link, "published": published})
+            out.append({"source": source, "title": headline(a["headline"].strip(), a.get("description") or ""), "text": (a.get("description") or "").strip(), "link": link, "published": published})
     return out
 
 

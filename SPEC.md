@@ -376,6 +376,11 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 - **Reading-time cap: 13 minutes** (`gate.MAX_MINUTES`, the median of the 30 editions to 25 Dec). An edition over it is named in the run log with its three longest sections ("Long read: ..."; `long` in `run_log.json`), never in the message. The morning check proposes what to cut; code cuts nothing.
 - A sport that fails in On Today now leaves its error in the run log (25 Dec: "on today: chess" had no reason anywhere).
 
+## Trades, streaks and repeats (30 Dec 2026)
+- A headline that starts "Sources:" counts as news when its blurb says the thing is done ("have acquired", "has fired"), and is shown without the word. Anything still expected or possible stays out.
+- A team's winning or losing run counts league games only, as the league table does: the NBA Cup final is left out.
+- An added sentence is refused when yesterday's paper said nearly the same, or when it gives a named scorer a minute the goals list does not.
+
 ## A sentence under its own game (29 Dec 2026)
 - An editor sentence aimed at a Key Overnight Score goes under the game it is about: one naming both teams of an NBA game goes to that game; any other must name a side, or a listed player, of the game it is aimed at, else it is refused (`editor.own_game`). The Hornets' comeback against the Heat had been printed under Hawks 96–132 Spurs.
 - An injured player's team is known by its nickname too (`wire.players_of`), so "the Lakers ... without Luka Doncic" is not refused.

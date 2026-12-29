@@ -116,6 +116,11 @@ check("the brief never says 'your' before a team (D, 6 Dec)", "Never write 'your
 from datetime import datetime as _dt2, timezone as _tz2  # noqa: E402
 check("Running Stories: a run of five or more wins or defeats; four is not a story", morning.streak_line({"name": "Los Angeles Lakers", "results": "LWWWWWW"}) == "Los Angeles Lakers have won 6 in a row."
       and morning.streak_line({"name": "X", "results": "WLLLL"}) == "")
+_ev = lambda i, slug, w: {"id": str(i), "date": f"2026-12-{i:02d}T01:00Z", "competitions": [{"type": {"slug": slug}, "status": {"type": {"state": "post"}}, "competitors": [
+    {"team": {"id": "2", "displayName": "Boston Celtics"}, "homeAway": "home", "score": "110" if w else "90"}, {"team": {"id": "9", "displayName": "X"}, "homeAway": "away", "score": "100"}]}]}  # noqa: E731
+_evs = morning.parse_events({"events": [_ev(1, "standard", False)] + [_ev(i, "commissioners-cup" if i == 5 else "standard", True) for i in range(2, 9)]}, "2")
+_row = morning.team_line("Boston Celtics", _evs, "24-8", "", date(2026, 12, 9), _dt2(2026, 12, 9, tzinfo=_tz2.utc), _dt2(2026, 12, 7, tzinfo=_tz2.utc))
+check("30 Dec: the NBA Cup final does not count in the streak, as in the league table", morning.streak_line(_row) == "Boston Celtics have won 6 in a row." and _row["dots"] == "WWWWW", _row)
 _der = {"home": "Tottenham Hotspur", "away": "Arsenal", "records": {}, "when": _dt2(2026, 12, 6, 16, 30, tzinfo=_tz2.utc)}
 _tb = {"Premier League": [{"team": "Arsenal", "rank": 1, "points": 30}, {"team": "Tottenham Hotspur", "rank": 10, "points": 19}]}
 check("a derby: both sides' places and points and the kick-off in Singapore time", morning.derby_line(_der, _tb, date(2026, 12, 6)) ==
