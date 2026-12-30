@@ -1,14 +1,14 @@
 {
   "picks": [
     {
-      "date": "2026-12-30",
-      "fav": "San Antonio Spurs",
-      "game": "San Antonio Spurs at Memphis Grizzlies",
-      "id": "401910215",
+      "date": "2026-12-31",
+      "fav": "Philadelphia 76ers",
+      "game": "Philadelphia 76ers at Phoenix Suns",
+      "id": "401910223",
       "kind": "underdog",
       "path": "basketball/nba",
-      "pick": "Memphis Grizzlies",
-      "why": "Memphis (22-12) is a strong side playing at home, and its record is far better than any other underdog on the list, so it has the best chance."
+      "pick": "Phoenix Suns",
+      "why": "Phoenix is a .500 team playing at home, while Philadelphia is on the road, which gives the Suns the best underdog chance on this slate."
     }
   ],
   "rivalry": [
@@ -18,6 +18,6 @@
   "season": "2026-27",
   "underdog": [
     3,
-    13
+    14
   ]
 }
