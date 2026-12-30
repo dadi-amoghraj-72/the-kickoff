@@ -26,6 +26,7 @@ from kickoff.telegram import DEFAULT_BASE_URL, send_document, send_message  # no
 
 LOG = ROOT / "preview" / "watchdog.log"
 MARK = ROOT / "preview" / "watchdog-sent"
+SENT = ROOT / "data" / "sent"             # the marker every path checks (one message a day)
 dry = "--dry-run" in sys.argv
 day = date.fromisoformat(sys.argv[sys.argv.index("--date") + 1]) if "--date" in sys.argv else datetime.now(ZoneInfo("Asia/Singapore")).date()
 
@@ -86,11 +87,14 @@ class Deps:
                         "The page is not live yet (GitHub is slow or down), so here is the edition itself: open the attached file.")
 
     def already_sent(self, d):
-        return MARK.exists() and MARK.read_text().strip() == d.isoformat()
+        return (MARK.exists() and MARK.read_text().strip() == d.isoformat()) or (SENT / d.isoformat()).exists()
 
     def mark_sent(self, d):
         MARK.parent.mkdir(exist_ok=True)
         MARK.write_text(d.isoformat())
+        # 31 Dec 2026: the shared marker too (pushed with the edition), so a GitHub run that starts hours late never sends the same day again
+        SENT.mkdir(parents=True, exist_ok=True)
+        (SENT / d.isoformat()).write_text("sent by the Mac backup\n")
 
     def push(self):
         git("add", "data", "docs")

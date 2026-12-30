@@ -122,6 +122,8 @@ def run_watchdog(day, deps):
         deps.pull()
     except Exception:
         pass
+    if deps.already_sent(day):                 # the pull may bring GitHub's own sent marker
+        return "already"
     if not deps.have_local(day):
         if not deps.build(day):
             alert(f"The Kickoff: no edition for {day} could be built, here or on GitHub. Yesterday's page is still up.")

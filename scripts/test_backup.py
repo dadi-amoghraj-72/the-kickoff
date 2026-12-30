@@ -3,6 +3,8 @@ Run: .venv/bin/python scripts/test_backup.py"""
 import json
 import re
 import sys
+import tempfile
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -169,6 +171,16 @@ sp = (ROOT / "scripts/send_ping.py").read_text()
 check("in the daily mode only today's edition is ever sent (never yesterday's)", "not today" in sp and "wait is not None and not args" in sp)
 
 wd = (ROOT / "scripts/watchdog.py").read_text()
+_real = wd[wd.index("class Deps:"):wd.index("class DryDeps")]
+_dir = Path(tempfile.mkdtemp())
+_ns = {"MARK": _dir / "preview" / "watchdog-sent", "SENT": _dir / "data" / "sent"}
+exec(_real, _ns)
+_day, _deps = date(2026, 12, 31), _ns["Deps"]()
+check("nothing sent yet: the watchdog says so", not _deps.already_sent(_day))
+_deps.mark_sent(_day)
+check("the Mac backup leaves the shared sent marker, so a late GitHub run never sends the day again (31 Dec 2026)", (_dir / "data/sent/2026-12-31").exists() and _deps.already_sent(_day))
+_ns["MARK"].unlink()
+check("a day GitHub already sent is never sent by the Mac", _deps.already_sent(_day) and not _deps.already_sent(date(2027, 1, 1)))
 check("the watchdog does nothing while the daily schedule is off (it only acts after go-live unless --force is given)", "schedule_is_on" in wd and "still off" in wd and "--force" in wd)
 
 # ---- the file really goes out as a multipart upload ---------------------------------------------------

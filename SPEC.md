@@ -344,7 +344,7 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
   A real error is fixed in code, with a test. Then the paper is rebuilt silently, at most once (state restored first), and the check reads it again. Then the check sends the message (`scripts/trigger.py --send`), with one "Checked before sending: …" line if it corrected something.
 - **7:30:** if nothing has gone out, the Mac sends the page as built (`com.thekickoff.sendcheck`).
 - **GitHub's own daily timer** (it fires late) builds if nothing is built and sends if nothing was sent.
-- **One message a day:** whichever path sends first writes `data/sent/<date>`. Every path checks it, and forced rebuilds never send.
+- **One message a day:** whichever path sends first writes `data/sent/<date>`. Every path checks it, and forced rebuilds never send. The Mac backup (watchdog) writes and checks it too (31 Dec 2026).
 
 ## Fixes from the 13 and 14 Dec reviews (14 Dec 2026)
 - **Games in hand are said only as the facts say them** (13 Dec: Watch Tonight said Manchester City "have played a game fewer" when Arsenal had the game in hand). The checker refuses "a game fewer", "played more" and the like, and a "<team> have a game in hand" must name the team the facts name. Kept as a true catch.
