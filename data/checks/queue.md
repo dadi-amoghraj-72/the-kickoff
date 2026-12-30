@@ -8,6 +8,8 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 10. **Darts prose leads with the story** (13 Dec): "Jack Drayton won his match while Kaya Baysal lost" when Beau Greaves had beaten James Wade [8] 3–0; the prose picks a seed out or a first first. (The retelling half is done: 18 Dec, 49a0865, a feed line naming only players from an earlier edition's table is dropped; that covers the 17 Dec Clayton repeat too.)
 
 ## Waiting for D
+- (31 Dec) **A GitHub outage held the paper until 7:52, and a held build that finishes after 7:30 has nobody to send it** except this check or GitHub's own late timer. Let the 8:30 Mac backup also send a page that is live but unsent, and start building on the Mac at 7:30 when GitHub is still queued?
+- (31 Dec) **The women's World Blitz title was missing** (Zhu Jiner beat 11-year-old Bodhana Sivanandan in the final), and Magnus Carlsen's was only in the Chess lines. This is the fourth morning for the 29 Dec question on world titles in Major Events: a yes there would cover both, if the women's event is added to the chess feed.
 - (30 Dec) **The opening is refused for the word "thrashed"**, twice today, for a 5-0 win. It is on the hype list. Allow it for a win by four or more goals?
 - (30 Dec) **Martin Schindler's nine-darter at the World Championship (27 Dec) was never in the paper**, and neither was Michael van Gerwen's 4-2 defeat to Ryan Joyce as a sentence (it is only in the table). Have code add a nine-darter, and a top-eight seed going out?
 - (30 Dec) **The World Blitz is still missing**: Hans Niemann led the open after day 1 (FIDE). Same as the 25 Dec item below. It ends today.

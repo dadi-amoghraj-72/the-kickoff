@@ -70,6 +70,15 @@ def _num(x):
     return f"{x:g}"
 
 
+def knockout_final(round_name, games):
+    """'Carlsen beat Gurel 2.5–0.5 in the final' when the round is a final between two players and one of them won it; else None. (31 Dec 2026: the World Blitz
+    title read 'Carlsen beat Gurel, Carlsen beat Gurel' and 'wins on 5.5 points', a sum with the semi-final in it, which need not name the champion.)"""
+    if not re.fullmatch(r"\s*(?:grand )?finals?\s*", round_name or "", re.I) or len({frozenset((g["white"], g["black"])) for g in games}) != 1:
+        return None
+    (w, a), (l, b) = sorted(standings([games]).items(), key=lambda x: -x[1])
+    return f"{surname(w)} beat {surname(l)} {_num(a)}\u2013{_num(b)} in the final" if a > b else None
+
+
 def _utc(ms):
     return datetime.fromtimestamp(ms / 1000, tz=timezone.utc)
 
@@ -332,6 +341,10 @@ def run(source, now):
             continue
         link = rnd.get("url") or f"https://lichess.org/broadcast/{tour.get('slug', '')}"
         name = re.sub(r"\s*\|.*$", "", tour.get("name", "")).strip()
+        title_match = knockout_final(rnd.get("name"), games) if tier >= ELITE_TIER and games else None
+        if title_match:                    # the champion is whoever won the final: no points table
+            out.append((f"{name}: {title_match}", f"chess:{rnd['id']}", link))
+            continue
         if tier >= ELITE_TIER and games:
             wins = decisive(games)
             draws = sum(1 for g in games if g["result"] == "1/2-1/2")

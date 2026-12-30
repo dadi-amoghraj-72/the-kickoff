@@ -400,6 +400,13 @@ from kickoff import wire as wire_  # noqa: E402
 _pl = wire_.players_of({"boxscore": {"players": [{"team": {"displayName": "Los Angeles Lakers", "name": "Lakers", "location": "Los Angeles"}, "statistics": [{"athletes": [{"athlete": {"displayName": "Austin Reaves"}}]}]}]},
                         "injuries": [{"team": {"displayName": "Los Angeles Lakers"}, "injuries": [{"athlete": {"displayName": "Luka Doncic"}}]}]})
 check("29 Dec: an injured player's team is known by its nickname too", editor.team_problems("Austin Reaves played through illness for the Lakers, who were again without Luka Doncic.", _pl) == [], _pl)
+_gr = {"Quentin Grimes": ["Los Angeles Lakers", "Lakers", "Los Angeles"]}
+_gt = "Brentford's penalty came after a VAR check showed Coventry City's Grimes had pulled Kevin Schade down inside the box."
+check("31 Dec: Coventry's Matt Grimes is not taken for the Lakers' Quentin Grimes; his own full name is asked for",
+      editor.team_problems(_gt, _gr, "Matt Grimes tried to recover. Grimes pulled Kevin Schade down.") == []
+      and editor.surname_only(_gt, "Matt Grimes tried to recover. Grimes pulled Kevin Schade down.") == ['"Grimes" alone: write the full name, Matt Grimes'])
+check("31 Dec: the real Quentin Grimes by surname is still refused", editor.team_problems("Grimes scored 20 for the Lakers.", _gr, "Quentin Grimes scored 20. With Grimes hot") != []
+      and editor.team_problems("Grimes scored 20 for the Lakers.", _gr, "With Grimes hot, the Lakers won.") != [])
 check("29 Dec: and he is still refused with another team", editor.team_problems("The Grizzlies missed Luka Doncic.", _pl) != [])
 _cu = {"Stephen Curry": ["Golden State Warriors", "Warriors"], "Jalen Williams": ["Thunder"], "Jaylin Williams": ["Thunder"]}
 _cs_ = "Yaxel Lendeborg lifts Warriors; Curry to have MRI on injured knee"

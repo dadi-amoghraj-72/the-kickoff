@@ -77,6 +77,11 @@ pgn = "\n\n".join([game("Gukesh, D", "Firouzja, Alireza", "1-0", 2780, 2760), ga
 g = chess_live.parse_pgn(pgn)
 check("PGN: finished games are read with names, result and ratings; an unfinished game ('*') is left out", len(g) == 4 and g[0]["white"] == "Gukesh, D" and g[0]["elo"] == (2780, 2760))
 check("surnames: 'Gukesh, D' is Gukesh; a plain 'Wei Yi' keeps its longest word", chess_live.surname("Gukesh, D") == "Gukesh" and chess_live.surname("Praggnanandhaa R") == "Praggnanandhaa")
+_f = lambda w, r, b: {"white": w, "black": b, "result": r, "elo": (2800, 2700)}
+_fin = [_f("Carlsen, Magnus", "1-0", "Gurel, Ediz"), _f("Gurel, Ediz", "0-1", "Carlsen, Magnus"), _f("Carlsen, Magnus", "1/2-1/2", "Gurel, Ediz")]
+check("31 Dec: a two-player final names the winner and the match score once", chess_live.knockout_final("Finals", _fin) == "Carlsen beat Gurel 2.5\u20130.5 in the final", chess_live.knockout_final("Finals", _fin))
+check("a semi-final, a level final, or a final round of many players is not a title match", chess_live.knockout_final("Semifinals", _fin) is None
+      and chess_live.knockout_final("Final", _fin[2:]) is None and chess_live.knockout_final("Final", _fin + [_f("Yu, Yangyi", "1-0", "Niemann, Hans Moke")]) is None)
 check("the decisive games come with the highest combined rating first, named by surname", chess_live.decisive(g) == ["Gukesh beat Firouzja", "Wei beat Abdusattorov"], chess_live.decisive(g))
 table = chess_live.standings([chess_live.parse_pgn(game("A", "B", "1-0")), chess_live.parse_pgn(game("A", "C", "1/2-1/2")), chess_live.parse_pgn(game("B", "C", "0-1"))])
 check("standings: points summed over the rounds", table == {"A": 1.5, "B": 0, "C": 1.5})

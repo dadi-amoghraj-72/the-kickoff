@@ -444,10 +444,11 @@ def surname_only(text, src, clubs=()):
     return list(dict.fromkeys(out))
 
 
-def team_problems(text, players):
+def team_problems(text, players, src=""):
     """A player named in a sentence must be named with their own team, and by their full name (D, 2026-12-02: 'The Bucks held on without Victor Wembanyama',
     a Spurs player; 'Hubbard's 198 yards'). players: {full name: [team words]} from the night's box scores. A surname that follows another first name
-    ('Ray Allen' when the box score has Josh Allen) is someone else."""
+    ('Ray Allen' when the box score has Josh Allen) is someone else, and so is one the source itself gives another first name: Coventry's Matt Grimes is not the
+    Lakers' Quentin Grimes (31 Dec 2026: a true sentence refused)."""
     out = []
     by_last = {}
     team_words = {w for ws in players.values() for w in ws}     # 'led Washington' is the Wizards' city, not Darnell Washington (8 Dec: a true sentence refused)
@@ -462,6 +463,8 @@ def team_problems(text, players):
             if not match:
                 if first or len(people) > 1 or last in team_words:
                     continue                                     # another person of that surname, or one we cannot tell apart
+                if people[0][1] not in src and any(f_ not in NOT_FIRST_NAMES | SMALL | CLUB_WORDS for f_ in re.findall(rf"(?<![\w-])([A-Z][a-zà-ÿ'’-]+) {re.escape(last)}(?![\w-])", src)):
+                    continue                                     # the source means a namesake; surname_only asks for his full name
                 if people[0][1] in text[:m.start()]:
                     continue                                     # a second mention after the full name ('Carnell Tate ... and Tate had', 7 Dec)
                 out.append(f'"{last}" alone: write the full name, {people[0][1]}')
@@ -479,7 +482,7 @@ NO_SUPPORT = re.compile(r"not (?:supported|in the (?:news)?wire|mentioned)|no su
 
 def check_piece(text, src, ctx):
     """Problems in a sentence the editor wants to add: every name and number in its sources, players with their own team, full names. Pure (replay)."""
-    return check_add(text, src, ctx.get("titles") or "") + team_problems(text, ctx.get("players") or {}) + surname_only(text, src, set(ctx.get("clubs") or ()))
+    return check_add(text, src, ctx.get("titles") or "") + team_problems(text, ctx.get("players") or {}, src) + surname_only(text, src, set(ctx.get("clubs") or ()))
 
 
 def full_names(src, players):
