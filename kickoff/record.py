@@ -24,6 +24,8 @@ def redact(piece, facts):
         return word_bag(facts)
     if piece == "note" and isinstance(facts, dict) and isinstance(facts.get("report"), dict):
         return {**facts, "report": {**facts["report"], "text": word_bag(facts["report"].get("text"))}}
+    if piece == "wrap" and isinstance(facts, dict):
+        return {**facts, "reports": [word_bag(x) for x in facts.get("reports") or []]}
     return facts
 
 
@@ -50,9 +52,10 @@ def take():
 
 def checks():
     """{piece: function(reply, facts, ctx) -> problems}. Imported late: the modules below import this one."""
-    from kickoff import calledit, editor, morning, notes
+    from kickoff import bigpreview, calledit, editor, morning, notes, wrap
     return {"opening": morning.check_piece, "stat": morning.check_piece, "watch": morning.check_piece,
-            "note": notes.check_piece, "editor_add": editor.check_piece, "underdog": calledit.check_piece}
+            "note": notes.check_piece, "editor_add": editor.check_piece, "underdog": calledit.check_piece,
+            "bigpreview": bigpreview.check_piece, "wrap": wrap.check_piece}
 
 
 def replay(body):

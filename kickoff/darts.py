@@ -252,6 +252,23 @@ def block(text, now, seen=()):
     return html, [f"darts:{year_}:{m['no']}" for m in new], champ
 
 
+def final_facts(text, now, seen=()):
+    """The new final's facts for its wrap (kickoff/wrap.py), or None: the match itself and the champion's earlier rounds."""
+    from kickoff import wrap
+    year_ = season_of((now + timedelta(hours=8)).date())
+    games = [m for m in schedule(text, year_) if m["winner"] and m["score"] and m["start"] <= now]
+    final = next((m for m in games if m["round"] == "F" and f"darts:{year_}:{m['no']}" not in set(seen) and now - m["start"] <= RECENT), None)
+    if not final:
+        return None
+    champ = _sides(final)[0][0]
+    route = []
+    for m in sorted(games, key=lambda m: m["no"]):
+        (wn, _, ws), (ln, _, ls) = _sides(m)
+        if wn == champ and m is not final:
+            route.append(f"beat {ln} {ws}-{ls} in the {ROUNDS[m['round']].lower()}")
+    return wrap.darts_facts(final, seeds(text), route)
+
+
 def played_lately(source, now):
     """Did a session end in the last day? (Its matches should then be on the page; a rest day is not a miss.) False when the page cannot be read."""
     if not in_window((now + timedelta(hours=8)).date()):

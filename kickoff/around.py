@@ -12,7 +12,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 
-from kickoff import athletics, badminton, chess_live, context, darts, golf, importance, majors, notes, record, rugbytables, rwc, settings
+from kickoff import athletics, badminton, chess_live, context, darts, golf, importance, majors, notes, record, rugbytables, rwc, settings, wrap
 from kickoff import ufc as ufc_mod
 from kickoff import ufcrank
 from kickoff import render as r
@@ -484,6 +484,7 @@ def run(now, st, source, client=None):
         story_events = []
     darts_state = st.get("darts") or {}
     darts_stars = []
+    wraps = []                                          # finals won overnight, told in two or three sentences under their table (kickoff/wrap.py)
     darts_old = (set(), set())
     try:                                               # players whose results an earlier edition's darts table showed: a feed line about only them is not news (18 Dec 2026)
         if darts.in_window((now + timedelta(hours=8)).date()):
@@ -496,6 +497,12 @@ def run(now, st, source, client=None):
             stats["silent"] = stats.get("silent", []) + [darts.NAME]
         if d_html:
             blocks["darts"].append(d_html)
+            if d_champ:
+                try:
+                    f_ = darts.final_facts(source.wikitext(d_title) or "", now, darts_state.get("seen", []))
+                    wraps += [("darts", f"wrap:{d_title}", f_)] if f_ else []
+                except Exception:
+                    stats["failed"] += 1                   # no wrap; the table and the champion still stand
             darts_state = {"seen": (darts_state.get("seen", []) + d_uids)[-200:]}
             m_avg = re.search(r"Best Average: (.+?) (\d+\.\d+) against (.+?)\.", d_html)
             if m_avg and float(m_avg.group(2)) >= DARTS_STAR_AVG:    # a 100+ average is a Star Of The Night (D, 2026-11-30: every sport can have a Star)
@@ -531,10 +538,12 @@ def run(now, st, source, client=None):
             stats["failed"] += 1
     chess_stars = []
     try:                                               # a running world championship match: its table, once per new game (kickoff/chess_live.py)
-        for html_, uid_, _ in chess_live.match_blocks(source, now, stars=chess_stars):
+        ended = []
+        for html_, uid_, _ in chess_live.match_blocks(source, now, stars=chess_stars, ended=ended):
             if uid_ not in seen:
                 blocks["chess"].append(html_)
                 seen.append(uid_)
+        wraps += [("chess", u_, f_) for u_, f_ in ended]
     except Exception:
         stats["failed"] += 1
     record_perfs = list(chess_stars) + darts_stars                   # a decisive World Championship game is a Star Of The Night (kickoff/chess_live.py)
@@ -567,6 +576,17 @@ def run(now, st, source, client=None):
         items = source.news()
     except Exception:
         stats["failed"] += 1
+    wrap_usage = {"input": 0, "output": 0}
+    for sp, uid, f_ in wraps:
+        if uid in seen:
+            continue
+        try:
+            text, u_ = wrap.write(client, f_, items)
+            wrap_usage = {k: wrap_usage[k] + u_[k] for k in wrap_usage}
+            blocks[sp].append(f"<p>{r.esc(text)}</p>")
+            seen.append(uid)
+        except Exception:
+            stats["failed"] += 1
     cands = candidates(items, now, seen)
     stats["candidates"] = len(cands)
     feed_count = {}
@@ -617,7 +637,7 @@ def run(now, st, source, client=None):
     story_why = []
     picks, usage2 = stories(client, items, now, set(seen) | set(story_log), story_why, re.sub(r"<[^>]+>", " ", html), [t["text"] for t in told])
     stats["story"] = {"pool": len(story_pool(items, now, set(seen) | set(story_log))), "picked": len(picks), **({"why": story_why[:3]} if not picks else {})}
-    stats["claude_usage"] = {k: stats["claude_usage"][k] + usage2[k] for k in usage2}
+    stats["claude_usage"] = {k: stats["claude_usage"][k] + usage2[k] + wrap_usage[k] for k in usage2}
     for p in picks:
         story_log[p["link"]] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
         told.append({"text": p["text"], "at": now.strftime("%Y-%m-%dT%H:%M:%SZ")})     # so tomorrow's story and Around lines know it was told

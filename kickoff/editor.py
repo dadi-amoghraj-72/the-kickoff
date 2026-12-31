@@ -230,6 +230,9 @@ def _add(sections, where, item, why=None):
         sections[b] = {**sections[b], "html": h}
         return True
     i = where.get(w)
+    if i is not None and sections[i].get("id") == "the-morning":
+        w = key_game(sections, where, text) or w      # 1 Jan 2027: Wembanyama's franchise record was aimed at Stat Of The Night and lost
+        i = where.get(w)
     if i is not None and sections[i].get("id") == "big-stuff":
         own = own_game(sections, where, w, text)       # queue item 3 (16 Dec): a sentence aimed at a Key Overnight Score goes under that game in its own section
         if own is True:
@@ -304,6 +307,17 @@ def named_rows(text, rows):
         if len(nicks) == 2 and all(re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-])", said) for n in nicks):
             out.append(i)
     return out
+
+
+def key_game(sections, where, text):
+    """The one Key Overnight Score the sentence is about (it names a side), or None when none or several are: then the sentence is refused as before."""
+    hits = []
+    for eid, n in where.items():
+        if sections[n].get("id") == "big-stuff":
+            line = _html.unescape(element_text(sections, where, eid) or "").strip()
+            if re.fullmatch(r".+ \d+\s*[\u2013-]\s*\d+ .+", line) and about(text, line):
+                hits.append(eid)
+    return hits[0] if len(hits) == 1 else None
 
 
 def own_game(sections, where, w, text):

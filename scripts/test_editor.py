@@ -447,6 +447,16 @@ _os, _rs = editor.apply({}, {"stars": ["s1", "s3"]}, _ts, _ws, [], _cn)
 check("1 Jan: on a night with one sport's candidates only, two Stars are enough", len(_rs.get("stars") or []) == 2 and not _rs["rejected"], _rs)
 _cm = _cn + [{"id": "s9", "sport": "cricket", "text": "Bowler", "score": 80, "milestone": False}]
 check("with a second sport on offer, three are still asked for", editor.apply({}, {"stars": ["s1", "s3"]}, [dict(x) for x in _ts], _ws, [], _cm)[1]["rejected"] != [])
+# 1 Jan 2027: a true sentence on the Spurs aimed at Stat Of The Night goes under the Spurs' own game; one that fits two games, or none, is still refused
+_nba = ('<table><tr class="one"><td class="aw w"><span class="cy">San Antonio</span> <span class="nk">Spurs</span></td><td>115\u201393</td><td class="hm"><span class="cy">Charlotte</span> <span class="nk">Hornets</span></td></tr>'
+        '<tr class="note end"><td colspan="3"><div class="pl"><span class="t">Victor Wembanyama (SAS): 31 pts</span></div></td></tr></table>')
+_ks = [{"id": "the-morning", "title": "The Morning Brief", "html": '<p class="sotn">31 points Victor Wembanyama</p>'},
+       {"id": "big-stuff", "title": "The Big Stuff", "html": "<ul><li>San Antonio Spurs 115\u201393 Charlotte Hornets</li><li>Boston Celtics 115\u2013100 Chicago Bulls</li></ul>"}, {"id": "nba", "title": "NBA", "html": _nba}]
+_kt, _kw = editor.tag(_ks)
+_ka = [dict(x) for x in _kt]
+check("1 Jan: a sentence aimed at the Stat goes under its own game", editor._add(_ka, _kw, {"where": "e1", "text": "The Spurs' Victor Wembanyama had his 19th straight game with at least 25 points."}) and "19th straight" in _ka[2]["html"] and "19th" not in _ka[0]["html"])
+check("aimed at the Stat but about no game, or two, it is refused", not editor._add([dict(x) for x in _kt], _kw, {"where": "e1", "text": "Luka Doncic rested."})
+      and not editor._add([dict(x) for x in _kt], _kw, {"where": "e1", "text": "The Spurs and the Celtics both won."}))
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

@@ -240,7 +240,28 @@ def match_table(title, sub, games, now):
             f'<tbody><tr class="grp"><td colspan="7" data-full="{esc(said.get(left, left))}|{esc(said.get(right, right))}">{score_row}</td></tr>{rows}<tr><td class="note" colspan="7">{note}</td></tr></tbody></table></div></div>')
 
 
-def match_blocks(source, now, stars=None):
+def match_facts(title, games):
+    """A decided match's facts for its wrap: every classical game in order, the turns worked out by code."""
+    from kickoff import wrap
+    done = [g for g in games if g["result"] in POINTS and not g["tb"]]
+    pts = {}
+    for g in done:
+        for n, p in zip((g["white"], g["black"]), POINTS[g["result"]]):
+            pts[full(n)] = pts.get(full(n), 0) + p
+    if len(pts) != 2:
+        return None
+    (win, a), (lose, b) = sorted(pts.items(), key=lambda x: -x[1])
+    rows = []
+    for g in done:
+        x, y = POINTS[g["result"]]
+        rows.append((g["label"], x, y) if full(g["white"]) == win else (g["label"], y, x))
+    last = rows[-1]
+    how = f"{win} {'drew' if last[1] == last[2] else 'won'} game {last[0]} to take the title"
+    return {"length": wrap.LENGTH, "event": title, "winner": win, "loser": lose, "result": f"{win} beat {lose} {a:g}-{b:g}",
+            "turns": wrap.turns(win, lose, rows, "game") + [how]}
+
+
+def match_blocks(source, now, stars=None, ended=None):
     """[(html, unique id, link)]: the table of each two-player match (tier 5), in EVERY edition from the day before the first game until the morning after the last game
     played (D, 2026-11-24). Lichess's list shows a tournament's current round, so the games come from the tournament's own round list; each round's PGN gives the pairing
     (colours) even before it is played. Never raises."""
@@ -306,6 +327,9 @@ def match_blocks(source, now, stars=None):
             html_ = match_table(title, sub, games, now)
             if stars is not None:
                 stars += [x for x in (_star(g, games, title, now) for g in games) if x]
+            if html_ and decided and ended is not None:           # how the match was won, told once (kickoff/wrap.py)
+                f = match_facts(title, games)
+                ended += [(f"wrap:chess:{tour['id']}", f)] if f else []
             if html_:
                 out.append((html_, f"chess:{tour['id']}:table:{(now + timedelta(hours=8)).date().isoformat()}", link))
         except Exception:

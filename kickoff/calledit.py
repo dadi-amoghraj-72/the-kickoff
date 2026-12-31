@@ -117,6 +117,7 @@ def choose(client, cands):
     """[{"id", "path", "kind", "game", "pick", "why"}]: the Underdog Pick and, on a derby day, the Rivalry Pick. [] without a client."""
     if client is None or not cands:
         return []
+    from kickoff.morning import tidy                        # here, not at the top: morning imports this module
     out = []
     dogs = [(c, underdog_of(c)) for c in cands if underdog_of(c)][:15]
     if dogs:
@@ -126,7 +127,7 @@ def choose(client, cands):
             n = (obj or {}).get("n", 0)
             if 1 <= n <= len(dogs):
                 c, (dog, fav) = dogs[n - 1]
-                why = (obj.get("why") or "").strip()
+                why = tidy(obj.get("why") or "")            # 1 Jan 2027: "... faces it away.}" was printed
                 bad = check_piece(why, {"text": listing}) if why else ["no reason given"]
                 if why:
                     record.add("underdog", why, {"text": listing}, {}, bad)

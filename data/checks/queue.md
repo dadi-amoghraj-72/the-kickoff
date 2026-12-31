@@ -2,12 +2,14 @@
 
 Agreed changes, built on change days only: **Wednesday and Friday** (first seen in the Thursday and Saturday editions). The 7:15 morning check builds the top items on those mornings. Each item: replay passes, every RECOVERED line read, tests, SPEC, merge. When an item is done, move it to "Done" with its commit.
 
-## Next (Friday 1 Jan)
-4. **Arsenal big-game preview** (D said yes, 11 Dec). Before Arsenal's league games against a top-six side or a rival, and all their Champions League knockout games: a short block in the Arsenal section on the morning of the game (or the morning before, if the game is before 7am SGT). It gives both sides' place and points, their last five results, the kick-off in SGT, and one Claude sentence on what is at stake (checked like every note). Plain without Claude. First real test: Manchester United at Arsenal, Mon 21 Dec 12:30am SGT, so the preview runs in the 20 Dec edition.
-7. **A short wrap for a big event that ends** (D, 12 Dec: Sindarov's title was a scoreline in four places and no prose; repeating a final the next day is fine). The morning after a world championship, Slam, Cup or major final: two or three checked sentences in that event's block on how it was won. Example: "Sindarov won games 5 and 6 back to back, lost game 11, won game 12 on his 21st birthday, and drew game 13 to take the title." These must come from our own match table and the reports, checked like every note.
+## Next (Wednesday 6 Jan)
 10. **Darts prose leads with the story** (13 Dec): "Jack Drayton won his match while Kaya Baysal lost" when Beau Greaves had beaten James Wade [8] 3–0; the prose picks a seed out or a first first. (The retelling half is done: 18 Dec, 49a0865, a feed line naming only players from an earlier edition's table is dropped; that covers the 17 Dec Clayton repeat too.)
 
 ## Waiting for D
+- (1 Jan) **The rebuild again fixed some errors and brought one in** (as on 27, 28 and 30 Dec): a stray "}" after the Our Picks reason, which also put a ⚠ line in your message. It also lost the Falcons releasing James Pearce, and Zhu Jiner's title from Major Events. This is the 27 Dec question again: may the check correct one line on the page before sending, without a rebuild?
+- (1 Jan) **The United Cup (tennis) starts today** in Perth and Sydney, to 10 or 11 Jan, and the paper doesn't mention it. Add it, or keep tennis to the events covered now?
+- (1 Jan) **The Weekend Ahead lists only your teams**, so the darts semi-finals and final are not in it (see 28 Dec). Add a line for a world championship's last two rounds?
+- (1 Jan) **Our Picks marked "Suns to beat 76ers" right, but the NBA's Underdogs count does not have the Suns as underdogs.** Probably the odds turned once LeBron James and Joel Embiid were out (not confirmed). Use the odds from when the pick was made in both places?
 - (31 Dec) **A GitHub outage held the paper until 7:52, and a held build that finishes after 7:30 has nobody to send it** except this check or GitHub's own late timer. Let the 8:30 Mac backup also send a page that is live but unsent, and start building on the Mac at 7:30 when GitHub is still queued?
 - (31 Dec) **The women's World Blitz title was missing** (Zhu Jiner beat 11-year-old Bodhana Sivanandan in the final), and Magnus Carlsen's was only in the Chess lines. This is the fourth morning for the 29 Dec question on world titles in Major Events: a yes there would cover both, if the women's event is added to the chess feed.
 - (30 Dec) **The opening is refused for the word "thrashed"**, twice today, for a 5-0 win. It is on the hype list. Allow it for a win by four or more goals?
@@ -52,6 +54,8 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 - (12 Dec) **On Today labels the NBA Cup final** as a final, so Watch Tonight needn't explain it.
 
 ## Done
+- 1 Jan: item 4, the Arsenal big-game preview (kickoff/bigpreview.py). First real one: Arsenal v Brentford, in the Tuesday 5 Jan edition.
+- 1 Jan: item 7, the wrap of a big final (kickoff/wrap.py), for the PDC World Championship and a chess World Championship match. First real one: the darts final. Other finals (cups, badminton, golf) are not covered; a tennis Slam already has its closing note.
 - 30 Dec, b819af3: item 9, no repeated fact in a note (same event with the same minute, person or phrase). The same fact with none of those in common can still pass.
 - 30 Dec, b819af3: item 11, games still live at 6:15 (no score or leader in the opening, not in Don't Miss).
 - 25 Dec, fb8b503: item 6, finals day (the final leads the opening, is Watch Tonight, and is listed once). Claude's side of it is untried until the spending limit lifts.

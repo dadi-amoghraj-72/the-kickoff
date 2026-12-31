@@ -8,7 +8,7 @@ import re
 import sys
 from datetime import datetime, timezone
 
-from kickoff import champions, events, facup, focus, fplcorner, headlines, injuries, international, leaders, matchboard, news, notes, overview, performers, roundup, scoreboard, settings, tables
+from kickoff import bigpreview, champions, events, facup, focus, fplcorner, headlines, injuries, international, leaders, matchboard, news, notes, overview, performers, roundup, scoreboard, settings, tables
 from kickoff import render as r
 from kickoff.http import safe
 from kickoff.sources import espn, feeds, fpl
@@ -339,6 +339,10 @@ def run(day, client=None, st=None, now=None, demo=False, seasonal=None):
         if club is focus.ARSENAL_WOMEN and body:
             body = f"<h3>Arsenal Women</h3>{body}"
         arsenal += body
+    big = guard("Arsenal big game", bigpreview.build, day, now, all_rows.get("eng.1"), client)       # queue item 4: today's big game, first in the section
+    if big and big[0]:
+        ledger.add("Arsenal big game", settings.CLAUDE_MODEL, big[1])
+        arsenal = big[0] + arsenal
     ars_inj = injuries.html([i for i in inj_items if i["team"] == "ARS"])
     ars_news = news.html(shown_news, "arsenal", "Team News")
     if arsenal or ars_inj or ars_news:

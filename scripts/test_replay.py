@@ -100,6 +100,10 @@ check("an edition over the cap is named with its longest sections; one at the ca
 check("the cap never reaches D's message", gate.check(_long) == [], gate.check(_long))
 from kickoff import notes as _notes
 check("1 Jan: an empty citation mark is taken out of any reply", _notes.CITATION.sub("", '{"line": "a win at the Charlotte Hornets.\u3010\u3011"}') == '{"line": "a win at the Charlotte Hornets."}')
+check("1 Jan: a quoted name in a headline is in the facts, and so is the Big Bash League; an invented one is not",
+      _notes.check_note("Billy Loughnane has been likened to Ronnie O'Sullivan.", {"t": "'Ronnie O'Sullivan of racing' Billy Loughnane caps record year"}) == []
+      and _notes.check_note("Ben Stokes made 59 in the Big Bash League.", {"t": "BBL: Ben Stokes 59"}) == [] and _notes.check_note("He was likened to Steve Davis.", {"t": "'Ronnie O'Sullivan of racing'"}))
+check("1 Jan: a score that ends a sentence is checked too", _notes.SCORE.findall("They won 9-0. Then 3-1") == [("9", "0"), ("3", "1")] and _notes.SCORE.findall("at 7.5-5.5") == [])
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

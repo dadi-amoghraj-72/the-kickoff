@@ -91,7 +91,7 @@ HISTORY = re.compile(r"\b(former(?:ly)?|ex-\w+|previous(?:ly)?|last (?:season|ye
 
 STARTERS_TITLE = {"The", "This", "That", "After", "Before", "With", "From", "When", "While", "Their", "There", "Here"}
 ALLOWED_WORDS = NICKNAMES | {"premier", "league", "champions", "europa", "conference", "cup", "monday", "tuesday", "wednesday",
-                 "thursday", "friday", "saturday", "sunday", "british", "english", "spanish", "german", "french",
+                 "thursday", "friday", "saturday", "sunday", "big", "bash", "british", "english", "spanish", "german", "french",
                  "italian", "turkish", "uefa", "fa", "var", "east", "west", "north", "south"}   # "lead the East" (11 Dec)
 
 
@@ -217,6 +217,7 @@ def _vocab(value, words=None):
         text = str(value)
         for token in re.findall(r"[\w'’-]+", text):
             words.add(token.lower())
+            words.add(token.strip("'\u2019").lower())                    # "'Ronnie O'Sullivan of racing'": the quote mark is not part of the name (1 Jan 2027: the story was refused for it)
             words.add(re.sub(r"['’]s$", "", token.lower()))      # "Daigneault's" in the facts backs "Daigneault" (D, 2026-12-01: the Story Of The Day was lost to this)
             words.update(part.lower() for part in re.split(r"[-_]", token))
         words.update(re.findall(r"\d+", text))  # "2-0" gives 2 and 0, "90'+11'" gives 90 and 11
@@ -261,7 +262,7 @@ def check_piece(note, f, ctx=None):
     return problems
 
 
-SCORE = re.compile(r"(?<![\d.:/-])(\d{1,2})\s?[-\u2013]\s?(\d{1,2})(?![\d.:/-])")
+SCORE = re.compile(r"(?<![\d.:/-])(\d{1,2})\s?[-\u2013]\s?(\d{1,2})(?![\d:/-]|\.\d)")      # a score may end a sentence (1 Jan 2027: 'won 9-0.' was never checked)
 
 
 def scores_along_the_way(f):
