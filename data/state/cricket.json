@@ -1,5 +1,708 @@
 {
   "cards": {
+    "espn-1528713": {
+      "innings": [
+        {
+          "batting": [
+            {
+              "b": 68,
+              "fours": 5,
+              "mark": "",
+              "name": "Travis Head",
+              "out": "c Latham b Jamieson",
+              "r": 48,
+              "sixes": 0,
+              "sr": 70.58
+            },
+            {
+              "b": 17,
+              "fours": 0,
+              "mark": "",
+              "name": "Jake Weatherald",
+              "out": "c Rae b Jamieson",
+              "r": 4,
+              "sixes": 0,
+              "sr": 23.52
+            },
+            {
+              "b": 12,
+              "fours": 0,
+              "mark": "",
+              "name": "Jack Clayton",
+              "out": "c Latham b Henry",
+              "r": 1,
+              "sixes": 0,
+              "sr": 8.33
+            },
+            {
+              "b": 83,
+              "fours": 2,
+              "mark": "",
+              "name": "Steven Smith",
+              "out": "c Phillips b Henry",
+              "r": 27,
+              "sixes": 0,
+              "sr": 32.53
+            },
+            {
+              "b": 28,
+              "fours": 2,
+              "mark": "",
+              "name": "Cameron Green",
+              "out": "c †Blundell b Jamieson",
+              "r": 18,
+              "sixes": 0,
+              "sr": 64.28
+            },
+            {
+              "b": 52,
+              "fours": 2,
+              "mark": "",
+              "name": "Josh Inglis",
+              "out": "c Nicholls b Ravindra",
+              "r": 23,
+              "sixes": 0,
+              "sr": 44.23
+            },
+            {
+              "b": 15,
+              "fours": 1,
+              "mark": "",
+              "name": "Alex Carey",
+              "out": "c †Blundell b Rae",
+              "r": 14,
+              "sixes": 0,
+              "sr": 93.33
+            },
+            {
+              "b": 125,
+              "fours": 5,
+              "mark": "(c)",
+              "name": "Pat Cummins",
+              "out": " b Ravindra",
+              "r": 58,
+              "sixes": 0,
+              "sr": 46.4
+            },
+            {
+              "b": 37,
+              "fours": 2,
+              "mark": "",
+              "name": "Todd Murphy",
+              "out": " b Ravindra",
+              "r": 11,
+              "sixes": 0,
+              "sr": 29.72
+            },
+            {
+              "b": 13,
+              "fours": 0,
+              "mark": "",
+              "name": "Scott Boland",
+              "out": " b Ravindra",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            },
+            {
+              "b": 7,
+              "fours": 0,
+              "mark": "",
+              "name": "Josh Hazlewood",
+              "out": "not out",
+              "r": 3,
+              "sixes": 0,
+              "sr": 42.85
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 3.52,
+              "m": 1,
+              "name": "Matt Henry",
+              "nb": 1,
+              "o": 17.0,
+              "r": 60,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 3.47,
+              "m": 3,
+              "name": "Kyle Jamieson",
+              "nb": 0,
+              "o": 19.0,
+              "r": 66,
+              "w": 3,
+              "wd": 0
+            },
+            {
+              "eco": 2.92,
+              "m": 2,
+              "name": "Nathan Smith",
+              "nb": 2,
+              "o": 13.0,
+              "r": 38,
+              "w": 0,
+              "wd": 1
+            },
+            {
+              "eco": 2.4,
+              "m": 6,
+              "name": "Michael Rae",
+              "nb": 0,
+              "o": 15.0,
+              "r": 36,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 1.44,
+              "m": 3,
+              "name": "Rachin Ravindra",
+              "nb": 0,
+              "o": 9.4,
+              "r": 14,
+              "w": 4,
+              "wd": 0
+            },
+            {
+              "eco": 0.5,
+              "m": 1,
+              "name": "Glenn Phillips",
+              "nb": 0,
+              "o": 2.0,
+              "r": 1,
+              "w": 0,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "New Zealand",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 17,
+            "nb": 3,
+            "total": 21,
+            "w": 1
+          },
+          "fow": "",
+          "label": "1st innings",
+          "overs": 75.4,
+          "runs": 228,
+          "team": "Australia",
+          "wickets": 10
+        },
+        {
+          "batting": [
+            {
+              "b": 77,
+              "fours": 3,
+              "mark": "(c)",
+              "name": "Tom Latham",
+              "out": "c †Carey b Hazlewood",
+              "r": 29,
+              "sixes": 0,
+              "sr": 37.66
+            },
+            {
+              "b": 108,
+              "fours": 4,
+              "mark": "",
+              "name": "Devon Conway",
+              "out": "c †Carey b Boland",
+              "r": 47,
+              "sixes": 0,
+              "sr": 43.51
+            },
+            {
+              "b": 22,
+              "fours": 0,
+              "mark": "",
+              "name": "Henry Nicholls",
+              "out": "c †Carey b Murphy",
+              "r": 5,
+              "sixes": 0,
+              "sr": 22.72
+            },
+            {
+              "b": 92,
+              "fours": 3,
+              "mark": "",
+              "name": "Rachin Ravindra",
+              "out": "c †Carey b Murphy",
+              "r": 34,
+              "sixes": 0,
+              "sr": 36.95
+            },
+            {
+              "b": 17,
+              "fours": 1,
+              "mark": "",
+              "name": "Michael Rae",
+              "out": "run out (Inglis/†Carey)",
+              "r": 5,
+              "sixes": 0,
+              "sr": 29.41
+            },
+            {
+              "b": 198,
+              "fours": 4,
+              "mark": "",
+              "name": "Daryl Mitchell",
+              "out": "c Clayton b Hazlewood",
+              "r": 64,
+              "sixes": 1,
+              "sr": 32.32
+            },
+            {
+              "b": 200,
+              "fours": 9,
+              "mark": "",
+              "name": "Tom Blundell",
+              "out": "c †Carey b Green",
+              "r": 112,
+              "sixes": 1,
+              "sr": 56.0
+            },
+            {
+              "b": 22,
+              "fours": 1,
+              "mark": "",
+              "name": "Glenn Phillips",
+              "out": "c Green b Cummins",
+              "r": 10,
+              "sixes": 0,
+              "sr": 45.45
+            },
+            {
+              "b": 107,
+              "fours": 2,
+              "mark": "",
+              "name": "Nathan Smith",
+              "out": "c Smith b Green",
+              "r": 36,
+              "sixes": 0,
+              "sr": 33.64
+            },
+            {
+              "b": 23,
+              "fours": 1,
+              "mark": "",
+              "name": "Kyle Jamieson",
+              "out": "c †Carey b Cummins",
+              "r": 16,
+              "sixes": 1,
+              "sr": 69.56
+            },
+            {
+              "b": 8,
+              "fours": 0,
+              "mark": "",
+              "name": "Matt Henry",
+              "out": "not out",
+              "r": 2,
+              "sixes": 0,
+              "sr": 25.0
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 2.56,
+              "m": 4,
+              "name": "Josh Hazlewood",
+              "nb": 2,
+              "o": 25.0,
+              "r": 64,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 2.85,
+              "m": 7,
+              "name": "Scott Boland",
+              "nb": 0,
+              "o": 28.0,
+              "r": 80,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 2.67,
+              "m": 6,
+              "name": "Pat Cummins",
+              "nb": 0,
+              "o": 33.2,
+              "r": 89,
+              "w": 2,
+              "wd": 2
+            },
+            {
+              "eco": 2.35,
+              "m": 8,
+              "name": "Todd Murphy",
+              "nb": 0,
+              "o": 31.0,
+              "r": 73,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 1.86,
+              "m": 6,
+              "name": "Cameron Green",
+              "nb": 0,
+              "o": 22.0,
+              "r": 41,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 2.4,
+              "m": 1,
+              "name": "Travis Head",
+              "nb": 0,
+              "o": 5.0,
+              "r": 12,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 5.0,
+              "m": 0,
+              "name": "Steven Smith",
+              "nb": 0,
+              "o": 1.0,
+              "r": 5,
+              "w": 0,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "Australia",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 10,
+            "nb": 2,
+            "total": 14,
+            "w": 2
+          },
+          "fow": "",
+          "label": "1st innings",
+          "overs": 145.2,
+          "runs": 374,
+          "team": "New Zealand",
+          "wickets": 10
+        },
+        {
+          "batting": [
+            {
+              "b": 64,
+              "fours": 3,
+              "mark": "",
+              "name": "Travis Head",
+              "out": " b Jamieson",
+              "r": 44,
+              "sixes": 0,
+              "sr": 68.75
+            },
+            {
+              "b": 23,
+              "fours": 4,
+              "mark": "",
+              "name": "Jake Weatherald",
+              "out": " b Jamieson",
+              "r": 25,
+              "sixes": 0,
+              "sr": 108.69
+            },
+            {
+              "b": 71,
+              "fours": 7,
+              "mark": "",
+              "name": "Jack Clayton",
+              "out": " b Smith",
+              "r": 34,
+              "sixes": 0,
+              "sr": 47.88
+            },
+            {
+              "b": 199,
+              "fours": 8,
+              "mark": "",
+              "name": "Steven Smith",
+              "out": "c Mitchell b Smith",
+              "r": 84,
+              "sixes": 0,
+              "sr": 42.21
+            },
+            {
+              "b": 64,
+              "fours": 1,
+              "mark": "",
+              "name": "Cameron Green",
+              "out": "c Phillips b Smith",
+              "r": 26,
+              "sixes": 0,
+              "sr": 40.62
+            },
+            {
+              "b": 104,
+              "fours": 4,
+              "mark": "",
+              "name": "Josh Inglis",
+              "out": "lbw b Henry",
+              "r": 34,
+              "sixes": 0,
+              "sr": 32.69
+            },
+            {
+              "b": 73,
+              "fours": 2,
+              "mark": "",
+              "name": "Alex Carey",
+              "out": "lbw b Ravindra",
+              "r": 28,
+              "sixes": 0,
+              "sr": 38.35
+            },
+            {
+              "b": 63,
+              "fours": 2,
+              "mark": "(c)",
+              "name": "Pat Cummins",
+              "out": "c †Blundell b Smith",
+              "r": 21,
+              "sixes": 0,
+              "sr": 33.33
+            },
+            {
+              "b": 40,
+              "fours": 2,
+              "mark": "",
+              "name": "Todd Murphy",
+              "out": "c †Blundell b Smith",
+              "r": 27,
+              "sixes": 0,
+              "sr": 67.5
+            },
+            {
+              "b": 30,
+              "fours": 0,
+              "mark": "",
+              "name": "Scott Boland",
+              "out": "not out",
+              "r": 5,
+              "sixes": 0,
+              "sr": 16.66
+            },
+            {
+              "b": 6,
+              "fours": 0,
+              "mark": "",
+              "name": "Josh Hazlewood",
+              "out": "c †Blundell b Smith",
+              "r": 0,
+              "sixes": 0,
+              "sr": 0.0
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 2.09,
+              "m": 2,
+              "name": "Matt Henry",
+              "nb": 0,
+              "o": 21.0,
+              "r": 44,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 3.9,
+              "m": 5,
+              "name": "Kyle Jamieson",
+              "nb": 0,
+              "o": 22.0,
+              "r": 86,
+              "w": 2,
+              "wd": 0
+            },
+            {
+              "eco": 2.81,
+              "m": 6,
+              "name": "Nathan Smith",
+              "nb": 3,
+              "o": 27.2,
+              "r": 77,
+              "w": 6,
+              "wd": 0
+            },
+            {
+              "eco": 2.45,
+              "m": 6,
+              "name": "Michael Rae",
+              "nb": 0,
+              "o": 22.0,
+              "r": 54,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 2.26,
+              "m": 2,
+              "name": "Rachin Ravindra",
+              "nb": 0,
+              "o": 19.0,
+              "r": 43,
+              "w": 1,
+              "wd": 0
+            },
+            {
+              "eco": 2.45,
+              "m": 2,
+              "name": "Glenn Phillips",
+              "nb": 0,
+              "o": 11.0,
+              "r": 27,
+              "w": 0,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "New Zealand",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 15,
+            "nb": 3,
+            "total": 18,
+            "w": 0
+          },
+          "fow": "",
+          "label": "2nd innings",
+          "overs": 122.2,
+          "runs": 346,
+          "team": "Australia",
+          "wickets": 10
+        },
+        {
+          "batting": [
+            {
+              "b": 13,
+              "fours": 0,
+              "mark": "",
+              "name": "Rachin Ravindra",
+              "out": "not out",
+              "r": 7,
+              "sixes": 0,
+              "sr": 53.84
+            },
+            {
+              "b": 21,
+              "fours": 4,
+              "mark": "",
+              "name": "Devon Conway",
+              "out": "run out (Inglis)",
+              "r": 19,
+              "sixes": 0,
+              "sr": 90.47
+            },
+            {
+              "b": 4,
+              "fours": 0,
+              "mark": "",
+              "name": "Henry Nicholls",
+              "out": "not out",
+              "r": 1,
+              "sixes": 0,
+              "sr": 25.0
+            }
+          ],
+          "bowling": [
+            {
+              "eco": 6.66,
+              "m": 0,
+              "name": "Josh Hazlewood",
+              "nb": 0,
+              "o": 3.0,
+              "r": 20,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 2.33,
+              "m": 1,
+              "name": "Scott Boland",
+              "nb": 0,
+              "o": 3.0,
+              "r": 7,
+              "w": 0,
+              "wd": 0
+            },
+            {
+              "eco": 0.0,
+              "m": 0,
+              "name": "Pat Cummins",
+              "nb": 0,
+              "o": 0.2,
+              "r": 0,
+              "w": 0,
+              "wd": 0
+            }
+          ],
+          "bowling_team": "Australia",
+          "declared": false,
+          "dnb": [],
+          "extras": {
+            "b_lb": 0,
+            "nb": 0,
+            "total": 0,
+            "w": 0
+          },
+          "fow": "",
+          "label": "2nd innings",
+          "overs": 6.2,
+          "runs": 27,
+          "team": "New Zealand",
+          "wickets": 1
+        }
+      ],
+      "potm": [
+        {
+          "name": "Tom Blundell",
+          "team": "New Zealand"
+        }
+      ],
+      "standouts": [
+        {
+          "against": "Australia",
+          "balls": 200,
+          "fours": 9,
+          "kind": "century",
+          "match": "Australia vs New Zealand, 3rd Test, New Zealand tour of Australia 2026/27",
+          "name": "Tom Blundell",
+          "not_out": false,
+          "result": "Match drawn",
+          "runs": 112,
+          "sixes": 1,
+          "team": "New Zealand"
+        },
+        {
+          "against": "Australia",
+          "economy": 2.82,
+          "kind": "five-for",
+          "maidens": 6,
+          "match": "Australia vs New Zealand, 3rd Test, New Zealand tour of Australia 2026/27",
+          "name": "Nathan Smith",
+          "overs": 27.2,
+          "result": "Match drawn",
+          "runs_conceded": 77,
+          "team": "New Zealand",
+          "wickets": 6
+        }
+      ],
+      "status": "Match drawn"
+    },
     "espn-1543959": {
       "innings": [
         {
@@ -15338,397 +16041,6 @@
       ],
       "status": "Thunder won by 83 runs"
     },
-    "espn-1545515": {
-      "innings": [
-        {
-          "batting": [
-            {
-              "b": 15,
-              "fours": 1,
-              "mark": "(c)",
-              "name": "Matthew Short",
-              "out": " b Siddle",
-              "r": 18,
-              "sixes": 1,
-              "sr": 120.0
-            },
-            {
-              "b": 46,
-              "fours": 5,
-              "mark": "",
-              "name": "Ben Stokes",
-              "out": "c J Overton b Siddle",
-              "r": 59,
-              "sixes": 1,
-              "sr": 128.26
-            },
-            {
-              "b": 5,
-              "fours": 0,
-              "mark": "",
-              "name": "Mackenzie Harvey",
-              "out": "c & b Spoors",
-              "r": 1,
-              "sixes": 0,
-              "sr": 20.0
-            },
-            {
-              "b": 40,
-              "fours": 4,
-              "mark": "",
-              "name": "Liam Scott",
-              "out": "c Wright b C Overton",
-              "r": 49,
-              "sixes": 1,
-              "sr": 122.5
-            },
-            {
-              "b": 8,
-              "fours": 2,
-              "mark": "",
-              "name": "Mark Chapman",
-              "out": "c C Overton b J Overton",
-              "r": 23,
-              "sixes": 2,
-              "sr": 287.5
-            },
-            {
-              "b": 6,
-              "fours": 1,
-              "mark": "",
-              "name": "Jerrssis Wadia",
-              "out": "not out",
-              "r": 9,
-              "sixes": 0,
-              "sr": 150.0
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 11.0,
-              "m": 0,
-              "name": "Glenn Maxwell",
-              "nb": 0,
-              "o": 2.0,
-              "r": 22,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 7.75,
-              "m": 0,
-              "name": "Craig Overton",
-              "nb": 0,
-              "o": 4.0,
-              "r": 31,
-              "w": 1,
-              "wd": 1
-            },
-            {
-              "eco": 10.0,
-              "m": 0,
-              "name": "Liam Hatcher",
-              "nb": 0,
-              "o": 3.0,
-              "r": 30,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 7.5,
-              "m": 0,
-              "name": "Jamie Overton",
-              "nb": 0,
-              "o": 4.0,
-              "r": 30,
-              "w": 1,
-              "wd": 3
-            },
-            {
-              "eco": 7.75,
-              "m": 0,
-              "name": "Peter Siddle",
-              "nb": 0,
-              "o": 4.0,
-              "r": 31,
-              "w": 2,
-              "wd": 0
-            },
-            {
-              "eco": 6.33,
-              "m": 0,
-              "name": "Matthew Spoors",
-              "nb": 0,
-              "o": 3.0,
-              "r": 19,
-              "w": 1,
-              "wd": 0
-            }
-          ],
-          "bowling_team": "Melbourne Stars",
-          "declared": false,
-          "dnb": [],
-          "extras": {
-            "b_lb": 4,
-            "nb": 0,
-            "total": 8,
-            "w": 4
-          },
-          "fow": "",
-          "label": "",
-          "overs": 20.0,
-          "runs": 167,
-          "team": "Adelaide Strikers",
-          "wickets": 5
-        },
-        {
-          "batting": [
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Glenn Maxwell",
-              "out": "c Harvey b Scott",
-              "r": 1,
-              "sixes": 0,
-              "sr": 50.0
-            },
-            {
-              "b": 17,
-              "fours": 2,
-              "mark": "",
-              "name": "Finn Allen",
-              "out": "lbw b Stokes",
-              "r": 13,
-              "sixes": 0,
-              "sr": 76.47
-            },
-            {
-              "b": 15,
-              "fours": 3,
-              "mark": "",
-              "name": "Thomas Rogers",
-              "out": "c Chapman b Short",
-              "r": 19,
-              "sixes": 0,
-              "sr": 126.66
-            },
-            {
-              "b": 12,
-              "fours": 0,
-              "mark": "",
-              "name": "Macalister Wright",
-              "out": "lbw b Pope",
-              "r": 7,
-              "sixes": 0,
-              "sr": 58.33
-            },
-            {
-              "b": 24,
-              "fours": 0,
-              "mark": "",
-              "name": "Hilton Cartwright",
-              "out": " b Rauf",
-              "r": 23,
-              "sixes": 1,
-              "sr": 95.83
-            },
-            {
-              "b": 16,
-              "fours": 1,
-              "mark": "",
-              "name": "Blake Macdonald",
-              "out": "c †Nielsen b Rauf",
-              "r": 20,
-              "sixes": 1,
-              "sr": 125.0
-            },
-            {
-              "b": 13,
-              "fours": 0,
-              "mark": "",
-              "name": "Matthew Spoors",
-              "out": " b Stokes",
-              "r": 15,
-              "sixes": 1,
-              "sr": 115.38
-            },
-            {
-              "b": 2,
-              "fours": 0,
-              "mark": "",
-              "name": "Jamie Overton",
-              "out": "lbw b Rauf",
-              "r": 1,
-              "sixes": 0,
-              "sr": 50.0
-            },
-            {
-              "b": 1,
-              "fours": 0,
-              "mark": "",
-              "name": "Craig Overton",
-              "out": " b Stokes",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            },
-            {
-              "b": 1,
-              "fours": 0,
-              "mark": "",
-              "name": "Liam Hatcher",
-              "out": "not out",
-              "r": 1,
-              "sixes": 0,
-              "sr": 100.0
-            },
-            {
-              "b": 3,
-              "fours": 0,
-              "mark": "(c)",
-              "name": "Peter Siddle",
-              "out": " b Rauf",
-              "r": 0,
-              "sixes": 0,
-              "sr": 0.0
-            }
-          ],
-          "bowling": [
-            {
-              "eco": 6.0,
-              "m": 0,
-              "name": "Nathan McAndrew",
-              "nb": 0,
-              "o": 3.0,
-              "r": 18,
-              "w": 0,
-              "wd": 1
-            },
-            {
-              "eco": 5.0,
-              "m": 0,
-              "name": "Liam Scott",
-              "nb": 0,
-              "o": 1.0,
-              "r": 5,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 4.63,
-              "m": 0,
-              "name": "Haris Rauf",
-              "nb": 0,
-              "o": 3.4,
-              "r": 17,
-              "w": 4,
-              "wd": 0
-            },
-            {
-              "eco": 7.0,
-              "m": 0,
-              "name": "Ben Stokes",
-              "nb": 0,
-              "o": 4.0,
-              "r": 28,
-              "w": 3,
-              "wd": 0
-            },
-            {
-              "eco": 4.66,
-              "m": 0,
-              "name": "Lloyd Pope",
-              "nb": 0,
-              "o": 3.0,
-              "r": 14,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 3.0,
-              "m": 0,
-              "name": "Matthew Short",
-              "nb": 0,
-              "o": 1.0,
-              "r": 3,
-              "w": 1,
-              "wd": 0
-            },
-            {
-              "eco": 6.0,
-              "m": 0,
-              "name": "Jerrssis Wadia",
-              "nb": 0,
-              "o": 1.0,
-              "r": 6,
-              "w": 0,
-              "wd": 0
-            },
-            {
-              "eco": 11.0,
-              "m": 0,
-              "name": "Lachlan Bangs",
-              "nb": 0,
-              "o": 1.0,
-              "r": 11,
-              "w": 0,
-              "wd": 1
-            }
-          ],
-          "bowling_team": "Adelaide Strikers",
-          "declared": false,
-          "dnb": [],
-          "extras": {
-            "b_lb": 1,
-            "nb": 0,
-            "total": 3,
-            "w": 2
-          },
-          "fow": "",
-          "label": "",
-          "overs": 17.4,
-          "runs": 103,
-          "team": "Melbourne Stars",
-          "wickets": 10
-        }
-      ],
-      "potm": [
-        {
-          "name": "Ben Stokes",
-          "team": "Adelaide Strikers"
-        }
-      ],
-      "standouts": [
-        {
-          "against": "Melbourne Stars",
-          "balls": 46,
-          "fours": 5,
-          "kind": "fifty",
-          "match": "Adelaide Strikers vs Melbourne Stars, 18th Match, Big Bash League",
-          "name": "Ben Stokes",
-          "not_out": false,
-          "result": "Strikers won by 64 runs",
-          "runs": 59,
-          "sixes": 1,
-          "team": "Adelaide Strikers"
-        },
-        {
-          "against": "Melbourne Stars",
-          "economy": 4.64,
-          "kind": "four-for",
-          "maidens": 0,
-          "match": "Adelaide Strikers vs Melbourne Stars, 18th Match, Big Bash League",
-          "name": "Haris Rauf",
-          "overs": 3.4,
-          "result": "Strikers won by 64 runs",
-          "runs_conceded": 17,
-          "team": "Adelaide Strikers",
-          "wickets": 4
-        }
-      ],
-      "status": "Strikers won by 64 runs"
-    },
     "espn-1548868": {
       "innings": [
         {
@@ -23790,13 +24102,13 @@
   ],
   "positions": {
     "BBL": {
-      "Adelaide Strikers": 1,
-      "Brisbane Heat": 4,
+      "Adelaide Strikers": 5,
+      "Brisbane Heat": 3,
       "Hobart Hurricanes": 8,
       "Melbourne Renegades": 6,
-      "Melbourne Stars": 3,
+      "Melbourne Stars": 1,
       "Perth Scorchers": 7,
-      "Sydney Sixers": 5,
+      "Sydney Sixers": 4,
       "Sydney Thunder": 2
     },
     "WBBL": {
@@ -23904,7 +24216,6 @@
     "espn-1545512",
     "espn-1545513",
     "espn-1545514",
-    "espn-1545515",
     "espn-1548868",
     "espn-1548869",
     "espn-1548870",
