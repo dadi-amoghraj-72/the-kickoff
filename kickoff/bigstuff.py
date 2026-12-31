@@ -33,7 +33,14 @@ def dedupe_news(items):
 
 MOVES = re.compile(r"\b(?:signs?|signed|signing|re-signs?|extension|extends?|contract|trade[sd]?|traded|loan(?:ed|s)?|waive[sd]?|appointed|hired)\b"
                    r"|\bto (?:start|join|become) as\b|\bnamed (?:as )?(?:the )?new\b", re.I)   # 16 Dec: "Verstappen's engineer to start as McLaren chief" sat in Biggest News
+CLUB_SALE = re.compile(r"\bpurchase agreement\b|\btakeover\b|\b(?:majority|minority|controlling) stake\b|\bsale of the (?:team|club|franchise)\b", re.I)
 MAX_MOVES = 3
+
+
+def is_move(text):
+    """A signing, trade, contract or new job. A club being sold is Biggest News (1 Jan 2027: 'Kushner, Iger sign definitive $12.5B purchase agreement for Lakers' sat in Moves)."""
+    return bool(MOVES.search(text) and not CLUB_SALE.search(text))
+
 
 
 def top_news(news, limit=MAX_NEWS):
@@ -112,7 +119,7 @@ def html(stories, stars_=(), news=(), injuries=()):
     out = ""
     if stories:
         out += "<h3>Key Overnight Scores</h3>" + _grouped(stories)
-    moves = [i for i in news if MOVES.search(i.get("text", ""))]          # signings and contracts are not Biggest News (D, 6 Dec: Jessie Bates)
+    moves = [i for i in news if is_move(i.get("text", ""))]          # signings and contracts are not Biggest News (D, 6 Dec: Jessie Bates)
     rest = [i for i in news if i not in moves]
     if rest:
         out += "<h3>Biggest News</h3>" + _list_html(top_news(rest))

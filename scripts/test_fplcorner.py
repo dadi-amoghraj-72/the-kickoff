@@ -68,7 +68,7 @@ check("your team box: the team, the gameweek's points against the average ('so f
       tx(box) == "Team merino parade fc Gameweek 9 so far 25 pts (AVG: 31) Overall rank 2,729,094 ▼629,867 Captain 18 pts Haaland Bench 2 pts Transfer cost -4 pts", tx(box))
 check("it is the shared summary box (labels, gold figures), not a paragraph of white text", box.startswith('<ul class="roundup">') and box.count('class="n"') == 4 and "<p>" not in box, box[:120])
 fin = fc.classic_box(ENTRY, {**PICKS, "active_chip": "wildcard"}, {"current": [{"event": 8, "overall_rank": 3000000}, {"event": 9, "overall_rank": 2729094}]}, LIVE, BY, {**EVENT9, "finished": True})
-check("a finished gameweek drops 'so far'; a rank that improved shows ▲ with the places gained; a chip is named", "so far" not in tx(fin) and "▲270,906" in tx(fin) and "Chip wildcard" in tx(fin), tx(fin))
+check("a finished gameweek drops 'so far'; a rank that improved shows ▲ with the places gained; a chip is named", "so far" not in tx(fin) and "▲270,906" in tx(fin) and "Chip Wildcard" in tx(fin), tx(fin))
 nohist = fc.classic_box(ENTRY, PICKS, {}, LIVE, BY, EVENT9)
 check("no history: the rank is given without a move arrow", "▼" not in nohist and "▲" not in nohist and "2,729,094" in nohist)
 check("no transfer cost and no chip: those two rows are left out", "Transfer cost" not in fc.classic_box(ENTRY, {**PICKS, "entry_history": {**PICKS["entry_history"], "event_transfers_cost": 0}}, HISTORY, LIVE, BY, EVENT9) and "Chip" not in box)
@@ -221,6 +221,7 @@ check("every figure is in square brackets, none bare: no span of class n holds a
 check("D, 2026-11-04: my Draft team (Gabi III) is bold AND gold: its row carries both classes 'mine' and 'hl'; no other row does", len(re.findall(r'<tr class="mine hl">', table)) == 1 and table.index('class="mine hl"') < table.index("Gabi III") and table.count('class="hl"') + table.count("hl\"") == 1, table)
 css3 = (Path(__file__).resolve().parent.parent / "kickoff" / "static" / "style.css").read_text()
 check("the css that makes the row gold and the team name bold both exist", "tr.hl td { color: var(--gold)" in css3 and "tr.mine td:nth-child(2) { font-weight: 700; }" in css3)
+check("1 Jan: a chip has its name, not FPL's code", "Bench Boost" in fc.classic_box(ENTRY, {**PICKS, "active_chip": "bboost"}, {"current": []}, LIVE, BY, EVENT9))
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

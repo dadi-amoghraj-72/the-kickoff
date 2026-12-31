@@ -379,6 +379,7 @@ Each sport under its own gold heading; a sport with nothing is left out. Structu
 
 ## Trades, streaks and repeats (30 Dec 2026)
 - A headline that starts "Sources:" counts as news when its blurb says the thing is done ("have acquired", "has fired"), and is shown without the word. Anything still expected or possible stays out.
+- **1 Jan 2027:** a headline's surname gets its full name when the blurb gives exactly one ("Josh Kushner, Bob Iger sign ..."), and stays a surname when in doubt. A club being sold is Biggest News, not a Move. On a night when only one sport has Star candidates, the editor may choose two. Empty citation marks are cut from every Claude reply.
 - A team's winning or losing run counts league games only, as the league table does: the NBA Cup final is left out.
 - An added sentence is refused when yesterday's paper said nearly the same, or when it gives a named scorer a minute the goals list does not.
 - **One telling per note (queue item 9).** An added sentence is refused when its match note already has the same kind of event (penalty, handball, VAR, red card, equaliser...) with the same minute, person or phrase.

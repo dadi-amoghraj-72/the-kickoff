@@ -98,6 +98,8 @@ check("an edition over the cap is named with its longest sections; one at the ca
       gate.too_long(_long)[0].startswith(f"Long read: {gate.MAX_MINUTES + 1} min (cap {gate.MAX_MINUTES}). Longest: NBA {230 * gate.MAX_MINUTES} words")
       and gate.too_long({"sections": [_long["sections"][-1]]}) == [], gate.too_long(_long))
 check("the cap never reaches D's message", gate.check(_long) == [], gate.check(_long))
+from kickoff import notes as _notes
+check("1 Jan: an empty citation mark is taken out of any reply", _notes.CITATION.sub("", '{"line": "a win at the Charlotte Hornets.\u3010\u3011"}') == '{"line": "a win at the Charlotte Hornets."}')
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

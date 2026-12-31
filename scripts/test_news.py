@@ -183,6 +183,7 @@ check("a contract renewal is recognised (both Kane items), a real signing is not
 check("Biggest News has no transfers at all now, renewals or signings (D, 2026-11-21: they stay in Transfers And Managers)", _ev.football_news([_k1, _k2, _sg]) == [], _ev.football_news([_k1, _k2, _sg]))
 _h = news.html([_k1, _k2, _sg], "football", "Transfers And Managers")
 check("the section keeps the renewal but once: the same story from BBC and ESPN is one item (the newer source stays)", _h.count("Harry Kane") == 1 and "Jobe from Sunderland" in _h and _h.count("<li>") == 2, _h)
+check("1 Jan: a first professional contract is tagged Contract", '<span class="tag">Contract</span>' in news.item_html({**_sg, "kind": "transfer_confirmed", "summary": "Arsenal have signed teenager Max Dowman to his first professional contract."}))
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

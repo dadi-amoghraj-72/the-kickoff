@@ -36,6 +36,9 @@ def number(n):
     return f"{n:,}"
 
 
+CHIPS = {"bboost": "Bench Boost", "3xc": "Triple Captain", "wildcard": "Wildcard", "freehit": "Free Hit", "manager": "Assistant Manager"}   # FPL's own codes (1 Jan 2027: "Chip bboost")
+
+
 def classic_box(entry, picks, history, live, by_id, event):
     """Your team's gameweek as a small summary box (the same box as the other sports): the team, the gameweek's points with the average, the overall rank with its move
     (▼ down, ▲ up), the captain and his points, the points left on the bench, and a transfer cost or chip when there is one."""
@@ -55,7 +58,7 @@ def classic_box(entry, picks, history, live, by_id, event):
     if eh.get("event_transfers_cost"):
         items.append(("Transfer cost", f"-{eh['event_transfers_cost']} pts", "", ""))
     if picks.get("active_chip"):
-        items.append(("Chip", "", str(picks["active_chip"]), ""))
+        items.append(("Chip", "", CHIPS.get(picks["active_chip"], str(picks["active_chip"])), ""))
     return r.summary_box(items)
 
 

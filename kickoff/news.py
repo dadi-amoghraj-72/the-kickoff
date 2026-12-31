@@ -194,7 +194,7 @@ def apply_rules(cands, results):
     return shown
 
 
-CONTRACT = re.compile(r"\b(?:new|fresh|extended|improved|long-term) (?:deal|contract)\b|\bcontract extension\b|\bextends? (?:his|her|their) (?:deal|contract)\b|\bsigns? (?:a )?(?:new|fresh) (?:deal|contract)\b|\bput pen to paper\b", re.I)
+CONTRACT = re.compile(r"\b(?:new|fresh|extended|improved|long-term) (?:deal|contract)\b|\bcontract extension\b|\bextends? (?:his|her|their) (?:deal|contract)\b|\bsigns? (?:a )?(?:new|fresh) (?:deal|contract)\b|\bput pen to paper\b|\bfirst professional (?:deal|contract)\b", re.I)
 TAG = {"transfer_confirmed": "Transfer", "transfer_rumour": "Rumour", "manager_sacked": "Sacked", "manager_appointed": "Appointed",
        "injury": "Injury", "manager_news": "Manager", "milestone": "Milestone"}
 

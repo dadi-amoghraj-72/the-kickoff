@@ -440,6 +440,13 @@ _o9, _r9 = editor.apply({}, {"add": [{"where": "e1", "text": "Matt Crooks gave a
 check("queue 9: the editor's repeat is refused, with the reason", not _r9["applied"] and "already" in _r9["rejected"][0]["why"], _r9)
 check("30 Dec: a scorecard's name and 'not out' stay apart", "Steven Smith not out" in editor._plain('<td class="name">Steven Smith<span class="dis">not out</span></td>'))
 check("30 Dec: 'Of' is nobody's surname", editor.surname_only("Of the teams followed, Boston won.", "Stars Of The Night") == [])
+_ps = [{"id": "big-stuff", "title": "The Big Stuff", "html": "<h3>Stars Of The Night</h3><ul><li>Jaylen Brown (PHI): 36 pts</li></ul>"}]
+_cn = [{"id": f"s{i}", "sport": "nba", "text": f"Player {i}", "score": 90 - i, "milestone": False} for i in range(1, 5)]
+_ts, _ws = editor.tag(_ps)
+_os, _rs = editor.apply({}, {"stars": ["s1", "s3"]}, _ts, _ws, [], _cn)
+check("1 Jan: on a night with one sport's candidates only, two Stars are enough", len(_rs.get("stars") or []) == 2 and not _rs["rejected"], _rs)
+_cm = _cn + [{"id": "s9", "sport": "cricket", "text": "Bowler", "score": 80, "milestone": False}]
+check("with a second sport on offer, three are still asked for", editor.apply({}, {"stars": ["s1", "s3"]}, [dict(x) for x in _ts], _ws, [], _cm)[1]["rejected"] != [])
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

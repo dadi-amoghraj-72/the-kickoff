@@ -121,5 +121,14 @@ check("30 Dec: a 'Sources:' story that has not happened is still left out",
       _c("Sources: Wolves expect Kuminga to miss 3 to 4 weeks", "Jonathan Kuminga is expected to miss three to four weeks, league sources told ESPN.") == []
       and _c("Sources: Lakers could trade a guard", "The Lakers have traded calls with teams.") == [])
 
+_n = sportsnews.named
+check("1 Jan: a surname in a headline gets the full name its blurb gives", _n("Kushner, Iger sign definitive $12.5B purchase agreement for Lakers",
+      "Businessmen Josh Kushner and Bob Iger have signed a definitive purchase agreement of the Lakers with outgoing owner Mark Walter, sources told ESPN.")
+      == "Josh Kushner, Bob Iger sign definitive $12.5B purchase agreement for Lakers")
+check("1 Jan: a place, a sentence's first word or a club is never made a first name",
+      _n("Australia coach pleads for Smith to play on", "The coach spoke after New Zealand Smith was asked.") == "Australia coach pleads for Smith to play on"
+      and _n("Nortje finds rhythm", "Can Nortje keep it up?") == "Nortje finds rhythm" and _n("Warriors win", "The Golden State Warriors won.") == "Warriors win"
+      and _n("James Pearce released", "The Falcons cut James Pearce.") == "James Pearce released")
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

@@ -46,6 +46,27 @@ SOURCED = re.compile(r"^sources?:\s*", re.I)
 DONE = re.compile(r"\b(?:has|have) (?:acquired|traded|signed|re-signed|fired|sacked|hired|released|waived)\b", re.I)
 
 
+def named(title, blurb):
+    """The headline with a person's full name where it has the surname alone and the blurb gives exactly one ('Kushner, Iger sign ...' and 'Businessmen Josh Kushner and
+    Bob Iger have', 1 Jan 2027). Careful, for a wrong name is worse than a surname: the first name must not open a sentence ('Can Nortje') nor follow another
+    capitalised word inside one ('New Zealand Smith')."""
+    from kickoff import editor, news
+    word = r"[A-Z][a-z\u00df-\u00ff]+(?:-[A-Z][a-z\u00df-\u00ff]+)?"
+    skip = editor.CLUB_WORDS | editor.NOT_FIRST_NAMES | editor.SMALL | set(news.NOT_NAMES)
+    firsts = {}
+    for sentence in re.split(r"(?<=[.!?])\s+", blurb):
+        words = sentence.split()
+        for i in range(1, len(words) - 1):
+            f_, l_ = words[i], re.sub(r"(?:['\u2019]s)?[,.;:!?]*$", "", words[i + 1])
+            if re.fullmatch(word, f_) and re.fullmatch(word, l_) and (i == 1 or not words[i - 1][0].isupper()) and not (words[i + 2:] and words[i + 1] == l_ and words[i + 2][0].isupper()):
+                firsts.setdefault(l_, set()).add(f_)
+    for last, first in firsts.items():
+        f_ = next(iter(first))
+        if len(first) == 1 and last not in skip and f_ not in skip and f_ not in title:
+            title = re.sub(rf"(?<![\w-])(?<![a-z] ){re.escape(last)}(?![\w-]| [A-Z])", f"{f_} {last}", title, count=1)
+    return title
+
+
 def headline(title, blurb):
     """'Sources: X' is 'X' once the blurb says it has happened ('The Warriors have acquired Anthony Davis'); otherwise it stays, and NOT_YET drops it."""
     return SOURCED.sub("", title) if SOURCED.match(title) and DONE.search(blurb) else title
@@ -196,7 +217,7 @@ def find(client, now, st, fetched=None, stars=()):
         if not wanted(sport, item) or (sport == "Football" and not FEAT.search(f"{item['title']} {item['text']}")):
             continue
         summary = (p.get("summary") or "").strip()
-        text = item["title"]          # D, 2026-12-06: the headline, never a summary (ESPN's description said 'on Thursday night', stale by the morning)
+        text = named(item["title"], item["text"])          # D, 2026-12-06: the headline, never a summary (ESPN's description said 'on Thursday night', stale by the morning)
         got = {"text": f"{sport}: {text}", "link": item["link"], "source": item["source"], "us": True}
         if p.get("lead") and not any(o.get("lead") for o in out):         # D, 2026-11-30: the Rodgers release was one line among others; the day's huge story leads
             got["lead"] = True

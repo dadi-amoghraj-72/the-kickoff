@@ -596,7 +596,9 @@ def apply(edition, obj, sections, where, wire_items, cands, before_=()):
         if per.get(c["sport"], 0) < STARS_PER_SPORT:
             per[c["sport"]] = per.get(c["sport"], 0) + 1
             ok_stars.append(c)
-    if ok_stars and len(ok_stars) >= min(3, len(cands)):
+    count = [c["sport"] for c in cands]
+    most = sum(min(count.count(x), STARS_PER_SPORT) for x in set(count))      # 1 Jan 2027: only NBA candidates, two a sport at most, so three could never be met and the choice was refused
+    if ok_stars and len(ok_stars) >= min(3, most):
         if _set_stars(sections, ok_stars):
             rec["applied"].append({"stars": [c["text"] for c in ok_stars]})
             rec["stars"] = ok_stars

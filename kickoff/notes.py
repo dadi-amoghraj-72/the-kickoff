@@ -445,6 +445,9 @@ def _limit(e):
         LIMIT_HIT.append(m.group(1) if m else "")
 
 
+CITATION = re.compile(r"\u3010[^\u3010\u3011\"]*\u3011")       # 1 Jan 2027: an empty citation mark (two thick brackets) stood at the end of Stat Of The Night
+
+
 def call_json(client, system, schema, content, model=None, effort=None):
     """One Claude call that must return JSON matching the schema. Returns (parsed object or None, usage).
     Any failure (API error, refusal, cut-off, unreadable reply) returns None and a warning, never an exception."""
@@ -468,7 +471,7 @@ def call_json(client, system, schema, content, model=None, effort=None):
         print(f"WARN  Claude stopped early ({resp.stop_reason}); using the fallback", file=sys.stderr)
         return None, usage
     try:
-        return json.loads(next(b.text for b in resp.content if b.type == "text")), usage
+        return json.loads(CITATION.sub("", next(b.text for b in resp.content if b.type == "text"))), usage
     except Exception:
         print("WARN  Claude's reply could not be read; using the fallback", file=sys.stderr)
         return None, usage
