@@ -1,3 +1,70 @@
 {
-  "told": []
+  "told": [
+    {
+      "at": "2026-12-31T22:37:53.374612+00:00",
+      "club": "Real Madrid",
+      "kind": "injury",
+      "names": [
+        "Endrick"
+      ]
+    },
+    {
+      "at": "2026-12-31T22:37:53.374612+00:00",
+      "club": "Manchester United",
+      "kind": "transfer_confirmed",
+      "names": [
+        "Gabriel",
+        "Madrid",
+        "Man",
+        "Real"
+      ]
+    },
+    {
+      "at": "2026-12-31T22:37:53.374612+00:00",
+      "club": "Real Madrid",
+      "kind": "transfer_confirmed",
+      "names": [
+        "Gabriel",
+        "Manchester",
+        "United"
+      ]
+    },
+    {
+      "at": "2026-12-31T22:37:53.374612+00:00",
+      "club": "Real Madrid",
+      "kind": "transfer_confirmed",
+      "names": [
+        "Gabriel",
+        "Manchester",
+        "United"
+      ]
+    },
+    {
+      "at": "2026-12-31T22:37:53.374612+00:00",
+      "club": "Arsenal",
+      "kind": "transfer_confirmed",
+      "names": [
+        "Dowman",
+        "Max"
+      ]
+    },
+    {
+      "at": "2026-12-31T22:37:53.374612+00:00",
+      "club": "Arsenal",
+      "kind": "transfer_confirmed",
+      "names": [
+        "Dowman",
+        "Max"
+      ]
+    },
+    {
+      "at": "2026-12-31T22:37:53.374612+00:00",
+      "club": "Arsenal",
+      "kind": "transfer_confirmed",
+      "names": [
+        "Dowman",
+        "Max"
+      ]
+    }
+  ]
 }

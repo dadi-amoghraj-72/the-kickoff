@@ -1,14 +1,14 @@
 {
   "picks": [
     {
-      "date": "2026-12-31",
-      "fav": "Philadelphia 76ers",
-      "game": "Philadelphia 76ers at Phoenix Suns",
-      "id": "401910223",
+      "date": "2027-01-01",
+      "fav": "Cincinnati Bengals",
+      "game": "Baltimore Ravens at Cincinnati Bengals",
+      "id": "401873156",
       "kind": "underdog",
-      "path": "basketball/nba",
-      "pick": "Phoenix Suns",
-      "why": "Phoenix is a .500 team playing at home, while Philadelphia is on the road, which gives the Suns the best underdog chance on this slate."
+      "path": "football/nfl",
+      "pick": "Baltimore Ravens",
+      "why": "Baltimore (5-9-1) is the underdog at Cincinnati (10-5), but it is the best chance on the list, as the favourite's edge is clear yet Baltimore faces it away.}"
     }
   ],
   "rivalry": [
@@ -17,7 +17,7 @@
   ],
   "season": "2026-27",
   "underdog": [
-    3,
+    4,
     14
   ]
 }
