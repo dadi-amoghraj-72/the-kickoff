@@ -1,14 +1,14 @@
 {
   "picks": [
     {
-      "date": "2026-12-31",
-      "fav": "Philadelphia 76ers",
-      "game": "Philadelphia 76ers at Phoenix Suns",
-      "id": "401910223",
+      "date": "2027-01-01",
+      "fav": "Leeds United",
+      "game": "Everton at Leeds United",
+      "id": "401879182",
       "kind": "underdog",
-      "path": "basketball/nba",
-      "pick": "Phoenix Suns",
-      "why": "Phoenix is a .500 team playing at home, while Philadelphia is on the road, which gives the Suns the best underdog chance on this slate."
+      "path": "soccer/eng.1",
+      "pick": "Everton",
+      "why": "Everton's 4-7-7 record is weaker than Leeds' 8-6-4, but their many draws and Leeds' modest form give them the best chance of the underdogs."
     }
   ],
   "rivalry": [
@@ -17,7 +17,7 @@
   ],
   "season": "2026-27",
   "underdog": [
-    3,
+    4,
     14
   ]
 }

@@ -23,6 +23,10 @@
     "2026 China Open (badminton)": {
       "announced": false,
       "seen": []
+    },
+    "2027 Malaysia Open (badminton)": {
+      "announced": false,
+      "seen": []
     }
   },
   "darts": {
@@ -321,13 +325,15 @@
     "chess:PVuyLaQd:final",
     "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9oZ21pcU5pQTRKeXdxT0NKRDJ5eFNacGtqZUhTTjdnVXJGLXBsR0ExeFJId1QtU0Q1LUt3OEpyQmhJa2IyUGYzNE0td0tNdDdMUC13S2lmdW1sblVYUFY5VHVjb0s?oc=5",
     "https://www.straitstimes.com/sport/indian-federation-disowns-competition-in-which-athlete-fled-after-winning-steeplechase-gold",
-    "https://www.theguardian.com/sport/2026/dec/29/beau-greaves-rob-cross-luke-littler-cor-dekker-world-darts-championship"
+    "https://www.theguardian.com/sport/2026/dec/29/beau-greaves-rob-cross-luke-littler-cor-dekker-world-darts-championship",
+    "https://en.chessbase.com/post/world-rapid-blitz-2026-women-5"
   ],
   "stories": {
     "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMVp0aHVJQktJNTM2T0ZXSk5heDROZ0xhdkZLRjBva3dmVGFBeWM3UExrUXlNbWtIUVZmdkRldzV6dUd2VWI5bm1xYXVOS2RxekdDV0dtOFJjTGdFNXNfV2Z5eGtXQktOUDUteFZ4SlV6d19ya3JjWmVBb0RLMzdUVHVlbUdiUmhmbnRKUjVfWU5vMUdsM1FId3BJQQ?oc=5": "2026-12-27T22:35:41Z",
     "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOSmJXQ2hFQnNoRkdOU2sxZ242VzlpQnhjUXNCZGI0RE1ObElhNGpkUDNkRTBXNG40cVBrUFhrbUR2bGdtQ0pKc2k5N3NGWHdyQUhTZ0l2R292ZDFZdWVWWnRzek52bkhnbUJicmdsRExVbE54UlVfRGkxLWRzTjlnT3N6M09CNWdKT1ozc2g3RERwdURBMHczemRwdzdGQk1qenFXV2liZjdaR0k?oc=5": "2026-12-30T23:46:41Z",
     "https://timesofindia.indiatimes.com/sports/football/top-stories/spanish-futsal-club-tricks-media-into-believing-lionel-messi-became-its-new-owner-in-december-28-prank/articleshow/137149415.cms": "2026-12-29T22:36:01Z",
     "https://timesofindia.indiatimes.com/sports/more-sports/snooker/billiards/sourav-kothari-scripts-history-becomes-only-second-indian-after-pankaj-advani-to-complete-billiards-grand-slam/articleshow/137067650.cms": "2026-12-26T22:36:01Z",
+    "https://www.bbc.co.uk/sport/horse-racing/articles/c52eewygdg4wo?at_medium=RSS&at_campaign=rss": "2026-12-31T22:15:25Z",
     "https://www.theguardian.com/football/2026/dec/28/spain-head-coach-luis-de-la-fuente-football-interview": "2026-12-28T22:36:25Z"
   },
   "told": [
@@ -398,6 +404,14 @@
     {
       "at": "2026-12-30T23:46:41Z",
       "text": "Ross Smith went through a hospital dash and a family tragedy around the time he faced Bunting at the World Darts Championship. He still found a way to win, beating Bunting with Big Fish."
+    },
+    {
+      "at": "2026-12-31T22:15:25Z",
+      "text": "Zhu Jiner won the 2026 women's world blitz chess title, beating 11-year-old debutant Bodhana Sivanandan 3-1 in the final of the knockout stage."
+    },
+    {
+      "at": "2026-12-31T22:15:25Z",
+      "text": "Jockey Billy Loughnane finished a remarkable 2026 by riding five winners in one day at Lingfield. The feat took his total for the year to 312 victories, a record season for the rider."
     }
   ],
   "ufc": {
