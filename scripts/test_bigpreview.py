@@ -79,5 +79,35 @@ got = calledit.choose(object(), [{"id": "1", "path": "football/nfl", "sport": "N
 notes.call_json, calledit.underdog_of = real, dog
 check("1 Jan: a stray bracket at the end of the pick's reason is cleaned off", got and got[0]["why"] == "Baltimore Ravens are away.", got)
 
+notes.call_json = lambda *a, **k: ({"text": "Luke Littler beat Luke Humphries 7-2.}", "sentence": "Arsenal are 12 points ahead of Brentford.}"}, {"input": 1, "output": 1})
+tw, tb = wrap.write(object(), d)[0], bp.sentence(object(), f)[0]
+notes.call_json = real
+check("a stray bracket is cleaned off both new pieces", tw == "Luke Littler beat Luke Humphries 7\u20132." and tb == "Arsenal are 12 points ahead of Brentford.", (tw, tb))
+check("a score only a news report has is refused", wrap.check_piece("Luke Littler led 6-1.", {**d, "turns": [], "reports": ["Littler led 6-1 at one stage"]}) != [])
+
+
+def page(score, sets):
+    """The championship's page with only the final on it."""
+    b = "'" * 3 if max(score) == 7 else ""
+    row = f"| 127 || F || {b}[[Luke Littler]]{b} 104.20 || {{{{dart score|{score[0]}|{score[1]}}}}} || [[Luke Humphries]] 99.10"
+    row += "".join(f" || {{{{dart score|{x}|{y}}}}}" for x, y in sets)
+    return "==Schedule==\n{{hidden begin|title=Sunday, 3 January 2027}}\nx\n{| class=wikitable\n|+ Evening session (19:00 GMT)\n|-\n" + row + "\n|}\n{{hidden end}}\n==Draw==\n"
+
+
+class Wiki:
+    def __init__(self, text):
+        self.text = text
+
+    def wikitext(self, title):
+        return self.text
+
+
+mon, tue = datetime(2027, 1, 3, 22, 15, tzinfo=timezone.utc), datetime(2027, 1, 4, 22, 15, tzinfo=timezone.utc)      # 6:15am on 4 and 5 January in Singapore
+half, whole = page((5, 3), [(3, 1)] * 5 + [(1, 3)] * 3), page((7, 1), [(1, 3)] + [(3, 0)] * 7)
+check("a final still being played at 6:15 has no champion and no wrap", darts.schedule(half, 2027)[0]["winner"] is None and darts.run(Wiki(half), mon)[2] is None and darts.final_facts(half, mon) is None, darts.schedule(half, 2027))
+h5, uids, champ, _ = darts.run(Wiki(whole), tue)
+check("its result is told in the 5 January edition: table, champion and wrap", "L. Littler" in h5 and "7\u20131" in (champ or "") and (darts.final_facts(whole, tue) or {}).get("result") == "Luke Littler beat Luke Humphries 7-1 in sets", (champ, h5[:80]))
+check("and only once", darts.run(Wiki(whole), tue, uids)[2] is None and darts.final_facts(whole, tue, uids) is None)
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

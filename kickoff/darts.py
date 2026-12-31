@@ -22,6 +22,7 @@ NAME = "PDC World Championship"
 ROUNDS = {"1": "First Round", "2": "Second Round", "3": "Third Round", "4": "Fourth Round", "QF": "Quarter-finals", "SF": "Semi-finals", "F": "Final"}
 ORDER = list(ROUNDS)
 MATCHES = {"1": 64, "2": 32, "3": 16, "4": 8, "QF": 4, "SF": 2, "F": 1}
+SETS_TO_WIN = {"1": 3, "2": 3, "3": 4, "4": 4, "QF": 5, "SF": 6, "F": 7}      # a match still being played (5–3 in the final) has no winner yet
 LATE = ("4", "QF", "SF", "F")          # from the last 16: the matches still to come are shown, faded
 MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], 1)}
 RECENT = timedelta(hours=36)           # a match is new if its session began in the last day and a half (and it was not shown before)
@@ -35,8 +36,9 @@ def season_of(today):
 
 
 def in_window(today):
-    """The championship's weeks: from 10 December to 4 January (a day either side of the play, so the On Today line and the final both show)."""
-    return (today.month == 12 and today.day >= 10) or (today.month == 1 and today.day <= 4)
+    """The championship's weeks: from 10 December to 5 January. The final starts at 3am on the 4th in Singapore, so a late
+    result is on the page only in time for the 5th's edition."""
+    return (today.month == 12 and today.day >= 10) or (today.month == 1 and today.day <= 5)
 
 
 def _strip(cell):
@@ -115,7 +117,7 @@ def schedule(text, year):
                 p2, a2, w2 = _name(_strip(cells[i + 2]))
                 sets = [s for s in (_score(c) for c in cells[i + 3:]) if s]
                 wo = bool(re.search(r"w/o|walkover", cells[i + 1], re.I))
-                winner = (1 if sc[0] > sc[1] else 2) if sc and sc[0] != sc[1] else (1 if w1 else 2 if w2 else None)
+                winner = (1 if sc[0] > sc[1] else 2) if sc and max(sc) >= SETS_TO_WIN.get(rnd, 1) and sc[0] != sc[1] else (1 if w1 else 2 if w2 else None)
                 if rnd not in ROUNDS:
                     continue
                 out.append({"no": int(no), "round": rnd, "start": start, "p1": p1, "p2": p2, "avg1": a1, "avg2": a2, "score": sc, "sets": sets, "walkover": wo,

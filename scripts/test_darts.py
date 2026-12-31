@@ -35,7 +35,7 @@ sd = darts.seeds(T)
 check("32 seeds, Littler 1, Humphries 2", len(sd) == 32 and sd["Luke Littler"] == 1 and sd["Luke Humphries"] == 2, len(sd))
 check("short names: 'L. Littler', 'M. van Gerwen', one name stays", darts.short("Luke Littler") == "L. Littler" and darts.short("Michael van Gerwen") == "M. van Gerwen" and darts.short("Paolo") == "Paolo")
 check("the page year: Dec 2026 is the 2027 championship, Jan 2027 too", darts.season_of(date(2026, 12, 11)) == 2027 and darts.season_of(date(2027, 1, 3)) == 2027)
-check("the window: 10 Dec to 4 Jan only", darts.in_window(date(2026, 12, 10)) and darts.in_window(date(2027, 1, 4)) and not darts.in_window(date(2026, 12, 9)) and not darts.in_window(date(2027, 1, 5)))
+check("the window: 10 Dec to 5 Jan only (1 Jan 2027: the final can end after the 4 Jan build)", darts.in_window(date(2026, 12, 10)) and darts.in_window(date(2027, 1, 5)) and not darts.in_window(date(2026, 12, 9)) and not darts.in_window(date(2027, 1, 6)))
 
 # the opening night, seen at 7:30am SGT on Friday 12 Dec 2025
 h, uids, champ = darts.block(T, datetime(2025, 12, 11, 23, 30, tzinfo=U), ())

@@ -77,11 +77,12 @@ def check_piece(text, f, ctx=None):
 
 def sentence(client, f):
     """(text or '', usage): two tries, then none."""
+    from kickoff.morning import tidy
     usage, prompt = {"input": 0, "output": 0}, json.dumps(f, ensure_ascii=False)
     for _ in range(2 if client else 0):
         obj, u = notes.call_json(client, SYSTEM, SCHEMA, prompt, model=settings.CLAUDE_MODEL)
         usage = {k: usage[k] + (u or {}).get(k, 0) for k in usage}
-        text = ((obj or {}).get("sentence") or "").strip()
+        text = tidy((obj or {}).get("sentence") or "")
         bad = check_piece(text, f) if text else ["no reply"]
         if text:
             record.add("bigpreview", text, f, {}, bad)

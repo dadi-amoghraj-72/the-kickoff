@@ -62,7 +62,7 @@ SCORE = re.compile(r"(?<![\d.])(\d+(?:\.5)?)[-\u2013](\d+(?:\.5)?)(?![\d-]|\.\d)
 def check_piece(text, f, ctx=None):
     """Problems: the note checks, a score that never happened, a copied run. Pure (replay)."""
     problems = notes.check_note(text, f)
-    ok = set(SCORE.findall(json.dumps(f, ensure_ascii=False)))
+    ok = set(SCORE.findall(json.dumps({k: v for k, v in f.items() if k != "reports"}, ensure_ascii=False)))      # not a score only a report has
     problems += [f"the score {x}-{y} is not in the facts" for x, y in SCORE.findall(text) if (x, y) not in ok]
     if notes.copied_run(text, f.get("reports") or []):
         problems.append("it copies six or more words in a row from a report: use your own words")
@@ -76,12 +76,13 @@ def plain(f):
 
 def write(client, f, items=()):
     """(text, usage)."""
+    from kickoff.morning import tidy
     f = {**f, "reports": _related(items, f)}
     usage, prompt = {"input": 0, "output": 0}, json.dumps(f, ensure_ascii=False)
     for _ in range(2 if client and f["turns"] else 0):
         obj, u = notes.call_json(client, SYSTEM, SCHEMA, prompt, model=settings.NEWS_MODEL)
         usage = {k: usage[k] + (u or {}).get(k, 0) for k in usage}
-        text = ((obj or {}).get("text") or "").strip()
+        text = tidy((obj or {}).get("text") or "")
         bad = check_piece(text, f) if text else ["no reply"]
         if text:
             record.add("wrap", text, f, {}, bad)
