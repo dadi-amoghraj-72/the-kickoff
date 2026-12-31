@@ -54,8 +54,8 @@ Agreed changes, built on change days only: **Wednesday and Friday** (first seen 
 - (12 Dec) **On Today labels the NBA Cup final** as a final, so Watch Tonight needn't explain it.
 
 ## Done
-- 1 Jan: item 4, the Arsenal big-game preview (kickoff/bigpreview.py). First real one: Arsenal v Brentford, in the Tuesday 5 Jan edition.
-- 1 Jan: item 7, the wrap of a big final (kickoff/wrap.py), for the PDC World Championship and a chess World Championship match. First real one: the darts final. Other finals (cups, badminton, golf) are not covered; a tennis Slam already has its closing note.
+- 1 Jan, 79dbfff: item 4, the Arsenal big-game preview (kickoff/bigpreview.py). First real one: Arsenal v Brentford, in the Tuesday 5 Jan edition.
+- 1 Jan, 79dbfff: item 7, the wrap of a big final (kickoff/wrap.py), for the PDC World Championship and a chess World Championship match. First real one: the darts final. Other finals (cups, badminton, golf) are not covered; a tennis Slam already has its closing note.
 - 30 Dec, b819af3: item 9, no repeated fact in a note (same event with the same minute, person or phrase). The same fact with none of those in common can still pass.
 - 30 Dec, b819af3: item 11, games still live at 6:15 (no score or leader in the opening, not in Don't Miss).
 - 25 Dec, fb8b503: item 6, finals day (the final leads the opening, is Watch Tonight, and is listed once). Claude's side of it is untried until the spending limit lifts.
