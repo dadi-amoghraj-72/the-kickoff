@@ -24,6 +24,10 @@
       "announced": false,
       "seen": []
     },
+    "2027 India Open": {
+      "announced": false,
+      "seen": []
+    },
     "2027 Malaysia Open (badminton)": {
       "announced": false,
       "seen": []
@@ -150,7 +154,11 @@
       "darts:2027:117",
       "darts:2027:118",
       "darts:2027:119",
-      "darts:2027:120"
+      "darts:2027:120",
+      "darts:2027:121",
+      "darts:2027:122",
+      "darts:2027:123",
+      "darts:2027:124"
     ]
   },
   "events": {
@@ -326,9 +334,12 @@
     "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9oZ21pcU5pQTRKeXdxT0NKRDJ5eFNacGtqZUhTTjdnVXJGLXBsR0ExeFJId1QtU0Q1LUt3OEpyQmhJa2IyUGYzNE0td0tNdDdMUC13S2lmdW1sblVYUFY5VHVjb0s?oc=5",
     "https://www.straitstimes.com/sport/indian-federation-disowns-competition-in-which-athlete-fled-after-winning-steeplechase-gold",
     "https://www.theguardian.com/sport/2026/dec/29/beau-greaves-rob-cross-luke-littler-cor-dekker-world-darts-championship",
-    "https://en.chessbase.com/post/world-rapid-blitz-2026-women-5"
+    "https://en.chessbase.com/post/world-rapid-blitz-2026-women-5",
+    "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9QajlNNmplOURDTU0tLVhLaUN5a3FJTERJZzVORmpMbXBfUzdSNlQ3M25Md01JdGpLVjZwV19zSXhPR21lTFFGb3RhbV94VEd6dzdBNmJySmpZaUdlU1dmRXJR?oc=5",
+    "https://www.bbc.co.uk/sport/darts/articles/cqdjj9g7pgg3o?at_medium=RSS&at_campaign=rss"
   ],
   "stories": {
+    "https://news.google.com/rss/articles/CBMia0FVX3lxTE9wUnY2SzhQNzRVVk5CeFJjNUVTdmpaRU9zcVFaMEh4T1Y3SWxxX05FSUg3MDVScTlvaUtKXzhkLWoyN0VpaEljT1plYVcyRGhZU01vcm5obTh0TUlUd0pOM21oenNpb2F5aHk4?oc=5": "2027-01-01T22:34:58Z",
     "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMVp0aHVJQktJNTM2T0ZXSk5heDROZ0xhdkZLRjBva3dmVGFBeWM3UExrUXlNbWtIUVZmdkRldzV6dUd2VWI5bm1xYXVOS2RxekdDV0dtOFJjTGdFNXNfV2Z5eGtXQktOUDUteFZ4SlV6d19ya3JjWmVBb0RLMzdUVHVlbUdiUmhmbnRKUjVfWU5vMUdsM1FId3BJQQ?oc=5": "2026-12-27T22:35:41Z",
     "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOSmJXQ2hFQnNoRkdOU2sxZ242VzlpQnhjUXNCZGI0RE1ObElhNGpkUDNkRTBXNG40cVBrUFhrbUR2bGdtQ0pKc2k5N3NGWHdyQUhTZ0l2R292ZDFZdWVWWnRzek52bkhnbUJicmdsRExVbE54UlVfRGkxLWRzTjlnT3N6M09CNWdKT1ozc2g3RERwdURBMHczemRwdzdGQk1qenFXV2liZjdaR0k?oc=5": "2026-12-30T23:46:41Z",
     "https://timesofindia.indiatimes.com/sports/football/top-stories/spanish-futsal-club-tricks-media-into-believing-lionel-messi-became-its-new-owner-in-december-28-prank/articleshow/137149415.cms": "2026-12-29T22:36:01Z",
@@ -412,6 +423,18 @@
     {
       "at": "2026-12-31T22:37:53Z",
       "text": "'Ronnie O'Sullivan of racing' Loughnane caps record year with five-timer"
+    },
+    {
+      "at": "2027-01-01T22:34:58Z",
+      "text": "Luke Littler beat Rob Cross in the quarter-finals of the World Darts Championship to advance in the tournament."
+    },
+    {
+      "at": "2027-01-01T22:34:58Z",
+      "text": "Ross Smith beat Gary Anderson in the World Darts Championship quarter-finals, reaching his first semi-final there, where he will play Ryan Joyce."
+    },
+    {
+      "at": "2027-01-01T22:34:58Z",
+      "text": "Filipino Kids Jump at Midnight on New Year's Eve to Grow Taller. By 2 a.m., the Country Is Playing Almost Twice as Much Chess."
     }
   ],
   "ufc": {

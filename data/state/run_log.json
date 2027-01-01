@@ -2,10 +2,10 @@
   "budget": {
     "budget": 10.0,
     "mode": "normal",
-    "pct": 0.04,
-    "spent": 0.3984
+    "pct": 0.066,
+    "spent": 0.6618
   },
-  "built": "2027-01-01T22:15:25Z",
+  "built": "2027-01-01T22:34:58Z",
   "claude": "normal",
   "date": "2027-01-02",
   "failed": [],
