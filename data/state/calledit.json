@@ -1,14 +1,14 @@
 {
   "picks": [
     {
-      "date": "2027-01-02",
-      "fav": "Atlético Madrid",
-      "game": "Atlético Madrid at Rayo Vallecano",
-      "id": "401882750",
+      "date": "2027-01-01",
+      "fav": "Cincinnati Bengals",
+      "game": "Baltimore Ravens at Cincinnati Bengals",
+      "id": "401873156",
       "kind": "underdog",
-      "path": "soccer/esp.1",
-      "pick": "Rayo Vallecano",
-      "why": "Rayo Vallecano host Atlético Madrid, and playing at home with a respectable 6-3-8 record gives them the best shot despite the favourite's clearly stronger 12-2-4 mark."
+      "path": "football/nfl",
+      "pick": "Baltimore Ravens",
+      "why": "Baltimore (5-9-1) is the underdog at Cincinnati (10-5), but it is the best chance on the list, as the favourite's edge is clear yet Baltimore faces it away.}"
     }
   ],
   "rivalry": [
@@ -18,6 +18,6 @@
   "season": "2026-27",
   "underdog": [
     4,
-    15
+    14
   ]
 }
