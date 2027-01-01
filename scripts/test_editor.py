@@ -471,5 +471,9 @@ check("the same title told already is still a repeat", _major(_bt, _bp[:-1] + " 
 check("a win with no title told is still a repeat", _major("NFL: the Cincinnati Bengals beat the Baltimore Ravens 37\u201330 in overtime", _bp)[1]["applied"] == [])
 check("naming a division is not winning it", bool(_u("NFL: the Ravens lost to the Bengals of the AFC North", "x")) and bool(_u(_cel, "A big win.")))
 
+_ju = "Calvert-Lewin just failed to get his toe on to James Justin's superb first-time cross."
+check("2 Jan: a full name the source gives with 's still has to be given in full", editor.surname_only("Mykolenko pulled back Leeds United's Justin when he was clear.", _ju) == ['"Justin" alone: write the full name, James Justin'])
+check("and the full name passes, with or without 's", not editor.surname_only("Mykolenko pulled back James Justin.", _ju) and not editor.surname_only("James Justin's cross was superb.", _ju))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

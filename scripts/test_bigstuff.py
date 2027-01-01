@@ -304,6 +304,7 @@ check("followed NFL teams are the Jaguars and Bills (events.MY_NFL, 18 Dec)", ev
 
 check("a job move is a Move, not Biggest News (16 Dec: Verstappen's engineer to start as McLaren chief)", bool(bigstuff.MOVES.search("Max Verstappen's long-time engineer to start as McLaren chief on July 1, 2027")) and bool(bigstuff.MOVES.search("Ferrari appointed a new team principal")) and not bigstuff.MOVES.search("Lionel Messi has become the first three-time MLS MVP"))
 check("1 Jan: a club being sold is Biggest News, a player signing is still a Move", not bigstuff.is_move("NBA: Kushner, Iger sign definitive $12.5B purchase agreement for Lakers") and bigstuff.is_move("NFL: Bengals sign Jessie Bates"))
+check("2 Jan: a claim off waivers is a Move", bigstuff.is_move("NFL: Giants claim QB Carson Wentz off waivers, send J.J. McCarthy to injured reserve"))
 
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)

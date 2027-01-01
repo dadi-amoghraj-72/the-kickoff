@@ -445,6 +445,7 @@ def surname_only(text, src, clubs=()):
     firsts, name = {}, r"[A-Z][a-zà-ÿ'’]+(?:-[A-Z][a-zà-ÿ'’]+)?"           # a name has small letters ('LEC Napoli' is a code and a club)
     skip = CLUB_WORDS | set(clubs)
     for f_, l_ in re.findall(rf"(?<![\w-])({name}) ({name})(?![\w-])", src or ""):
+        l_ = re.sub(r"['’]s?$", "", l_)                     # 2 Jan 2027: the report's "James Justin's superb cross" was read as a man called "Justin's", so "Leeds United's Justin" got through
         if l_ not in skip | SMALL and f_ not in skip and f_ not in NOT_FIRST_NAMES:
             firsts.setdefault(l_, set()).add(f_)
     out = []
