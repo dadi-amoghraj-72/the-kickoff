@@ -508,12 +508,17 @@ def full_names(src, players):
     return "".join(f" {v[0]}." for k, v in by_last.items() if len(v) == 1 and v[0] not in src and re.search(rf"(?<![\w-]){re.escape(k)}(?![\w-])", src))
 
 
+DIVISION = re.compile(r"\b(?:win(?:s|ning)?|won|clinch(?:ed|es|ing)?|seal(?:ed|s|ing)?|secur(?:ed|es|ing)|tak(?:es?|ing)|took)\s+(?:the |their |a )?(?:\w+ ){0,2}?(?:AFC|NFC) (?:North|South|East|West)\b")
+TITLE_WON = re.compile(r"\b(?:titles?|champions?|trophy|crowned)\b", re.I)
+
+
 def repeats(text, sections):
     """True when one paragraph already on the page has nearly every word of the sentence (27 Dec 2026: 'Brighton scored inside the first six minutes and Fulham did not
     have a shot in the first half' was added above a match note that said just that)."""
     words = lambda s: set(re.findall(r"[^\W\d_]{4,}|\d+", s.lower()))  # noqa: E731
     mine = words(text)
-    return len(mine) >= 5 and any(len(mine & words(_plain(p))) >= 0.8 * len(mine) for s in sections for p in re.findall(r'<(?:p\b[^>]*|(?:li|div)[^>]*\bednote"[^>]*)>(.*?)</(?:p|li|div)>', s.get("html", ""), re.S))
+    title = lambda s: bool(DIVISION.search(s) or TITLE_WON.search(s))  # noqa: E731  (2 Jan 2027: 'to win the AFC North' was refused over a line with the score but no title)
+    return len(mine) >= 5 and any(len(mine & words(_plain(p))) >= 0.8 * len(mine) and (title(_plain(p)) or not title(text)) for s in sections for p in re.findall(r'<(?:p\b[^>]*|(?:li|div)[^>]*\bednote"[^>]*)>(.*?)</(?:p|li|div)>', s.get("html", ""), re.S))
 
 
 WORDS_N = {w: n for n, w in enumerate("one two three four five six seven eight nine ten".split(), 1)}
@@ -584,7 +589,7 @@ def unwanted(add):
     """Why an added sentence is refused whatever it says: its own reason says not to add it, or a Major Event that is no final, title or champion. None when fine."""
     if NOT_WANTED.search(add.get("why") or ""):
         return "its own reason says not to add it"
-    if add.get("where") == "major" and not TITLE.search(add.get("text") or ""):
+    if add.get("where") == "major" and not (TITLE.search(add.get("text") or "") or DIVISION.search(add.get("text") or "")):
         return "a Major Event is a final, a title or a champion"
     return None
 

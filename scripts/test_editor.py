@@ -458,5 +458,18 @@ check("1 Jan: a sentence aimed at the Stat goes under its own game", editor._add
 check("aimed at the Stat but about no game, or two, it is refused", not editor._add([dict(x) for x in _kt], _kw, {"where": "e1", "text": "Luka Doncic rested."})
       and not editor._add([dict(x) for x in _kt], _kw, {"where": "e1", "text": "The Spurs and the Celtics both won."}))
 
+# 2 Jan 2027: the Bengals' division title was refused twice over: 'the page already says this' (it gave only the score), and no 'title' in the words
+_bt = "NFL: the Cincinnati Bengals beat the Baltimore Ravens 37\u201330 in overtime to win the AFC North"
+_bp = "Joe Burrow threw for 410 passing yards and four touchdowns as the Cincinnati Bengals beat the Baltimore Ravens 37\u201330 in overtime."
+_bs = lambda p: [{"id": "the-morning", "title": "The Morning Brief", "html": f"<p>{p}</p>"}, {"id": "big-stuff", "title": "The Big Stuff", "html": "<h3>Key Overnight Scores</h3><ul><li>Cincinnati Bengals 37\u201330 Baltimore Ravens (OT)</li></ul>"}]  # noqa: E731
+def _major(text, para):
+    t, w = editor.tag(_bs(para))
+    return editor.apply({}, {"add": [{"where": "major", "text": text, "why": "A division title.", "sources": ["w3"]}]}, [dict(x) for x in t], w, [{"id": "w3", "text": text}], [])
+_so, _sr = _major(_bt, _bp)
+check("2 Jan: a division title is a Major Event, though the page has the score", len(_sr["applied"]) == 1 and "AFC North" in _so[1]["html"], _sr)
+check("the same title told already is still a repeat", _major(_bt, _bp[:-1] + " to win the AFC North.")[1]["rejected"][0]["why"] == "the page already says this")
+check("a win with no title told is still a repeat", _major("NFL: the Cincinnati Bengals beat the Baltimore Ravens 37\u201330 in overtime", _bp)[1]["applied"] == [])
+check("naming a division is not winning it", bool(_u("NFL: the Ravens lost to the Bengals of the AFC North", "x")) and bool(_u(_cel, "A big win.")))
+
 print(f"\n{sum(results)} of {len(results)} passed")
 sys.exit(0 if all(results) else 1)
