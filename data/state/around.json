@@ -24,6 +24,10 @@
       "announced": false,
       "seen": []
     },
+    "2027 India Open": {
+      "announced": false,
+      "seen": []
+    },
     "2027 Malaysia Open (badminton)": {
       "announced": false,
       "seen": []
@@ -150,7 +154,10 @@
       "darts:2027:117",
       "darts:2027:118",
       "darts:2027:119",
-      "darts:2027:120"
+      "darts:2027:120",
+      "darts:2027:121",
+      "darts:2027:122",
+      "darts:2027:123"
     ]
   },
   "events": {
@@ -326,7 +333,8 @@
     "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9oZ21pcU5pQTRKeXdxT0NKRDJ5eFNacGtqZUhTTjdnVXJGLXBsR0ExeFJId1QtU0Q1LUt3OEpyQmhJa2IyUGYzNE0td0tNdDdMUC13S2lmdW1sblVYUFY5VHVjb0s?oc=5",
     "https://www.straitstimes.com/sport/indian-federation-disowns-competition-in-which-athlete-fled-after-winning-steeplechase-gold",
     "https://www.theguardian.com/sport/2026/dec/29/beau-greaves-rob-cross-luke-littler-cor-dekker-world-darts-championship",
-    "https://en.chessbase.com/post/world-rapid-blitz-2026-women-5"
+    "https://en.chessbase.com/post/world-rapid-blitz-2026-women-5",
+    "https://www.bbc.co.uk/sport/darts/articles/cqdjj9g7pgg3o?at_medium=RSS&at_campaign=rss"
   ],
   "stories": {
     "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMVp0aHVJQktJNTM2T0ZXSk5heDROZ0xhdkZLRjBva3dmVGFBeWM3UExrUXlNbWtIUVZmdkRldzV6dUd2VWI5bm1xYXVOS2RxekdDV0dtOFJjTGdFNXNfV2Z5eGtXQktOUDUteFZ4SlV6d19ya3JjWmVBb0RLMzdUVHVlbUdiUmhmbnRKUjVfWU5vMUdsM1FId3BJQQ?oc=5": "2026-12-27T22:35:41Z",
@@ -334,7 +342,8 @@
     "https://timesofindia.indiatimes.com/sports/football/top-stories/spanish-futsal-club-tricks-media-into-believing-lionel-messi-became-its-new-owner-in-december-28-prank/articleshow/137149415.cms": "2026-12-29T22:36:01Z",
     "https://timesofindia.indiatimes.com/sports/more-sports/snooker/billiards/sourav-kothari-scripts-history-becomes-only-second-indian-after-pankaj-advani-to-complete-billiards-grand-slam/articleshow/137067650.cms": "2026-12-26T22:36:01Z",
     "https://www.bbc.co.uk/sport/horse-racing/articles/c52eewygdg4wo?at_medium=RSS&at_campaign=rss": "2026-12-31T22:37:53Z",
-    "https://www.theguardian.com/football/2026/dec/28/spain-head-coach-luis-de-la-fuente-football-interview": "2026-12-28T22:36:25Z"
+    "https://www.theguardian.com/football/2026/dec/28/spain-head-coach-luis-de-la-fuente-football-interview": "2026-12-28T22:36:25Z",
+    "https://www.thehindu.com/sport/cricket/woman-bites-cop-as-husband-tries-to-breach-eden-gardens-security-to-reach-kohli-couple-booked/article71881454.ece": "2027-01-01T22:15:25Z"
   },
   "told": [
     {
@@ -412,6 +421,14 @@
     {
       "at": "2026-12-31T22:37:53Z",
       "text": "'Ronnie O'Sullivan of racing' Loughnane caps record year with five-timer"
+    },
+    {
+      "at": "2027-01-01T22:15:25Z",
+      "text": "Ross Smith beat Gary Anderson at the World Darts Championship to reach his first semi-final there, where he will play Ryan Joyce."
+    },
+    {
+      "at": "2027-01-01T22:15:25Z",
+      "text": "A woman bit a police officer at Eden Gardens after her husband tried to get past security to reach Kohli. It happened as the Indian players stepped off their bus for a practice session ahead of the match on January 3. The couple have been booked."
     }
   ],
   "ufc": {
